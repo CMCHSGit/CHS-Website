@@ -42,7 +42,7 @@ function layout({ file, title, description, section, current, body }) {
     const cls = section === id && current !== id ? ' is-section' : '';
     return `<a class="navlink${cls}" href="${r}${href}"${attr}>${label}</a>`;
   }).join('\n      ');
-  return `<!doctype html>
+  const html = `<!doctype html>
 <html lang="en-NZ" class="no-js">
 <head>
 <meta charset="utf-8">
@@ -107,13 +107,21 @@ ${body.replaceAll('{{r}}', r)}
 </body>
 </html>
 `;
+  // Clean URLs: internal links to page.html become page/ (index.html becomes the folder above)
+  return html.replace(/href="((?:\.\.\/)*)([A-Za-z0-9_\/-]+)\.html([#?][^"]*)?"/g, (m, pre, p, tail) => {
+    tail = tail || '';
+    if (p === 'index') return `href="${pre || './'}${tail}"`;
+    return `href="${pre}${p}/${tail}"`;
+  });
 }
 
 function write(file, opts) {
-  const out = path.join(ROOT, file);
+  // page.html is written as page/index.html so addresses have no extension
+  const outFile = file === 'index.html' ? file : file.replace(/\.html$/, '/index.html');
+  const out = path.join(ROOT, outFile);
   fs.mkdirSync(path.dirname(out), { recursive: true });
-  fs.writeFileSync(out, layout({ file, ...opts }));
-  console.log('wrote', file);
+  fs.writeFileSync(out, layout({ file: outFile, ...opts }));
+  console.log('wrote', outFile);
 }
 
 const sizeOf = (f) => {
@@ -294,7 +302,7 @@ ${SHOW_NEWS ? `<section class="band sec"><div class="wrap split">
 });
 
 /* ---------- Patient journey ---------- */
-const scenes = fs.readFileSync(path.join(ROOT, 'tools/partials/journey-scenes.html'), 'utf8');
+const scenes = fs.readFileSync(path.join(ROOT, 'tools/partials/journey-scenes.html'), 'utf8').replaceAll('href="assets/', 'href="{{r}}assets/');
 write('patient-journey.html', {
   title: 'Patient journey',
   description: 'Follow one patient from the Emergency Department through theatre to the post-anaesthetic ward and see which Mindray and Vocera equipment does the work at each step.',
@@ -667,6 +675,21 @@ write('anaesthesia/mindray-a9.html', {
     </div>
   </div>
 </section>
+<section class="sec" id="volume-exchanger">
+  <div class="wrap split" style="align-items:start">
+    <div>
+      <div class="chs-overline" style="margin-bottom:16px">Why the volume exchanger matters</div>
+      <h2 class="h-lg">Accurate when the flows are too small to see</h2>
+      <p class="lead" style="max-width:none">In a neonate or a small child the tidal volume is only a few millilitres, and the flows are so low that a conventional bellows barely seems to move. At those volumes you can no longer judge ventilation by watching the bellows.</p>
+      <p class="lead" style="max-width:none;margin:0">The volume exchanger does not depend on a bellows visibly rising and falling, so ventilation stays precise right down to the smallest tidal volumes.</p>
+    </div>
+    <div class="mini-grid" style="grid-template-columns:1fr">
+      <div class="mini"><h3>Precise at the smallest volumes</h3><p>Tidal volumes from 5 mL, where a small error in volume is a large error in the patient.</p></div>
+      <div class="mini"><h3>Not dependent on what you can see</h3><p>Delivery does not rely on watching a bellows move, which is hard to judge at very low flows.</p></div>
+      <div class="mini"><h3>One platform, neonate to bariatric</h3><p>Small patients get the same accuracy and reliability as adults, on the same machine.</p></div>
+    </div>
+  </div>
+</section>
 <section class="sec">
   <div class="wrap split">
     <div>
@@ -912,7 +935,17 @@ ${p.downloads.map(([label, f]) => `          <li><a href="{{r}}assets/docs/${f}"
     </aside>
   </div>
 </section>
-${related.length ? `<section class="band" style="padding:64px 0 80px">
+${(p.sections || []).map((sec) => `<section class="band" style="padding:72px 0" id="${sec.id}">
+  <div class="wrap">
+    <div class="chs-overline" style="margin-bottom:12px">${esc(sec.kicker)}</div>
+    <h2 class="h-lg" style="font:var(--type-display-2)">${esc(sec.title)}</h2>
+    <p class="lead">${esc(sec.intro)}</p>
+    <div class="mini-grid">
+${sec.items.map(([t, d]) => `      <div class="mini"><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('\n')}
+    </div>
+  </div>
+</section>`).join('\n')}
+${related.length ? `<section class="${(p.sections || []).length ? '' : 'band'}" style="padding:64px 0 80px">
   <div class="wrap">
     <h2 style="font:var(--type-h1);margin:0 0 24px">${esc(relatedTitle)}</h2>
     <div class="card-grid">
