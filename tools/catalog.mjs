@@ -1,0 +1,535 @@
+// Content for every product category except patient monitoring (see products.mjs) and the A9 (custom page in build.mjs).
+// Source: the existing chsnz.co.nz product pages and their brochure graphics, migrated 01-Dec-2026.
+// Items marked "needs content" are thin because the source pages only had images. Edit here, then run `node tools/build.mjs`.
+
+const P = 'assets/img/products/';
+
+export const CATEGORIES = [
+  {
+    id: 'anaesthesia',
+    dir: 'anaesthesia',
+    hubFile: 'anaesthesia.html',
+    title: 'Anaesthesia',
+    brand: 'Mindray',
+    description: 'Mindray A9, A7, A5 and A3 anaesthesia systems from Connected Healthcare Systems, the New Zealand distributor.',
+    intro: 'A range of Mindray anaesthesia systems, from the A9 with Automatic Controlled Anaesthesia to the flexible A3, commissioned and supported by our New Zealand team.',
+    products: [
+      {
+        slug: 'mindray-a7',
+        name: 'Mindray A7',
+        short: 'New A7 with an 18.5-inch touchscreen',
+        tagline: 'The new A7: an 18.5-inch rotating touchscreen, electronic flow control and integrated HFNC and jet ventilation.',
+        image: P + 'a7-new.jpg',
+        imageAlt: 'Mindray A7 anaesthesia workstation with an 18.5-inch touchscreen',
+        summary: 'The new Mindray A7 brings the A9/A8-style interface to a compact workstation: an 18.5-inch rotating touchscreen, electronic flow control, a classic breathing system and integrated tools for tubeless anaesthesia.',
+        glance: [
+          ['Screen', '18.5-inch capacitive, 1920 × 1080, rotates 360° and tilts 60°'],
+          ['Fresh gas', 'Electronic flow control (digital mixer)'],
+          ['Vaporisers', 'Mechanical V60 and V80 (desflurane)'],
+          ['Ventilation modes', 'VC, PC, PS, SIMV, PCV-VG, SIMV-VG and CPAP/PS, with APRV and AMV'],
+          ['Tubeless anaesthesia', 'HFNC (2–100 L/min) and jet ventilation'],
+          ['Monitoring modules', 'CO₂, AG, BIS and NMT']
+        ],
+        features: [
+          '18.5-inch capacitive touchscreen (1920 × 1080 HD) that rotates 360° and tilts 60° for a better angle of view, in the A9/A8 interface style.',
+          'Up to 5 waveforms on one page, up to 10 customised profiles, and up to 10,000 events and 50 screenshots stored.',
+          'Advanced parameters including MVleak and ΔVt, plus mini-trends and a compliance/PEEP trend (30 minutes), with customisable waveform style.',
+          'Electronic flow control (digital mixer), with mechanical V60 and V80 (desflurane) vaporisers.',
+          'Ventilation modes: VC, PC, PS, SIMV, PCV-VG, SIMV-VG and CPAP/PS, with APRV and AMV as advanced modes.',
+          'Integrated ventilation for tubeless anaesthesia: high flow nasal cannula (2–100 L/min, adjustable FiO₂) and jet ventilation with a double jet channel and Paw/CO₂ monitoring.',
+          'Lung-protective tools: recruitment manoeuvre, Vt/IBW, inspiratory and expiratory hold, driving pressure and mechanical power.',
+          'Low-flow assistant tools: Optimizer, per-case agent consumption, Flow Pause and agent prediction.',
+          'Classic breathing system with bellows, driven by O₂ or air, with a quick-release APL valve, visible inspiratory and expiratory check valves, autoclavable flow sensors and a CO₂ canister with bypass.',
+          'Plug-in-and-play CO₂, AG, BIS and NMT modules that can be shared between the patient monitor and the anaesthesia system, reducing purchase cost.',
+          'AnaeSight for combined intravenous and inhalation anaesthesia: an integrated ecosystem of anaesthesia system, infusion pumps and patient monitor, with control of the infusion pumps from the anaesthesia system.',
+          'Smaller footprint with a larger workspace, cable management, a standard rail, and floor, pendant or wall mounting. Compatible with M-IoT.'
+        ],
+        downloads: [['Mindray A7 brochure', 'a7-brochure.pdf'], ['Mindray A7 datasheet', 'a7-datasheet.pdf']]
+      },
+      {
+        slug: 'mindray-a5',
+        name: 'Mindray A5',
+        short: 'Diversified ventilation, professional care',
+        tagline: 'A range of ventilation methods covering both intubated and non-intubated anaesthesia, including HFNC and jet ventilation.',
+        image: P + 'a5-new.jpg',
+        imageAlt: 'Mindray A5 anaesthesia workstation',
+        summary: 'With an ageing population and rising obesity, perioperative ventilation matters more. The A5 offers a range of ventilation methods, covering both intubated and non-intubated anaesthesia.',
+        glance: [
+          ['Screen', '15.6-inch capacitive, 1920 × 1080'],
+          ['Flow control', 'Mechanical flowmeter with digital display'],
+          ['HFNC', 'Maximum flow up to 100 L/min'],
+          ['Jet ventilation', 'HFJV, with quick switching to conventional ventilation'],
+          ['Patients', 'Intubated and non-intubated anaesthesia']
+        ],
+        features: [
+          '15.6-inch capacitive touchscreen (1920 × 1080 HD) that rotates 360° and tilts 60°, with a mechanical flowmeter and digital display.',
+          'High flow nasal cannula (HFNC) extends safe apnoeic oxygenation, especially for patients with poor oxygen saturation, such as bariatric, paediatric, critically ill or difficult-airway patients.',
+          'HFNC: direct setting of total flow and O₂ concentration, with maximum flow up to 100 L/min.',
+          'HFNC is built in, with no additional gas or power source required, saving space and minimising clutter.',
+          'Jet ventilation (HFJV) can be used in shared airway surgeries and difficult airway cases, maintaining oxygenation while creating a better surgical field.',
+          'Improved safety: superimposed jet ventilation maintains patient oxygenation while avoiding CO₂ retention.',
+          'Smoother operation: quickly switch between jet and conventional ventilation.',
+          'More environmentally friendly: compact design and a space-saving cluster.'
+        ],
+        downloads: [['Mindray A5 brochure', 'a5-brochure.pdf'], ['Mindray A5 datasheet', 'a5-datasheet.pdf']]
+      },
+      {
+        slug: 'mindray-a3',
+        name: 'Mindray A3',
+        short: 'Flexible anaesthesia for every setting',
+        tagline: 'Built for flexibility across clinical settings, including anaesthesia outside the operating room.',
+        image: P + 'a3b.jpg',
+        imageAlt: 'Mindray A3 anaesthesia workstation',
+        summary: 'Anaesthesia is moving into non-operating-room settings (NORA). The A3 offers flexibility across clinical settings, precise management tools and a lean workflow to improve the quality and efficiency of care.',
+        glance: [
+          ['Screen', '12.1-inch capacitive HD touchscreen'],
+          ['Waveforms', 'Up to 3 ventilation waveforms plus a spirometry loop'],
+          ['Profiles', '10 customised profiles']
+        ],
+        features: [
+          'Electronic flow measurement, with a virtual flowmeter on the main screen, for accurate and fast setting of O₂ concentration and fresh gas flow.',
+          '12.1-inch high-resolution capacitive touchscreen.',
+          'Shows up to 3 ventilation waveforms (etCO₂, anaesthetic agent, pressure, and flow and volume as optional) and a spirometry loop at the same time.',
+          'Screen contents can be configured for individual procedures, with 10 customised profiles.',
+          'Graphical instruction on screen.'
+        ],
+        downloads: [['Mindray A3 brochure', 'a3-brochure.pdf']]
+      }
+    ]
+  },
+  {
+    id: 'defibrillators',
+    dir: 'defibrillators',
+    hubFile: 'defibrillators.html',
+    title: 'Defibrillators and AEDs',
+    brand: 'Mindray',
+    description: 'Mindray BeneHeart C series and D1 Pro AEDs, and the BeneHeart D30 and D60 defibrillators, from Connected Healthcare Systems.',
+    intro: 'Mindray AEDs for public access and immediate life support, and BeneHeart D Series defibrillator/monitors for hospital and pre-hospital teams.',
+    products: [
+      {
+        slug: 'beneheart-c-series',
+        name: 'BeneHeart C Series',
+        short: 'C1A and C2 AEDs',
+        tagline: 'AEDs that reach the first shock in under 8 seconds, with guidance in English and Te Reo Māori.',
+        image: P + 'defib-c2.jpg',
+        imageFit: 'contain',
+        imageAlt: 'Mindray BeneHeart C2 and C1A AEDs with their lids open',
+        summary: 'Mindray AEDs for public access, with rescue instructions tailored to the user. CHS is the exclusive distributor of Mindray AEDs in New Zealand, with stock held in our Auckland warehouse.',
+        glance: [
+          ['First shock', 'Under 8 seconds'],
+          ['Power on', '2 seconds'],
+          ['ECG analysis', '5 seconds'],
+          ['Warranty', '8 years on the device'],
+          ['Battery and pads', '5 years from date of manufacture'],
+          ['Robustness', '1.5 m drop tested, IP55']
+        ],
+        features: [
+          'Under 8 seconds to first shock: powers on in 2 seconds, analyses the ECG in 5 seconds, with no extra charging time.',
+          'Language switch between English and Te Reo Māori.',
+          '8-year device warranty. Battery and pad life is 5 years from date of manufacture.',
+          '360 J BTE (biphasic truncated exponential) waveform with automatic compensation for patient impedance.',
+          'Follows AHA/ERC guidelines: 200 J first shock, 300 J second shock, 360 J third shock.',
+          'ResQNavi technology gives rescue instructions tailored to the ability of the user.',
+          'Audible CPR guidance that complies with AHA/ERC guidelines.',
+          'Adult/child switch, with a CPR ratio of 30:2 for adults and 15:2 for children, and pre-connected adult/child electrodes.',
+          'Automatic daily self-test.',
+          'Robust: 1.5 m drop tested, and IP55 water and dust proof.',
+          'Available as a semi-automatic or fully automatic AED. Open the lid to power on.',
+          'Optional 7-inch colour TFT screen with animated guidance.',
+          'Optional Wi-Fi or 4G connectivity, with AED Alert 2.0 remote management.'
+        ],
+        notes: 'Re-seller enquiries are welcome.',
+        downloads: [['BeneHeart C1A brochure', 'beneheart-c1a-brochure.pdf'], ['BeneHeart C2 brochure', 'beneheart-c2-brochure.pdf']]
+      },
+      {
+        slug: 'beneheart-d1-pro',
+        name: 'BeneHeart D1 Pro',
+        short: 'Compact AED for ILS teams',
+        tagline: 'A lightweight, compact and durable AED for Immediate Life Support teams, with energy escalation to 360 J.',
+        image: P + 'defib-d1.jpg',
+        imageAlt: 'Mindray BeneHeart D1 Pro AED showing animated guidance on its screen',
+        summary: 'A lightweight, compact and durable AED designed for Immediate Life Support (ILS) teams, with voice prompts and animated guidance.',
+        glance: [
+          ['Energy', 'Biphasic, escalating to 300 J and 360 J'],
+          ['Patients', 'Adult and paediatric, switched with one button'],
+          ['Electrodes', 'Pre-connected pads that adjust energy to the patient type']
+        ],
+        features: [
+          'Lightweight, compact and durable, designed for Immediate Life Support (ILS) teams.',
+          'Voice prompts and animated guidance.',
+          'A single button switches between adult and paediatric modes.',
+          'Pre-connected pads adjust the shock energy to the patient type.',
+          'Biphasic defibrillation. Energy can be escalated to 300 J and 360 J for hard-to-defibrillate patients, and users can raise the energy of later shocks.'
+        ],
+        downloads: [['BeneHeart D1 AED brochure', 'beneheart-d1-brochure.pdf'], ['BeneHeart D1 AED datasheet', 'beneheart-d1-datasheet.pdf']]
+      },
+      {
+        slug: 'beneheart-d30',
+        name: 'BeneHeart D30',
+        short: 'Capacitive touchscreen defibrillator/monitor',
+        tagline: 'Less than 5 seconds from power on to shock, with CPR feedback on both process and effect.',
+        image: P + 'defib-d30.jpg',
+        imageAlt: 'A clinician using the touchscreen of a Mindray BeneHeart D30 defibrillator',
+        summary: 'A defibrillator/monitor with a capacitive full-touch screen, QShock technology that takes less than 5 seconds from power on to shock, and CPR feedback on both process and effect.',
+        glance: [
+          ['Display', '8-inch, 1024 × 768, auto-brightness'],
+          ['Power on to shock', 'Less than 5 seconds'],
+          ['Power on', '2 seconds'],
+          ['Charging to 200 J', '3 seconds'],
+          ['ECG recovery', '2.5 seconds']
+        ],
+        features: [
+          'Capacitive full-touch screen: 8-inch display with 1024 × 768 resolution and auto-brightness.',
+          'Gesture-control touchscreen, with a physical knob and buttons kept for key operations.',
+          'Works even if the screen is spilled with liquid, or when the user is wearing up to 5 layers of gloves.',
+          'QShock technology: less than 5 seconds from power on to shock (power on in 2 s, charging to 200 J in 3 s, ECG recovery in 2.5 s).',
+          'Filters out compression interference for both ALS and BLS, to reduce pauses in recognising heart rhythm. Available when CPR is performed using defib pads or the CPR sensor.',
+          'CPR feedback on process (rate, depth, recoil, interruption time and CCF) and on effect, using the CQI index based on Mindray SpO₂.'
+        ],
+        downloads: [['BeneHeart D30 brochure', 'beneheart-d30-brochure.pdf'], ['BeneHeart D30 datasheet', 'beneheart-d30-datasheet.pdf']]
+      },
+      {
+        slug: 'beneheart-d60',
+        name: 'BeneHeart D60',
+        short: 'Tough defibrillator/monitor',
+        tagline: 'A lightweight, compact and sturdy defibrillator/monitor designed for demanding environments.',
+        image: P + 'defib-d60b.jpg',
+        imageAlt: 'Mindray BeneHeart D60 defibrillator/monitor with a gloved hand on its touchscreen',
+        summary: 'Mindray’s high-end defibrillator/monitor: lightweight, compact and sturdy, and designed to withstand demanding environmental conditions.',
+        glance: [
+          ['Temperature', '−20 °C to +55 °C'],
+          ['Protection', 'IP55 water and dust proof'],
+          ['Drop protection', '1.5 m without carry case, 3 m with carry case'],
+          ['Defib cable', 'More than 400,000 bending tests']
+        ],
+        features: [
+          'Meets all standards for helicopter and other transport.',
+          'Operates in temperatures from −20 °C up to +55 °C.',
+          'IP55 water and dust proof, with more durability when using common cleaners and disinfectants (up to 49 kinds).',
+          'Touch screen protected by the latest version of Corning tough glass, thinner but stronger.',
+          '6-surface drop protection from 1.5 m without a carry case, and 3 m with the carry case.',
+          'Bend-resistant defib cable that withstands more than 400,000 bending tests.',
+          'Extremely tight interface connection that will not come off, even when the pulling force exceeds 100 kg.',
+          'Thick, ultra-durable carry case made of ballistic nylon fabric.'
+        ],
+        downloads: [['BeneHeart D60 brochure', 'beneheart-d60-brochure.pdf'], ['BeneHeart D60 datasheet', 'beneheart-d60-datasheet.pdf']]
+      }
+    ]
+  },
+  {
+    id: 'electrocardiography',
+    dir: 'electrocardiography',
+    hubFile: 'electrocardiography.html',
+    title: 'Electrocardiography',
+    brand: 'Mindray',
+    description: 'Mindray BeneHeart R300 and R700 electrocardiographs from Connected Healthcare Systems.',
+    intro: 'The BeneHeart R Series electrocardiographs, from the compact R300 for resting ECG to the R700 for busy departments.',
+    products: [
+      {
+        slug: 'beneheart-r300',
+        name: 'BeneHeart R300',
+        short: 'Resting ECG, light and mobile',
+        tagline: 'Your faithful consultant for resting ECG diagnosis: 1.28 kg and at least 10 hours of paperless recording.',
+        image: P + 'ecg-r300b.jpg',
+        imageAlt: 'Mindray BeneHeart R300 electrocardiograph with its 5-inch colour screen and printout',
+        summary: 'Your faithful consultant for resting ECG diagnosis: light, compact and easy to move to wherever it is needed.',
+        glance: [
+          ['Screen', '5-inch colour'],
+          ['Weight', '1.28 kg with battery'],
+          ['Storage', 'Over 1,000 reports'],
+          ['Operating time', 'At least 10 hours of paperless recording'],
+          ['Paper', 'Rolling and Z-fold']
+        ],
+        features: [
+          'Clear display: 5-inch colour screen for observing real-time waveforms.',
+          'Versatile recorder that supports both rolling and Z-fold paper.',
+          'Light weight: only 1.28 kg with battery, and a compact size.',
+          'Large capacity: stores over 1,000 reports.',
+          'Longer operating time: at least 10 hours of paperless recording.',
+          'Great mobility: the trolley makes the R300 mobile to wherever it is needed.'
+        ],
+        downloads: [['BeneHeart R300 brochure', 'beneheart-r300-brochure.pdf']]
+      },
+      {
+        slug: 'beneheart-r700',
+        name: 'BeneHeart R700',
+        short: '12.1-inch touchscreen, 12-lead',
+        tagline: 'Intelligent guidance for reliable results, for busy staff across departments and skill levels.',
+        image: P + 'ecg-r700b.jpg',
+        imageAlt: 'Mindray BeneHeart R700 electrocardiograph with its 12.1-inch touchscreen',
+        summary: 'Designed for busy healthcare staff across departments and skill levels, from emergency departments to wards. 12-lead exams with a user-friendly interface in a compact, familiar design.',
+        glance: [
+          ['Display', '12.1-inch, 1280 × 800'],
+          ['Operation', 'Full touch screen with two-finger quick zoom'],
+          ['Printer', 'Patented paper outlet design to prevent jams'],
+          ['Print life', 'Clear, uncompressed recordings after 100,000 m of printing']
+        ],
+        features: [
+          'Optimal visibility: 12.1-inch display with 1280 × 800 resolution, for higher detail.',
+          'Reduces delays: a patented paper outlet design prevents paper jams.',
+          'Smooth operation: quick zoom with a two-finger swipe on the full touch screen.',
+          'Quiet operation: near-silent, for less disturbance.',
+          'High clarity: fully laminated display with reduced glare, for improved visibility from various angles.',
+          'Built to last: clear and uncompressed recordings even after 100,000 m of printing.'
+        ],
+        downloads: [['BeneHeart R700 brochure', 'beneheart-r700-brochure.pdf'], ['BeneHeart R700 datasheet', 'beneheart-r700-datasheet.pdf']]
+      }
+    ]
+  },
+  {
+    id: 'surgical',
+    dir: 'surgical',
+    hubFile: 'surgical.html',
+    title: 'Surgical',
+    brand: 'Mindray',
+    description: 'Mindray HyBase operating tables and HyLED surgical lights from Connected Healthcare Systems.',
+    intro: 'Operating tables and surgical lights from Mindray’s surgical range. HyPort pendants are on their own page.',
+    products: [
+      {
+        slug: 'hybase-v',
+        name: 'HyBase V9/V8',
+        short: 'Operating tables with a modular tabletop',
+        tagline: 'Operating tables with 12 to 20 electric movements and a modular tabletop for different surgical disciplines.',
+        image: 'assets/img/hybase-table.jpg',
+        imageAlt: 'Mindray HyBase operating table',
+        summary: 'The HyBase V Series operating tables support 12 to 20 electric movements and a modular tabletop that adapts to different surgical disciplines.',
+        glance: [
+          ['Electric movements', '12 to 20'],
+          ['Includes', 'Powered body elevator, individually adjustable electric leg plates, E-drive function'],
+          ['Tabletop', 'Modular, so a hospital buys only the module it needs']
+        ],
+        features: [
+          'Supports 12 to 20 electric movements, including a powered body elevator, individually adjustable electric leg plates and an E-drive function.',
+          'Modular tabletop for different surgical disciplines: the hospital buys only the module, not a new table.',
+          'Designed around flexibility, enhanced safety features and wide imaging access.',
+          'Easy to move, easy to clean, easy to use and easy to control.'
+        ],
+        downloads: [['Mindray HyBase V9 brochure', 'hybase-v9-brochure.pdf'], ['Mindray HyBase V8 brochure', 'hybase-v8-brochure.pdf']]
+      },
+      {
+        slug: 'hyled-c',
+        name: 'HyLED C',
+        short: 'Surgical light with a 60 cm light field',
+        tagline: 'Uniform light that stays even when surgeons’ heads get in the way, with adjustable colour temperature.',
+        image: P + 'hyled-c.jpg',
+        imageAlt: 'Mindray HyLED C surgical light',
+        summary: 'A surgical light with Multi-patch Superposition Technology, so the light field stays uniform even when it is obstructed by surgeons’ heads.',
+        glance: [
+          ['Colour temperature', '3,500 to 5,100 K in five ranks'],
+          ['Light field', 'Large, 60 cm, for minimally invasive surgery'],
+          ['Joints', 'Stopless rotation to five joints']
+        ],
+        features: [
+          'Multi-patch Superposition Technology (MPST): the light field stays uniform even when obstructed by surgeons’ heads.',
+          'Open surgery: adjustable colour temperature from 3,500 to 5,100 K in five ranks.',
+          'Minimally invasive surgery: a large 60 cm light field, from a bionic compound-eye lens design.',
+          'Ease of use: stopless rotation to five joints.',
+          'Flexible control methods.'
+        ],
+        downloads: [['Mindray HyLED C brochure', 'hyled-c-brochure.pdf']]
+      },
+      {
+        slug: 'hyled-x',
+        name: 'HyLED X',
+        short: 'Surgical light with iRelax',
+        tagline: 'Eye-relaxing light and smooth brightness changes, to reduce eye fatigue in surgery.',
+        image: P + 'hyled-x.jpg',
+        imageAlt: 'Mindray HyLED X surgical light',
+        summary: 'A surgical light with the iRelax feature, which reduces surgical eye fatigue with eye-relaxing light and smooth brightness changes.',
+        glance: [
+          ['Lens groups', '24'],
+          ['Obstruction', 'Stays clear and homogeneous with up to 80% obstructed'],
+          ['Light field', 'Minimum 14 cm'],
+          ['Illumination modes', '6, with quick switchover']
+        ],
+        features: [
+          'iRelax: eye-relaxing light and smooth brightness changes that follow Weber’s law, to reduce surgical eye fatigue.',
+          'Adjustable colour temperature.',
+          'MPST with 24 groups of lens: the light stays clear and homogeneous even when obstructed by up to 80%.',
+          'Ultra-small light field, with a minimum 14 cm area.',
+          'Easy-to-use interface with quick switchover between 6 different illumination modes.',
+          'Multifunctional handle with a special sensor design, and a low-resistance joint design.'
+        ],
+        downloads: [['Mindray HyLED X brochure', 'hyled-x-brochure.pdf']]
+      }
+    ]
+  },
+  {
+    id: 'pendants',
+    dir: 'pendants',
+    hubFile: 'pendants.html',
+    title: 'Pendants',
+    brand: 'Mindray',
+    description: 'Mindray HyPort medical supply pendants for operating theatres and ICU, from Connected Healthcare Systems.',
+    intro: 'Mindray HyPort medical supply units: pendants that bring power, gas and equipment support to the theatre and the ICU bedside.',
+    products: [
+      {
+        slug: 'hyport-p30-p60',
+        name: 'HyPort P30/P60',
+        short: 'Surgical pendants',
+        tagline: 'Customised design with future-proof flexibility for the operating theatre.',
+        image: P + 'hyport-p30-60b.jpg',
+        imageAlt: 'Mindray HyPort P30 mechanical pendant and P60 motorised pendant',
+        summary: 'Medical supply units for the operating theatre: customised design with future-proof flexibility. The P30 is a mechanical pendant and the P60 is motorised.',
+        glance: [
+          ['Models', 'P30 mechanical pendant, P60 motorised pendant'],
+          ['Cable management', 'Innovative, for a clean workstation'],
+          ['Panels', 'Front and rear panels can be expanded as component panels']
+        ],
+        features: [
+          'Supports solutions for different medical devices.',
+          'Innovative cable management for a clean workstation.',
+          'Ergonomic functionality.',
+          'Infection control and safety system.',
+          'Safety: pendants that lift and support heavy machines.',
+          'Surgical pendant solution: the column maximises the number of electrical sockets and gas outlets, and the front and rear panels can be expanded as component panels.'
+        ],
+        downloads: [['Mindray HyPort P30/60 brochure', 'hyport-p30-p60-brochure.pdf']]
+      },
+      {
+        slug: 'hyport-r80',
+        name: 'HyPort R80',
+        short: 'ICU bridge pendant',
+        tagline: 'Care for health with optimal workflow in the ICU.',
+        image: P + 'hyport-r80b.jpg',
+        imageAlt: 'Mindray HyPort R80 ICU medical supply unit',
+        summary: 'A medical supply unit for the ICU, built around safety, recovery and efficiency: care for health with optimal workflow.',
+        glance: [
+          ['Safety', 'Built-in oxygen concentration monitoring system'],
+          ['Recovery', 'Lighting for a near-natural light ICU environment'],
+          ['Efficiency', 'Highly integrated bedside device management']
+        ],
+        features: [
+          'Safety: a built-in oxygen concentration monitoring system, cable management, and a reliable, streamlined ICU environment.',
+          'Recovery: a lighting system for a near-natural light ICU environment.',
+          'Efficiency: highly integrated bedside device management that makes efficient use of bedside space.',
+          'Practical details include a folding shelf, bag-valve-mask management, braking technology and partition management.'
+        ],
+        downloads: [['Mindray HyPort R80 brochure', 'hyport-r80-brochure.pdf']]
+      }
+    ]
+  }
+];
+
+export const VENTILATION = {
+  slug: 'ventilation',
+  name: 'SV600, SV800 and SV900 ventilators',
+  short: 'Intelligent tools for the clinician',
+  image: 'assets/img/solution-ventilation.jpg',
+  imageAlt: 'Mindray SV900 ventilator',
+  summary: 'Mindray critical care ventilators with intelligent tools for the clinician. The SV900 supports neonates through adults and moves between invasive, non-invasive and high-flow oxygen therapy from a single device.',
+  glance: [
+    ['Screens', '15.6-inch (SV600) and 18.5-inch (SV800) TFT touchscreen'],
+    ['Patients', 'Neonatal, paediatric and adult'],
+    ['Neonatal', 'Integrated module, tidal volumes as low as 2 ml'],
+    ['Therapy', 'High-flow oxygen, non-invasive and invasive ventilation'],
+    ['SV800', 'Dual-channel auxiliary pressure measurements'],
+    ['SV900', '18.5-inch 1080p customisable capacitive touchscreen, integrated backup air turbine, up to 3 hours of battery time']
+  ],
+  tools: [
+    ['Adaptive Minute Ventilation (AMV)', 'Uses Otis’s Minimum Breathing Work Principle to choose tidal volume and respiratory rate, switching between mandatory and spontaneous breaths.'],
+    ['IntelliCycle', 'Tracks the waveforms to adjust the cycling point of spontaneous breaths, to reduce asynchrony.'],
+    ['CPRV', 'A CPR emergency ventilation mode started with a button, which adjusts alarm limits automatically and integrates CO₂ monitoring.'],
+    ['PulmoSight', 'Shows real-time resistance, compliance and spontaneous breathing status.']
+  ],
+  features: [
+    'Two sizes of TFT touchscreen: 15.6 inch (SV600) and 18.5 inch (SV800), with a configurable interface.',
+    'Extensive ventilation modes for neonatal, paediatric and adult patients.',
+    'Supports high-flow oxygen therapy, non-invasive ventilation and invasive ventilation.',
+    'Plug-and-play modules: SpO₂, and mainstream or sidestream etCO₂.',
+    'Integrated neonatal module with tidal volumes as low as 2 ml.',
+    'Detachable, autoclavable expiration and inspiration valves.',
+    'Dual-channel auxiliary pressure measurements (SV800 only).',
+    'Lung protection kit: Vt/IBW, C20/C, low flow PV tool and lung recruitment tool.',
+    'Routine maintenance needs no tools.',
+    'Optional backup air supply for an air supply failure.',
+    'Connects to Mindray patient monitors, and to many third-party clinical information systems, through the BeneLink integration module.',
+    'SV900: an 18.5-inch 1080p customisable capacitive touchscreen with an intuitive interface and minimal menus. Screen layouts and quick keys can be customised, and graphical alarms identify issues and guide corrective action.',
+    'SV900: treats neonates through adults, and moves between invasive, non-invasive and high-flow oxygen therapy from a single device.',
+    'SV900: PulmoSight gives real-time insight into lung compliance and airway resistance, with dynamic visual feedback on the ventilator screen.',
+    'SV900: Adaptive Minute Ventilation (AMV) and IntelliCycle closed-loop ventilation adjust support automatically based on patient needs, reducing clinical workload.',
+    'SV900: integrated NIF and PV-loop tools support weaning and lung-protective strategies without extra equipment, and spontaneous breathing trials (SBTs) can be started and tracked with customisable settings and a results history.',
+    'SV900: the system check completes in under three minutes with no special tools.',
+    'SV900: an integrated turbine means no air source is needed. Dual e-cylinder holders and up to three hours of battery time keep patient transport uninterrupted.',
+    'SV900: connects to BeneVision patient monitors through BeneLink, so ventilator data can be seen on workstations and mobile viewers.'
+  ],
+  downloads: [['Mindray SV600/800 brochure', 'sv600-800-brochure.pdf']]
+};
+
+export const VOCERA = {
+  tagline: 'Communicate and collaborate in real time: directly, intuitively and effectively.',
+  intro: 'The Vocera platform is a secure, scalable and integrated communication system. Physicians, clinicians and staff, inside and outside the hospital, can call, send secure text messages and reach the information they need across the patient journey, using the Vocera device or smartphone that suits their role and task. It gives clinicians real-time awareness of their patients and care teams, and scales from a single department to a whole integrated network.',
+  capabilities: [
+    ['Clinical communication software', 'Voice calls to internal and external devices and secure texting. See who is calling, and how urgent it is, at a glance, and turn a text into a voice call without losing the thread.'],
+    ['System integration and interoperability', 'Platform adapters and clinical workflows connect Vocera to the systems around it, so the right information reaches the right person.'],
+    ['Alarm management system', 'A unified, event-driven alarm solution that delivers critical information at the point of care without unnecessary alerts, alarms and notifications.'],
+    ['Care experience software', 'Software that supports the patient and family experience of care.'],
+    ['Customer success services', 'Services to help your team get the most from the platform.']
+  ],
+  products: [
+    {
+      slug: 'b3000n-badge',
+      name: 'Vocera B3000N Badge',
+      short: 'Wearable badge with a call button',
+      tagline: 'A 60 g wearable badge with a call button, voice calls and secure messages.',
+      image: P + 'b3000n.jpg',
+      imageAlt: 'Vocera B3000N badge with callouts for voice calls, secure text messages and alert notifications',
+      summary: 'A lightweight wearable badge with a call button: place and receive voice calls, receive secure messages and use the integrated panic function.',
+      glance: [
+        ['Display', '1-inch OLED with call button'],
+        ['Size', '98 × 36 × 20 mm'],
+        ['Weight', '60 g'],
+        ['Battery', '3 hours active, 30 hours standby'],
+        ['Messages', 'Secure messages up to 256 characters']
+      ],
+      features: [
+        '1-inch OLED display screen with a call button.',
+        '98 mm × 36 mm × 20 mm and 60 g, comfortable to wear.',
+        '3 hours of active battery life and 30 hours of standby.',
+        'Panic function integrated into the call button.',
+        'Place and receive voice calls.',
+        'Receive secure messages with a 256-character limit.',
+        'Search for users and groups by voice command.'
+      ],
+      downloads: [['Vocera B3000N badge brochure', 'vocera-b3000n-brochure.pdf']]
+    },
+    {
+      slug: 'smart-badge',
+      name: 'Vocera Smart Badge',
+      short: '2.4-inch touchscreen and panic button',
+      tagline: 'A 2.4-inch touchscreen, a dedicated panic button and secure messages with no character limit.',
+      image: P + 'smartbadge.jpg',
+      imageAlt: 'Vocera Smart Badge showing a caller’s photo and name on its touchscreen',
+      summary: 'A wearable badge with a 2.4-inch touchscreen, a dedicated one-touch panic button and secure messaging with no character limit.',
+      glance: [
+        ['Display', '2.4-inch touchscreen with haptic call button'],
+        ['Size', '100 × 52 × 17 mm'],
+        ['Weight', '89 g'],
+        ['Battery', '4 hours active, 40 hours standby'],
+        ['Messages', 'Secure messages with no character limit']
+      ],
+      features: [
+        '2.4-inch touchscreen with a haptic touch call button.',
+        '100 mm × 52 mm × 17 mm and 89 g, comfortable to wear.',
+        'Search user and group directories on screen, and see presence and availability.',
+        '4 hours of active battery life and 40 hours of standby.',
+        'Dedicated one-touch panic button.',
+        'Place and receive voice calls.',
+        'Send and receive secure messages with no character limit.'
+      ],
+      downloads: [['Vocera Smart Badge brochure', 'vocera-smart-badge-brochure.pdf']]
+    }
+  ]
+};
+
+// Education programmes. `video` slots are empty: the source site's player links could not be recovered.
+export const EDUCATION = [
+  { slug: 'mindray-a9', title: 'Mindray A9 Anaesthesia System', covers: [['Mindray A9', 'anaesthesia/mindray-a9.html']], docs: [['Mindray A9 brochure', 'a9-brochure.pdf']] },
+  { slug: 'patient-monitoring', title: 'Mindray Patient Monitoring', covers: [['BeneVision V Series', 'monitoring/benevision-v-series.html'], ['BeneVision N1', 'monitoring/benevision-n1.html'], ['ePM', 'monitoring/epm.html']], docs: [['BeneVision N1 brochure', 'n1-brochure.pdf'], ['ePM 10/12 brochure', 'epm-brochure.pdf']] },
+  { slug: 'mindray-aed', title: 'Mindray AED', covers: [['BeneHeart D1 Pro', 'defibrillators/beneheart-d1-pro.html'], ['BeneHeart C Series (C1A and C2)', 'defibrillators/beneheart-c-series.html']], docs: [['BeneHeart D1 AED brochure', 'beneheart-d1-brochure.pdf'], ['BeneHeart C1A brochure', 'beneheart-c1a-brochure.pdf'], ['BeneHeart C2 brochure', 'beneheart-c2-brochure.pdf']] },
+  { slug: 'mindray-ventilator', title: 'Mindray Ventilator', covers: [['SV600, SV800 and SV900', 'ventilation.html']], docs: [['Mindray SV600/800 brochure', 'sv600-800-brochure.pdf']], videos: ['SV800 Education'] },
+  { slug: 'mindray-ecg', title: 'Mindray ECG', covers: [['BeneHeart R300', 'electrocardiography/beneheart-r300.html'], ['BeneHeart R700', 'electrocardiography/beneheart-r700.html']], docs: [['BeneHeart R300 brochure', 'beneheart-r300-brochure.pdf'], ['BeneHeart R700 brochure', 'beneheart-r700-brochure.pdf']], videos: ['Mindray BeneHeart R12 ECG Education', 'Mindray BeneHeart R700 ECG Education'] },
+  { slug: 'mindray-vs9', title: 'Mindray VS9', covers: [['VS 9', 'monitoring/vs9.html']], docs: [['VS 9 brochure', 'vs9-brochure.pdf']], videos: ['VS9 Education'] },
+  { slug: 'mindray-d30-d60', title: 'Mindray D30/D60 Defibrillator', covers: [['BeneHeart D30', 'defibrillators/beneheart-d30.html'], ['BeneHeart D60', 'defibrillators/beneheart-d60.html']], docs: [['BeneHeart D30 brochure', 'beneheart-d30-brochure.pdf'], ['BeneHeart D60 brochure', 'beneheart-d60-brochure.pdf']], videos: ['D30/D60 Education'] },
+  { slug: 'vocera', title: 'Vocera', covers: [['Vocera Voice', 'vocera.html'], ['Vocera B3000N Badge', 'vocera/b3000n-badge.html'], ['Vocera Smart Badge', 'vocera/smart-badge.html']], docs: [['Vocera B3000N badge brochure', 'vocera-b3000n-brochure.pdf'], ['Vocera Smart Badge brochure', 'vocera-smart-badge-brochure.pdf']], videos: ['Vocera In a Minute', 'Wellington ED Vocera Training'] }
+];
