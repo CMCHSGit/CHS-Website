@@ -36,7 +36,7 @@ export const CATEGORIES = [
           'Advanced parameters including MVleak and ΔVt, plus mini-trends and a compliance/PEEP trend (30 minutes), with customisable waveform style.',
           'Electronic flow control (digital mixer), with mechanical V60 and V80 (desflurane) vaporisers.',
           'Ventilation modes: VC, PC, PS, SIMV, PCV-VG, SIMV-VG and CPAP/PS, with APRV and AMV as advanced modes.',
-          'Integrated ventilation for tubeless anaesthesia: high flow nasal cannula (2–100 L/min, adjustable FiO₂) and jet ventilation with a double jet channel and Paw/CO₂ monitoring.',
+          'Integrated ventilation for tubeless anaesthesia: high flow nasal cannula (2–100 L/min, adjustable FiO₂) and high-frequency jet ventilation (HFJV) with a double jet channel and Paw/CO₂ monitoring. See why this matters below.',
           'Lung-protective tools: recruitment manoeuvre, Vt/IBW, inspiratory and expiratory hold, driving pressure and mechanical power.',
           'Low-flow assistant tools: Optimizer, per-case agent consumption, Flow Pause and agent prediction.',
           'Classic breathing system with bellows, driven by O₂ or air, with a quick-release APL valve, visible inspiratory and expiratory check valves, autoclavable flow sensors and a CO₂ canister with bypass.',
@@ -44,7 +44,25 @@ export const CATEGORIES = [
           'AnaeSight for combined intravenous and inhalation anaesthesia: an integrated ecosystem of anaesthesia system, infusion pumps and patient monitor, with control of the infusion pumps from the anaesthesia system.',
           'Smaller footprint with a larger workspace, cable management, a standard rail, and floor, pendant or wall mounting. Compatible with M-IoT.'
         ],
-        downloads: [['Mindray A7 brochure', 'a7-brochure.pdf'], ['Mindray A7 datasheet', 'a7-datasheet.pdf']]
+        downloads: [['Mindray A7 brochure', 'a7-brochure.pdf'], ['Mindray A7 datasheet', 'a7-datasheet.pdf']],
+        sections: [
+          {
+            id: 'hfjv',
+            kicker: 'Jet ventilation (HFJV)',
+            title: 'Ventilation when the airway is shared with the surgeon',
+            intro: 'Jet ventilation keeps the patient oxygenated through a thin catheter, so the airway stays open for the surgeon. The A7 has it built in, with a high-frequency channel and the same monitoring as conventional ventilation.',
+            items: [
+              ['Where it matters', 'Shared airway surgery such as rigid bronchoscopy, laryngeal and tracheal surgery and carinal resection, and emergency airway situations where the patient cannot be intubated or oxygenated.'],
+              ['Why conventional ventilation struggles', 'With an open airway the leak is large, so ventilation can be inadequate, airway pressure and the capnography curve are unreliable, and ventilation and surgery cannot go on at the same time.'],
+              ['A better surgical field', 'A thin jet catheter gives the surgeon a clearer view than a tracheal tube, while oxygenation carries on.'],
+              ['High-frequency and normal-frequency channels', 'Two independent channels deliver a high-frequency and a normal-frequency jet at the same time, which improves effective ventilation and addresses the CO₂ retention seen with single-channel jet ventilation.'],
+              ['Monitored, not blind', 'Airway pressure and CO₂ are monitored during jet ventilation, with BIS and NMT available on the same platform.'],
+              ['One system instead of two', 'Jet ventilation is built into the anaesthesia system, so there is no separate jet ventilator, fewer cables and a clearer room, and the team can switch between conventional and jet ventilation without interrupting the operation.'],
+              ['Laser-safe setting', 'A laser-safe mode automatically limits jet oxygen to 40% FiO₂.'],
+              ['Accessories', 'Accessories include an adaptor for rigid bronchoscopy, tubes and a jet needle.']
+            ]
+          }
+        ]
       },
       {
         slug: 'mindray-a5',
