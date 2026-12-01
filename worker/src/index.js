@@ -4,10 +4,10 @@
  *
  * Secrets (set with `wrangler secret put`, never committed):
  *   TENANT_ID, CLIENT_ID, CLIENT_SECRET   Entra app registration with Mail.Send (application)
+ *   MAIL_FROM                             shared mailbox the message is sent from
+ *   MAIL_TO                               comma-separated recipients
  *   TURNSTILE_SECRET                      optional, Cloudflare Turnstile secret key
- * Variables (wrangler.toml):
- *   MAIL_FROM        shared mailbox the message is sent from
- *   MAIL_TO          comma-separated recipients
+ * Variable (wrangler.toml):
  *   ALLOWED_ORIGINS  comma-separated origins allowed to post, e.g. https://chsnz.co.nz
  */
 
