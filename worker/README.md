@@ -13,7 +13,7 @@ The code is tested against a mock of Microsoft Graph (`node worker/test.mjs`). I
 ## One-off setup (IT, about 30 minutes)
 
 ### 1. Shared mailbox
-Create a shared mailbox for website enquiries, for example `web-enquiries@…`. This is `MAIL_FROM`. Decide who receives enquiries (`MAIL_TO`, one or more addresses).
+Create a shared mailbox for website enquiries, for example `web-enquiries@…`. This is `MAIL_FROM`. Decide who receives enquiries (`MAIL_TO`, one or more addresses). Both addresses are stored as Cloudflare secrets, not in this public repository.
 
 ### 2. Microsoft Entra app registration
 1. Entra admin centre, App registrations, New registration. Name: `CHS website enquiry form`. Single tenant.
@@ -36,12 +36,14 @@ Microsoft is moving this to "RBAC for Applications", so check Microsoft's curren
 ### 4. Cloudflare
 1. Create a free Cloudflare account (no domain is needed to use a `workers.dev` address).
 2. On a computer with Node.js: `cd worker`, then `npx wrangler login`.
-3. Edit `wrangler.toml`: set `MAIL_FROM`, `MAIL_TO` and check `ALLOWED_ORIGINS` lists the website addresses.
+3. Check `ALLOWED_ORIGINS` in `wrangler.toml` lists the website addresses.
 4. Store the secrets (each command asks you to paste the value, so nothing goes in the repository):
    ```
    npx wrangler secret put TENANT_ID
    npx wrangler secret put CLIENT_ID
    npx wrangler secret put CLIENT_SECRET
+   npx wrangler secret put MAIL_FROM
+   npx wrangler secret put MAIL_TO
    ```
 5. `npx wrangler deploy`. It prints the Worker address, like `https://chs-enquiry-form.<name>.workers.dev`.
 
