@@ -481,12 +481,12 @@ ${alarmsSection({ band: true })}
 
 /* ---------- Monitor pages ---------- */
 const PLATFORM = [
-  ['Display', 'VMAX has a 4K UHD capacitive screen (3840 × 2400) with a maximised screen-to-body ratio and only 12 mm bezels.'],
-  ['Screen tilt', 'V700 and V500 offer 10° of screen angle adjustment.'],
+  ['Ultra-HD display', 'VMAX has a 4K UHD capacitive screen (3840 × 2400) with a maximised screen-to-body ratio and only 12 mm bezels.'],
+  ['Adjustable tilt angle', 'V700 and V500 offer 10° of screen angle adjustment.'],
   ['360° visible alarm lights', 'When a critical alarm is triggered, the alarm light can be seen from any angle.'],
-  ['On-screen controls', 'Change the waveform layout, move the quick keys and adjust waveform amplitude directly on screen.'],
-  ['Voice control', 'Frequent monitoring tasks can be completed hands-free with simple voice commands.'],
-  ['Wireless connectivity', 'Bluetooth, NFC and Wi-Fi 6, plus a wireless extended display.'],
+  ['Intuitive interaction', 'Change the waveform layout, move the quick keys and adjust waveform amplitude directly on screen.'],
+  ['Smart voice control', 'Frequent monitoring tasks can be completed hands-free with simple voice commands.'],
+  ['Bedside wireless ecosystem', 'Bluetooth, NFC and Wi-Fi 6, plus a wireless extended display.'],
   ['Ultrasound integration', 'Cast TE Air (i3P) handheld ultrasound images to the monitor, review them later through U-View on the central station, and see ultrasound haemodynamic parameters aligned with vital signs in HemoSight.'],
   ['Configuration profiles', 'Save default values, screen layout and system configuration for different clinical scenarios, and load them with a tap.']
 ];
@@ -561,7 +561,7 @@ ${p.downloads.map(([label, file]) => `          <li><a href="{{r}}assets/docs/${
 ${p.platform ? `<section class="band" style="padding:72px 0">
   <div class="wrap">
     <div class="chs-overline" style="margin-bottom:12px">Across the V Series</div>
-    <h2 class="h-lg" style="font:var(--type-display-2)">Features shared across the V Series</h2>
+    <h2 class="h-lg" style="font:var(--type-display-2)">See beyond your vision</h2>
     <p class="lead">Every V Series monitor shares these capabilities. Features and availability can vary by model and region, so ask us for the configuration supplied in New Zealand.</p>
     <div class="mini-grid">
 ${PLATFORM.map(([t, d]) => `      <div class="mini"><h3>${t}</h3><p>${d}</p></div>`).join('\n')}
@@ -572,7 +572,7 @@ ${PLATFORM.map(([t, d]) => `      <div class="mini"><h3>${t}</h3><p>${d}</p></di
   <div class="wrap split" style="align-items:start">
     <div>
       <div class="chs-overline" style="margin-bottom:12px">MRV Pod</div>
-      <h2 class="h-lg">Wireless pod for critical care</h2>
+      <h2 class="h-lg">Care for every individual in critical care</h2>
       <p class="lead" style="max-width:none">The MRV Pod is a full-parameter, wireless, cable-lite solution for the vital signs monitoring needs of critical care patients.</p>
       <ul class="feat-list">
         <li>Frees patients from bedside cables, so they can begin early mobilisation under continuous vital signs monitoring.</li>
@@ -589,7 +589,7 @@ ${MRV.map(([t, d]) => `      <div class="mini"><h3>${t}</h3><p>${d}</p></div>`).
   <div class="wrap split" style="align-items:start">
     <div>
       <div class="chs-overline" style="margin-bottom:12px">Integration</div>
-      <h2 class="h-lg">Network and IT integration</h2>
+      <h2 class="h-lg">Seamless integration, secure IT adaptation</h2>
       <p class="lead" style="max-width:none;margin:0">The monitoring network with the BeneVision central station adapts to your existing hospital systems.</p>
     </div>
     <ul class="feat-list">
@@ -628,7 +628,7 @@ write('anaesthesia/mindray-a9.html', {
       <div>
         <div class="chs-overline" style="margin-bottom:14px">Mindray anaesthesia</div>
         <h1 class="display-2" style="margin-bottom:16px">A9 Anaesthesia System</h1>
-        <p class="lead">The A9 keeps the traditional anaesthesia workstation layout and adds electronic vaporisers, ICU-grade ventilation and automation to reduce routine tasks during a case.</p>
+        <p class="lead">All-round safety. The A9 keeps the traditional anaesthesia workstation layout and adds electronic vaporisers, ICU-grade ventilation and automation to reduce routine tasks during a case.</p>
         <div class="btn-row">${btn(`{{r}}contact.html?product=${encodeURIComponent(A9_PRODUCT)}`, 'Request a demonstration')}${btn('#specifications', 'Specifications', 'secondary')}${btn('{{r}}assets/docs/a9-brochure.pdf', 'Brochure (PDF)', 'secondary')}</div>
       </div>
       <div class="prod-photo"><img src="{{r}}assets/img/a9-anaesthesia.jpg" alt="Mindray A9 anaesthesia workstation"></div>
@@ -666,7 +666,7 @@ write('anaesthesia/mindray-a9.html', {
     <div class="sec-head"><div>
       <div class="chs-overline" style="margin-bottom:16px">Ventilation</div>
       <h2>ICU-level ventilation</h2>
-      <p>The A9 uses a volume exchanger (VE) breathing system, which delivers precise ventilation for patients from neonates to bariatric adults.</p>
+      <p>The volume exchanger (VE) is an innovative breathing system for ICU-level ventilation. It replaces the traditional bellows and delivers precise ventilation for patients from adults to neonates, with tidal volumes down to 5 mL.</p>
     </div></div>
     <div class="three-up">
       <article class="card"><div class="card-body"><h3>Volume exchanger</h3><p>Tidal volumes down to 5 mL, for neonatal and paediatric cases.</p></div></article>
@@ -687,8 +687,9 @@ write('anaesthesia/mindray-a9.html', {
     <img class="fig" src="{{r}}assets/img/a9-volume-exchanger.jpg" alt="The Mindray A9 volume exchanger module" style="margin-bottom:20px" loading="lazy">
     <div class="mini-grid" style="grid-template-columns:1fr">
       <div class="mini"><h3>Precise at the smallest volumes</h3><p>Tidal volumes from 5 mL, delivered precisely.</p></div>
-      <div class="mini"><h3>No bellows to watch</h3><p>Delivery does not depend on a bellows visibly moving, which is hard to judge at very low flows.</p></div>
+      <div class="mini"><h3>No bellows to watch</h3><p>The VE replaces the traditional bellows, so ventilation does not depend on a bellows visibly moving. An intuitive VE indicator shows the breathing instead.</p></div>
       <div class="mini"><h3>Neonate to bariatric</h3><p>The same machine and breathing system are used for every patient size.</p></div>
+      <div class="mini"><h3>No moving components</h3><p>Less risk of malfunction and a longer service life.</p></div>
     </div>
     </div>
   </div>
