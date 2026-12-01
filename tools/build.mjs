@@ -11,6 +11,17 @@ const SITE = 'Connected Healthcare Systems';
 const PHONE = '0800 424 797';
 // Address of the service that receives enquiries. Leave empty until it is connected: the form then asks people to call.
 const FORM_ENDPOINT = '';
+// Visitor statistics. provider: 'umami' | 'cloudflare' | 'ga4'. id: the website ID (umami), beacon token (cloudflare) or measurement ID (ga4).
+// Leave provider empty until the account exists: nothing is loaded and no data is collected.
+const ANALYTICS = { provider: '', id: '' };
+const analyticsTag = () => {
+  const { provider, id } = ANALYTICS;
+  if (!provider || !id) return '';
+  if (provider === 'umami') return `<script defer src="https://cloud.umami.is/script.js" data-website-id="${id}"></script>`;
+  if (provider === 'cloudflare') return `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${id}"}'></script>`;
+  if (provider === 'ga4') return `<script async src="https://www.googletagmanager.com/gtag/js?id=${id}"></script>\n<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${id}');</script>`;
+  return '';
+};
 
 // Marketing draft items that need confirming before they are published. Set to true to show them.
 const SHOW_STATS = false; // "25+ years", "4,000+ devices", "24/7", "100%" strip on the home page
@@ -54,6 +65,7 @@ function layout({ file, title, description, section, current, body }) {
 <link rel="icon" type="image/png" href="${r}assets/logo/logo-mark.png">
 <link rel="stylesheet" href="${r}css/styles.css">
 <script>document.documentElement.classList.remove('no-js')</script>
+${analyticsTag()}
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -101,7 +113,7 @@ ${body.replaceAll('{{r}}', r)}
     </div>
   </div>
   <div class="ft-base"><div>
-    <span>© ${SITE}. New Zealand owned and operated.</span>
+    <span>© ${SITE}. New Zealand owned and operated. <a href="${r}privacy.html" style="color:inherit;text-decoration:underline">Privacy</a></span>
     <span class="social">${SOCIAL.map(([n, u]) => `<a href="${u}" rel="noopener">${n}</a>`).join('')}</span>
   </div></div>
 </footer>
@@ -877,7 +889,7 @@ write('contact.html', {
         <span class="hint" id="f-files-hint">Up to 5 files, 10 MB in total. PDF, Word, Excel, text or image files.</span>
         <ul class="file-list" id="file-list" aria-live="polite"></ul>
       </div>
-      <p class="hint" style="margin:0">Please do not include patient information in your message or attachments.</p>
+      <p class="hint" style="margin:0">We use these details to reply to your enquiry. See our <a href="{{r}}privacy.html">privacy statement</a>. Please do not include patient information in your message or attachments.</p>
       <div class="hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
       <div><button class="btn lg" type="submit">Send enquiry</button></div>
       <p class="form-status" id="form-status" role="status" hidden></p>
@@ -1133,3 +1145,31 @@ ${e.docs.map(([label, f]) => `          <li><a href="{{r}}assets/docs/${f}" down
 </div></section>`
   });
 }
+
+/* ---------- Privacy ---------- */
+const statsText = ANALYTICS.provider === 'ga4'
+  ? 'We use Google Analytics to count visits. It records pages viewed, the site that sent you, your country or city, and your device and browser. It uses cookies, and the data is stored by Google, which may be outside New Zealand.'
+  : 'We count visits with a privacy-focused analytics service. It records pages viewed, the site that sent you, your country, and your device and browser. It does not use cookies to follow you around the web, and it does not identify you personally.';
+write('privacy.html', {
+  title: 'Privacy',
+  description: 'How Connected Healthcare Systems handles the information you send us through this website.',
+  body: `<section class="sec">
+  <div class="wrap" style="max-width:820px">
+    <div class="chs-overline" style="margin-bottom:16px">Privacy</div>
+    <h1 class="display-2">Privacy statement</h1>
+    <p class="lead">This explains what Connected Healthcare Systems does with information collected through this website. We follow the Privacy Act 2020.</p>
+    <h2 style="font:var(--type-h2);margin:40px 0 12px">Enquiries</h2>
+    <p>If you use the contact form we collect your name, organisation, email address, phone number, your message and any files you attach. We use them to reply to you, and to arrange quotes, demonstrations, education or service. The form sends them by email to our team, and they are held in our company email.</p>
+    <p>Please do not send patient information in a message or attachment. We do not need it to answer an enquiry.</p>
+    <h2 style="font:var(--type-h2);margin:40px 0 12px">Website statistics</h2>
+    <p>${statsText}</p>
+    <h2 style="font:var(--type-h2);margin:40px 0 12px">Who handles your information</h2>
+    <p>The contact form passes through Cloudflare, which delivers it to our Microsoft 365 email. These services may process information outside New Zealand.</p>
+    <h2 style="font:var(--type-h2);margin:40px 0 12px">Keeping it</h2>
+    <p>We keep enquiries for as long as we need them to deal with your request and for our business records.</p>
+    <h2 style="font:var(--type-h2);margin:40px 0 12px">Your rights</h2>
+    <p>You can ask to see the information we hold about you, or ask us to correct it. Call us on ${PHONE} or write to 6C Jack Conway Avenue, Manukau, Auckland 2104. If you are not happy with how we have handled your information, you can complain to the Office of the Privacy Commissioner at privacy.org.nz.</p>
+    <p style="color:var(--chs-black-80);font:var(--type-body-sm);margin-top:32px">Last updated 01-Dec-2026.</p>
+  </div>
+</section>`
+});

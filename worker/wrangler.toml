@@ -1,0 +1,17 @@
+name = "chs-enquiry-form"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+# Shared mailbox the enquiry is sent from (it needs Mail.Send access, see README.md)
+MAIL_FROM = "REPLACE-with-shared-mailbox@chsnz.co.nz"
+# Who receives enquiries (comma-separated)
+MAIL_TO = "REPLACE-with-recipient@chsnz.co.nz"
+# Websites allowed to post to this Worker (comma-separated, no trailing slash)
+ALLOWED_ORIGINS = "https://cmchsgit.github.io,https://chsnz.co.nz,https://www.chsnz.co.nz"
+
+# Secrets are NOT stored here. Set them with:
+#   npx wrangler secret put TENANT_ID
+#   npx wrangler secret put CLIENT_ID
+#   npx wrangler secret put CLIENT_SECRET
+#   npx wrangler secret put TURNSTILE_SECRET   (optional)
