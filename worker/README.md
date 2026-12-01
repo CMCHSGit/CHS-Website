@@ -17,21 +17,29 @@ Create a shared mailbox for website enquiries, for example `web-enquiries@…`. 
 
 ### 2. Microsoft Entra app registration
 1. Entra admin centre, App registrations, New registration. Name: `CHS website enquiry form`. Single tenant.
-2. API permissions, Add, Microsoft Graph, **Application permissions**, `Mail.Send`. Then **Grant admin consent**.
+2. Do **not** add `Mail.Send` here. Mail permission is granted through Exchange in step 3, limited to one mailbox.
 3. Certificates & secrets, New client secret. Copy the value now. Put it in LastPass. Note the expiry date and set a reminder to renew it.
 4. Note the **Tenant ID** and **Application (client) ID** from the Overview page.
 
 ### 3. Limit the app to that one mailbox (important)
-By default an app with `Mail.Send` can send as any mailbox in the tenant. Restrict it in Exchange Online PowerShell, using a mail-enabled security group that contains only the shared mailbox:
+An app with the Entra permission `Mail.Send` can send as **any** mailbox in the tenant. Use Exchange Online "RBAC for Applications" to limit it to one mailbox instead, and do **not** grant `Mail.Send` in Entra (Entra consent and Exchange roles add together, so the broader one wins). If you already added `Mail.Send` in Entra, remove it and revoke any admin consent.
+
+The older `New-ApplicationAccessPolicy` command is being retired and may be missing from your tenant. In Exchange Online PowerShell (`Connect-ExchangeOnline`), with an account that can manage roles:
 
 ```powershell
-New-ApplicationAccessPolicy -AppId <client-id> -PolicyScopeGroupId <group-email> `
-  -AccessRight RestrictAccess -Description "CHS website enquiry form"
-Test-ApplicationAccessPolicy -Identity <shared-mailbox> -AppId <client-id>   # should say Granted
-Test-ApplicationAccessPolicy -Identity <any-other-mailbox> -AppId <client-id> # should say Denied
+$appId   = "<Application (client) ID>"
+$spId    = "<Object ID of the ENTERPRISE APPLICATION in Entra, not the app registration>"
+$mailbox = "<the sender mailbox address>"
+
+New-ServicePrincipal -AppId $appId -ObjectId $spId -DisplayName "CHS website enquiry form"
+New-ManagementScope -Name "CHS Website Enquiry Mailbox" -RecipientRestrictionFilter "PrimarySmtpAddress -eq '$mailbox'"
+New-ManagementRoleAssignment -App "CHS website enquiry form" -Role "Application Mail.Send" -CustomResourceScope "CHS Website Enquiry Mailbox"
+
+Test-ServicePrincipalAuthorization -Identity "CHS website enquiry form" -Resource $mailbox                  # InScope: True
+Test-ServicePrincipalAuthorization -Identity "CHS website enquiry form" -Resource "<any other mailbox>"     # InScope: False
 ```
 
-Microsoft is moving this to "RBAC for Applications", so check Microsoft's current guidance if the cmdlet is unavailable.
+Check Microsoft's current "Role Based Access Control for Applications in Exchange Online" guide if a command has changed.
 
 ### 4. Cloudflare
 1. Create a free Cloudflare account (no domain is needed to use a `workers.dev` address).
