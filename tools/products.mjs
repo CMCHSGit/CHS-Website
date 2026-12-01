@@ -196,7 +196,7 @@ export const PRODUCTS = [
     short: 'Smartphone-style touchscreen monitors, 10M, 12M and 15M',
     image: 'assets/img/monitors/epm.png',
     imageAlt: 'Mindray ePM 12 patient monitor',
-    summary: 'Touchscreen patient monitors with a smartphone-style interface that reaches 90% of common monitoring functions in two gestures. Available as the ePM 10M, 12M and 15M.',
+    summary: 'The evolution of simplicity: touchscreen patient monitors with a smartphone-style interface that reaches 90% of common monitoring functions in two gestures. Available as the ePM 10M, 12M and 15M.',
     glance: [
       ['Models', 'ePM 10M, ePM 12M and ePM 15M'],
       ['Display', '10-inch, 12-inch and 15-inch multi-gesture capacitive touchscreens'],
