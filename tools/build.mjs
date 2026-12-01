@@ -134,8 +134,8 @@ const arrowLink = (href, text) => `<a class="ext" href="${href}">${text}</a>`;
 const btn = (href, text, cls = '') => `<a class="btn ${cls}" href="${href}">${text}</a>`;
 
 const TAGLINES = {
-  'benevision-n1': 'Travels with the patient and docks as a module, so there is no data gap on handover.',
-  tm80: 'Wearable telemetry with a bedside-quality waveform on the move.',
+  'benevision-n1': 'Goes with the patient and docks as a module, so monitoring continues at handover.',
+  tm80: 'Telemetry monitor worn by the patient, with a bedside-quality waveform.',
   epm: 'Straightforward monitoring for general wards, day-stay and recovery.',
   vs9: 'Spot-check and continuous vitals with EWS scoring at the bedside.'
 };
@@ -166,16 +166,16 @@ const alarmsSection = ({ band = false, headingTag = 'h2' } = {}) => `<section cl
     <div class="sec-head"><div>
       <div class="chs-overline" style="margin-bottom:16px">Monitoring and Vocera together</div>
       <${headingTag}>Alarms that go straight to the nurse’s badge</${headingTag}>
-      <p>At New Zealand sites today, alarms from Mindray patient monitors go straight to the badge worn by the nurse looking after that patient. Nobody has to be at the bedside or the central station to hear them.</p>
+      <p>At some New Zealand sites, alarms from Mindray patient monitors are sent straight to the badge of the nurse looking after that patient. The nurse does not need to be at the bedside or the central station to hear them.</p>
     </div></div>
     <ol class="flow3">
-      <li><b>The monitor raises an alarm</b><span>A BeneVision monitor detects a clinically important change, for example SpO₂ low on Bed 4.</span></li>
+      <li><b>The monitor raises an alarm</b><span>For example, SpO₂ low on Bed 4.</span></li>
       <li><b>Vocera routes it</b><span>Vocera alarm management, an event-driven solution designed to reduce interruption fatigue, sends it to the right clinician.</span></li>
       <li><b>The badge alerts the nurse</b><span>The B3000N or Smart Badge the nurse is already wearing shows the bed and the alarm, so they can respond straight away.</span></li>
     </ol>
     <ul class="feat-list" style="max-width:760px;margin-top:32px">
-      <li>The right clinician is alerted, rather than every nurse in earshot.</li>
-      <li>Fewer interruptions on the ward, because routine alarms are not sounded for everyone.</li>
+      <li>The alarm goes to the responsible nurse instead of everyone within earshot.</li>
+      <li>Fewer interruptions for other staff on the ward.</li>
       <li>Works over the Wi-Fi you already have, and alarms can also go to smartphones.</li>
     </ul>
     <div class="btn-row" style="margin-top:32px">${btn('{{r}}contact.html?product=' + encodeURIComponent('monitor alarms to Vocera badges'), 'Ask about alarm integration')}${btn('{{r}}vocera.html', 'About Vocera Voice', 'secondary')}</div>
@@ -184,9 +184,9 @@ const alarmsSection = ({ band = false, headingTag = 'h2' } = {}) => `<section cl
 
 /* ---------- Home ---------- */
 const SLIDES = [
-  { img: 'assets/img/monitors/v-series-range.jpg', kind: 'cut', alt: 'The Mindray BeneVision V Series range of patient monitors: VMAX, V700, V500 and V200', kicker: 'Patient monitoring', title: 'Monitoring that follows the patient, wherever they are in the hospital', text: 'The Mindray BeneVision V Series puts a large, clear view of the patient at every high-acuity bedside, with the N1 to travel with them. Installed, integrated and supported by our New Zealand team.', ctas: [['{{r}}monitoring.html', 'Explore monitoring', 'light'], ['{{r}}contact.html', 'Talk to us', 'ghost']] },
-  { img: 'assets/img/a9-theatre.jpg', pos: '72% 45%', alt: 'Anaesthetist at a Mindray A9 workstation', kicker: 'Anaesthesia', title: 'The A9 workstation, ready for your theatre list', text: 'Low-flow tools, integrated monitoring and a workflow anaesthetists trust, with commissioning and clinical education included as standard.', ctas: [['{{r}}anaesthesia/mindray-a9.html', 'Explore the A9', 'light']] },
-  { img: 'assets/img/journey-ward.webp', pos: 'center 30%', alt: 'Care team communicating with Vocera devices', kicker: 'Vocera voice', title: 'Hands-free communication for busy wards', text: 'Call a colleague by name, route monitor alarms to the right clinician and cut interruption noise, over the Wi-Fi you already have.', ctas: [['{{r}}vocera.html', 'Discover Vocera', 'light']] }
+  { img: 'assets/img/monitors/v-series-range.jpg', kind: 'cut', alt: 'The Mindray BeneVision V Series range of patient monitors: VMAX, V700, V500 and V200', kicker: 'Patient monitoring', title: 'Monitoring that follows the patient, wherever they are in the hospital', text: 'The Mindray BeneVision V Series monitors the patient at the bedside, and the N1 transport monitor goes with them when they move. We install, integrate and support both in New Zealand.', ctas: [['{{r}}monitoring.html', 'Explore monitoring', 'light'], ['{{r}}contact.html', 'Talk to us', 'ghost']] },
+  { img: 'assets/img/a9-theatre.jpg', pos: '72% 45%', alt: 'Anaesthetist at a Mindray A9 workstation', kicker: 'Anaesthesia', title: 'The Mindray A9 anaesthesia system', text: 'Low-flow tools, integrated monitoring and a familiar workstation layout. We commission the A9 on site and provide clinical education.', ctas: [['{{r}}anaesthesia/mindray-a9.html', 'Explore the A9', 'light']] },
+  { img: 'assets/img/journey-ward.webp', pos: 'center 30%', alt: 'Care team communicating with Vocera devices', kicker: 'Vocera voice', title: 'Vocera clinical communication', text: 'Call a colleague by name, send monitor alarms to the right clinician and reduce noise on the ward. It runs over your existing Wi-Fi.', ctas: [['{{r}}vocera.html', 'Discover Vocera', 'light']] }
 ];
 const carousel = `<section class="hero-car" aria-roledescription="carousel" aria-label="Featured solutions">
   <div class="slides" id="slides">
@@ -223,8 +223,8 @@ ${SHOW_STATS ? `<section class="stats" aria-label="Key figures"><div class="wrap
     <div class="sec-head">
       <div>
         <div class="chs-overline" style="margin-bottom:16px">Products and solutions</div>
-        <h2>Technology that connects patients, clinicians and care</h2>
-        <p>From the emergency department to the operating theatre, we supply, install and support the equipment New Zealand clinicians rely on every day.</p>
+        <h2>Equipment we supply and support</h2>
+        <p>We supply, install and support Mindray and Vocera equipment for hospitals and aged-care providers across New Zealand.</p>
       </div>
       ${btn('{{r}}solutions.html', 'View all solutions', 'secondary')}
     </div>
@@ -246,9 +246,9 @@ ${alarmsSection({ band: true })}
 <section class="sec">
   <div class="wrap split">
     <div>
-      <div class="chs-overline" style="margin-bottom:16px">One patient, three rooms</div>
+      <div class="chs-overline" style="margin-bottom:16px">Patient journey</div>
       <h2 class="h-lg">Follow a patient through the hospital</h2>
-      <p class="lead">Scroll from the Emergency Department, through theatre, to recovery, and see which Mindray and Vocera equipment is doing the work at each step.</p>
+      <p class="lead">Scroll from the Emergency Department through theatre to recovery, and see which Mindray and Vocera equipment is used at each step.</p>
       ${btn('{{r}}patient-journey.html', 'Follow the journey')}
     </div>
     <img class="fig" src="{{r}}assets/img/journey-theatre.jpg" alt="An anaesthetist at the anaesthesia station while the surgical team operates" loading="lazy">
@@ -259,14 +259,14 @@ ${alarmsSection({ band: true })}
     <div class="sec-head">
       <div>
         <div class="chs-overline" style="margin-bottom:16px">Service, support and education</div>
-        <h2>The equipment is only half of it</h2>
-        <p>Our engineers and clinical educators are based here, so training, servicing and parts don’t wait on an offshore queue.</p>
+        <h2>Support after installation</h2>
+        <p>Our engineers and clinical educators are based in New Zealand, so training, servicing and parts are handled locally.</p>
       </div>
     </div>
     <div class="three-up">
-      <article class="card"><div class="card-body"><h3>Clinical education</h3><p>On-ward sessions, super-user programmes and on-demand modules for every device we supply, from the V Series monitors to the A9.</p>${arrowLink('{{r}}education.html', 'Browse education →')}</div></article>
-      <article class="card green"><div class="card-body"><h3>Technical support</h3><p>A 24/7 line to NZ-based biomedical engineers, remote diagnostics and loan equipment while yours is in the workshop.</p>${arrowLink('{{r}}contact.html', 'Log a service request →')}</div></article>
-      <article class="card orange"><div class="card-body"><h3>Lifecycle and warranty</h3><p>Planned maintenance, calibration and end-of-life advice so your fleet stays compliant and budget-predictable.</p>${arrowLink('{{r}}contact.html', 'Ask about service plans →')}</div></article>
+      <article class="card"><div class="card-body"><h3>Clinical education</h3><p>On-ward sessions, super-user programmes and on-demand modules for the equipment we supply.</p>${arrowLink('{{r}}education.html', 'Browse education →')}</div></article>
+      <article class="card green"><div class="card-body"><h3>Technical support</h3><p>A 24/7 line to NZ-based biomedical engineers, with remote diagnostics and loan equipment while yours is being repaired.</p>${arrowLink('{{r}}contact.html', 'Log a service request →')}</div></article>
+      <article class="card orange"><div class="card-body"><h3>Lifecycle and warranty</h3><p>Planned maintenance, calibration and end-of-life advice for your equipment.</p>${arrowLink('{{r}}contact.html', 'Ask about service plans →')}</div></article>
     </div>
   </div>
 </section>
@@ -288,9 +288,9 @@ ${SHOW_NEWS ? `<section class="band sec"><div class="wrap split">
     <div class="sec-head">
       <div>
         <div class="chs-overline" style="margin-bottom:16px">About us</div>
-        <h2>We connect patients, lives and health, bringing world-class medical technology to New Zealand clinicians, and staying beside them long after installation.</h2>
+        <h2>Connected Healthcare Systems is a New Zealand company that supplies and supports Mindray and Vocera equipment.</h2>
       </div>
-      <div class="btn-row">${btn('{{r}}about.html', 'Our story')}${btn('{{r}}contact.html', 'Meet the team', 'secondary')}</div>
+      <div class="btn-row">${btn('{{r}}about.html', 'About us')}${btn('{{r}}contact.html', 'Contact us', 'secondary')}</div>
     </div>
     <div class="photo-trio">
       <img src="{{r}}assets/img/hero.webp" alt="Clinicians moving through a hospital corridor" loading="lazy">
@@ -309,7 +309,7 @@ write('patient-journey.html', {
   section: 'solutions',
   body: `<section class="band journey-intro">
   <div class="wrap">
-    <div class="chs-overline" style="margin-bottom:16px">One patient, three rooms</div>
+    <div class="chs-overline" style="margin-bottom:16px">Patient journey</div>
     <h1 class="display-2">Follow a patient through the hospital</h1>
     <p class="lead" style="margin:0">Scroll to move from the Emergency Department, through theatre, to recovery. At each step you will see which Mindray and Vocera equipment is doing the work.</p>
   </div>
@@ -415,7 +415,7 @@ write('monitoring.html', {
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="{{r}}index.html">Home</a><span aria-hidden="true">/</span><a href="{{r}}solutions.html">Solutions</a><span aria-hidden="true">/</span><span aria-current="page">Patient monitoring</span></nav>
     <h1>Patient monitoring</h1>
-    <p>One monitoring platform that follows the patient, from ambulance handover through theatre, ICU and the general ward.</p>
+    <p>Mindray bedside, transport, telemetry and vital signs monitors, from the emergency department to the general ward.</p>
   </div>
 </section>
 <div class="subnav"><div class="wrap" role="navigation" aria-label="On this page">
@@ -425,21 +425,21 @@ write('monitoring.html', {
   <div class="wrap split" style="align-items:start">
     <div>
       <div class="chs-overline" style="margin-bottom:16px">Overview</div>
-      <h2 class="h-lg">Continuity of data, wherever the patient goes</h2>
-      <p class="lead" style="max-width:none">Mindray’s BeneVision platform keeps one continuous record as the patient moves between departments. Transport modules travel with the patient, parameters follow the module, and the central station keeps the whole floor in view.</p>
-      <p class="lead" style="max-width:none;margin:0">CHS scopes, installs and integrates the system with your PAS and EMR, then trains your staff on the wards where they’ll use it.</p>
+      <h2 class="h-lg">One record as the patient moves</h2>
+      <p class="lead" style="max-width:none">The BeneVision platform keeps one record as the patient moves between departments. Transport monitors go with the patient, and the central station shows every bed on the floor.</p>
+      <p class="lead" style="max-width:none;margin:0">We scope, install and integrate the system with your PAS and EMR, then train your staff on the wards.</p>
     </div>
     <div class="mini-grid">
       <div class="mini"><h3>Modular by acuity</h3><p>Configure the same platform for ED, theatre, ICU and the ward.</p></div>
-      <div class="mini"><h3>Alarms that reach a person</h3><p>Route clinically actionable alarms to Vocera badges and smartphones.</p></div>
-      <div class="mini"><h3>Integrated and secure</h3><p>eGateway and BeneLink connectivity, with a documented cyber-security posture.</p></div>
+      <div class="mini"><h3>Alarms to badges and phones</h3><p>Send alarms that need action to Vocera badges and smartphones.</p></div>
+      <div class="mini"><h3>Integration</h3><p>Connects through eGateway and BeneLink, with documented cyber-security.</p></div>
       <div class="mini"><h3>Supported locally</h3><p>NZ-held parts, loan units and a 24/7 engineering line.</p></div>
     </div>
   </div>
 </section>
 <section class="band" id="range" style="padding:72px 0 80px">
   <div class="wrap">
-    <div class="sec-head"><div><h2>The range</h2><p>${VISIBLE.length} monitors across three ranges, one ecosystem.</p></div></div>
+    <div class="sec-head"><div><h2>The range</h2><p>${VISIBLE.length} monitors in three ranges.</p></div></div>
 ${GROUPS.map((g) => `    <h3 style="font:var(--type-h1);margin:${g.id === 'high' ? '0' : '56px'} 0 8px">${g.title}</h3>
     <p style="max-width:640px;margin:0 0 24px">${g.blurb}</p>
 ${g.id === 'high' ? `    <div class="card" style="margin-bottom:24px;border-top-color:var(--chs-purple)"><div class="card-body" style="flex-direction:row;flex-wrap:wrap;gap:28px;align-items:center">
@@ -456,8 +456,8 @@ ${PRODUCTS.filter((p) => p.group === g.id && !p.hidden).map((p) => productCard(p
     <img class="fig" src="{{r}}assets/img/central-station.png" alt="BeneVision central monitoring station" loading="lazy">
     <div>
       <div class="chs-overline" style="margin-bottom:16px">Central monitoring</div>
-      <h2 class="h-lg">The whole floor, on one screen</h2>
-      <p class="lead" style="max-width:none">BeneVision DMS gives charge nurses a live view of every bed, with full disclosure, remote review and mobile viewers for clinicians away from the desk.</p>
+      <h2 class="h-lg">See every bed from one screen</h2>
+      <p class="lead" style="max-width:none">BeneVision DMS shows charge nurses every bed live, with full disclosure, remote review and mobile viewers for clinicians away from the desk.</p>
       <ul class="feat-list">
         <li>Full disclosure and retrospective review</li>
         <li>Remote and mobile viewers</li>
@@ -481,19 +481,19 @@ ${alarmsSection({ band: true })}
 
 /* ---------- Monitor pages ---------- */
 const PLATFORM = [
-  ['Ultra-HD display', 'VMAX has a 4K UHD capacitive screen (3840 × 2400) with a maximised screen-to-body ratio and only 12 mm bezels.'],
-  ['Adjustable tilt angle', 'V700 and V500 offer 10° of screen angle adjustment for the best view and comfort.'],
+  ['Display', 'VMAX has a 4K UHD capacitive screen (3840 × 2400) with a maximised screen-to-body ratio and only 12 mm bezels.'],
+  ['Screen tilt', 'V700 and V500 offer 10° of screen angle adjustment.'],
   ['360° visible alarm lights', 'When a critical alarm is triggered, the alarm light can be seen from any angle.'],
-  ['Intuitive interaction', 'Change the waveform layout, move the quick keys and adjust waveform amplitude directly on screen.'],
-  ['Smart voice control', 'Frequent monitoring tasks can be completed hands-free with simple voice commands.'],
-  ['Bedside wireless ecosystem', 'Bluetooth, NFC and Wi-Fi 6 for flexible, reliable connectivity, plus a wireless extended display.'],
+  ['On-screen controls', 'Change the waveform layout, move the quick keys and adjust waveform amplitude directly on screen.'],
+  ['Voice control', 'Frequent monitoring tasks can be completed hands-free with simple voice commands.'],
+  ['Wireless connectivity', 'Bluetooth, NFC and Wi-Fi 6, plus a wireless extended display.'],
   ['Ultrasound integration', 'Cast TE Air (i3P) handheld ultrasound images to the monitor, review them later through U-View on the central station, and see ultrasound haemodynamic parameters aligned with vital signs in HemoSight.'],
   ['Configuration profiles', 'Save default values, screen layout and system configuration for different clinical scenarios, and load them with a tap.']
 ];
 const MRV = [
   ['3/5/12-lead ECG, RESP', 'Full-parameter monitoring in a wireless pod.'],
   ['SpO₂, NIBP, 2-ch IBP, 2-ch Temp', 'Mindray, Nellcor or Masimo SpO₂.'],
-  ['1.5 m drop test', 'Approved for the knocks of the ward and transport.']
+  ['1.5 m drop test', 'Built for use on the ward and in transport.']
 ];
 
 for (const p of PRODUCTS) {
@@ -561,7 +561,7 @@ ${p.downloads.map(([label, file]) => `          <li><a href="{{r}}assets/docs/${
 ${p.platform ? `<section class="band" style="padding:72px 0">
   <div class="wrap">
     <div class="chs-overline" style="margin-bottom:12px">Across the V Series</div>
-    <h2 class="h-lg" style="font:var(--type-display-2)">See beyond your vision</h2>
+    <h2 class="h-lg" style="font:var(--type-display-2)">Features shared across the V Series</h2>
     <p class="lead">Every V Series monitor shares these capabilities. Features and availability can vary by model and region, so ask us for the configuration supplied in New Zealand.</p>
     <div class="mini-grid">
 ${PLATFORM.map(([t, d]) => `      <div class="mini"><h3>${t}</h3><p>${d}</p></div>`).join('\n')}
@@ -572,7 +572,7 @@ ${PLATFORM.map(([t, d]) => `      <div class="mini"><h3>${t}</h3><p>${d}</p></di
   <div class="wrap split" style="align-items:start">
     <div>
       <div class="chs-overline" style="margin-bottom:12px">MRV Pod</div>
-      <h2 class="h-lg">Care for every individual in critical care</h2>
+      <h2 class="h-lg">Wireless pod for critical care</h2>
       <p class="lead" style="max-width:none">The MRV Pod is a full-parameter, wireless, cable-lite solution for the vital signs monitoring needs of critical care patients.</p>
       <ul class="feat-list">
         <li>Frees patients from bedside cables, so they can begin early mobilisation under continuous vital signs monitoring.</li>
@@ -589,7 +589,7 @@ ${MRV.map(([t, d]) => `      <div class="mini"><h3>${t}</h3><p>${d}</p></div>`).
   <div class="wrap split" style="align-items:start">
     <div>
       <div class="chs-overline" style="margin-bottom:12px">Integration</div>
-      <h2 class="h-lg">Seamless integration, secure IT adaptation</h2>
+      <h2 class="h-lg">Network and IT integration</h2>
       <p class="lead" style="max-width:none;margin:0">The monitoring network with the BeneVision central station adapts to your existing hospital systems.</p>
     </div>
     <ul class="feat-list">
@@ -628,7 +628,7 @@ write('anaesthesia/mindray-a9.html', {
       <div>
         <div class="chs-overline" style="margin-bottom:14px">Mindray anaesthesia</div>
         <h1 class="display-2" style="margin-bottom:16px">A9 Anaesthesia System</h1>
-        <p class="lead">All-round safety. The A9 retains the traditional workstation layout anaesthetists already trust, and adds electronic vaporisers, ICU-grade ventilation and automation that quietly removes work from the case.</p>
+        <p class="lead">The A9 keeps the traditional anaesthesia workstation layout and adds electronic vaporisers, ICU-grade ventilation and automation to reduce routine tasks during a case.</p>
         <div class="btn-row">${btn(`{{r}}contact.html?product=${encodeURIComponent(A9_PRODUCT)}`, 'Request a demonstration')}${btn('#specifications', 'Specifications', 'secondary')}${btn('{{r}}assets/docs/a9-brochure.pdf', 'Brochure (PDF)', 'secondary')}</div>
       </div>
       <div class="prod-photo"><img src="{{r}}assets/img/a9-anaesthesia.jpg" alt="Mindray A9 anaesthesia workstation"></div>
@@ -649,8 +649,8 @@ write('anaesthesia/mindray-a9.html', {
     <img class="fig" src="{{r}}assets/img/a9-theatre.jpg" alt="A9 workstation in an operating theatre" loading="lazy">
     <div>
       <div class="chs-overline" style="margin-bottom:16px">Overview</div>
-      <h2 class="h-lg">Classic meets high-tech</h2>
-      <p class="lead" style="max-width:none">With appreciation for established ways of working, the A9 keeps the controls anaesthetists reach for without looking, and puts cutting-edge technology behind them.</p>
+      <h2 class="h-lg">Layout and controls</h2>
+      <p class="lead" style="max-width:none">The A9 keeps the controls anaesthetists are used to, with newer technology behind them.</p>
       <ol class="numlist">
         <li>18.5-inch capacitive touchscreen with flexible 360° rotation</li>
         <li>Electronic flowmeter with traditional, easy-to-use knobs and multiple setting methods</li>
@@ -665,13 +665,13 @@ write('anaesthesia/mindray-a9.html', {
   <div class="wrap">
     <div class="sec-head"><div>
       <div class="chs-overline" style="margin-bottom:16px">Ventilation</div>
-      <h2>ICU-level ventilation, in theatre</h2>
-      <p>The volume exchanger (VE) is an innovative breathing system that delivers extremely precise and reliable ventilation: accurate enough for the smallest patients and robust enough for the sickest.</p>
+      <h2>ICU-level ventilation</h2>
+      <p>The A9 uses a volume exchanger (VE) breathing system, which delivers precise ventilation for patients from neonates to bariatric adults.</p>
     </div></div>
     <div class="three-up">
-      <article class="card"><div class="card-body"><h3>Volume exchanger</h3><p>A breathing system built for accuracy across the whole range, with tidal volumes down to 5 mL for neonatal and paediatric cases.</p></div></article>
-      <article class="card green"><div class="card-body"><h3>Full mode set</h3><p>VCV, PCV, PCV-VG, SIMV and CPAP/PS as standard, with APRV optional: control, assist and spontaneous modes on one machine.</p></div></article>
-      <article class="card orange"><div class="card-body"><h3>Lung-protection toolkit</h3><p>Integrated tools support confident decisions on protective ventilation, aimed at reducing post-operative pulmonary complications.</p></div></article>
+      <article class="card"><div class="card-body"><h3>Volume exchanger</h3><p>Tidal volumes down to 5 mL, for neonatal and paediatric cases.</p></div></article>
+      <article class="card green"><div class="card-body"><h3>Full mode set</h3><p>VCV, PCV, PCV-VG, SIMV and CPAP/PS as standard, with APRV optional.</p></div></article>
+      <article class="card orange"><div class="card-body"><h3>Lung-protection toolkit</h3><p>Integrated tools for protective ventilation, intended to reduce post-operative pulmonary complications.</p></div></article>
     </div>
   </div>
 </section>
@@ -679,16 +679,16 @@ write('anaesthesia/mindray-a9.html', {
   <div class="wrap split" style="align-items:start">
     <div>
       <div class="chs-overline" style="margin-bottom:16px">Volume exchanger</div>
-      <h2 class="h-lg">Accurate when the flows are too small to see</h2>
-      <p class="lead" style="max-width:none">In a neonate or a small child the tidal volume is only a few millilitres, and the flows are so low that a conventional bellows barely seems to move. At those volumes you can no longer judge ventilation by watching the bellows.</p>
-      <p class="lead" style="max-width:none;margin:0">The volume exchanger does not depend on a bellows visibly rising and falling, so ventilation stays precise right down to the smallest tidal volumes.</p>
+      <h2 class="h-lg">The volume exchanger and small patients</h2>
+      <p class="lead" style="max-width:none">In a neonate or small child the tidal volume is only a few millilitres, and the flows are so low that a conventional bellows barely seems to move. At that scale you cannot judge ventilation by watching the bellows.</p>
+      <p class="lead" style="max-width:none;margin:0">The volume exchanger does not depend on a visible bellows movement, so ventilation stays precise down to the smallest tidal volumes.</p>
     </div>
     <div>
     <img class="fig" src="{{r}}assets/img/a9-volume-exchanger.jpg" alt="The Mindray A9 volume exchanger module" style="margin-bottom:20px" loading="lazy">
     <div class="mini-grid" style="grid-template-columns:1fr">
       <div class="mini"><h3>Precise at the smallest volumes</h3><p>Tidal volumes from 5 mL, delivered precisely.</p></div>
-      <div class="mini"><h3>Not dependent on what you can see</h3><p>Delivery does not rely on watching a bellows move, which is hard to judge at very low flows.</p></div>
-      <div class="mini"><h3>One platform, neonate to bariatric</h3><p>Small patients get the same accuracy and reliability as adults, on the same machine.</p></div>
+      <div class="mini"><h3>No bellows to watch</h3><p>Delivery does not depend on a bellows visibly moving, which is hard to judge at very low flows.</p></div>
+      <div class="mini"><h3>Neonate to bariatric</h3><p>The same machine and breathing system are used for every patient size.</p></div>
     </div>
     </div>
   </div>
@@ -697,9 +697,9 @@ write('anaesthesia/mindray-a9.html', {
   <div class="wrap split">
     <div>
       <div class="chs-overline" style="margin-bottom:16px">High flow nasal cannula</div>
-      <h2 class="h-lg">Thirty minutes of headroom at induction</h2>
-      <p class="lead" style="max-width:none">Integrated HFNC extends safe apnoeic oxygenation time to 30 minutes during induction, making intubation easier for patients with poor oxygen saturation: bariatric, paediatric, critically ill or a known difficult airway.</p>
-      <p class="lead" style="max-width:none;margin:0">No separate trolley, no extra device to find: it is part of the workstation your team already has in the room.</p>
+      <h2 class="h-lg">Integrated HFNC for induction</h2>
+      <p class="lead" style="max-width:none">Integrated HFNC extends safe apnoeic oxygenation time to 30 minutes during induction. This makes intubation easier for patients with poor oxygen saturation, such as bariatric, paediatric and critically ill patients, or those with a known difficult airway.</p>
+      <p class="lead" style="max-width:none;margin:0">It is built into the A9, so no separate device is needed.</p>
     </div>
     <img class="fig" src="{{r}}assets/img/a9-hfnc.jpg" alt="The A9 high flow nasal cannula panel, with total flow and O₂ controls, during induction" loading="lazy">
   </div>
@@ -708,13 +708,13 @@ write('anaesthesia/mindray-a9.html', {
   <div class="wrap">
     <div class="sec-head"><div>
       <div class="chs-overline" style="margin-bottom:16px">Safety and automation</div>
-      <h2>Less to remember, less to set</h2>
-      <p>Automation on the A9 is aimed squarely at the routine work that steals attention from the patient.</p>
+      <h2>Automation</h2>
+      <p>The A9 automates routine tasks.</p>
     </div></div>
     <div class="mini-grid">
       <div class="mini"><h3>Automatic Controlled Anaesthesia</h3><p>ACA automatically adjusts fresh gas and vaporiser output to reach the preset target end-tidal agent and inspired oxygen concentration.</p></div>
-      <div class="mini"><h3>3.5-minute system check</h3><p>Every part checked automatically, with graphic guidance for error correction, and scheduled checks so the machine is ready before you are.</p></div>
-      <div class="mini"><h3>Ten configuration profiles</h3><p>Default values, screen layout and system configuration saved per scenario, loaded in a tap between cases.</p></div>
+      <div class="mini"><h3>3.5-minute system check</h3><p>The system checks every part automatically and shows graphic guidance for correcting errors. Checks can be scheduled in advance.</p></div>
+      <div class="mini"><h3>Ten configuration profiles</h3><p>Default values, screen layout and system configuration are saved for each scenario and loaded with a tap.</p></div>
       <div class="mini"><h3>Agent monitoring</h3><p>V90 vaporisers alert clinicians as agent runs low, and wash out the circuit at a preset high flow rate to speed recovery.</p></div>
     </div>
   </div>
@@ -723,8 +723,8 @@ write('anaesthesia/mindray-a9.html', {
   <div class="wrap">
     <div class="sec-head"><div>
       <div class="chs-overline" style="margin-bottom:16px">Sustainability</div>
-      <h2>Use less agent, clear more of it</h2>
-      <p>Gas reduction strategies on the A9 deliver both an environmental and an economic return: a better working environment for theatre staff, and lower agent spend.</p>
+      <h2>Reducing agent use</h2>
+      <p>The A9’s gas reduction tools reduce agent use, with benefits for the environment, theatre staff and the budget.</p>
     </div></div>
     <div class="mini-grid">
       <div class="mini"><h3>Optimizer</h3><p>Guides the case toward low-flow anaesthesia without constant manual adjustment.</p></div>
@@ -739,9 +739,9 @@ write('anaesthesia/mindray-a9.html', {
     <img class="fig" src="{{r}}assets/img/journey-theatre.jpg" alt="An anaesthetist at the A9 while the surgical team operates" loading="lazy">
     <div>
       <div class="chs-overline" style="margin-bottom:16px">Integration</div>
-      <h2 class="h-lg">Part of the theatre, not an island</h2>
+      <h2 class="h-lg">Connecting the A9 to other systems</h2>
       <p class="lead" style="max-width:none">Flexible integration lets the A9 work alongside patient monitors, infusion pumps and hospital information systems, so anaesthetic data reaches the record without transcription.</p>
-      <p class="lead" style="max-width:none;margin:0">CHS scopes that integration with your IT and clinical teams before delivery, commissions on site and stays involved through go-live.</p>
+      <p class="lead" style="max-width:none;margin:0">We scope the integration with your IT and clinical teams before delivery, commission the A9 on site and support you through go-live.</p>
       <p style="margin:16px 0 0"><a href="{{r}}patient-journey.html">See the A9 in a patient’s journey</a>, from the Emergency Department to recovery.</p>
     </div>
   </div>
@@ -777,7 +777,7 @@ ${[
   </div>
 </section>
 <section class="cta-band"><div class="wrap">
-  <div><h2>See the A9 in your theatre</h2><p>We’ll arrange a hands-on session with your anaesthetic team, and scope install and integration with your IT group.</p></div>
+  <div><h2>See the A9 in your theatre</h2><p>We will arrange a hands-on session with your anaesthetic team and scope installation and integration with your IT group.</p></div>
   <div class="btn-row">${btn(`{{r}}contact.html?product=${encodeURIComponent(A9_PRODUCT)}`, 'Request a demonstration', 'light lg')}${btn('{{r}}contact.html', 'Talk to our team', 'ghost lg')}</div>
 </div></section>`
 });
@@ -809,7 +809,7 @@ write('about.html', {
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="{{r}}index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">About us</span></nav>
     <div class="chs-overline" style="margin-bottom:16px">About us</div>
-    <h1 class="display-2">A New Zealand team behind every device</h1>
+    <h1 class="display-2">About Connected Healthcare Systems</h1>
     <p class="lead" style="margin:0">Connected Healthcare Systems has supplied and supported medical technology for New Zealand hospitals, day-stay units and aged residential care for more than two decades.</p>
   </div>
 </section>
@@ -817,9 +817,9 @@ write('about.html', {
   <div class="wrap split">
     <div>
       <div class="chs-overline" style="margin-bottom:16px">Our story</div>
-      <h2 class="h-lg">Chosen for the technology. Kept for the service.</h2>
-      <p class="lead" style="max-width:none">We represent Mindray and Vocera in New Zealand because both make technology that earns its place at the bedside. What we add is proximity: engineers in Manukau, clinical educators who have worked the wards, and parts held locally.</p>
-      <p class="lead" style="max-width:none;margin:0">Our name is our brief: connecting patients, clinicians and the systems around them so care keeps moving.</p>
+      <h2 class="h-lg">What we do</h2>
+      <p class="lead" style="max-width:none">We are the New Zealand distributor for Mindray and the representative for Vocera. Our engineers are based in Manukau, our clinical educators have worked on wards, and we hold parts locally.</p>
+      <p class="lead" style="max-width:none;margin:0">The name describes the work: connecting patients, clinicians and hospital systems.</p>
     </div>
     <div style="display:flex;flex-direction:column;gap:20px">
       <img class="photo" src="{{r}}assets/img/about-team.jpg" alt="The Connected Healthcare Systems team" loading="lazy">
@@ -833,14 +833,14 @@ write('about.html', {
 <section class="band sec">
   <div class="wrap">
     <div class="pillars">
-      <article class="card"><div class="card-body"><h3>Connect patients</h3><p>Equipment that follows the patient rather than the department, so the clinical picture is never interrupted.</p></div></article>
-      <article class="card green"><div class="card-body"><h3>Connect lives</h3><p>Communication tools that put the right clinician in reach the moment they’re needed.</p></div></article>
-      <article class="card orange"><div class="card-body"><h3>Connect health</h3><p>Integration and education that let hospital systems work as one, from install day onward.</p></div></article>
+      <article class="card"><div class="card-body"><h3>Connect patients</h3><p>Monitoring and transport equipment that follows the patient between departments.</p></div></article>
+      <article class="card green"><div class="card-body"><h3>Connect lives</h3><p>Communication tools that put the right clinician within reach.</p></div></article>
+      <article class="card orange"><div class="card-body"><h3>Connect health</h3><p>Integration and education that help hospital systems work together after installation.</p></div></article>
     </div>
   </div>
 </section>
 <section class="cta-band"><div class="wrap">
-  <div><h2>Talk to the team</h2><p>Sales enquiries, demonstrations, education bookings and service requests: one number, answered here.</p></div>
+  <div><h2>Contact us</h2><p>Call us for sales enquiries, demonstrations, education bookings and service requests.</p></div>
   <div class="btn-row">${btn('{{r}}contact.html', 'Contact us', 'light lg')}<a class="btn ghost lg" href="tel:0800424797">Call ${PHONE}</a></div>
 </div></section>`
 });
@@ -854,8 +854,8 @@ write('contact.html', {
   <div class="wrap contact-grid">
     <div>
       <div class="chs-overline" style="margin-bottom:16px">Contact us</div>
-      <h1 class="display-2" style="margin-bottom:24px">Talk to the team</h1>
-      <p class="lead" style="max-width:460px;margin-bottom:32px">Sales enquiries, demonstrations, education bookings and service requests: one number, answered here.</p>
+      <h1 class="display-2" style="margin-bottom:24px">Contact us</h1>
+      <p class="lead" style="max-width:460px;margin-bottom:32px">Call or send a message for sales enquiries, demonstrations, education bookings and service requests.</p>
       <dl class="contact-list">
         <div><dt>Phone</dt><dd><a href="tel:0800424797">${PHONE}</a></dd></div>
         <div><dt>Office</dt><dd>6C Jack Conway Avenue<br>Manukau, Auckland 2104</dd></div>
@@ -1117,7 +1117,7 @@ ${e.docs.map(([label, f]) => `          <li><a href="{{r}}assets/docs/${f}" down
   </div>
 </section>
 <section class="cta-band"><div class="wrap">
-  <div><h2>Train your team on the ward</h2><p>Tell us which staff and shifts you need to reach, and we will plan the sessions around your roster.</p></div>
+  <div><h2>Book a session</h2><p>Tell us which staff and shifts to cover and we will plan sessions around your roster.</p></div>
   <div class="btn-row">${btn('{{r}}education.html', 'All education programmes', 'light lg')}</div>
 </div></section>`
   });

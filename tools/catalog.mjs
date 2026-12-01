@@ -139,7 +139,7 @@ export const CATEGORIES = [
           ['ECG analysis', '5 seconds'],
           ['Warranty', '8 years on the device'],
           ['Battery and pads', '5 years from date of manufacture'],
-          ['Robustness', '1.5 m drop tested, IP55']
+          ['Durability', '1.5 m drop tested, IP55']
         ],
         features: [
           'Under 8 seconds to first shock: powers on in 2 seconds, analyses the ECG in 5 seconds, with no extra charging time.',
@@ -151,7 +151,7 @@ export const CATEGORIES = [
           'Audible CPR guidance that complies with AHA/ERC guidelines.',
           'Adult/child switch, with a CPR ratio of 30:2 for adults and 15:2 for children, and pre-connected adult/child electrodes.',
           'Automatic daily self-test.',
-          'Robust: 1.5 m drop tested, and IP55 water and dust proof.',
+          'Drop tested from 1.5 m, and rated IP55 for water and dust.',
           'Available as a semi-automatic or fully automatic AED. Open the lid to power on.',
           'Optional 7-inch colour TFT screen with animated guidance.',
           'Optional Wi-Fi or 4G connectivity, with AED Alert 2.0 remote management.'
@@ -247,10 +247,10 @@ export const CATEGORIES = [
         slug: 'beneheart-r300',
         name: 'BeneHeart R300',
         short: 'Resting ECG, light and mobile',
-        tagline: 'Your faithful consultant for resting ECG diagnosis: 1.28 kg and at least 10 hours of paperless recording.',
+        tagline: 'Resting ECG weighing 1.28 kg, with at least 10 hours of paperless recording.',
         image: P + 'ecg-r300b.jpg',
         imageAlt: 'Mindray BeneHeart R300 electrocardiograph with its 5-inch colour screen and printout',
-        summary: 'Your faithful consultant for resting ECG diagnosis: light, compact and easy to move to wherever it is needed.',
+        summary: 'A resting ECG for diagnosis: light, compact and easy to move on its trolley.',
         glance: [
           ['Screen', '5-inch colour'],
           ['Weight', '1.28 kg with battery'],
@@ -264,7 +264,7 @@ export const CATEGORIES = [
           'Light weight: only 1.28 kg with battery, and a compact size.',
           'Large capacity: stores over 1,000 reports.',
           'Longer operating time: at least 10 hours of paperless recording.',
-          'Great mobility: the trolley makes the R300 mobile to wherever it is needed.'
+          'Mobility: the trolley lets the R300 move to the patient.'
         ],
         downloads: [['BeneHeart R300 brochure', 'beneheart-r300-brochure.pdf']]
       },
@@ -272,10 +272,10 @@ export const CATEGORIES = [
         slug: 'beneheart-r700',
         name: 'BeneHeart R700',
         short: '12.1-inch touchscreen, 12-lead',
-        tagline: 'Intelligent guidance for reliable results, for busy staff across departments and skill levels.',
+        tagline: '12-lead ECG with a 12.1-inch touchscreen, for busy departments.',
         image: P + 'ecg-r700b.jpg',
         imageAlt: 'Mindray BeneHeart R700 electrocardiograph with its 12.1-inch touchscreen',
-        summary: 'Designed for busy healthcare staff across departments and skill levels, from emergency departments to wards. 12-lead exams with a user-friendly interface in a compact, familiar design.',
+        summary: 'A 12-lead electrocardiograph for departments from the emergency department to the ward, with a touchscreen interface and a compact design.',
         glance: [
           ['Display', '12.1-inch, 1280 × 800'],
           ['Operation', 'Full touch screen with two-finger quick zoom'],
@@ -320,7 +320,7 @@ export const CATEGORIES = [
           'Supports 12 to 20 electric movements, including a powered body elevator, individually adjustable electric leg plates and an E-drive function.',
           'Modular tabletop for different surgical disciplines: the hospital buys only the module, not a new table.',
           'Designed around flexibility, enhanced safety features and wide imaging access.',
-          'Easy to move, easy to clean, easy to use and easy to control.'
+          'Designed to be easy to move, clean, use and control.'
         ],
         downloads: [['Mindray HyBase V9 brochure', 'hybase-v9-brochure.pdf'], ['Mindray HyBase V8 brochure', 'hybase-v8-brochure.pdf']]
       },
@@ -385,18 +385,18 @@ export const CATEGORIES = [
         slug: 'hyport-p30-p60',
         name: 'HyPort P30/P60',
         short: 'Surgical pendants',
-        tagline: 'Customised design with future-proof flexibility for the operating theatre.',
+        tagline: 'Customisable medical supply pendants for the operating theatre.',
         image: P + 'hyport-p30-60b.jpg',
         imageAlt: 'Mindray HyPort P30 mechanical pendant and P60 motorised pendant',
-        summary: 'Medical supply units for the operating theatre: customised design with future-proof flexibility. The P30 is a mechanical pendant and the P60 is motorised.',
+        summary: 'Medical supply units for the operating theatre, which can be customised to the equipment you use. The P30 is a mechanical pendant and the P60 is motorised.',
         glance: [
           ['Models', 'P30 mechanical pendant, P60 motorised pendant'],
-          ['Cable management', 'Innovative, for a clean workstation'],
+          ['Cable management', 'Keeps the workstation tidy'],
           ['Panels', 'Front and rear panels can be expanded as component panels']
         ],
         features: [
           'Supports solutions for different medical devices.',
-          'Innovative cable management for a clean workstation.',
+          'Cable management for a tidy workstation.',
           'Ergonomic functionality.',
           'Infection control and safety system.',
           'Safety: pendants that lift and support heavy machines.',
@@ -408,19 +408,19 @@ export const CATEGORIES = [
         slug: 'hyport-r80',
         name: 'HyPort R80',
         short: 'ICU bridge pendant',
-        tagline: 'Care for health with optimal workflow in the ICU.',
+        tagline: 'A medical supply unit for the ICU bedside.',
         image: P + 'hyport-r80b.jpg',
         imageAlt: 'Mindray HyPort R80 ICU medical supply unit',
-        summary: 'A medical supply unit for the ICU, built around safety, recovery and efficiency: care for health with optimal workflow.',
+        summary: 'A medical supply unit for the ICU, with oxygen concentration monitoring, near-natural lighting and integrated bedside device management.',
         glance: [
           ['Safety', 'Built-in oxygen concentration monitoring system'],
           ['Recovery', 'Lighting for a near-natural light ICU environment'],
           ['Efficiency', 'Highly integrated bedside device management']
         ],
         features: [
-          'Safety: a built-in oxygen concentration monitoring system, cable management, and a reliable, streamlined ICU environment.',
-          'Recovery: a lighting system for a near-natural light ICU environment.',
-          'Efficiency: highly integrated bedside device management that makes efficient use of bedside space.',
+          'Safety: a built-in oxygen concentration monitoring system and cable management.',
+          'Recovery: a lighting system that is close to natural light.',
+          'Efficiency: integrated bedside device management that makes use of bedside space.',
           'Practical details include a folding shelf, bag-valve-mask management, braking technology and partition management.'
         ],
         downloads: [['Mindray HyPort R80 brochure', 'hyport-r80-brochure.pdf']]
@@ -432,10 +432,10 @@ export const CATEGORIES = [
 export const VENTILATION = {
   slug: 'ventilation',
   name: 'SV600, SV800 and SV900 ventilators',
-  short: 'Intelligent tools for the clinician',
+  short: 'Critical care ventilators',
   image: 'assets/img/solution-ventilation.jpg',
   imageAlt: 'Mindray SV900 ventilator',
-  summary: 'Mindray critical care ventilators with intelligent tools for the clinician. The SV900 supports neonates through adults and moves between invasive, non-invasive and high-flow oxygen therapy from a single device.',
+  summary: 'Mindray critical care ventilators. The SV900 supports neonates through adults and moves between invasive, non-invasive and high-flow oxygen therapy from a single device.',
   glance: [
     ['Screens', '15.6-inch (SV600) and 18.5-inch (SV800) TFT touchscreen'],
     ['Patients', 'Neonatal, paediatric and adult'],
@@ -468,21 +468,21 @@ export const VENTILATION = {
     'SV900: Adaptive Minute Ventilation (AMV) and IntelliCycle closed-loop ventilation adjust support automatically based on patient needs, reducing clinical workload.',
     'SV900: integrated NIF and PV-loop tools support weaning and lung-protective strategies without extra equipment, and spontaneous breathing trials (SBTs) can be started and tracked with customisable settings and a results history.',
     'SV900: the system check completes in under three minutes with no special tools.',
-    'SV900: an integrated turbine means no air source is needed. Dual e-cylinder holders and up to three hours of battery time keep patient transport uninterrupted.',
+    'SV900: an integrated turbine means no air source is needed. Dual e-cylinder holders and up to three hours of battery time support patient transport.',
     'SV900: connects to BeneVision patient monitors through BeneLink, so ventilator data can be seen on workstations and mobile viewers.'
   ],
   downloads: [['Mindray SV600/800 brochure', 'sv600-800-brochure.pdf']]
 };
 
 export const VOCERA = {
-  tagline: 'Communicate and collaborate in real time: directly, intuitively and effectively.',
-  intro: 'The Vocera platform is a secure, scalable and integrated communication system. Physicians, clinicians and staff, inside and outside the hospital, can call, send secure text messages and reach the information they need across the patient journey, using the Vocera device or smartphone that suits their role and task. It gives clinicians real-time awareness of their patients and care teams, and scales from a single department to a whole integrated network.',
+  tagline: 'Clinical communication for hospitals and residential aged care.',
+  intro: 'The Vocera platform is a secure, scalable communication system. Clinicians and staff, inside and outside the hospital, can call, send secure text messages and get the information they need using a Vocera device or a smartphone. It scales from a single department to a whole network.',
   capabilities: [
     ['Clinical communication software', 'Voice calls to internal and external devices and secure texting. See who is calling, and how urgent it is, at a glance, and turn a text into a voice call without losing the thread.'],
     ['System integration and interoperability', 'Platform adapters and clinical workflows connect Vocera to the systems around it, so the right information reaches the right person.'],
     ['Alarm management system', 'A unified, event-driven alarm solution that delivers critical information at the point of care without unnecessary alerts, alarms and notifications.'],
     ['Care experience software', 'Software that supports the patient and family experience of care.'],
-    ['Customer success services', 'Services to help your team get the most from the platform.']
+    ['Customer success services', 'Services that help your team use the platform.']
   ],
   products: [
     {
