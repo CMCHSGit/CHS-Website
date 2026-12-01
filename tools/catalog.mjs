@@ -36,7 +36,7 @@ export const CATEGORIES = [
           'Advanced parameters including MVleak and ΔVt, plus mini-trends and a compliance/PEEP trend (30 minutes), with customisable waveform style.',
           'Electronic flow control (digital mixer), with mechanical V60 and V80 (desflurane) vaporisers.',
           'Ventilation modes: VC, PC, PS, SIMV, PCV-VG, SIMV-VG and CPAP/PS, with APRV and AMV as advanced modes.',
-          'Integrated ventilation for tubeless anaesthesia: high flow nasal cannula (2–100 L/min, adjustable FiO₂) and high-frequency jet ventilation (HFJV) with a double jet channel and Paw/CO₂ monitoring. See why this matters below.',
+          'Integrated ventilation for tubeless anaesthesia: high flow nasal cannula (2–100 L/min, adjustable FiO₂) and high-frequency jet ventilation (HFJV) with a double jet channel and Paw/CO₂ monitoring.',
           'Lung-protective tools: recruitment manoeuvre, Vt/IBW, inspiratory and expiratory hold, driving pressure and mechanical power.',
           'Low-flow assistant tools: Optimizer, per-case agent consumption, Flow Pause and agent prediction.',
           'Classic breathing system with bellows, driven by O₂ or air, with a quick-release APL valve, visible inspiratory and expiratory check valves, autoclavable flow sensors and a CO₂ canister with bypass.',
@@ -52,8 +52,8 @@ export const CATEGORIES = [
             title: 'Ventilation when the airway is shared with the surgeon',
             intro: 'Jet ventilation keeps the patient oxygenated through a thin catheter, so the airway stays open for the surgeon. The A7 has it built in, with a high-frequency channel and the same monitoring as conventional ventilation.',
             items: [
-              ['Where it matters', 'Shared airway surgery such as rigid bronchoscopy, laryngeal and tracheal surgery and carinal resection, and emergency airway situations where the patient cannot be intubated or oxygenated.'],
-              ['Why conventional ventilation struggles', 'With an open airway the leak is large, so ventilation can be inadequate, airway pressure and the capnography curve are unreliable, and ventilation and surgery cannot go on at the same time.'],
+              ['Where it is used', 'Shared airway surgery such as rigid bronchoscopy, laryngeal and tracheal surgery and carinal resection, and emergency airway situations where the patient cannot be intubated or oxygenated.'],
+              ['Conventional ventilation and an open airway', 'With an open airway the leak is large, so ventilation can be inadequate, airway pressure and the capnography curve are unreliable, and ventilation and surgery cannot go on at the same time.'],
               ['A better surgical field', 'A thin jet catheter gives the surgeon a clearer view than a tracheal tube, while oxygenation carries on.'],
               ['High-frequency and normal-frequency channels', 'Two independent channels deliver a high-frequency and a normal-frequency jet at the same time, which improves effective ventilation and addresses the CO₂ retention seen with single-channel jet ventilation.'],
               ['Monitored, not blind', 'Airway pressure and CO₂ are monitored during jet ventilation, with BIS and NMT available on the same platform.'],
@@ -71,7 +71,7 @@ export const CATEGORIES = [
         tagline: 'A range of ventilation methods covering both intubated and non-intubated anaesthesia, including HFNC and jet ventilation.',
         image: P + 'a5-new.jpg',
         imageAlt: 'Mindray A5 anaesthesia workstation',
-        summary: 'With an ageing population and rising obesity, perioperative ventilation matters more. The A5 offers a range of ventilation methods, covering both intubated and non-intubated anaesthesia.',
+        summary: 'With an ageing population and rising obesity, perioperative ventilation is more demanding. The A5 offers a range of ventilation methods, covering both intubated and non-intubated anaesthesia.',
         glance: [
           ['Screen', '15.6-inch capacitive, 1920 × 1080'],
           ['Flow control', 'Mechanical flowmeter with digital display'],

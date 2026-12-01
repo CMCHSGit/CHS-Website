@@ -678,15 +678,18 @@ write('anaesthesia/mindray-a9.html', {
 <section class="sec" id="volume-exchanger">
   <div class="wrap split" style="align-items:start">
     <div>
-      <div class="chs-overline" style="margin-bottom:16px">Why the volume exchanger matters</div>
+      <div class="chs-overline" style="margin-bottom:16px">Volume exchanger</div>
       <h2 class="h-lg">Accurate when the flows are too small to see</h2>
       <p class="lead" style="max-width:none">In a neonate or a small child the tidal volume is only a few millilitres, and the flows are so low that a conventional bellows barely seems to move. At those volumes you can no longer judge ventilation by watching the bellows.</p>
       <p class="lead" style="max-width:none;margin:0">The volume exchanger does not depend on a bellows visibly rising and falling, so ventilation stays precise right down to the smallest tidal volumes.</p>
     </div>
+    <div>
+    <img class="fig" src="{{r}}assets/img/a9-volume-exchanger.jpg" alt="The Mindray A9 volume exchanger module" style="margin-bottom:20px" loading="lazy">
     <div class="mini-grid" style="grid-template-columns:1fr">
-      <div class="mini"><h3>Precise at the smallest volumes</h3><p>Tidal volumes from 5 mL, where a small error in volume is a large error in the patient.</p></div>
+      <div class="mini"><h3>Precise at the smallest volumes</h3><p>Tidal volumes from 5 mL, delivered precisely.</p></div>
       <div class="mini"><h3>Not dependent on what you can see</h3><p>Delivery does not rely on watching a bellows move, which is hard to judge at very low flows.</p></div>
       <div class="mini"><h3>One platform, neonate to bariatric</h3><p>Small patients get the same accuracy and reliability as adults, on the same machine.</p></div>
+    </div>
     </div>
   </div>
 </section>
@@ -698,7 +701,7 @@ write('anaesthesia/mindray-a9.html', {
       <p class="lead" style="max-width:none">Integrated HFNC extends safe apnoeic oxygenation time to 30 minutes during induction, making intubation easier for patients with poor oxygen saturation: bariatric, paediatric, critically ill or a known difficult airway.</p>
       <p class="lead" style="max-width:none;margin:0">No separate trolley, no extra device to find: it is part of the workstation your team already has in the room.</p>
     </div>
-    <img class="fig" src="{{r}}assets/img/journey-ed-pan.webp" alt="Clinical team during induction in theatre" loading="lazy">
+    <img class="fig" src="{{r}}assets/img/a9-hfnc.jpg" alt="The A9 high flow nasal cannula panel, with total flow and O₂ controls, during induction" loading="lazy">
   </div>
 </section>
 <section class="band sec" id="safety">
