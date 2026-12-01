@@ -9,6 +9,8 @@ import { CATEGORIES, VENTILATION, VOCERA, EDUCATION } from './catalog.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'Connected Healthcare Systems';
 const PHONE = '0800 424 797';
+// Address of the service that receives enquiries. Leave empty until it is connected: the form then asks people to call.
+const FORM_ENDPOINT = '';
 
 // Marketing draft items that need confirming before they are published. Set to true to show them.
 const SHOW_STATS = false; // "25+ years", "4,000+ devices", "24/7", "100%" strip on the home page
@@ -862,13 +864,21 @@ write('contact.html', {
         <div><dt>Office</dt><dd>6C Jack Conway Avenue<br>Manukau, Auckland 2104</dd></div>
       </dl>
     </div>
-    <form class="form-card" id="enquiry" method="post" data-endpoint="">
+    <form class="form-card" id="enquiry" method="post" enctype="multipart/form-data" data-endpoint="${FORM_ENDPOINT}" novalidate>
       <h2 style="font:var(--type-h2);margin:0">Send us a message</h2>
       <div class="field"><label for="f-name">Name <span class="req" aria-hidden="true">*</span></label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
       <div class="field"><label for="f-org">Organisation</label><input id="f-org" name="organisation" type="text" autocomplete="organization"></div>
-      <div class="field"><label for="f-email">Work email <span class="req" aria-hidden="true">*</span></label><input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="f-email-hint"><span class="hint" id="f-email-hint">We reply within one working day.</span></div>
+      <div class="field"><label for="f-email">Email <span class="req" aria-hidden="true">*</span></label><input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="f-email-hint"><span class="hint" id="f-email-hint">We reply within one working day.</span></div>
       <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
       <div class="field"><label for="f-message">How can we help?</label><textarea id="f-message" name="message" rows="5"></textarea></div>
+      <div class="field">
+        <label for="f-files">Attachments (optional)</label>
+        <input id="f-files" name="attachments" type="file" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.txt,.png,.jpg,.jpeg" aria-describedby="f-files-hint">
+        <span class="hint" id="f-files-hint">Up to 5 files, 10 MB in total. PDF, Word, Excel, text or image files.</span>
+        <ul class="file-list" id="file-list" aria-live="polite"></ul>
+      </div>
+      <p class="hint" style="margin:0">Please do not include patient information in your message or attachments.</p>
+      <div class="hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
       <div><button class="btn lg" type="submit">Send enquiry</button></div>
       <p class="form-status" id="form-status" role="status" hidden></p>
       <noscript><p class="form-status">Please call us on ${PHONE}.</p></noscript>
