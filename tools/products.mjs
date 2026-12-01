@@ -37,7 +37,7 @@ export const PRODUCTS = [
     tagline: 'The flagship of the V Series, with a portrait 4K UHD capacitive screen and very slim bezels.',
     image: 'assets/img/monitors/vmax.jpg',
     imageAlt: 'Mindray BeneVision VMAX patient monitor with a portrait screen on a stand',
-    summary: 'The flagship of the BeneVision V Series: a portrait 4K UHD capacitive screen with only 12 mm bezels, for a large, clear view of every waveform.',
+    summary: 'The flagship of the BeneVision V Series: a portrait 4K UHD capacitive screen with only 12 mm bezels.',
     replaces: 'N22/N19',
     glance: [
       ['Display', '4K UHD capacitive screen, 3840 × 2400'],
@@ -196,7 +196,7 @@ export const PRODUCTS = [
     short: 'Smartphone-style touchscreen monitors, 10M, 12M and 15M',
     image: 'assets/img/monitors/epm.png',
     imageAlt: 'Mindray ePM 12 patient monitor',
-    summary: 'The evolution of simplicity: touchscreen monitors with a smartphone-style interface that reaches 90% of common monitoring functions in two gestures. Available as the ePM 10M, 12M and 15M.',
+    summary: 'Touchscreen patient monitors with a smartphone-style interface that reaches 90% of common monitoring functions in two gestures. Available as the ePM 10M, 12M and 15M.',
     glance: [
       ['Models', 'ePM 10M, ePM 12M and ePM 15M'],
       ['Display', '10-inch, 12-inch and 15-inch multi-gesture capacitive touchscreens'],
@@ -216,7 +216,7 @@ export const PRODUCTS = [
       'Extensive storage of trend data, alarms and events, with 48 hours of full disclosure.',
       'Remote view and alarm watch from bed to bed, with up to 12 patients on screen.',
       'Connects to BeneVision DMS. Integrated HL7 and DIAP protocols, and the Mindray eGateway, for communication with the EMR.',
-      'Built to last: plastics that stand up to the most stringent medical-grade cleaners, a concealed grab-and-go handle with no hard-to-clean crevices, and flexible mounting for bedside and transport.',
+      'Plastics that withstand medical-grade cleaners, a concealed carry handle with no hard-to-clean crevices, and flexible mounting for bedside and transport.',
       'Optional 5 GHz wireless and an optional JADAK 2D barcode scanner.'
     ],
     notes: 'The compact ePM 10 and ePM 12 are covered by the specification sheets below. Ask us about the ePM 10M, 12M and 15M specification.',
@@ -268,7 +268,7 @@ export const PRODUCTS = [
     short: 'Lightweight vital signs, 22-hour battery',
     image: 'assets/img/monitors/vs600.png',
     imageAlt: 'Mindray VS-600 vital signs monitor with a SmarTemp thermometer',
-    summary: 'A lightweight vital signs monitor with a high-definition display and a battery that lasts more than a full day of monitoring.',
+    summary: 'A lightweight vital signs monitor with a high-definition display and a battery rated for more than 22 hours of continuous monitoring.',
     glance: [
       ['Weight', 'Less than 1.7 kg'],
       ['Battery', 'Li-ion, more than 22 hours of continuous monitoring'],
@@ -278,7 +278,7 @@ export const PRODUCTS = [
       'High-definition display.',
       'Weighs less than 1.7 kg.',
       'Lithium-ion battery gives more than 22 hours of continuous monitoring.',
-      'Trusted temperature measurement, with a fast oral reading.',
+      'Temperature measurement with a fast oral reading.',
       'PI (Perfusion Index) shows how reliable the SpO₂ reading is.',
       'Three SpO₂ options: Mindray, Masimo and Nellcor. Contact us for details.'
     ],
