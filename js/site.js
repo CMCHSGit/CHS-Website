@@ -80,35 +80,90 @@
   if (form) {
     var status = document.getElementById('form-status');
     var message = form.elements['message'];
+    var fileInput = document.getElementById('f-files');
+    var fileList = document.getElementById('file-list');
+    var MAX_FILES = 5, MAX_TOTAL = 10 * 1024 * 1024;
+    var ALLOWED = /\.(pdf|docx?|xlsx?|txt|png|jpe?g)$/i;
+    var chosen = [];
+
     var params = new URLSearchParams(window.location.search);
     var product = params.get('product');
     if (product && message && !message.value) {
       message.value = 'I would like to know more about the ' + product + '.\n\n';
     }
 
-    var show = function (text) {
+    var show = function (text, isError) {
       status.textContent = text;
+      status.className = 'form-status' + (isError ? ' error' : '');
       status.hidden = false;
     };
+    var mb = function (n) { return (n / 1048576).toFixed(1) + ' MB'; };
+    var total = function () { return chosen.reduce(function (t, f) { return t + f.size; }, 0); };
+
+    var drawFiles = function () {
+      fileList.innerHTML = '';
+      chosen.forEach(function (f, idx) {
+        var li = document.createElement('li');
+        var label = document.createElement('span');
+        label.textContent = f.name + ' (' + mb(f.size) + ')';
+        var rm = document.createElement('button');
+        rm.type = 'button';
+        rm.textContent = 'Remove';
+        rm.setAttribute('aria-label', 'Remove ' + f.name);
+        rm.addEventListener('click', function () { chosen.splice(idx, 1); drawFiles(); });
+        li.appendChild(label);
+        li.appendChild(rm);
+        fileList.appendChild(li);
+      });
+    };
+
+    if (fileInput) {
+      fileInput.addEventListener('change', function () {
+        var problems = [];
+        Array.prototype.forEach.call(fileInput.files, function (f) {
+          if (!ALLOWED.test(f.name)) { problems.push(f.name + ' is not a supported file type.'); return; }
+          if (chosen.length >= MAX_FILES) { problems.push('Only ' + MAX_FILES + ' files can be attached.'); return; }
+          if (total() + f.size > MAX_TOTAL) { problems.push(f.name + ' would take the attachments over 10 MB.'); return; }
+          chosen.push(f);
+        });
+        fileInput.value = '';
+        drawFiles();
+        if (problems.length) show(problems.join(' '), true); else status.hidden = true;
+      });
+    }
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
+      if (form.elements['website'] && form.elements['website'].value) return; // spam trap
+      if (!form.elements['name'].value.trim() || !form.elements['email'].validity.valid || !form.elements['email'].value) {
+        show('Please enter your name and a valid email address.', true);
+        return;
+      }
       var endpoint = form.getAttribute('data-endpoint');
       if (!endpoint) {
         // No form service is connected yet, so do not pretend the message was sent.
-        show('Online enquiries are not switched on yet. Please call us on 0800 424 797.');
+        show('Online enquiries are not switched on yet. Please call us on 0800 424 797.', true);
         return;
       }
       var data = new FormData(form);
+      data.delete('attachments');
+      chosen.forEach(function (f) { data.append('attachments', f, f.name); });
+      data.append('page', window.location.pathname);
+      var button = form.querySelector('button[type="submit"]');
+      button.disabled = true;
+      show('Sending…', false);
       fetch(endpoint, { method: 'POST', body: data, headers: { 'Accept': 'application/json' } })
         .then(function (res) {
           if (!res.ok) throw new Error('Request failed');
           form.reset();
-          show('Thank you. We will reply within one working day.');
+          chosen = [];
+          drawFiles();
+          show('Thank you. We will reply within one working day.', false);
         })
         .catch(function () {
-          show('Sorry, that did not send. Please call us on 0800 424 797.');
-        });
+          show('Sorry, that did not send. Please call us on 0800 424 797.', true);
+        })
+        .then(function () { button.disabled = false; });
     });
   }
 })();

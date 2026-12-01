@@ -368,3 +368,12 @@ html{scroll-behavior:smooth}
 /* Longer hero headlines: slightly smaller so they sit in four lines */
 .slide-copy h1,.slide-copy h2{font-size:44px}
 @media (max-width:900px){.slide-copy h1,.slide-copy h2{font-size:32px}}
+
+/* ---------- Form attachments ---------- */
+.field input[type="file"]{padding:9px 10px;min-height:44px;font:var(--type-body-sm)}
+.field input[type="file"]::file-selector-button{margin-right:12px;padding:6px 14px;border:1px solid var(--chs-purple);border-radius:var(--radius-md);background:#fff;color:var(--chs-purple);font:var(--type-body-strong);font-size:14px;cursor:pointer}
+.file-list{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.file-list li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 12px;border:1px solid var(--border-hairline);border-radius:var(--radius-md);font:var(--type-body-sm);color:var(--text-strong)}
+.file-list button{border:0;background:none;color:var(--chs-purple);font:var(--type-body-strong);font-size:14px;cursor:pointer;padding:4px 6px}
+.form-status.error{background:var(--status-critical-tint);color:#7a0a1d}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
