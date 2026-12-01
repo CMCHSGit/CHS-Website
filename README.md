@@ -1,0 +1,31 @@
+# Connected Healthcare Systems website
+
+Static website (plain HTML, CSS and JavaScript) for Connected Healthcare Systems. There is no framework and there are no runtime dependencies.
+
+## Run locally
+
+```
+node tools/serve.mjs
+```
+
+Then open http://localhost:4173.
+
+## Edit content
+
+Pages are generated from the files in `tools/`, so edit the source and rebuild:
+
+- `tools/products.mjs`: patient monitors.
+- `tools/catalog.mjs`: all other product categories, Vocera and the education programmes.
+- `tools/build.mjs`: page layouts and the remaining page copy.
+- `tools/partials/`: the animated Patient journey scenes.
+- `css/styles.css` and `css/tokens/`: styling, using the CHS design tokens.
+
+```
+node tools/build.mjs
+```
+
+Commit the regenerated HTML along with the source change.
+
+## Hosting
+
+The site is plain files, so it can be served by GitHub Pages or any static host.
