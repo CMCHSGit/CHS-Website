@@ -44,7 +44,6 @@ export const CATEGORIES = [
           'AnaeSight for combined intravenous and inhalation anaesthesia: an integrated ecosystem of anaesthesia system, infusion pumps and patient monitor, with control of the infusion pumps from the anaesthesia system.',
           'Smaller footprint with a larger workspace, cable management, a standard rail, and floor, pendant or wall mounting. Compatible with M-IoT.'
         ],
-        downloads: [['Mindray A7 brochure', 'a7-brochure.pdf'], ['Mindray A7 datasheet', 'a7-datasheet.pdf']],
         sections: [
           {
             id: 'hfjv',
@@ -88,8 +87,7 @@ export const CATEGORIES = [
           'Improved safety: superimposed jet ventilation maintains patient oxygenation while avoiding CO₂ retention.',
           'Smoother operation: quickly switch between jet and conventional ventilation.',
           'More environmentally friendly: compact design and a space-saving cluster.'
-        ],
-        downloads: [['Mindray A5 brochure', 'a5-brochure.pdf'], ['Mindray A5 datasheet', 'a5-datasheet.pdf']]
+        ]
       },
       {
         slug: 'mindray-a3',
@@ -110,8 +108,7 @@ export const CATEGORIES = [
           'Shows up to 3 ventilation waveforms (etCO₂, anaesthetic agent, pressure, and flow and volume as optional) and a spirometry loop at the same time.',
           'Screen contents can be configured for individual procedures, with 10 customised profiles.',
           'Graphical instruction on screen.'
-        ],
-        downloads: [['Mindray A3 brochure', 'a3-brochure.pdf']]
+        ]
       }
     ]
   },
@@ -156,8 +153,7 @@ export const CATEGORIES = [
           'Optional 7-inch colour TFT screen with animated guidance.',
           'Optional Wi-Fi or 4G connectivity, with AED Alert 2.0 remote management.'
         ],
-        notes: 'Re-seller enquiries are welcome.',
-        downloads: [['BeneHeart C1A brochure', 'beneheart-c1a-brochure.pdf'], ['BeneHeart C2 brochure', 'beneheart-c2-brochure.pdf']]
+        notes: 'Re-seller enquiries are welcome.'
       },
       {
         slug: 'beneheart-d1-pro',
@@ -178,8 +174,7 @@ export const CATEGORIES = [
           'A single button switches between adult and paediatric modes.',
           'Pre-connected pads adjust the shock energy to the patient type.',
           'Biphasic defibrillation. Energy can be escalated to 300 J and 360 J for hard-to-defibrillate patients, and users can raise the energy of later shocks.'
-        ],
-        downloads: [['BeneHeart D1 AED brochure', 'beneheart-d1-brochure.pdf'], ['BeneHeart D1 AED datasheet', 'beneheart-d1-datasheet.pdf']]
+        ]
       },
       {
         slug: 'beneheart-d30',
@@ -203,8 +198,7 @@ export const CATEGORIES = [
           'QShock technology: less than 5 seconds from power on to shock (power on in 2 s, charging to 200 J in 3 s, ECG recovery in 2.5 s).',
           'Filters out compression interference for both ALS and BLS, to reduce pauses in recognising heart rhythm. Available when CPR is performed using defib pads or the CPR sensor.',
           'CPR feedback on process (rate, depth, recoil, interruption time and CCF) and on effect, using the CQI index based on Mindray SpO₂.'
-        ],
-        downloads: [['BeneHeart D30 brochure', 'beneheart-d30-brochure.pdf'], ['BeneHeart D30 datasheet', 'beneheart-d30-datasheet.pdf']]
+        ]
       },
       {
         slug: 'beneheart-d60',
@@ -229,8 +223,7 @@ export const CATEGORIES = [
           'Bend-resistant defib cable that withstands more than 400,000 bending tests.',
           'Extremely tight interface connection that will not come off, even when the pulling force exceeds 100 kg.',
           'Thick, ultra-durable carry case made of ballistic nylon fabric.'
-        ],
-        downloads: [['BeneHeart D60 brochure', 'beneheart-d60-brochure.pdf'], ['BeneHeart D60 datasheet', 'beneheart-d60-datasheet.pdf']]
+        ]
       }
     ]
   },
@@ -265,8 +258,7 @@ export const CATEGORIES = [
           'Large capacity: stores over 1,000 reports.',
           'Longer operating time: at least 10 hours of paperless recording.',
           'Mobility: the trolley lets the R300 move to the patient.'
-        ],
-        downloads: [['BeneHeart R300 brochure', 'beneheart-r300-brochure.pdf']]
+        ]
       },
       {
         slug: 'beneheart-r700',
@@ -289,8 +281,7 @@ export const CATEGORIES = [
           'Quiet operation: near-silent, for less disturbance.',
           'High clarity: fully laminated display with reduced glare, for improved visibility from various angles.',
           'Built to last: clear and uncompressed recordings even after 100,000 m of printing.'
-        ],
-        downloads: [['BeneHeart R700 brochure', 'beneheart-r700-brochure.pdf'], ['BeneHeart R700 datasheet', 'beneheart-r700-datasheet.pdf']]
+        ]
       }
     ]
   },
@@ -321,8 +312,7 @@ export const CATEGORIES = [
           'Modular tabletop for different surgical disciplines: the hospital buys only the module, not a new table.',
           'Designed around flexibility, enhanced safety features and wide imaging access.',
           'Designed to be easy to move, clean, use and control.'
-        ],
-        downloads: [['Mindray HyBase V9 brochure', 'hybase-v9-brochure.pdf'], ['Mindray HyBase V8 brochure', 'hybase-v8-brochure.pdf']]
+        ]
       },
       {
         slug: 'hyled-c',
@@ -343,8 +333,7 @@ export const CATEGORIES = [
           'Minimally invasive surgery: a large 60 cm light field, from a bionic compound-eye lens design.',
           'Ease of use: stopless rotation to five joints.',
           'Flexible control methods.'
-        ],
-        downloads: [['Mindray HyLED C brochure', 'hyled-c-brochure.pdf']]
+        ]
       },
       {
         slug: 'hyled-x',
@@ -367,8 +356,7 @@ export const CATEGORIES = [
           'Ultra-small light field, with a minimum 14 cm area.',
           'Easy-to-use interface with quick switchover between 6 different illumination modes.',
           'Multifunctional handle with a special sensor design, and a low-resistance joint design.'
-        ],
-        downloads: [['Mindray HyLED X brochure', 'hyled-x-brochure.pdf']]
+        ]
       },
       {
         slug: 'hyled-600',
@@ -393,8 +381,7 @@ export const CATEGORIES = [
           'HyLED 600M mobile light for emergency theatres and minor surgery: an agile mobile base, a four-castor locking system and an ergonomic handle.',
           'HyLED 600M power module supports up to 10 hours of use in the normal state.',
           'HyLED 600M controls in the light head: on/off, ambient mode and 10-step brightness control.'
-        ],
-        downloads: []
+        ]
       },
       // PLACEHOLDER (added 03-Dec-2026): no Mindray public page exists. "DOR" is read as Mindray's digital operating room, which the
       // HyPixel UX5 page mentions. Confirm the name and replace with real content from Mindray.
@@ -414,8 +401,7 @@ export const CATEGORIES = [
           'Centralised information management for the operating room.',
           'The HyPixel UX5 endoscope camera system can be integrated into the Mindray digital operating room.'
         ],
-        notes: 'Contact us to discuss your theatre and to receive the full specification.',
-        downloads: []
+        notes: 'Contact us to discuss your theatre and to receive the full specification.'
       }
     ]
   },
@@ -454,8 +440,7 @@ export const CATEGORIES = [
           'Anaesthesia pendant solution: the compact P30/P60 design has head distribution only, giving the surgical team a large operating space.',
           'Surgical pendant solution: the column maximises the number of electrical sockets and gas outlets, and the front and rear panels can be expanded as component panels.',
           'Imaging mounting solution: adaptive display holders for different clinical imaging needs, with screens up to 65 inches.'
-        ],
-        downloads: [['Mindray HyPort P30/60 brochure', 'hyport-p30-p60-brochure.pdf']]
+        ]
       }
     ]
   },
@@ -501,7 +486,6 @@ export const CATEGORIES = [
           'Data sharing: patient vital signs, and insufflation pressure and flow volume, can be shown on the endoscope screen.',
           'Integrates into the Mindray digital operating room for centralised information management.'
         ],
-        downloads: [],
         sections: [
           {
             id: 'fluorescence',
@@ -532,8 +516,7 @@ export const CATEGORIES = [
           ['Range', 'Mindray minimally invasive surgery']
         ],
         features: ['Endoscope light source for minimally invasive surgery.'],
-        notes: 'Contact us for the brochure and the full specification.',
-        downloads: []
+        notes: 'Contact us for the brochure and the full specification.'
       },
       {
         slug: 'hs-50f',
@@ -555,8 +538,7 @@ export const CATEGORIES = [
           'Smoke evacuation.',
           '7-inch colour touch screen.'
         ],
-        notes: 'Contact us for the brochure and the full specification.',
-        downloads: []
+        notes: 'Contact us for the brochure and the full specification.'
       },
       {
         slug: 'up700',
@@ -571,8 +553,7 @@ export const CATEGORIES = [
           ['Range', 'Mindray minimally invasive surgery']
         ],
         features: ['Energy platform generator for minimally invasive surgery.'],
-        notes: 'Contact us for the brochure and the full specification.',
-        downloads: []
+        notes: 'Contact us for the brochure and the full specification.'
       }
     ]
   }
@@ -619,8 +600,7 @@ export const VENTILATION = {
     'SV900: the system check completes in under three minutes with no special tools.',
     'SV900: an integrated turbine means no air source is needed. Dual e-cylinder holders and up to three hours of battery time support patient transport.',
     'SV900: connects to BeneVision patient monitors through BeneLink, so ventilator data can be seen on workstations and mobile viewers.'
-  ],
-  downloads: [['Mindray SV600/800 brochure', 'sv600-800-brochure.pdf']]
+  ]
 };
 
 export const VOCERA = {
@@ -735,8 +715,7 @@ export const VOCERA = {
           ['Alarms and notifications', 'Alarms, critical lab results and STAT order notifications arrive on the badge, so the right clinician sees them without being at a central station.'],
           ['Speech zone', 'Wear the badge on a lanyard or clip so your mouth sits in front of the microphones, and the Genie hears you clearly.']
         ]
-      }],
-      downloads: [['Vocera hands-free communication devices solution brief', 'vocera-hands-free-solution-brief.pdf'], ['Sync Badge quick tips', 'vocera-sync-badge-quick-tips.pdf']]
+      }]
     },
     {
       slug: 'smart-badge',
@@ -780,20 +759,19 @@ export const VOCERA = {
           ['A second call', 'Decline to send it to voicemail, End & Accept, or Hold & Accept. The Merge Calls icon joins the two. Pressing the call button answers an incoming call.'],
           ['Panic button', 'The panic button on the lower right side places a call to the group your facility has chosen.']
         ]
-      }],
-      downloads: [['Vocera Smart Badge brochure', 'vocera-smart-badge-brochure.pdf'], ['Vocera hands-free communication devices solution brief', 'vocera-hands-free-solution-brief.pdf']]
+      }]
     }
   ]
 };
 
 // Education programmes. `video` slots are empty: the source site's player links could not be recovered.
 export const EDUCATION = [
-  { slug: 'mindray-a9', title: 'Mindray A9 Anaesthesia System', covers: [['Mindray A9', 'anaesthesia/mindray-a9.html']], docs: [['Mindray A9 brochure', 'a9-brochure.pdf']] },
-  { slug: 'patient-monitoring', title: 'Mindray Patient Monitoring', covers: [['BeneVision V Series', 'monitoring/benevision-v-series.html'], ['BeneVision N1', 'monitoring/benevision-n1.html'], ['ePM', 'monitoring/epm.html']], docs: [['BeneVision N1 brochure', 'n1-brochure.pdf'], ['ePM 10/12 brochure', 'epm-brochure.pdf']] },
-  { slug: 'mindray-aed', title: 'Mindray AED', covers: [['BeneHeart D1 Pro', 'defibrillators/beneheart-d1-pro.html'], ['BeneHeart C Series (C1A and C2)', 'defibrillators/beneheart-c-series.html']], docs: [['BeneHeart D1 AED brochure', 'beneheart-d1-brochure.pdf'], ['BeneHeart C1A brochure', 'beneheart-c1a-brochure.pdf'], ['BeneHeart C2 brochure', 'beneheart-c2-brochure.pdf']] },
-  { slug: 'mindray-ventilator', title: 'Mindray Ventilator', covers: [['SV600, SV800 and SV900', 'ventilation.html']], docs: [['Mindray SV600/800 brochure', 'sv600-800-brochure.pdf']], videos: ['SV800 Education'] },
-  { slug: 'mindray-ecg', title: 'Mindray ECG', covers: [['BeneHeart R300', 'electrocardiography/beneheart-r300.html'], ['BeneHeart R700', 'electrocardiography/beneheart-r700.html']], docs: [['BeneHeart R300 brochure', 'beneheart-r300-brochure.pdf'], ['BeneHeart R700 brochure', 'beneheart-r700-brochure.pdf']], videos: ['Mindray BeneHeart R12 ECG Education', 'Mindray BeneHeart R700 ECG Education'] },
-  { slug: 'mindray-vs9', title: 'Mindray VS9', covers: [['VS 9', 'monitoring/vs9.html']], docs: [['VS 9 brochure', 'vs9-brochure.pdf']], videos: ['VS9 Education'] },
-  { slug: 'mindray-d30-d60', title: 'Mindray D30/D60 Defibrillator', covers: [['BeneHeart D30', 'defibrillators/beneheart-d30.html'], ['BeneHeart D60', 'defibrillators/beneheart-d60.html']], docs: [['BeneHeart D30 brochure', 'beneheart-d30-brochure.pdf'], ['BeneHeart D60 brochure', 'beneheart-d60-brochure.pdf']], videos: ['D30/D60 Education'] },
-  { slug: 'vocera', title: 'Vocera', covers: [['Vocera Voice', 'vocera.html'], ['Vocera Sync Badge B7000', 'vocera/sync-badge.html'], ['Vocera Smart Badge V5000', 'vocera/smart-badge.html']], docs: [['Vocera Smart Badge brochure', 'vocera-smart-badge-brochure.pdf'], ['Vocera hands-free communication devices solution brief', 'vocera-hands-free-solution-brief.pdf'], ['Sync Badge quick tips', 'vocera-sync-badge-quick-tips.pdf']], videos: ['Vocera In a Minute', 'Wellington ED Vocera Training'] }
+  { slug: 'mindray-a9', title: 'Mindray A9 Anaesthesia System', covers: [['Mindray A9', 'anaesthesia/mindray-a9.html']], },
+  { slug: 'patient-monitoring', title: 'Mindray Patient Monitoring', covers: [['BeneVision V Series', 'monitoring/benevision-v-series.html'], ['BeneVision N1', 'monitoring/benevision-n1.html'], ['ePM', 'monitoring/epm.html']], },
+  { slug: 'mindray-aed', title: 'Mindray AED', covers: [['BeneHeart D1 Pro', 'defibrillators/beneheart-d1-pro.html'], ['BeneHeart C Series (C1A and C2)', 'defibrillators/beneheart-c-series.html']], },
+  { slug: 'mindray-ventilator', title: 'Mindray Ventilator', covers: [['SV600, SV800 and SV900', 'ventilation.html']], videos: ['SV800 Education'] },
+  { slug: 'mindray-ecg', title: 'Mindray ECG', covers: [['BeneHeart R300', 'electrocardiography/beneheart-r300.html'], ['BeneHeart R700', 'electrocardiography/beneheart-r700.html']], videos: ['Mindray BeneHeart R12 ECG Education', 'Mindray BeneHeart R700 ECG Education'] },
+  { slug: 'mindray-vs9', title: 'Mindray VS9', covers: [['VS 9', 'monitoring/vs9.html']], videos: ['VS9 Education'] },
+  { slug: 'mindray-d30-d60', title: 'Mindray D30/D60 Defibrillator', covers: [['BeneHeart D30', 'defibrillators/beneheart-d30.html'], ['BeneHeart D60', 'defibrillators/beneheart-d60.html']], videos: ['D30/D60 Education'] },
+  { slug: 'vocera', title: 'Vocera', covers: [['Vocera Voice', 'vocera.html'], ['Vocera Sync Badge B7000', 'vocera/sync-badge.html'], ['Vocera Smart Badge V5000', 'vocera/smart-badge.html']], videos: ['Vocera In a Minute', 'Wellington ED Vocera Training'] }
 ];

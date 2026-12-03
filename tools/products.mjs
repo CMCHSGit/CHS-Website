@@ -26,8 +26,7 @@ export const PRODUCTS = [
       ['Wireless pod', 'MRV Pod']
     ],
     features: [],
-    platform: true,
-    downloads: []
+    platform: true
   },
   {
     slug: 'benevision-vmax',
@@ -49,8 +48,7 @@ export const PRODUCTS = [
       '4K UHD capacitive screen (3840 × 2400) with a maximised screen-to-body ratio and only 12 mm bezels.',
       '360° visible alarm lights, so a critical alarm can be seen from any angle.'
     ],
-    platform: true,
-    downloads: []
+    platform: true
   },
   {
     slug: 'benevision-v700',
@@ -76,8 +74,7 @@ export const PRODUCTS = [
       '360° visible alarm lights.',
       'Works with the wireless MRV Pod for cable-lite monitoring at the bedside.'
     ],
-    platform: true,
-    downloads: []
+    platform: true
   },
   {
     slug: 'benevision-v500',
@@ -98,8 +95,7 @@ export const PRODUCTS = [
       '10° screen angle adjustment.',
       '360° visible alarm lights.'
     ],
-    platform: true,
-    downloads: []
+    platform: true
   },
   {
     slug: 'benevision-v200',
@@ -120,8 +116,7 @@ export const PRODUCTS = [
       '360° visible alarm lights.',
       'The same interface and configuration profiles as the rest of the V Series.'
     ],
-    platform: true,
-    downloads: []
+    platform: true
   },
   {
     slug: 'benevision-n1',
@@ -152,9 +147,6 @@ export const PRODUCTS = [
       'Flexible transport docking for air and ground transport, and multiple mounting solutions.',
       'Extensive data storage with reliable offline upload.',
       'Wired and wireless communication to central stations.'
-    ],
-    downloads: [
-      ['BeneVision N1 brochure', 'n1-brochure.pdf']
     ]
   },
   {
@@ -183,10 +175,6 @@ export const PRODUCTS = [
       'Integrated battery pack design. Powered by 2 AA, 3 AA or rechargeable lithium-ion battery packs, with run time as great as 120 hours.',
       '10-space battery charger for TM80 and BP10 batteries.',
       'The BP10 is a companion NIBP monitor.'
-    ],
-    downloads: [
-      ['TM80 brochure', 'tm80-brochure.pdf'],
-      ['TM80 specifications', 'tm80-specifications.pdf']
     ]
   },
   {
@@ -219,12 +207,7 @@ export const PRODUCTS = [
       'Plastics that withstand medical-grade cleaners, a concealed carry handle with no hard-to-clean crevices, and flexible mounting for bedside and transport.',
       'Optional 5 GHz wireless and an optional JADAK 2D barcode scanner.'
     ],
-    notes: 'The compact ePM 10 and ePM 12 are covered by the specification sheets below. Ask us about the ePM 10M, 12M and 15M specification.',
-    downloads: [
-      ['ePM 10/12 brochure', 'epm-brochure.pdf'],
-      ['ePM 10/12 compact patient monitor specifications', 'epm-compact-specifications.pdf'],
-      ['ePM 10/12 modular patient monitor specifications', 'epm-modular-specifications.pdf']
-    ]
+    notes: 'The compact ePM 10 and ePM 12 are covered by the specification sheets below. Ask us about the ePM 10M, 12M and 15M specification.'
   },
   {
     slug: 'vs9',
@@ -254,11 +237,6 @@ export const PRODUCTS = [
       'M-IoT Device Manager for diagnostics, and a large internal memory for trends.',
       'Central Monitoring System (CMS) remote viewing and mobile alerts.',
       'Vendor-neutral EPR connectivity and a barcode scanner.'
-    ],
-    downloads: [
-      ['VS 9 brochure', 'vs9-brochure.pdf'],
-      ['VS 9 BeneVision CMS brochure', 'vs9-cms-brochure.pdf'],
-      ['Contactless thermometer datasheet', 'contactless-thermometer-datasheet.pdf']
     ]
   },
   {
@@ -281,9 +259,6 @@ export const PRODUCTS = [
       'Temperature measurement with a fast oral reading.',
       'PI (Perfusion Index) shows how reliable the SpO₂ reading is.',
       'Three SpO₂ options: Mindray, Masimo and Nellcor. Contact us for details.'
-    ],
-    downloads: [
-      ['VS-600 brochure', 'vs600-brochure.pdf']
     ]
   },
   {
@@ -310,9 +285,6 @@ export const PRODUCTS = [
       'Spot-check mode stores 4,000 sets of data for a maximum of 99 patient IDs.',
       'Data can be exported to a PC or laptop.',
       'Runs on lithium-ion or AA alkaline batteries, with automatic standby and auto-shutdown modes.'
-    ],
-    downloads: [
-      ['PM-60 brochure', 'pm60-brochure.pdf']
     ]
   }
 ];
