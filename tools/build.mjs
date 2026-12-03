@@ -103,6 +103,8 @@ ${body.replaceAll('{{r}}', r)}
       <a href="${r}electrocardiography.html">Electrocardiography</a>
       <a href="${r}surgical.html">Surgical</a>
       <a href="${r}minimally-invasive-surgery.html">Minimally invasive surgery</a>
+      <a href="${r}ultrasound.html">Ultrasound</a>
+      <a href="${r}veterinary-ultrasound.html">Veterinary ultrasound</a>
       <a href="${r}pendants.html">Pendants</a>
       <a href="${r}vocera.html">Vocera Voice</a>
     </div>
@@ -270,7 +272,7 @@ function productCard(p, r = '', dir = 'monitoring') {
 }
 
 const tile = ({ href, img, alt, cls = '', badge, title, text }) => `<a class="tile" href="${href}">
-  <div class="ph ${cls}"><img src="{{r}}${img}" alt="${esc(alt)}" loading="lazy"></div>
+  <div class="ph ${cls}${img ? '' : ' noimg'}">${img ? `<img src="{{r}}${img}" alt="${esc(alt)}" loading="lazy">` : `<span>${title}</span>`}</div>
   <div class="tb">${badge ? `<span class="badge ${badge === 'Vocera' ? 'green' : 'purple'}">${badge}</span>` : ''}<h3>${title}</h3><p>${text}</p></div>
 </a>`;
 
@@ -353,6 +355,8 @@ ${[
     tile({ href: '{{r}}electrocardiography.html', img: 'assets/img/solution-ecg.jpg', alt: 'Mindray BeneHeart R700 electrocardiograph', badge: 'Mindray', title: 'Electrocardiography', text: 'BeneHeart R300 and R700 ECG systems' }),
     tile({ href: '{{r}}surgical.html', img: 'assets/img/hybase-table.jpg', alt: 'Mindray HyBase operating table', badge: 'Mindray', title: 'Surgical', text: 'HyBase operating tables and HyLED surgical lights' }),
     tile({ href: '{{r}}minimally-invasive-surgery.html', img: 'assets/img/products/hypixel-ux5.jpg', alt: 'Mindray HyPixel UX5 endoscope camera system', badge: 'Mindray', title: 'Minimally invasive surgery', text: 'HyPixel UX5 camera system, light source, insufflator and energy platform' }),
+    tile({ href: '{{r}}ultrasound.html', img: '', alt: '', badge: 'Mindray', title: 'Ultrasound', text: 'TEX20, TE9, TE5, TE Air, MX7 and MX5' }),
+    tile({ href: '{{r}}veterinary-ultrasound.html', img: '', alt: '', badge: 'Mindray', title: 'Veterinary ultrasound', text: 'Vetus 80 and Vetus E3/E7' }),
     tile({ href: '{{r}}pendants.html', img: 'assets/img/products/hyport-p30-60b.jpg', alt: 'Mindray HyPort P30 and P60 surgical pendants', badge: 'Mindray', title: 'Pendants', text: 'HyPort P30/P60 surgical pendants' })
   ].join('\n')}
     </div>
@@ -487,7 +491,7 @@ ${scenes}
 
 /* ---------- Solutions ---------- */
 const solCard = ({ id, accent = '', badge = 'Mindray', badgeCls = 'purple', img, imgCls = '', imgAlt, title, text, extra = '', href, linkText }) => `<article class="card ${accent}" id="${id}">
-  ${img ? `<div class="card-img ${imgCls}"><img src="{{r}}${img}" alt="${esc(imgAlt)}" loading="lazy"></div>` : ''}
+  ${img ? `<div class="card-img ${imgCls}"><img src="{{r}}${img}" alt="${esc(imgAlt)}" loading="lazy"></div>` : `<div class="card-img noimg"><span>${title}</span></div>`}
   <div class="card-body">
     <div><span class="badge ${badgeCls}">${badge}</span></div>
     <h3>${title}</h3>
@@ -514,6 +518,8 @@ ${[
     solCard({ id: 'ecg', img: 'assets/img/solution-ecg.jpg', imgAlt: 'Mindray BeneHeart R700 electrocardiograph', title: 'Electrocardiography', text: 'BeneHeart R300 and R700 from the R Series electrocardiograph range.', href: '{{r}}electrocardiography.html', linkText: 'See electrocardiographs' }),
     solCard({ id: 'surgical', img: 'assets/img/hybase-table.jpg', imgAlt: 'Mindray HyBase operating table', title: 'Surgical', text: 'HyBase operating tables, HyLED C, HyLED X and HyLED 600 surgical lights, and the Mindray digital operating room.', href: '{{r}}surgical.html', linkText: 'See surgical equipment' }),
     solCard({ id: 'minimally-invasive-surgery', img: 'assets/img/products/hypixel-ux5.jpg', imgAlt: 'Mindray HyPixel UX5 endoscope camera system', title: 'Minimally invasive surgery', text: 'The HyPixel UX5 endoscope camera system with 4K fluorescence or 3D imaging, the HyLux HB500 light source, HS-50F insufflator and UP700 energy platform.', href: '{{r}}minimally-invasive-surgery.html', linkText: 'See minimally invasive surgery' }),
+    solCard({ id: 'ultrasound', imgAlt: '', title: 'Ultrasound', text: 'TEX20 Series, TE9, TE5, the wireless TE Air i3P and e5M handhelds, and the MX7 and MX5, for point of care, anaesthesia, emergency, critical care and cardiology.', href: '{{r}}ultrasound.html', linkText: 'See ultrasound systems' }),
+    solCard({ id: 'veterinary-ultrasound', imgAlt: '', title: 'Veterinary ultrasound', text: 'The Vetus 80 high-end system and the lightweight Vetus E3/E7 from Mindray Animal Medical.', href: '{{r}}veterinary-ultrasound.html', linkText: 'See veterinary ultrasound' }),
     solCard({ id: 'pendants', img: 'assets/img/products/hyport-p30-60b.jpg', imgAlt: 'Mindray HyPort P30 and P60 surgical pendants', title: 'Pendants', text: 'HyPort P30/P60 surgical pendants for the operating theatre.', href: '{{r}}pendants.html', linkText: 'See pendants' }),
     solCard({ id: 'vocera', accent: 'green', badge: 'Vocera', badgeCls: 'green', img: 'assets/img/vocera-smart-badge.jpg', imgCls: 'dark cover', imgAlt: 'A clinician wearing a Vocera Smart Badge', title: 'Vocera Voice', text: 'Hands-free clinical communication for hospitals and residential aged care: the Sync Badge and Smart Badge, alarm management, clinical communication software and system integration.', href: '{{r}}vocera.html', linkText: 'See Vocera Voice' })
   ].join('\n')}

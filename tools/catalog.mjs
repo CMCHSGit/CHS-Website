@@ -556,6 +556,257 @@ export const CATEGORIES = [
         notes: 'Contact us for the brochure and the full specification.'
       }
     ]
+  },
+  // Ultrasound (added 03-Dec-2026). Copy paraphrased from the Mindray product pages. No photos yet, so each page shows the product name.
+  {
+    id: 'ultrasound',
+    dir: 'ultrasound',
+    hubFile: 'ultrasound.html',
+    title: 'Ultrasound',
+    brand: 'Mindray',
+    description: 'Mindray TEX20, TE9, TE5, TE Air, MX7 and MX5 ultrasound systems from Connected Healthcare Systems, the New Zealand distributor.',
+    intro: 'Mindray ultrasound for point of care, anaesthesia, emergency and critical care, cardiology and general use, from wireless handhelds to touch-screen cart systems.',
+    products: [
+      {
+        slug: 'tex20-series',
+        name: 'TEX20 Series',
+        short: 'Point-of-care system with X-Link and a wireless transducer',
+        tagline: 'Point of care, reimagined: smart tools, X-Link data integration and a wireless transducer.',
+        image: '',
+        imageAlt: '',
+        summary: 'A point-of-care diagnostic ultrasound system built on the ZST+ platform. X-Link brings ultrasound together with ECG and other physiological data, and a wireless transducer extends where it can be used.',
+        glance: [
+          ['Platform', 'ZONE Sonography Technology (ZST+) with 3T technology'],
+          ['Information integration', 'X-Link: Physio-View and U-View'],
+          ['Transducers', 'Convex, linear, phased array, endocavity, TEE and wireless'],
+          ['Wireless transducer', 'IP68 waterproof rating, fast charging, works with the TEX20 Series and mobile devices']
+        ],
+        features: [
+          'X-Link integrates ultrasound with ECG, respiratory and other bedside signals. With Physio-View, ECG and other physiological waves overlay the ultrasound image. With U-View, the ultrasound image and other physiological information go to the central station for review.',
+          'AutoEF Plus automatically recognises and traces the endocardium in real time, and gives EDV, ESV and EF by the Simpson method.',
+          'Auto DFR calculates E/A and E/E’ automatically, for faster evaluation of diastolic function.',
+          'Smart Echovue recognises the standard cardiac view, captures images and clips, and guides the user to the next scanning plane.',
+          'Smart Fluid Management tools: Smart VTI, Smart IVC and Smart B-line.',
+          'Smart Nerve recognises the brachial plexus and highlights the nerve, to support nerve blocks.',
+          'Wireless transducer: light, easy to carry, IP68 rated for full immersion during disinfection, with fast charging.',
+          'Mindray’s 3T technology (triple-matching layers, total-cut design and thermal control), and single-crystal phased array and convex transducers for wider bandwidth, better penetration and higher resolution in technically difficult patients.'
+        ]
+      },
+      {
+        slug: 'te9',
+        name: 'TE9',
+        short: 'Touch-screen system for anaesthesia, emergency and critical care',
+        tagline: 'Expanded vision for anaesthesia, emergency and critical care, with a 21.5-inch touch screen.',
+        image: '',
+        imageAlt: '',
+        summary: 'A diagnostic ultrasound system for anaesthesia, emergency and critical care. It has a large touch screen, magnetic needle navigation and smart automation tools that give rapid, reproducible measurements.',
+        glance: [
+          ['Screen', '21.5-inch high-definition touch screen'],
+          ['Transducer connectors', 'Three'],
+          ['Battery', 'Up to two hours of continuous scanning'],
+          ['Connectivity', 'Wi-Fi, and eGateway to the hospital network'],
+          ['Mounting', 'Trolley, table stand, anaesthesia machine or wall mount']
+        ],
+        features: [
+          'eSpacial Navi: 4D magnetic needle navigation that shows the needle tip and trajectory for in-plane and out-of-plane procedures.',
+          'iNeedle: advanced needle visualisation, including at steep angles.',
+          'Auto GA: automatically identifies the edge of the gastric antrum and calculates its area with one tap, to help assess gastric content.',
+          'L12-3VNs: an all-in-one transducer for needle-guided procedures, with eSpacial Navi and programmable buttons.',
+          'iVocal: voice commands through a wireless microphone, so the system can be controlled without touching it.',
+          'Smart Fluid Management: Smart VTI, Smart IVC and Smart B-Line, plus Smart FHR OB1 for first-trimester fetal heart rate.',
+          'Disinfection: a seamless, non-porous touch screen, a 10-second screen lock for cleaning, and Z-Tracking, which tracks the transducers used in exams to reduce the chance of cross-contamination.',
+          'Cable management and a retractable cord to protect transducers and reduce trip hazards.',
+          'eGateway connectivity to bring patient data from the ultrasound system and patient monitor into the hospital network, and to send images and reports to the EMR.'
+        ]
+      },
+      {
+        slug: 'te5',
+        name: 'TE5',
+        short: 'Touch-screen system for anaesthesia and needle procedures',
+        tagline: 'Simple, smart and focused: a specialty ultrasound system for anaesthetists and physicians.',
+        image: '',
+        imageAlt: '',
+        summary: 'A specialty ultrasound system designed for anaesthetists and physicians, with magnetic needle navigation, an ultra-high-frequency linear transducer and a seamless touch screen that is easy to clean and disinfect.',
+        glance: [
+          ['Screen', '15-inch anti-glare touch screen'],
+          ['Start-up', '3 seconds from standby'],
+          ['Transducer connectors', 'Three'],
+          ['Battery', 'More than two hours of real-time scanning'],
+          ['Connectivity', 'Built-in Wi-Fi with hotspot']
+        ],
+        features: [
+          'eSpacial Navi: 4D magnetic needle navigation, so you can plan the needle trajectory before puncturing.',
+          'iNeedle+: needle visualisation for linear and convex transducers that tracks the needle angle and optimises the beam.',
+          'Linear transducer of up to 20 MHz, to see fine nerves and fibres at high resolution.',
+          'Touch control that works with gloves on, and a customisable layout that keeps common functions on the top half of the screen.',
+          'Seamless, non-porous touch screen with a 10-second clean-lock, and high chemical resistance for a wide range of disinfectants.',
+          'L12-3RCs transducer with three programmable buttons, and iVocal voice control.',
+          'Smart Track optimises the colour box and the PW sample volume automatically for vascular exams.',
+          'MedTouch app for remote control and patient data, and the built-in iScanHelper tutorial software.',
+          'Retractable power cable and cable management that keeps cables clear of the wheels.'
+        ],
+        notes: 'System configuration is subject to local registration.'
+      },
+      {
+        slug: 'te-air-i3p',
+        name: 'TE Air i3P',
+        short: 'Wireless handheld ultrasound',
+        tagline: 'Innovation untethered: a wireless handheld ultrasound system for emergency and critical care.',
+        image: '',
+        imageAlt: '',
+        summary: 'A wireless handheld ultrasound system for fast-paced environments such as emergency and critical care. It is powered by the eWave platform and second-generation single-crystal technology, and runs from an app.',
+        glance: [
+          ['Platform', 'eWave, with second-generation single-crystal technology'],
+          ['Scanning modes', 'B, colour, M, TDI, PW and power'],
+          ['Durability', 'IP68 waterproof and dustproof, fully immersible for disinfection'],
+          ['Charging', 'Air Capsule case and charger: 0% to 90% in 35 minutes, wireless charging'],
+          ['Connects to', 'Smartphone app, and TEX20 Series']
+        ],
+        features: [
+          'Cable-free Wi-Fi connection, light and small enough for a good intercostal window.',
+          'Acoustic Boost Technology, multistage enhanced beamforming and Radio Turbo Technology for image quality with low power use.',
+          'Dedicated exam presets.',
+          'Air Capsule: a protective case that is also a portable charger, to keep the device running for a full day.',
+          'One-handed operation from the app, with gesture control.',
+          'Smart Bladder: automatically detects three bladder diameters and calculates volume, to help decide on a urinary catheter for acute urinary retention.',
+          'Works with a smartphone for quick assessment, and with the TEX20 Series for advanced assessment of difficult patients.',
+          'Connects to the hospital information system, with de-identified data for teaching, training, consultation and case sharing.'
+        ]
+      },
+      {
+        slug: 'te-air-e5m',
+        name: 'TE Air e5M',
+        short: 'Wireless handheld ultrasound for whole-body scanning',
+        tagline: 'Innovation untethered: a wireless handheld ultrasound system for whole-body scanning.',
+        image: '',
+        imageAlt: '',
+        summary: 'A wireless handheld ultrasound system that covers whole-body scanning across many clinical scenarios, with smart functions and tutorial tools to build confidence and efficiency.',
+        glance: [
+          ['Presets', 'More than 20, including abdomen, small organ, vascular, obstetrics, gynaecology and FAST'],
+          ['Scanning modes', 'B, M, colour Doppler, power Doppler and PW Doppler'],
+          ['Durability', 'IP68 waterproof and dustproof'],
+          ['Charging', 'Air Capsule case and charger: 0% to 90% in 35 minutes, wireless charging']
+        ],
+        features: [
+          'iTouch+ optimises image quality with one click, and automatically detects the anatomy to switch presets for the abdomen, thyroid and carotid.',
+          'Automatic measurements: Smart Bladder, Smart Calc for lesion diameter and area, and PW Auto Calc for PS, ED, TAMAX, TAMEAN, RI, PI, S/D and HR.',
+          'iWorks guides a full set of scans through a standard workflow.',
+          'iScanHelper: built-in guidance with anatomical illustrations, standard images and scanning tips.',
+          'Remote Help: with MiCo+, ultrasound exams can be shared in real time (images, audio and video) for guidance, training, quality control and case discussion.',
+          'TE Air app with one-handed operation, patient data management and interconnection with your information system.',
+          'Air Capsule protective case and portable charger, and a fully enclosed sterile cover for infection control.',
+          'Works with AirSight, a robust main unit for medical environments, and Air Realm AR glasses.'
+        ]
+      },
+      {
+        slug: 'mx7',
+        name: 'MX7',
+        short: 'Lightweight cardiovascular ultrasound',
+        tagline: 'A light, mobile ultrasound system with a customisable touch screen and cardiovascular tools.',
+        image: '',
+        imageAlt: '',
+        summary: 'An ultrasound system on the ZST+ platform with a customisable touch screen. The main unit is ultra-light and, with the optional U-Bank, can scan for up to 8 hours on battery. It has a full cardiovascular tool set.',
+        glance: [
+          ['Platform', 'ZST+'],
+          ['Control', 'Fully customisable touch screen'],
+          ['Battery', 'Up to 8 hours of continuous scanning with the optional U-Bank'],
+          ['Focus', 'Cardiovascular']
+        ],
+        features: [
+          'Tissue Doppler Imaging with multiple TDI modes (TVI, TEI, TVD and TVM), with real-time and offline comparison.',
+          'Tissue tracking and quantification analysis, online and offline.',
+          'Auto EF: recognises A2C or A4C views, the endocardial border, and diastole and systole frames.',
+          'Stress echo with multiple load protocols, cardiac wall motion score, stress imaging under LVO, and evaluation of myocardial perfusion and viability.',
+          'LVO (left ventricle opacification) for a clearer endocardial border in difficult patients.',
+          'RIMT: radio-frequency-based intima-media thickness measurement over six cardiac cycles, for early diagnosis of cardiovascular disease.',
+          'Optional U-Bank battery, which fits on the trolley or the main unit.'
+        ]
+      },
+      {
+        slug: 'mx5',
+        name: 'MX5',
+        short: 'Compact ultrasound system',
+        tagline: 'Quality care, smart access: a compact ultrasound system focused on imaging quality, smart tools and portability.',
+        image: '',
+        imageAlt: '',
+        summary: 'Mindray’s compact ultrasound system, built around quality imaging, smart solutions and portability, with built-in learning tools to help clinicians build their imaging skills.',
+        glance: [
+          ['Type', 'Compact ultrasound system'],
+          ['Learning', 'Built-in learning functions, and the MiCo+ app'],
+          ['Sharing', 'Image sharing, and remote collaboration and training on MiCo+'],
+          ['Applications', 'Abdomen, kidney, thyroid, carotid, cardiology and fetus']
+        ],
+        features: [
+          'Intelligent clinical application solutions and smart imaging IT solutions.',
+          'Built-in learning functions, and the MiCo+ app for more learning resources.',
+          'Comprehensive image sharing, with remote collaboration and training on MiCo+.',
+          'Designed for portability and easy use.'
+        ],
+        notes: 'Full specifications are being added. Contact us for details.'
+      }
+    ]
+  },
+  // Veterinary ultrasound (added 03-Dec-2026). Vetus 80 and Vetus E7 are paraphrased from the Mindray Animal Medical pages.
+  // Mindray has no Vetus E3 page, so E3 is mentioned only as a model to come.
+  {
+    id: 'veterinary-ultrasound',
+    dir: 'veterinary-ultrasound',
+    hubFile: 'veterinary-ultrasound.html',
+    title: 'Veterinary ultrasound',
+    brand: 'Mindray',
+    description: 'Mindray Vetus veterinary ultrasound systems from Connected Healthcare Systems, the New Zealand distributor.',
+    intro: 'Mindray Animal Medical’s Vetus ultrasound range, from a high-end cart system to a lightweight laptop-style scanner for the veterinary practice.',
+    products: [
+      {
+        slug: 'vetus-80',
+        name: 'Vetus 80',
+        short: 'High-end veterinary ultrasound',
+        tagline: 'Born extraordinary, leading expertise: a high-end veterinary ultrasound system on the ZST+ platform.',
+        image: '',
+        imageAlt: '',
+        summary: 'Mindray Animal Medical’s high-end veterinary ultrasound system. It runs on the ZST+ platform with advanced applications including exotic species scanning and UWN+ contrast imaging.',
+        glance: [
+          ['Platform', 'ZST+ (Zone Imaging, Zone Focusing and Zone Processing)'],
+          ['Contrast', 'UWN+ contrast imaging'],
+          ['Exotic species', 'Dedicated presets, and an L16-4Hs hockey stick probe'],
+          ['Body', 'Compact, with a total storage height of under 1 m, and a built-in battery']
+        ],
+        features: [
+          'ZST+ platform, built on three core technologies: Zone Imaging, Zone Focusing and Zone Processing.',
+          'UWN+ (Ultra-Wideband Non-linear Plus) technology detects both the second harmonic and non-linear fundamental signals, for greater sensitivity to minor signals and longer contrast agent duration at a lower mechanical index.',
+          'Glazing Flow shows micro-vascular perfusion and vessel borders using 3D visualisation.',
+          'TT QA (Tissue Tracking Quantitative Analysis) can be done at the bedside, improving tracking accuracy and efficiency.',
+          'Exotic species solution: dedicated presets and the L16-4Hs hockey stick probe, for animals such as guinea pigs, mice, lizards and turtles.',
+          'Compact, agile body that moves through narrow spaces, and is convenient for scanning large animals.',
+          'Built-in battery, an innovative control panel and a magnetic front cover.'
+        ]
+      },
+      {
+        slug: 'vetus-e3-e7',
+        name: 'Vetus E3/E7',
+        short: 'Lightweight laptop-style veterinary ultrasound',
+        tagline: 'Envision, enlighten and explore: a thin, light veterinary ultrasound system powered by ZST+.',
+        image: '',
+        imageAlt: '',
+        summary: 'The Vetus E7 is a hand-carried laptop-style veterinary ultrasound system, the first of its kind powered by ZST+. It is about 3 kg and 4.3 cm thick, with a sealed user interface that is easy to clean.',
+        glance: [
+          ['Vetus E7 weight', 'About 3 kg (6.6 lb)'],
+          ['Vetus E7 thickness', 'About 4.3 cm (1.7 in)'],
+          ['Platform', 'ZST+'],
+          ['Battery', 'U-Bank companion supports up to eight hours of continuous scanning'],
+          ['Vetus E3', 'Details to follow']
+        ],
+        features: [
+          'One of the lightest and thinnest laptop ultrasound machines, with a software-based beamformer on the ZST+ platform.',
+          'Sealed touchpad and seamless control panel: sturdy, resists corrosion from harsh cleaning agents and prevents residue build-up.',
+          'Magnetic power socket for easy connection and to prevent cable strain.',
+          'U-Bank battery companion for up to eight hours of continuous scanning.',
+          'Specialised transducer holder that makes it easy to apply a sterile cover.',
+          'Trolley with three interchangeable storage baskets and flexible height adjustment.'
+        ],
+        notes: 'Features listed are for the Vetus E7. Full details for the Vetus E3 are being added, so contact us to discuss the right model for your practice.'
+      }
+    ]
   }
 ];
 
