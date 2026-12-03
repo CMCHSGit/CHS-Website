@@ -869,11 +869,6 @@ const moreDetail = (name, cls = 'band') => `<section class="${cls}" style="paddi
   </div>
 </section>`;
 
-/* A quiet looping trace under the monitor photo. Always labelled as an example, and still when the visitor asks for reduced motion. */
-const beat = (x) => `M${x} 22 h18 l4 -4 l4 4 h12 l4 6 l6 -26 l6 34 l4 -14 h14 q10 -12 20 0 h${28}`;
-const wavePath = Array.from({ length: 7 }, (_, i) => beat(i * 120)).join(' ');
-const pleth = Array.from({ length: 7 }, (_, i) => `M${i * 120} 78 C${i * 120 + 14} 78 ${i * 120 + 20} 52 ${i * 120 + 40} 52 S${i * 120 + 70} 78 ${i * 120 + 120} 78`).join(' ');
-const waveStrip = `<figure class="wave"><svg viewBox="0 0 480 90" preserveAspectRatio="none" aria-hidden="true" focusable="false"><g class="w120"><path d="${wavePath}" fill="none" stroke="var(--chs-green)" stroke-width="2.5" stroke-linejoin="round"/><path d="${pleth}" fill="none" stroke="var(--chs-purple)" stroke-width="2.5"/></g></svg><figcaption>Example trace, not patient data</figcaption></figure>`;
 
 /* Previous and next links at the foot of a product page. */
 const prevNext = (list, i, urlOf, label) => {
@@ -908,7 +903,7 @@ for (const p of PRODUCTS) {
         ${p.replaces ? `<p style="font:var(--type-body-sm);margin:-12px 0 24px">The V Series is Mindray’s current high-acuity bedside range, building on the BeneVision N Series design. Ask us about upgrade paths from the ${esc(p.replaces)}.</p>` : ''}
         <div class="btn-row">${btn(`{{r}}contact.html?product=${encodeURIComponent(p.name)}`, 'Ask about the ' + esc(p.name.replace('BeneVision ', '')))}</div>
       </div>
-      <div><div class="${imgBox}"><img src="{{r}}${p.image}" alt="${esc(p.imageAlt)}"></div>${p.group !== 'vitals' ? waveStrip : ''}</div>
+      <div><div class="${imgBox}"><img src="{{r}}${p.image}" alt="${esc(p.imageAlt)}"></div></div>
     </div>
   </div>
 </section>
