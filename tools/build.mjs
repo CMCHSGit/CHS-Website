@@ -163,6 +163,13 @@ const VID = {
   d60: { id: 'Z5H3slno7gM', title: 'The BeneHeart D30 and D60 defibrillators', by: 'Mindray International' },
   hybase: { id: 'Ces6jrUUzIQ', title: 'The HyBase V8 operating table', by: 'Mindray International' },
   hyled: { id: '41LXI6VYz98', title: 'The HyLED C series surgical lights', by: 'Mindray International' },
+  tm80: { id: 'vaTPv1vXWqI', title: 'The BeneVision TM80 telemetry monitor', by: 'Mindray International' },
+  epm: { id: '8wikNt1wYeQ', title: 'The ePM Series patient monitors', by: 'Mindray International' },
+  n1: { id: 'envBKFF_EFs', title: 'The BeneVision N1 transport monitor', by: 'Mindray International' },
+  cseries: { id: 'AT1wHzB4bfI', title: 'The BeneHeart C Series AED', by: 'Mindray International' },
+  hyledx: { id: 'eSn3Mk4O5WA', title: 'The HyLED X series surgical lights', by: 'Mindray International' },
+  ux5: { id: 'QC5F-qWnDSE', title: 'The Mindray UX Series endoscope camera system', by: 'Mindray International' },
+  dor: { id: '9LsbwYsgZqA', title: 'The Mindray endoscopic operating room solution', by: 'Mindray International' },
   badge: { id: 'ImBsBTT-SgY', title: 'The Vocera Smart Badge in use', by: 'Stryker' }
 };
 const VIDEOS = {
@@ -171,19 +178,24 @@ const VIDEOS = {
   'monitoring/benevision-v700.html': VID.vseries,
   'monitoring/benevision-v500.html': VID.vseries,
   'monitoring/benevision-v200.html': VID.vseries,
-  'monitoring/benevision-n1.html': VID.monitoring,
+  'monitoring/benevision-n1.html': VID.n1,
+  'monitoring/tm80.html': VID.tm80,
+  'monitoring/epm.html': VID.epm,
   'monitoring/vs9.html': VID.vs,
   'monitoring/vs600.html': VID.vs,
   'anaesthesia/mindray-a9.html': VID.a9,
   'anaesthesia/mindray-a7.html': VID.a7,
   'anaesthesia/mindray-a5.html': VID.a7,
   'ventilation.html': VID.sv,
-  'defibrillators/beneheart-c-series.html': VID.aed,
+  'defibrillators/beneheart-c-series.html': VID.cseries,
   'defibrillators/beneheart-d1-pro.html': VID.aed,
   'defibrillators/beneheart-d30.html': VID.d60,
   'defibrillators/beneheart-d60.html': VID.d60,
   'surgical/hybase-v.html': VID.hybase,
   'surgical/hyled-c.html': VID.hyled,
+  'surgical/hyled-x.html': VID.hyledx,
+  'surgical/mindray-dor.html': VID.dor,
+  'minimally-invasive-surgery/hypixel-ux5.html': VID.ux5,
   'vocera/smart-badge.html': VID.badge
 };
 const videoBand = (v) => `<section class="vid-band" aria-label="Video: ${esc(v.title)}">
