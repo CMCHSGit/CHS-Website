@@ -7,6 +7,13 @@ import { fileURLToPath } from 'node:url';
 import { GROUPS, PRODUCTS } from './products.mjs';
 import { CATEGORIES, VENTILATION, VOCERA, EDUCATION } from './catalog.mjs';
 
+/* Warranty periods, set by CHS: five years on the BeneHeart R700, D1 Pro, D30, D60 and C Series (C1A, C2); two years on everything else.
+   Vocera is not covered by this rule, so it is left out. Each product's own Warranty line in the data is replaced so there is one figure per product. */
+const FIVE_YEAR = ['BeneHeart R700', 'BeneHeart D1 Pro', 'BeneHeart D30', 'BeneHeart D60', 'BeneHeart C Series'];
+for (const p of [...PRODUCTS, ...CATEGORIES.flatMap((c) => c.products), VENTILATION]) {
+  p.glance = [...(p.glance || []).filter(([k]) => k !== 'Warranty'), ['Warranty', FIVE_YEAR.includes(p.name) ? '5 years' : '2 years']];
+}
+
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'Connected Healthcare Systems';
 const PHONE = '0800 424 797';
@@ -1142,6 +1149,7 @@ write('anaesthesia/mindray-a9.html', {
         <tr><th scope="row">Oxygen therapy</th><td>Integrated high flow nasal cannula</td></tr>
         <tr><th scope="row">Flow control</th><td>Electronic flowmeter with mechanical knobs</td></tr>
         <tr><th scope="row">System check</th><td>Automatic, 3.5 minutes, schedulable</td></tr>
+        <tr><th scope="row">Warranty</th><td>2 years</td></tr>
       </tbody>
     </table>
     <p style="margin-top:16px;font:var(--type-body-sm)">Configuration varies by order. Talk to CHS for the specification for the configuration supplied in New Zealand.</p>
