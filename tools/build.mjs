@@ -9,6 +9,9 @@ import { CATEGORIES, VENTILATION, VOCERA, EDUCATION } from './catalog.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'Connected Healthcare Systems';
 const PHONE = '0800 424 797';
+// Public address of the live site, with no trailing slash (for example https://www.example.co.nz). Leave empty until it is known:
+// the canonical link, og:url, og:image and the organisation's web address are then left out, because they must be absolute.
+const SITE_URL = '';
 // Address of the service that receives enquiries. Leave empty until it is connected: the form then asks people to call.
 const FORM_ENDPOINT = '';
 // Visitor statistics. provider: 'umami' | 'cloudflare' | 'ga4'. id: the website ID (umami), beacon token (cloudflare) or measurement ID (ga4).
@@ -26,6 +29,40 @@ const analyticsTag = () => {
 // Marketing draft items that need confirming before they are published. Set to true to show them.
 const SHOW_STATS = false; // "25+ years", "4,000+ devices", "24/7", "100%" strip on the home page
 const SHOW_NEWS = false;  // the four dated news items on the home page
+
+/* Image width and height, read from the file header so pages can reserve space before images load (no layout jump). */
+const sizeCache = new Map();
+function imageSize(file) {
+  if (sizeCache.has(file)) return sizeCache.get(file);
+  let out = null;
+  try {
+    const b = fs.readFileSync(file);
+    if (b[0] === 0x89 && b[1] === 0x50) out = [b.readUInt32BE(16), b.readUInt32BE(20)];
+    else if (b.toString('ascii', 0, 4) === 'RIFF') {
+      const t = b.toString('ascii', 12, 16);
+      if (t === 'VP8X') out = [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)];
+      else if (t === 'VP8 ') out = [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
+      else if (t === 'VP8L') { const v = b.readUInt32LE(21); out = [(v & 0x3fff) + 1, ((v >> 14) & 0x3fff) + 1]; }
+    } else if (b[0] === 0xff && b[1] === 0xd8) {
+      let i = 2;
+      while (i < b.length) {
+        if (b[i] !== 0xff) { i++; continue; }
+        const m = b[i + 1];
+        if (m >= 0xc0 && m <= 0xcf && m !== 0xc4 && m !== 0xc8 && m !== 0xcc) { out = [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)]; break; }
+        i += 2 + b.readUInt16BE(i + 2);
+      }
+    }
+  } catch { /* leave without size */ }
+  sizeCache.set(file, out);
+  return out;
+}
+const withImageSizes = (html, outFile) => html.replace(/<img\b[^>]*>/g, (tag) => {
+  if (/\swidth=/.test(tag)) return tag;
+  const m = tag.match(/\ssrc="([^"]+)"/);
+  if (!m || /^(https?:|data:|\/)/.test(m[1])) return tag;
+  const dim = imageSize(path.join(ROOT, path.dirname(outFile), m[1]));
+  return dim ? tag.replace(/^<img/, `<img width="${dim[0]}" height="${dim[1]}"`) : tag;
+});
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -46,15 +83,95 @@ const SOCIAL = [
 
 const VISIBLE = PRODUCTS.filter((p) => !p.hidden);
 
-function layout({ file, title, description, section, current, body }) {
+// The ten product areas: used by the Solutions menu and the footer.
+const AREAS = [
+  ['monitoring.html', 'Patient monitoring'],
+  ['anaesthesia.html', 'Anaesthesia'],
+  ['ventilation.html', 'Ventilation'],
+  ['defibrillators.html', 'Defibrillators and AEDs'],
+  ['electrocardiography.html', 'Electrocardiography'],
+  ['surgical.html', 'Surgical'],
+  ['minimally-invasive-surgery.html', 'Minimally invasive surgery'],
+  ['ultrasound.html', 'Ultrasound'],
+  ['pendants.html', 'Pendants'],
+  ['vocera.html', 'Vocera']
+];
+// Monitors listed in the Solutions menu (the V Series family, N1 and the other ranges' lead products).
+const MENU_MONITORS = ['benevision-v-series', 'benevision-v700', 'benevision-v500', 'benevision-v200', 'benevision-vmax', 'benevision-n1', 'tm80', 'epm', 'vs9']
+  .map((slug) => PRODUCTS.find((p) => p.slug === slug)).filter(Boolean);
+
+const DEFAULT_SHARE_IMAGE = 'assets/img/about-team.jpg';
+
+function layout({ file, title, description, section, current, body, image }) {
   const depth = file.split('/').length - 1;
   const r = '../'.repeat(depth);
   const fullTitle = title === SITE ? SITE : `${title} | ${SITE}`;
-  const nav = NAV.map(([href, label, id]) => {
+  const navLink = ([href, label, id]) => {
     const attr = current === id ? ' aria-current="page"' : '';
     const cls = section === id && current !== id ? ' is-section' : '';
     return `<a class="navlink${cls}" href="${r}${href}"${attr}>${label}</a>`;
-  }).join('\n      ');
+  };
+  const byId = Object.fromEntries(NAV.map((n) => [n[2], n]));
+  const solutionsMenu = `<div class="mega" id="menu-solutions">
+        <div class="mega-col mega-areas">
+          <p class="mega-h">Product areas</p>
+          <ul>
+            ${AREAS.map(([h, t]) => `<li><a href="${r}${h}">${t}</a></li>`).join('\n            ')}
+          </ul>
+        </div>
+        <div class="mega-col mega-mon">
+          <p class="mega-h">Patient monitors</p>
+          <ul>
+            ${MENU_MONITORS.map((p) => `<li><a href="${r}monitoring/${p.slug}.html">${esc(p.name)}</a></li>`).join('\n            ')}
+          </ul>
+          <p class="mega-all"><a href="${r}monitoring.html">All monitors →</a></p>
+        </div>
+        <div class="mega-col mega-more">
+          <p class="mega-h">See it working</p>
+          <ul>
+            <li><a href="${r}patient-journey.html">Patient journey</a></li>
+            <li><a href="${r}education.html">Education programmes</a></li>
+          </ul>
+          <p class="mega-all"><a href="${r}solutions.html">All solutions →</a></p>
+        </div>
+      </div>`;
+  const nav = [
+    navLink(byId.home),
+    `<div class="nav-item">
+      ${navLink(byId.solutions)}
+      <button class="sub-toggle" type="button" data-name="Solutions" aria-expanded="false" aria-controls="menu-solutions" aria-label="Show Solutions menu"></button>
+      ${solutionsMenu}
+    </div>`,
+    navLink(byId.education),
+    navLink(byId.about),
+    `<a class="btn nav-contact"${current === 'contact' ? ' aria-current="page"' : ''} href="${r}contact.html">Contact us</a>`
+  ].join('\n      ');
+  const shareImage = image || DEFAULT_SHARE_IMAGE;
+  const pagePath = file === 'index.html' ? '' : file.replace(/index\.html$/, '');
+  const meta = [
+    `<meta name="theme-color" content="#554596">`,
+    `<meta property="og:type" content="website">`,
+    `<meta property="og:site_name" content="${SITE}">`,
+    `<meta property="og:locale" content="en_NZ">`,
+    `<meta property="og:title" content="${esc(fullTitle)}">`,
+    `<meta property="og:description" content="${esc(description)}">`,
+    ...(SITE_URL ? [
+      `<link rel="canonical" href="${SITE_URL}/${pagePath}">`,
+      `<meta property="og:url" content="${SITE_URL}/${pagePath}">`,
+      `<meta property="og:image" content="${SITE_URL}/${shareImage}">`,
+      `<meta name="twitter:card" content="summary_large_image">`
+    ] : [])
+  ].join('\n');
+  // Organisation details for search engines, on the home page only.
+  const orgData = file === 'index.html' ? `<script type="application/ld+json">${JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: SITE,
+    ...(SITE_URL ? { url: SITE_URL, logo: `${SITE_URL}/assets/logo/logo-full-colour.png` } : {}),
+    telephone: '+64 800 424 797',
+    address: { '@type': 'PostalAddress', streetAddress: '6C Jack Conway Avenue', addressLocality: 'Manukau', addressRegion: 'Auckland', postalCode: '2104', addressCountry: 'NZ' },
+    sameAs: SOCIAL.map(([, u]) => u)
+  })}</script>` : '';
   const html = `<!doctype html>
 <html lang="en-NZ" class="no-js">
 <head>
@@ -62,9 +179,11 @@ function layout({ file, title, description, section, current, body }) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(fullTitle)}</title>
 <meta name="description" content="${esc(description)}">
+${meta}
 <link rel="icon" type="image/png" href="${r}assets/logo/logo-mark.png">
 <link rel="stylesheet" href="${r}css/styles.css">
 <script>document.documentElement.classList.remove('no-js')</script>
+${orgData}
 ${analyticsTag()}
 </head>
 <body>
@@ -73,7 +192,9 @@ ${analyticsTag()}
 <header class="site-header">
   <div class="hdr-in">
     <a class="logo-link" href="${r}index.html" aria-label="${SITE}, home"><img src="${r}assets/logo/logo-full-colour.png" alt="${SITE}" width="176" height="84"></a>
-    <nav class="hdr-nav" aria-label="Main">
+    <a class="btn hdr-cta-m" href="${r}contact.html">Contact us</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span aria-hidden="true"></span></button>
+    <nav class="hdr-nav" id="site-nav" aria-label="Main">
       ${nav}
     </nav>
   </div>
@@ -97,16 +218,7 @@ ${section === 'solutions' ? `<section class="notice-band"><div class="wrap"><p c
     </div>
     <div class="ft-col">
       <div class="chs-overline">Solutions</div>
-      <a href="${r}monitoring.html">Patient monitoring</a>
-      <a href="${r}anaesthesia.html">Anaesthesia</a>
-      <a href="${r}ventilation.html">Ventilation</a>
-      <a href="${r}defibrillators.html">Defibrillators and AEDs</a>
-      <a href="${r}electrocardiography.html">Electrocardiography</a>
-      <a href="${r}surgical.html">Surgical</a>
-      <a href="${r}minimally-invasive-surgery.html">Minimally invasive surgery</a>
-      <a href="${r}ultrasound.html">Ultrasound</a>
-      <a href="${r}pendants.html">Pendants</a>
-      <a href="${r}vocera.html">Vocera</a>
+      ${AREAS.map(([h, t]) => `<a href="${r}${h}">${t}</a>`).join('\n      ')}
     </div>
     <div class="ft-col">
       <div class="chs-overline">Connected Healthcare</div>
@@ -117,7 +229,7 @@ ${section === 'solutions' ? `<section class="notice-band"><div class="wrap"><p c
     </div>
   </div>
   <div class="ft-base"><div>
-    <span>© ${SITE}. New Zealand owned and operated. <a href="${r}privacy.html" style="color:inherit;text-decoration:underline">Privacy</a></span>
+    <span>© ${SITE}. New Zealand owned and operated. <a class="ft-link" href="${r}privacy.html">Privacy</a></span>
     <span class="social">${SOCIAL.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join('')}</span>
   </div></div>
 </footer>
@@ -126,7 +238,7 @@ ${section === 'solutions' ? `<section class="notice-band"><div class="wrap"><p c
 </html>
 `;
   // Clean URLs: internal links to page.html become page/ (index.html becomes the folder above)
-  return html.replace(/href="((?:\.\.\/)*)([A-Za-z0-9_\/-]+)\.html([#?][^"]*)?"/g, (m, pre, p, tail) => {
+  return withImageSizes(html, file).replace(/href="((?:\.\.\/)*)([A-Za-z0-9_\/-]+)\.html([#?][^"]*)?"/g, (m, pre, p, tail) => {
     tail = tail || '';
     if (p === 'index') return `href="${pre || './'}${tail}"`;
     return `href="${pre}${p}/${tail}"`;
@@ -148,31 +260,31 @@ function write(file, opts) {
 }
 
 /* ---------- Shared bits ---------- */
-const arrowLink = (href, text) => `<a class="ext" href="${href}">${text}</a>`;
+const arrowLink = (href, text) => `<a class="ext" href="${href}">${String(text).replace(/\s*→\s*$/, '')}<span class="arr" aria-hidden="true">→</span></a>`;
 const btn = (href, text, cls = '') => `<a class="btn ${cls}" href="${href}">${text}</a>`;
 
 /* ---------- Product videos (YouTube, checked as embeddable) ---------- */
 // Each page that has a video gets a band after its first section. The player is only loaded
 // from youtube-nocookie.com when the band nears the screen, and plays muted while it is in view.
 const VID = {
-  vseries: { id: 'kPeVdtK1qmw', title: 'BeneVision V Series: see beyond your vision', by: 'Mindray International' },
-  monitoring: { id: '46lWdi8tESA', title: 'The BeneVision monitoring solution', by: 'Mindray International' },
-  vs: { id: 'sYgVkpVUH6I', title: 'VS Series vital signs monitors: true to life', by: 'Mindray International' },
-  a9: { id: 'XHnWbpG6GKc', title: 'The Mindray A9 anaesthesia system', by: 'Mindray International' },
-  a7: { id: 'kLpwjLkG2ic', title: 'The Mindray A7 and A5 anaesthesia systems', by: 'Mindray International' },
-  sv: { id: 'gJqTSyeHlrA', title: 'The Mindray SV800 ventilator (a related model in Mindray’s ventilator range)', by: 'Mindray International' },
-  aed: { id: 'KkykdQxMnnQ', title: 'Mindray AED: responding to cardiac arrest', by: 'Mindray International' },
-  d60: { id: 'Z5H3slno7gM', title: 'The BeneHeart D30 and D60 defibrillators', by: 'Mindray International' },
-  hybase: { id: 'Ces6jrUUzIQ', title: 'The HyBase V8 operating table', by: 'Mindray International' },
-  hyled: { id: '41LXI6VYz98', title: 'The HyLED C series surgical lights', by: 'Mindray International' },
-  tm80: { id: 'vaTPv1vXWqI', title: 'The BeneVision TM80 telemetry monitor', by: 'Mindray International' },
-  epm: { id: '8wikNt1wYeQ', title: 'The ePM Series patient monitors', by: 'Mindray International' },
-  n1: { id: 'envBKFF_EFs', title: 'The BeneVision N1 transport monitor', by: 'Mindray International' },
-  cseries: { id: 'AT1wHzB4bfI', title: 'The BeneHeart C Series AED', by: 'Mindray International' },
-  hyledx: { id: 'eSn3Mk4O5WA', title: 'The HyLED X series surgical lights', by: 'Mindray International' },
-  ux5: { id: 'QC5F-qWnDSE', title: 'The Mindray UX Series endoscope camera system', by: 'Mindray International' },
-  dor: { id: '9LsbwYsgZqA', title: 'The Mindray endoscopic operating room solution', by: 'Mindray International' },
-  badge: { id: 'ImBsBTT-SgY', title: 'The Vocera Smartbadge in use', by: 'Stryker' }
+  vseries: { id: 'kPeVdtK1qmw', title: 'BeneVision V Series: see beyond your vision', by: 'Mindray International', poster: 'assets/img/monitors/v-series-range.jpg' },
+  monitoring: { id: '46lWdi8tESA', title: 'The BeneVision monitoring solution', by: 'Mindray International', poster: 'assets/img/solution-monitoring.jpg', fit: 'cover' },
+  vs: { id: 'sYgVkpVUH6I', title: 'VS Series vital signs monitors: true to life', by: 'Mindray International', poster: 'assets/img/monitors/vs9.jpg' },
+  a9: { id: 'XHnWbpG6GKc', title: 'The Mindray A9 anaesthesia system', by: 'Mindray International', poster: 'assets/img/a9-anaesthesia.jpg' },
+  a7: { id: 'kLpwjLkG2ic', title: 'The Mindray A7 and A5 anaesthesia systems', by: 'Mindray International', poster: 'assets/img/products/a7-new.jpg' },
+  sv: { id: 'gJqTSyeHlrA', title: 'The Mindray SV800 ventilator (a related model in Mindray’s ventilator range)', by: 'Mindray International', poster: 'assets/img/solution-ventilation.jpg' },
+  aed: { id: 'KkykdQxMnnQ', title: 'Mindray AED: responding to cardiac arrest', by: 'Mindray International', poster: 'assets/img/products/defib-d1.jpg' },
+  d60: { id: 'Z5H3slno7gM', title: 'The BeneHeart D30 and D60 defibrillators', by: 'Mindray International', poster: 'assets/img/products/defib-d60b.jpg' },
+  hybase: { id: 'Ces6jrUUzIQ', title: 'The HyBase V8 operating table', by: 'Mindray International', poster: 'assets/img/hybase-table.jpg' },
+  hyled: { id: '41LXI6VYz98', title: 'The HyLED C series surgical lights', by: 'Mindray International', poster: 'assets/img/products/hyled-c.jpg' },
+  tm80: { id: 'vaTPv1vXWqI', title: 'The BeneVision TM80 telemetry monitor', by: 'Mindray International', poster: 'assets/img/monitors/tm80.jpg' },
+  epm: { id: '8wikNt1wYeQ', title: 'The ePM Series patient monitors', by: 'Mindray International', poster: 'assets/img/monitors/epm.jpg' },
+  n1: { id: 'envBKFF_EFs', title: 'The BeneVision N1 transport monitor', by: 'Mindray International', poster: 'assets/img/monitors/n1.png' },
+  cseries: { id: 'AT1wHzB4bfI', title: 'The BeneHeart C Series AED', by: 'Mindray International', poster: 'assets/img/products/defib-c2.jpg' },
+  hyledx: { id: 'eSn3Mk4O5WA', title: 'The HyLED X series surgical lights', by: 'Mindray International', poster: 'assets/img/products/hyled-x.jpg' },
+  ux5: { id: 'QC5F-qWnDSE', title: 'The Mindray UX Series endoscope camera system', by: 'Mindray International', poster: 'assets/img/products/hypixel-ux5.jpg' },
+  dor: { id: '9LsbwYsgZqA', title: 'The Mindray endoscopic operating room solution', by: 'Mindray International', poster: 'assets/img/products/mindray-dor.jpg', fit: 'cover' },
+  badge: { id: 'ImBsBTT-SgY', title: 'The Vocera Smartbadge in use', by: 'Stryker', poster: 'assets/img/vocera-smart-badge.jpg', fit: 'cover' }
 };
 const VIDEOS = {
   'monitoring/benevision-v-series.html': VID.vseries,
@@ -205,11 +317,12 @@ const videoBand = (v) => `<section class="vid-band" aria-label="Video: ${esc(v.t
     <figure class="vid" data-yt="${v.id}" data-title="${esc(v.title)}">
       <div class="vid-frame">
         <div class="vid-host"></div>
+        <img class="vid-poster${v.fit === 'cover' ? ' cover' : ''}" src="{{r}}${v.poster}" alt="" loading="lazy">
         <button class="vid-load" type="button" aria-label="Play video: ${esc(v.title)}"><span class="vid-play" aria-hidden="true"></span><span class="vid-label">${esc(v.title)}</span></button>
       </div>
       <div class="vid-ctl" hidden>
         <button type="button" data-act="pause" aria-pressed="false">Pause</button>
-        <button type="button" data-act="sound" aria-pressed="false">Sound on</button>
+        <button type="button" data-act="sound" aria-pressed="false">Turn sound on</button>
       </div>
       <figcaption>${esc(v.title)}. Video by ${esc(v.by)}. <a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">Watch on YouTube</a></figcaption>
     </figure>
@@ -218,12 +331,12 @@ const videoBand = (v) => `<section class="vid-band" aria-label="Video: ${esc(v.t
 
 /* Home page: one video that changes as the visitor scrolls through the product areas. */
 const REEL = [
-  { id: VID.monitoring.id, kicker: 'Patient monitoring', title: 'BeneVision monitors', text: 'Bedside, transport and central monitoring on one platform.', href: 'monitoring.html' },
-  { id: VID.a9.id, kicker: 'Anaesthesia', title: 'Mindray A9', text: 'Automatic Controlled Anaesthesia with ICU-level ventilation.', href: 'anaesthesia/mindray-a9.html' },
-  { id: VID.sv.id, kicker: 'Ventilation', title: 'SV Series ventilators', text: 'High-end critical care ventilators: the SV900 and SV700.', href: 'ventilation.html' },
-  { id: VID.d60.id, kicker: 'Defibrillators', title: 'BeneHeart D30 and D60', text: 'Defibrillator monitors for hospital and emergency care.', href: 'defibrillators.html' },
-  { id: VID.hybase.id, kicker: 'Surgical', title: 'HyBase operating tables', text: 'Operating tables built around the surgical team.', href: 'surgical.html' },
-  { id: VID.badge.id, kicker: 'Vocera', title: 'Vocera Smartbadge', text: 'Hands-free calls and alarm notifications for the care team.', href: 'vocera.html' }
+  { id: VID.monitoring.id, v: VID.monitoring, kicker: 'Patient monitoring', title: 'BeneVision monitors', text: 'Bedside, transport and central monitoring on one platform.', href: 'monitoring.html' },
+  { id: VID.a9.id, v: VID.a9, kicker: 'Anaesthesia', title: 'Mindray A9', text: 'Automatic Controlled Anaesthesia with ICU-level ventilation.', href: 'anaesthesia/mindray-a9.html' },
+  { id: VID.sv.id, v: VID.sv, kicker: 'Ventilation', title: 'SV Series ventilators', text: 'High-end critical care ventilators: the SV900 and SV700.', href: 'ventilation.html' },
+  { id: VID.d60.id, v: VID.d60, kicker: 'Defibrillators', title: 'BeneHeart D30 and D60', text: 'Defibrillator monitors for hospital and emergency care.', href: 'defibrillators.html' },
+  { id: VID.hybase.id, v: VID.hybase, kicker: 'Surgical', title: 'HyBase operating tables', text: 'Operating tables built around the surgical team.', href: 'surgical.html' },
+  { id: VID.badge.id, v: VID.badge, kicker: 'Vocera', title: 'Vocera Smartbadge', text: 'Hands-free calls and alarm notifications for the care team.', href: 'vocera.html' }
 ];
 const reelSection = () => `<section class="reel" id="reel" aria-label="Product videos">
   <div class="reel-track" style="--n:${REEL.length}">
@@ -239,9 +352,10 @@ ${REEL.map((s, i) => `            <li class="reel-item${i === 0 ? ' is-active' :
           </ol>
         </div>
         <figure class="reel-media">
-          <div class="vid-frame"><div class="vid-host"></div><div class="reel-poster" aria-hidden="true"></div></div>
+          <div class="vid-frame"><div class="vid-host"></div><div class="reel-poster" aria-hidden="true">
+${REEL.map((s, i) => `<img class="${s.v.fit === 'cover' ? 'cover ' : ''}${i === 0 ? 'is-on' : ''}" src="{{r}}${s.v.poster}" alt="" loading="lazy">`).join('')}</div></div>
           <div class="reel-bar" aria-hidden="true"><span></span></div>
-          <div class="reel-ctl"><button type="button" data-act="pause" aria-pressed="false">Pause</button><button type="button" data-act="sound" aria-pressed="false">Sound on</button></div>
+          <div class="reel-ctl"><button type="button" data-act="pause" aria-pressed="false">Pause</button><button type="button" data-act="sound" aria-pressed="false">Turn sound on</button></div>
           <figcaption>Videos by Mindray International and Stryker, played from YouTube.</figcaption>
         </figure>
       </div>
@@ -436,15 +550,19 @@ write('patient-journey.html', {
 </section>
 <section id="journey" class="band" aria-label="Patient journey">
   <div id="stage">
-    <div class="rail" aria-hidden="true">
-      <div class="chs-overline" style="left:-10px">Emergency Department</div>
-      <div class="chs-overline" style="left:50%;transform:translateX(-50%)">Theatres</div>
-      <div class="chs-overline" style="right:-10px">Post-anaesthetic ward</div>
-      <div class="track"></div><div class="fill"></div>
-      <div class="node" style="left:0"><i style="opacity:var(--o1)"></i></div>
-      <div class="node" style="left:50%"><i style="opacity:var(--o2)"></i></div>
-      <div class="node" style="left:100%"><i style="opacity:var(--o3)"></i></div>
-      <div class="marker"></div>
+    <div class="rail">
+      <nav aria-label="Journey stages">
+        <button class="stp" type="button" style="left:0" aria-current="step" aria-label="Emergency Department"><span class="long">Emergency Department</span><span class="short" aria-hidden="true">ED</span></button>
+        <button class="stp" type="button" style="left:50%;transform:translateX(-50%)" aria-label="Theatres">Theatres</button>
+        <button class="stp" type="button" style="right:0" aria-label="Post-anaesthetic ward"><span class="long">Post-anaesthetic ward</span><span class="short" aria-hidden="true">Ward</span></button>
+      </nav>
+      <div aria-hidden="true">
+        <div class="track"></div><div class="fill"></div>
+        <div class="node" style="left:0"><i style="opacity:var(--o1)"></i></div>
+        <div class="node" style="left:50%"><i style="opacity:var(--o2)"></i></div>
+        <div class="node" style="left:100%"><i style="opacity:var(--o3)"></i></div>
+        <div class="marker"></div>
+      </div>
     </div>
     <div class="stage-grid">
       <div class="copy">
@@ -486,7 +604,11 @@ ${scenes}
   <h2 style="font:var(--type-h1);margin:0 0 12px">See the equipment</h2>
   <p class="lead">Every monitor in the journey has its own page, and the A9 has a full page of its own.</p>
   <div class="btn-row">${btn('{{r}}monitoring.html', 'Patient monitoring')}${btn('{{r}}anaesthesia/mindray-a9.html', 'Mindray A9', 'secondary')}</div>
-</section>`
+</section>
+<section class="cta-band"><div class="wrap">
+  <div><h2>Talk to us about your ward</h2><p>Tell us where your patients move and which equipment they meet on the way. We will show you how it fits together.</p></div>
+  <div class="btn-row">${btn('{{r}}contact.html?product=' + encodeURIComponent('equipment for our wards and theatres'), 'Talk to us', 'light lg')}<a class="btn ghost lg" href="tel:0800424797">Call ${PHONE}</a></div>
+</div></section>`
 });
 
 /* ---------- Solutions ---------- */
@@ -630,6 +752,7 @@ for (const p of PRODUCTS) {
   write(`monitoring/${p.slug}.html`, {
     title: `${p.name} patient monitor`,
     description: `${p.name}: ${p.summary}`,
+    image: p.image,
     section: 'solutions',
     body: `<section class="band" style="padding:40px 0 72px">
   <div class="wrap">
@@ -1001,13 +1124,26 @@ write('contact.html', {
       <div class="field"><label for="f-org">Organisation</label><input id="f-org" name="organisation" type="text" autocomplete="organization"></div>
       <div class="field"><label for="f-email">Email <span class="req" aria-hidden="true">*</span></label><input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="f-email-hint"><span class="hint" id="f-email-hint">We reply within one working day.</span></div>
       <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
+      <div class="field"><label for="f-topic">What is your enquiry about? <span class="req" aria-hidden="true">*</span></label>
+        <select id="f-topic" name="topic" required aria-describedby="f-topic-hint">
+          <option value="">Choose one</option>
+          <option>Sales enquiry</option>
+          <option>Demonstration</option>
+          <option>Education booking</option>
+          <option>Service request</option>
+          <option>Something else</option>
+        </select>
+        <span class="hint" id="f-topic-hint">For an urgent fault, please call us on ${PHONE}.</span></div>
       <div class="field"><label for="f-message">How can we help?</label><textarea id="f-message" name="message" rows="5"></textarea></div>
-      <div class="field">
-        <label for="f-files">Attachments (optional)</label>
-        <input id="f-files" name="attachments" type="file" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.txt,.png,.jpg,.jpeg" aria-describedby="f-files-hint">
-        <span class="hint" id="f-files-hint">Up to 5 files, 10 MB in total. PDF, Word, Excel, text or image files.</span>
-        <ul class="file-list" id="file-list" aria-live="polite"></ul>
-      </div>
+      <details class="attach">
+        <summary>Add attachments</summary>
+        <div class="field">
+          <label for="f-files">Attachments (optional)</label>
+          <input id="f-files" name="attachments" type="file" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.txt,.png,.jpg,.jpeg" aria-describedby="f-files-hint">
+          <span class="hint" id="f-files-hint">Up to 5 files, 10 MB in total. PDF, Word, Excel, text or image files. Please do not attach patient information.</span>
+          <ul class="file-list" id="file-list" aria-live="polite"></ul>
+        </div>
+      </details>
       <p class="hint" style="margin:0">We use these details to reply to your enquiry. See our <a href="{{r}}privacy.html">privacy statement</a>. Please do not include patient information in your message or attachments.</p>
       <div class="hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
       <div><button class="btn lg" type="submit">Send enquiry</button></div>
@@ -1029,6 +1165,7 @@ function productPage(p, { file, crumbs, kicker, related = [], relatedDir = '', r
   write(file, {
     title: p.name,
     description: `${p.name}: ${p.summary}`,
+    image: p.image,
     section: 'solutions',
     body: `<section class="band" style="padding:40px 0 72px">
   <div class="wrap">
@@ -1197,7 +1334,11 @@ write('vocera.html', {
     <p class="lead" style="margin:0">${esc(VOCERA.tagline)}</p>
   </div>
 </section>
-<section class="sec">
+<div class="subnav"><div class="wrap" role="navigation" aria-label="On this page">
+  <a href="#platform">Platform</a><a href="#connect">Integrations</a><a href="#included">What’s included</a><a href="#teams">Care teams</a><a href="#alarms">Alarms</a><a href="#badges">Devices</a><a href="#everyday">Everyday use</a>
+  ${btn('{{r}}contact.html?product=Vocera%20demonstration', 'Book a Vocera demo', 'sm')}
+</div></div>
+<section class="sec" id="platform">
   <div class="wrap split">
     <div>
       <div class="chs-overline" style="margin-bottom:16px">The Vocera platform</div>
@@ -1229,7 +1370,7 @@ ${VOCERA.connect.groups.map(([t, items]) => `      <div class="mini"><h3>${esc(t
     <p class="notice">Vocera lists more than 150 integrations. Availability of some integrations may be limited in your country, so ask us about your systems.</p>
   </div>
 </section>
-<section class="sec">
+<section class="sec" id="included">
   <div class="wrap">
     <div class="sec-head"><div><h2>What the platform includes</h2></div></div>
     <div class="mini-grid">
@@ -1237,7 +1378,7 @@ ${VOCERA.capabilities.map(([t, d]) => `      <div class="mini"><h3>${t}</h3><p>$
     </div>
   </div>
 </section>
-<section class="band sec">
+<section class="band sec" id="teams">
   <div class="wrap">
     <div class="sec-head"><div>
       <h2>Built around your care team</h2>
