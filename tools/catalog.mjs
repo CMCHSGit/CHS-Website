@@ -57,7 +57,6 @@ export const CATEGORIES = [
               ['High-frequency and normal-frequency channels', 'Two independent channels deliver a high-frequency and a normal-frequency jet at the same time, which improves effective ventilation and addresses the CO₂ retention seen with single-channel jet ventilation.'],
               ['Monitored, not blind', 'Airway pressure and CO₂ are monitored during jet ventilation, with BIS and NMT available on the same platform.'],
               ['One system instead of two', 'Jet ventilation is built into the anaesthesia system, so there is no separate jet ventilator, fewer cables and a clearer room, and the team can switch between conventional and jet ventilation without interrupting the operation.'],
-              ['Laser-safe setting', 'A laser-safe mode automatically limits jet oxygen to 40% FiO₂.'],
               ['Accessories', 'Accessories include an adaptor for rigid bronchoscopy, tubes and a jet needle.']
             ]
           }
@@ -119,7 +118,7 @@ export const CATEGORIES = [
     title: 'Defibrillators and AEDs',
     brand: 'Mindray',
     description: 'Mindray BeneHeart C series and D1 Pro AEDs, and the BeneHeart D30 and D60 defibrillators, from Connected Healthcare Systems.',
-    intro: 'Mindray AEDs for public access and immediate life support, and BeneHeart D Series defibrillator/monitors for hospital and pre-hospital teams.',
+    intro: 'Mindray AEDs for public access and for life support teams, and BeneHeart D Series defibrillator/monitors for hospital and emergency care teams.',
     products: [
       {
         slug: 'beneheart-c-series',
@@ -135,13 +134,13 @@ export const CATEGORIES = [
           ['Power on', '2 seconds'],
           ['ECG analysis', '5 seconds'],
           ['Warranty', '8 years on the device'],
-          ['Battery and pads', '5 years from date of manufacture'],
+          ['Battery and pads', 'Five-year life cycle'],
           ['Durability', '1.5 m drop tested, IP55']
         ],
         features: [
           'Under 8 seconds to first shock: powers on in 2 seconds, analyses the ECG in 5 seconds, with no extra charging time.',
           'Language switch between English and Te Reo Māori.',
-          '8-year device warranty. Battery and pad life is 5 years from date of manufacture.',
+          '8-year device warranty. Battery and pad life is a five-year life cycle.',
           '360 J BTE (biphasic truncated exponential) waveform with automatic compensation for patient impedance.',
           'Follows AHA/ERC guidelines: 200 J first shock, 300 J second shock, 360 J third shock.',
           'ResQNavi technology gives rescue instructions tailored to the ability of the user.',
@@ -158,18 +157,18 @@ export const CATEGORIES = [
       {
         slug: 'beneheart-d1-pro',
         name: 'BeneHeart D1 Pro',
-        short: 'Compact AED for ILS teams',
+        short: 'Compact AED with manual mode for BLS and ALS teams',
         tagline: 'A lightweight, compact and durable AED for Immediate Life Support teams, with energy escalation to 360 J.',
         image: P + 'defib-d1.jpg',
         imageAlt: 'Mindray BeneHeart D1 Pro AED showing animated guidance on its screen',
-        summary: 'A lightweight, compact and durable AED designed for Immediate Life Support (ILS) teams, with voice prompts and animated guidance.',
+        summary: 'A lightweight, compact and durable AED with a manual mode, designed for BLS and ALS teams, with voice prompts and animated guidance.',
         glance: [
           ['Energy', 'Biphasic, escalating to 300 J and 360 J'],
           ['Patients', 'Adult and paediatric, switched with one button'],
           ['Electrodes', 'Pre-connected pads that adjust energy to the patient type']
         ],
         features: [
-          'Lightweight, compact and durable, designed for Immediate Life Support (ILS) teams.',
+          'Lightweight, compact and durable, with a manual mode, designed for BLS and ALS teams.',
           'Voice prompts and animated guidance.',
           'A single button switches between adult and paediatric modes.',
           'Pre-connected pads adjust the shock energy to the patient type.',
@@ -195,7 +194,7 @@ export const CATEGORIES = [
           'Capacitive full-touch screen: 8-inch display with 1024 × 768 resolution and auto-brightness.',
           'Gesture-control touchscreen, with a physical knob and buttons kept for key operations.',
           'Works even if the screen is spilled with liquid, or when the user is wearing up to 5 layers of gloves.',
-          'QShock technology: less than 5 seconds from power on to shock (power on in 2 s, charging to 200 J in 3 s, ECG recovery in 2.5 s).',
+          'QShock technology: less than 5 seconds from power on to shock. After compressions, ECG recovery takes 2.5 s.',
           'Filters out compression interference for both ALS and BLS, to reduce pauses in recognising heart rhythm. Available when CPR is performed using defib pads or the CPR sensor.',
           'CPR feedback on process (rate, depth, recoil, interruption time and CCF) and on effect, using the CQI index based on Mindray SpO₂.'
         ]
@@ -303,12 +302,12 @@ export const CATEGORIES = [
         imageAlt: 'Mindray HyBase operating table',
         summary: 'The HyBase V Series operating tables support 12 to 20 electric movements and a modular tabletop that adapts to different surgical disciplines.',
         glance: [
-          ['Electric movements', '12 to 20'],
+          ['Electric movements', '12 to 20 across the V series'],
           ['Includes', 'Powered body elevator, individually adjustable electric leg plates, E-drive function'],
           ['Tabletop', 'Modular, so a hospital buys only the module it needs']
         ],
         features: [
-          'Supports 12 to 20 electric movements, including a powered body elevator, individually adjustable electric leg plates and an E-drive function.',
+          'Supports 12 to 20 electric movements across the V series, including a powered body elevator, individually adjustable electric leg plates and an E-drive function.',
           'Modular tabletop for different surgical disciplines: the hospital buys only the module, not a new table.',
           'Designed around flexibility, enhanced safety features and wide imaging access.',
           'Designed to be easy to move, clean, use and control.'
@@ -325,13 +324,13 @@ export const CATEGORIES = [
         glance: [
           ['Colour temperature', '3,500 to 5,100 K in five ranks'],
           ['Light field', 'Large, 60 cm, for minimally invasive surgery'],
-          ['Joints', 'Stopless rotation to five joints']
+          ['Joints', 'Full rotation across five joints']
         ],
         features: [
           'Multi-patch Superposition Technology (MPST): the light field stays uniform even when obstructed by surgeons’ heads.',
           'Open surgery: adjustable colour temperature from 3,500 to 5,100 K in five ranks.',
           'Minimally invasive surgery: a large 60 cm light field, from a bionic compound-eye lens design.',
-          'Ease of use: stopless rotation to five joints.',
+          'Ease of use: full rotation across five joints.',
           'Flexible control methods.'
         ]
       },
@@ -659,7 +658,7 @@ export const CATEGORIES = [
           ['Platform', 'eWave, with second-generation single-crystal technology'],
           ['Scanning modes', 'B, colour, M, TDI, PW and power'],
           ['Durability', 'IP68 waterproof and dustproof, fully immersible for disinfection'],
-          ['Charging', 'Air Capsule case and charger: 0% to 90% in 35 minutes, wireless charging'],
+          ['Charging', '0% to 90% in about 35 minutes by fast cable charging. The Air Capsule case recharges wirelessly'],
           ['Connects to', 'Smartphone app, and TEX20 Series']
         ],
         features: [
@@ -668,7 +667,7 @@ export const CATEGORIES = [
           'Dedicated exam presets.',
           'Air Capsule: a protective case that is also a portable charger, to keep the device running for a full day.',
           'One-handed operation from the app, with gesture control.',
-          'Smart Bladder: automatically detects three bladder diameters and calculates volume, to help decide on a urinary catheter for acute urinary retention.',
+          'Smart Bladder: automatically detects three bladder diameters and calculates volume.',
           'Works with a smartphone for quick assessment, and with the TEX20 Series for advanced assessment of difficult patients.',
           'Connects to the hospital information system, with de-identified data for teaching, training, consultation and case sharing.'
         ]
@@ -685,7 +684,7 @@ export const CATEGORIES = [
           ['Presets', 'More than 20, including abdomen, small organ, vascular, obstetrics, gynaecology and FAST'],
           ['Scanning modes', 'B, M, colour Doppler, power Doppler and PW Doppler'],
           ['Durability', 'IP68 waterproof and dustproof'],
-          ['Charging', 'Air Capsule case and charger: 0% to 90% in 35 minutes, wireless charging']
+          ['Charging', '0% to 90% in about 35 minutes by fast cable charging. The Air Capsule case recharges wirelessly']
         ],
         features: [
           'iTouch+ optimises image quality with one click, and automatically detects the anatomy to switch presets for the abdomen, thyroid and carotid.',
@@ -826,7 +825,7 @@ export const VENTILATION = {
     ['SV900', '18.5-inch 1080p customisable capacitive touchscreen, integrated backup air turbine, up to 3 hours of battery time']
   ],
   tools: [
-    ['Asynchrony analysis', 'Waveform analytics (Paw, flow and Pes) identify different patient-ventilator asynchrony patterns, with real-time, continuous monitoring to guide intervention.'],
+    ['Asynchrony analysis', 'Waveform analysis identifies different patient-ventilator asynchrony patterns, with real-time, continuous monitoring to guide intervention.'],
     ['Weaning tools', 'On the SV900, a ventilation strategy assessment tool uses multi-source parameters to assess weaning potential, and a spontaneous breathing trial (SBT) tool helps decide whether the patient is ready to wean.'],
     ['Sequential support', 'Seamless support from invasive and non-invasive ventilation to HFNC, with HFNCSight showing the ROX trend to assist clinical decisions.'],
     ['Pmus monitoring', 'Real-time, continuous respiratory muscle pressure (Pmus) monitoring that quantifies spontaneous breathing effort, without external sensors or clinical intervention.']
@@ -837,7 +836,7 @@ export const VENTILATION = {
   ],
   features: [
     'Frameless HD capacitive touchscreen with a 360-degree view and gesture control, on a high performance hardware platform.',
-    'Patient-ventilator asynchrony analysis from Paw, flow and Pes waveforms, with real-time, continuous monitoring.',
+    'Patient-ventilator asynchrony analysis from waveform analysis, with real-time, continuous monitoring.',
     'Evidence-based weaning protocols and post-extubation support, including a spontaneous breathing trial (SBT) tool.',
     'Sequential support from invasive and non-invasive ventilation to HFNC, with HFNCSight showing the ROX trend.',
     'Auxiliary pressure solution for oesophageal pressure (Pes) and transpulmonary pressure (Ptp): guidance for balloon catheter placement, baseline correction, and filtering of cardiac noise from the waveform.',
@@ -853,7 +852,7 @@ export const VENTILATION = {
     'SV900: integrated NIF and PV-loop tools support weaning and lung-protective strategies without extra equipment, and spontaneous breathing trials (SBTs) can be started and tracked with customisable settings and a results history.',
     'SV900: the system check completes in under three minutes with no special tools.',
     'SV900: an integrated turbine means no air source is needed. Dual e-cylinder holders and up to three hours of battery time support patient transport.',
-    'SV900: connects to BeneVision patient monitors through BeneLink, so ventilator data can be seen on workstations and mobile viewers.'
+    'SV900: connects to BeneVision N Series monitors through BeneLink, so ventilator data can be seen on workstations and mobile viewers. Ask us about V Series.'
   ],
   notes: 'Functions and products are available in a country once the required registration is complete. Contact us to confirm what is available in New Zealand.'
 };
@@ -864,7 +863,7 @@ export const VOCERA = {
   capabilities: [
     ['Clinical communication software', 'Voice calls to internal and external devices and secure texting. See who is calling, and how urgent it is, at a glance, and turn a text into a voice call without losing the thread.'],
     ['System integration and interoperability', 'Platform adapters and clinical workflows connect Vocera to the systems around it, so the right information reaches the right person.'],
-    ['Alarm management system', 'A unified, event-driven alarm solution that delivers critical information at the point of care without unnecessary alerts, alarms and notifications.'],
+    ['Alarm notifications', 'Vocera Engage and EMDAN deliver secondary alarm notifications to the responsible clinician, according to your facility’s configuration, to help reduce alarm fatigue.'],
     ['Care experience software', 'Software that supports the patient and family experience of care.'],
     ['Customer success services', 'Services that help your team use the platform.']
   ],
@@ -874,7 +873,7 @@ export const VOCERA = {
     steps: [
       ['Many systems, many signals', 'Patient monitors, nurse call, the electronic health record, beds, lab and radiology, scheduling and more each produce their own events.'],
       ['Vocera brings them together', 'An aggregation of patient events and context is combined with who is on duty and where they are. This is event-driven care and team communication.'],
-      ['Context-aware events reach the team', 'The people responsible get context-aware events and can respond and collaborate straight away, on a badge, a smartphone or another device.']
+      ['Context-aware events reach the team', 'The people responsible get context-aware events and can respond and collaborate on a badge, a smartphone or another device.']
     ],
     groups: [
       ['Clinical and operational systems', ['ADT', 'EHR orders and assignments', 'Lab and radiology', 'Smart beds', 'Medical devices (Capsule)', 'Patient monitoring', 'Building management systems', 'Nurse call', 'Proximity and RFID/RTLS', 'Interactive patient care', 'Attendant console', 'On-call scheduling', 'Bed management', 'Staff assignments']],
@@ -884,15 +883,15 @@ export const VOCERA = {
     people: [
       ['Physicians', 'Collaborate whether inside or outside the hospital.'],
       ['Nurses', 'Reach the right person without needing names or numbers.'],
-      ['Patients', 'Keep patients safer.'],
+      ['Patients', 'Support the team that cares for them.'],
       ['Hospitalists', 'Receive timely, relevant patient information.'],
-      ['Housekeeping teams', 'Increase bed turnover.']
+      ['Housekeeping teams', 'Receive the requests that concern them.']
     ],
-    functions: ['Staff assignment and on-call scheduling', 'Master directory with care team sync', 'Analytics and reporting', 'Certified security', 'Communication and clinical workflows', 'Clinical system integrations'],
+    functions: ['Staff assignment and on-call scheduling', 'Master directory with care team sync', 'Analytics and reporting', 'Secure communication', 'Communication and clinical workflows', 'Clinical system integrations'],
     systems: ['Electronic health record', 'Nurse call', 'Physiologic monitor', 'Bed management', 'Real-time location system', 'Laboratory information system']
   },
-  badgeIntro: 'Choose a bring-your-own-device model, shared devices, or a mix of both. The Vocera Vina app brings the platform to iOS and Android smartphones. For wearable badges we supply the Vocera Sync Badge B7000 and the Vocera Smart Badge V5000.',
-  // Side-by-side table [feature, Sync Badge B7000, Smart Badge V5000]. true = yes.
+  badgeIntro: 'Choose a bring-your-own-device model, shared devices, or a mix of both. The Vocera app brings the platform to iOS and Android smartphones. For wearable badges we supply the Vocera Sync Badge B7000 and the Vocera Smartbadge V5000.',
+  // Side-by-side table [feature, Sync Badge B7000, Smartbadge V5000]. true = yes.
   compare: [
     ['Size', '98 × 38 × 17.5 mm', '100 × 52 × 17 mm'],
     ['Weight', '75 g', '89 g'],
@@ -907,7 +906,7 @@ export const VOCERA = {
     ['USB-C charging and 8-bay charging stations', true, true],
     ['802.11ac dual-band Wi-Fi', true, true],
     ['Supports shared devices', true, true],
-    ['Removable battery', '3.5 hours talk time, 45 hours standby', '4.6 hours talk time, 37 hours standby'],
+    ['Removable battery', '3.5 hours talk time, 45 hours standby', 'Up to 4 hours talk time (display active), up to 40 hours standby'],
     ['Wearable accessories', true, true],
     ['System requirements', 'Ask us about compatibility with your Vocera system version', 'Vocera Voice Server 5.3.1 or later, Vocera Messaging Server 5.3.1 or later, Vocera Platform 6.1 or later']
   ],
@@ -917,13 +916,13 @@ export const VOCERA = {
     items: [
       ['Call by voice', 'Press the call button, wait for the Vocera Genie, then say who you want. A Sync Badge can also be woken by saying “Okay Vocera”. Calls can go to a colleague, a group, a role, a room, an extension or an outside number.'],
       ['Say it the way you would to a colleague', '“Call” and a first and last name. “Call” and a group name, staff assignment, room number or role, such as “ICU Nurse”. “Dial extension” and a number. “Urgently call” a person or group. Say “Yes” or “No” to accept or decline a call.'],
-      ['Keep a call private', 'Both badges have a handset-mode receiver. Hold a Sync Badge to your ear and it switches to handset mode automatically. On the Smart Badge, take it out of speaker mode when a call is confidential.'],
+      ['Keep a call private', 'Both badges have a handset-mode receiver. Hold a Sync Badge to your ear and it switches to handset mode automatically. On the Smartbadge, take it out of speaker mode when a call is confidential.'],
       ['Do not disturb', 'Press the DND button to open the preset options, and press it again to go back to Available.'],
       ['Panic button', 'A dedicated panic button places an emergency call to the group your facility chooses, so help is a single press away.'],
       ['Wear it in the speech zone', 'Wear the badge on a lanyard or clip so your mouth sits in the speech zone in front of the microphones. Volume is changed with the up and down buttons.'],
       ['Messages, reminders and groups', 'Record, play and delete voice messages, and record voice reminders for yourself or others. Ask “What groups am I in?”, or add or remove yourself from a group by voice.'],
       ['Calling etiquette', 'The person who makes the call hangs up. The person who receives it speaks first, says who they are and whether it is safe to talk.'],
-      ['Charging and cleaning', 'Charge through the USB-C port with the battery in, or put the battery in an 8-bay charger. Clean the Smart Badge with a damp cloth or alcohol wipe, before you remove the battery. It is water resistant but not waterproof.']
+      ['Charging and cleaning', 'Charge through the USB-C port with the battery in, or put the battery in an 8-bay charger. For cleaning, follow Vocera’s cleaning guidance. The Smartbadge is rated IP54.']
     ]
   },
   products: [
@@ -952,7 +951,7 @@ export const VOCERA = {
         'Hold it to your ear and it switches to handset mode automatically, for extra privacy.',
         'Dedicated panic button to open a communication channel with your response or security team.',
         'Do not disturb button, and LED indicators for call status and presence.',
-        'Receive alarms, critical lab results and STAT order notifications directly, through integration with Vocera Engage and your EHR, nurse call, medical devices and scheduling systems.',
+        'Receive alarms, critical lab results and STAT order notifications through integration with Vocera Engage and your EHR, nurse call, medical devices and scheduling systems. Secondary alarm notifications depend on Vocera Engage (with EMDAN) and your facility’s configuration.',
         'Reach team members across units and roles, whether they use a badge, a smartphone, a VoIP or landline phone, or a pager.',
         'Microphone array, hands-free speaker and shared-device support over 802.11ac dual-band Wi-Fi.'
       ],
@@ -967,24 +966,24 @@ export const VOCERA = {
           ['Do not disturb', 'Opens the preset options and holds calls. Press it again to return to Available.'],
           ['Up and down buttons', 'Move through the inbox and adjust the volume.'],
           ['Panic button', 'Places an emergency call to the group your facility has chosen.'],
-          ['Alarms and notifications', 'Alarms, critical lab results and STAT order notifications arrive on the badge, so the right clinician sees them without being at a central station.'],
+          ['Alarms and notifications', 'Alarms, critical lab results and STAT order notifications can arrive on the badge, depending on Vocera Engage (with EMDAN for secondary alarms) and your facility’s configuration.'],
           ['Speech zone', 'Wear the badge on a lanyard or clip so your mouth sits in front of the microphones, and the Genie hears you clearly.']
         ]
       }]
     },
     {
       slug: 'smart-badge',
-      name: 'Vocera Smart Badge V5000',
+      name: 'Vocera Smartbadge V5000',
       short: '2.4-inch touchscreen and panic button',
       tagline: 'A 2.4-inch touchscreen, a dedicated panic button and secure messages with no character limit.',
       image: P + 'smartbadge.jpg',
-      imageAlt: 'Vocera Smart Badge V5000 showing a caller’s photo and name on its touchscreen',
+      imageAlt: 'Vocera Smartbadge V5000 showing a caller’s photo and name on its touchscreen',
       summary: 'A wearable badge with a 2.4-inch touchscreen, a dedicated one-touch panic button and secure messaging with no character limit, showing patient, event and care team context with notifications.',
       glance: [
         ['Display', '2.4-inch touchscreen with haptic call button'],
         ['Size', '100 × 52 × 17 mm'],
         ['Weight', '89 g'],
-        ['Battery', 'Removable: 4.6 hours talk time, 37 hours standby'],
+        ['Battery', 'Removable: up to 4 hours talk time (display active), up to 40 hours standby'],
         ['Wi-Fi', '802.11ac dual-band'],
         ['Charging', 'USB-C, or 8-bay charging station'],
         ['Messages', 'Secure messages with no character limit']
@@ -1003,7 +1002,7 @@ export const VOCERA = {
       notes: 'Requires Vocera Voice Server 5.3.1 or later, Vocera Messaging Server 5.3.1 or later and Vocera Platform 6.1 or later.',
       sections: [{
         id: 'using',
-        kicker: 'Using the Smart Badge',
+        kicker: 'Using the Smartbadge',
         title: 'A touchscreen you can learn in minutes',
         intro: 'The screen has three layers, and you move between them by swiping. The screens loop, so you can swipe down or up.',
         items: [
@@ -1028,5 +1027,5 @@ export const EDUCATION = [
   { slug: 'mindray-ecg', title: 'Mindray ECG', covers: [['BeneHeart R300', 'electrocardiography/beneheart-r300.html'], ['BeneHeart R700', 'electrocardiography/beneheart-r700.html']], videos: ['Mindray BeneHeart R12 ECG Education', 'Mindray BeneHeart R700 ECG Education'] },
   { slug: 'mindray-vs9', title: 'Mindray VS9', covers: [['VS 9', 'monitoring/vs9.html']], videos: ['VS9 Education'] },
   { slug: 'mindray-d30-d60', title: 'Mindray D30/D60 Defibrillator', covers: [['BeneHeart D30', 'defibrillators/beneheart-d30.html'], ['BeneHeart D60', 'defibrillators/beneheart-d60.html']], videos: ['D30/D60 Education'] },
-  { slug: 'vocera', title: 'Vocera', covers: [['Vocera Voice', 'vocera.html'], ['Vocera Sync Badge B7000', 'vocera/sync-badge.html'], ['Vocera Smart Badge V5000', 'vocera/smart-badge.html']], videos: ['Vocera In a Minute', 'Wellington ED Vocera Training'] }
+  { slug: 'vocera', title: 'Vocera', covers: [['Vocera', 'vocera.html'], ['Vocera Sync Badge B7000', 'vocera/sync-badge.html'], ['Vocera Smartbadge V5000', 'vocera/smart-badge.html']], videos: ['Vocera In a Minute', 'Wellington ED Vocera Training'] }
 ];

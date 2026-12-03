@@ -82,7 +82,8 @@ ${analyticsTag()}
 <main id="main">
 ${body.replaceAll('{{r}}', r)}
 </main>
-<footer class="site-footer">
+${section === 'solutions' ? `<section class="notice-band"><div class="wrap"><p class="notice">Features, specifications and availability vary by region, model and software version, and may depend on New Zealand registration. Talk to us for the specification approved for New Zealand. Our clinical products are intended for healthcare professionals.</p></div></section>
+` : ''}<footer class="site-footer">
   <div class="stripe-rule t5" aria-hidden="true"><span></span><span></span><span></span></div>
   <div class="ft-in">
     <div>
@@ -106,7 +107,7 @@ ${body.replaceAll('{{r}}', r)}
       <a href="${r}ultrasound.html">Ultrasound</a>
       <a href="${r}veterinary-ultrasound.html">Veterinary ultrasound</a>
       <a href="${r}pendants.html">Pendants</a>
-      <a href="${r}vocera.html">Vocera Voice</a>
+      <a href="${r}vocera.html">Vocera</a>
     </div>
     <div class="ft-col">
       <div class="chs-overline">Connected Healthcare</div>
@@ -160,7 +161,7 @@ const VID = {
   vs: { id: 'sYgVkpVUH6I', title: 'VS Series vital signs monitors: true to life', by: 'Mindray International' },
   a9: { id: 'XHnWbpG6GKc', title: 'The Mindray A9 anaesthesia system', by: 'Mindray International' },
   a7: { id: 'kLpwjLkG2ic', title: 'The Mindray A7 and A5 anaesthesia systems', by: 'Mindray International' },
-  sv: { id: 'gJqTSyeHlrA', title: 'The Mindray SV800 ventilator', by: 'Mindray International' },
+  sv: { id: 'gJqTSyeHlrA', title: 'The Mindray SV800 ventilator (a related model in Mindray’s ventilator range)', by: 'Mindray International' },
   aed: { id: 'KkykdQxMnnQ', title: 'Mindray AED: responding to cardiac arrest', by: 'Mindray International' },
   d60: { id: 'Z5H3slno7gM', title: 'The BeneHeart D30 and D60 defibrillators', by: 'Mindray International' },
   hybase: { id: 'Ces6jrUUzIQ', title: 'The HyBase V8 operating table', by: 'Mindray International' },
@@ -172,7 +173,7 @@ const VID = {
   hyledx: { id: 'eSn3Mk4O5WA', title: 'The HyLED X series surgical lights', by: 'Mindray International' },
   ux5: { id: 'QC5F-qWnDSE', title: 'The Mindray UX Series endoscope camera system', by: 'Mindray International' },
   dor: { id: '9LsbwYsgZqA', title: 'The Mindray endoscopic operating room solution', by: 'Mindray International' },
-  badge: { id: 'ImBsBTT-SgY', title: 'The Vocera Smart Badge in use', by: 'Stryker' }
+  badge: { id: 'ImBsBTT-SgY', title: 'The Vocera Smartbadge in use', by: 'Stryker' }
 };
 const VIDEOS = {
   'monitoring/benevision-v-series.html': VID.vseries,
@@ -221,9 +222,9 @@ const REEL = [
   { id: VID.monitoring.id, kicker: 'Patient monitoring', title: 'BeneVision monitors', text: 'Bedside, transport and central monitoring on one platform.', href: 'monitoring.html' },
   { id: VID.a9.id, kicker: 'Anaesthesia', title: 'Mindray A9', text: 'Automatic Controlled Anaesthesia with ICU-level ventilation.', href: 'anaesthesia/mindray-a9.html' },
   { id: VID.sv.id, kicker: 'Ventilation', title: 'SV Series ventilators', text: 'High-end critical care ventilators: the SV900 and SV700.', href: 'ventilation.html' },
-  { id: VID.d60.id, kicker: 'Defibrillators', title: 'BeneHeart D30 and D60', text: 'Defibrillator monitors for hospital and pre-hospital care.', href: 'defibrillators.html' },
+  { id: VID.d60.id, kicker: 'Defibrillators', title: 'BeneHeart D30 and D60', text: 'Defibrillator monitors for hospital and emergency care.', href: 'defibrillators.html' },
   { id: VID.hybase.id, kicker: 'Surgical', title: 'HyBase operating tables', text: 'Operating tables built around the surgical team.', href: 'surgical.html' },
-  { id: VID.badge.id, kicker: 'Vocera', title: 'Vocera Smart Badge', text: 'Hands-free calls and alarm routing for the care team.', href: 'vocera.html' }
+  { id: VID.badge.id, kicker: 'Vocera', title: 'Vocera Smartbadge', text: 'Hands-free calls and alarm notifications for the care team.', href: 'vocera.html' }
 ];
 const reelSection = () => `<section class="reel" id="reel" aria-label="Product videos">
   <div class="reel-track" style="--n:${REEL.length}">
@@ -281,20 +282,21 @@ const alarmsSection = ({ band = false, headingTag = 'h2', engage = false } = {})
   <div class="wrap">
     <div class="sec-head"><div>
       <div class="chs-overline" style="margin-bottom:16px">Monitoring and Vocera together</div>
-      <${headingTag}>Alarms that go straight to the nurse’s badge</${headingTag}>
-      <p>At some New Zealand sites, alarms from Mindray patient monitors are sent straight to the badge of the nurse looking after that patient. The nurse does not need to be at the bedside or the central station to hear them.</p>
+      <${headingTag}>Alarm notifications on the nurse’s badge</${headingTag}>
+      <p>Vocera Engage can forward secondary alarm notifications from patient monitors to the badge or smartphone of the responsible clinician, based on your facility’s rules. Bedside and central-station alarms remain the primary alarm.</p>
     </div></div>
     <ol class="flow3">
       <li><b>The monitor raises an alarm</b><span>For example, SpO₂ low on Bed 4.</span></li>
-      <li><b>Vocera routes it</b><span>Vocera alarm management, an event-driven solution designed to reduce interruption fatigue, sends it to the right clinician.</span></li>
-      <li><b>The badge alerts the nurse</b><span>The Sync Badge or Smart Badge the nurse is already wearing shows the bed and the alarm, so they can respond straight away.</span></li>
+      <li><b>Vocera routes it</b><span>Vocera Engage, with Engage Medical Device Alarm Notification (EMDAN), sends a secondary notification to the responsible clinician, according to your facility’s rules.</span></li>
+      <li><b>The badge alerts the nurse</b><span>The Sync Badge or Smartbadge the nurse is already wearing shows the bed and the alarm.</span></li>
     </ol>
     <ul class="feat-list" style="max-width:760px;margin-top:32px">
-      <li>The alarm goes to the responsible nurse instead of everyone within earshot.</li>
-      <li>Fewer interruptions for other staff on the ward.</li>
-      <li>Works over the Wi-Fi you already have, and alarms can also go to smartphones.</li>${engage ? '\n      <li>Vocera Engage, the workflow engine, filters, routes, escalates and prioritises alarm and event notifications to the device each clinician chooses.</li>' : ''}
+      <li>Notifications go to the responsible clinician, based on your facility’s rules.</li>
+      <li>Can help reduce unnecessary alarms and interruptions.</li>
+      <li>Runs over your Wi-Fi network, subject to a network readiness check. Notifications can also go to smartphones.</li>${engage ? '\n      <li>Vocera Engage filters, routes and escalates alarm and event notifications to the device each clinician chooses, according to your facility’s configuration.</li>' : ''}
     </ul>
-    <div class="btn-row" style="margin-top:32px">${btn('{{r}}contact.html?product=' + encodeURIComponent('monitor alarms to Vocera badges'), 'Ask about alarm integration')}${btn('{{r}}vocera.html', 'About Vocera Voice', 'secondary')}</div>
+    <div class="btn-row" style="margin-top:32px">${btn('{{r}}contact.html?product=' + encodeURIComponent('monitor alarms to Vocera badges'), 'Ask about alarm integration')}${btn('{{r}}vocera.html', 'About Vocera', 'secondary')}</div>
+    <p class="notice">Secondary alarm notifications depend on Vocera Engage (with EMDAN) and on your facility’s configuration. Ask us whether they are available for your monitors and your site.</p>
   </div>
 </section>`;
 
@@ -302,7 +304,7 @@ const alarmsSection = ({ band = false, headingTag = 'h2', engage = false } = {})
 const SLIDES = [
   { img: 'assets/img/monitors/v-series-range.jpg', kind: 'cut', alt: 'The Mindray BeneVision V Series range of patient monitors: VMAX, V700, V500 and V200', kicker: 'Patient monitoring', title: 'Monitoring that follows the patient, wherever they are in the hospital', text: 'The Mindray BeneVision V Series monitors the patient at the bedside, and the N1 transport monitor goes with them when they move. We install, integrate and support both in New Zealand.', ctas: [['{{r}}monitoring.html', 'Explore monitoring', 'light'], ['{{r}}contact.html', 'Talk to us', 'ghost']] },
   { img: 'assets/img/a9-theatre.jpg', pos: '72% 45%', alt: 'Anaesthetist at a Mindray A9 workstation', kicker: 'Anaesthesia', title: 'The Mindray A9 anaesthesia system', text: 'Low-flow tools, integrated monitoring and a familiar workstation layout. We commission the A9 on site and provide clinical education.', ctas: [['{{r}}anaesthesia/mindray-a9.html', 'Explore the A9', 'light']] },
-  { img: 'assets/img/journey-ward.webp', pos: 'center 30%', alt: 'Care team communicating with Vocera devices', kicker: 'Vocera voice', title: 'Vocera clinical communication', text: 'Call a colleague by name, send monitor alarms to the right clinician and reduce noise on the ward. It runs over your existing Wi-Fi.', ctas: [['{{r}}vocera.html', 'Discover Vocera', 'light']] }
+  { img: 'assets/img/journey-ward.webp', pos: 'center 30%', alt: 'Care team communicating with Vocera devices', kicker: 'Vocera', title: 'Vocera clinical communication', text: 'Call a colleague by name, send secondary monitor alarm notifications to the responsible clinician and help reduce unnecessary interruptions. Runs over your Wi-Fi network, subject to a network readiness check.', ctas: [['{{r}}vocera.html', 'Discover Vocera', 'light']] }
 ];
 const carousel = `<section class="hero-car" aria-roledescription="carousel" aria-label="Featured solutions">
   <div class="slides" id="slides">
@@ -351,7 +353,7 @@ ${[
     tile({ href: '{{r}}anaesthesia.html', img: 'assets/img/a9-anaesthesia.jpg', alt: 'Mindray A9 anaesthesia workstation', badge: 'Mindray', title: 'Anaesthesia', text: 'A9, A7, A5 and A3 anaesthesia systems' }),
     tile({ href: '{{r}}ventilation.html', img: 'assets/img/solution-ventilation.jpg', alt: 'The Mindray SV900 and SV700 ventilators', badge: 'Mindray', title: 'Ventilation', text: 'SV900 and SV700 critical care ventilators' }),
     tile({ href: '{{r}}defibrillators.html', img: 'assets/img/products/defib-d1.jpg', alt: 'Mindray BeneHeart D1 Pro AED showing animated guidance on its screen', badge: 'Mindray', title: 'Defibrillators and AEDs', text: 'C series and D1 Pro AEDs, D30 and D60 defibrillators' }),
-    tile({ href: '{{r}}vocera.html', img: 'assets/img/vocera-smart-badge.jpg', alt: 'Clinician wearing a Vocera Smart Badge', cls: 'cover', badge: 'Vocera', title: 'Voice communication', text: 'Sync Badge, Smart Badge and alarm routing' }),
+    tile({ href: '{{r}}vocera.html', img: 'assets/img/vocera-smart-badge.jpg', alt: 'Clinician wearing a Vocera Smartbadge', cls: 'cover', badge: 'Vocera', title: 'Voice communication', text: 'Sync Badge, Smartbadge and alarm notifications' }),
     tile({ href: '{{r}}electrocardiography.html', img: 'assets/img/solution-ecg.jpg', alt: 'Mindray BeneHeart R700 electrocardiograph', badge: 'Mindray', title: 'Electrocardiography', text: 'BeneHeart R300 and R700 ECG systems' }),
     tile({ href: '{{r}}surgical.html', img: 'assets/img/hybase-table.jpg', alt: 'Mindray HyBase operating table', badge: 'Mindray', title: 'Surgical', text: 'HyBase operating tables and HyLED surgical lights' }),
     tile({ href: '{{r}}minimally-invasive-surgery.html', img: 'assets/img/products/hypixel-ux5.jpg', alt: 'Mindray HyPixel UX5 endoscope camera system', badge: 'Mindray', title: 'Minimally invasive surgery', text: 'HyPixel UX5 camera system, light source, insufflator and energy platform' }),
@@ -469,10 +471,10 @@ write('patient-journey.html', {
         <div class="panel" style="opacity:var(--o3)" aria-hidden="true">
           <div class="chs-overline">Stage 3 of 3</div>
           <h2 style="font:var(--type-h1);margin:0 0 12px">Post-anaesthetic ward</h2>
-          <p>In recovery, an alarm should not depend on someone walking past the bed. Monitor alarms can be routed through Vocera to the badge the clinician is already wearing.</p>
-          <div class="prow"><b>Vocera alarm management</b><span>An event-driven alarm solution designed to reduce interruption fatigue.</span></div>
+          <p>Monitor alarm notifications can also be sent to the badge the clinician is wearing.</p>
+          <div class="prow"><b>Vocera Engage and EMDAN</b><span>Secondary alarm notifications, designed to help reduce alarm fatigue.</span></div>
           <div class="prow"><b>Vocera Sync Badge B7000</b><span>Hands-free badge with a colour display, voice commands and a dedicated panic button.</span></div>
-          <div class="prow"><b>Vocera Smart Badge V5000</b><span>2.4-inch touchscreen, a dedicated panic button and secure messages with no character limit.</span></div>
+          <div class="prow"><b>Vocera Smartbadge V5000</b><span>2.4-inch touchscreen, a dedicated panic button and secure messages with no character limit.</span></div>
         </div>
       </div>
       <div class="illus">
@@ -502,13 +504,13 @@ const solCard = ({ id, accent = '', badge = 'Mindray', badgeCls = 'purple', img,
 </article>`;
 write('solutions.html', {
   title: 'Solutions',
-  description: 'Mindray patient monitoring, anaesthesia, ventilation, defibrillation, electrocardiography and surgical equipment, and Vocera Voice, supplied across New Zealand.',
+  description: 'Mindray patient monitoring, anaesthesia, ventilation, defibrillation, electrocardiography and surgical equipment, and Vocera, supplied across New Zealand.',
   current: 'solutions',
   body: `<section class="sec">
   <div class="wrap">
     <div class="chs-overline" style="margin-bottom:16px">Solutions</div>
     <h1 class="display-2">Equipment we supply across New Zealand</h1>
-    <p class="lead" style="max-width:680px;margin-bottom:48px">We are the New Zealand distributor for Mindray Medical, and the representative for Vocera Communication Systems.</p>
+    <p class="lead" style="max-width:680px;margin-bottom:48px">We are the New Zealand distributor for Mindray Medical, and the representative for Vocera, now part of Stryker.</p>
     <div class="card-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr))">
 ${[
     solCard({ id: 'monitoring', img: 'assets/img/monitors/v-series-range.jpg', imgAlt: 'The Mindray BeneVision V Series range of patient monitors, including the portrait VMAX', title: 'Patient monitoring', text: 'High acuity: BeneVision V Series (VMAX, V700, V500 and V200, with the wireless MRV Pod) and the N1 transport monitor. Mid acuity: TM80 telemetry and ePM. Vital signs: VS 9, VS-600 and PM-60.', extra: '<p style="font:var(--type-body-sm)">The V Series is the bedside range. The VS 9 and VS-600 belong to the separate Vital Sign range.</p>', href: '{{r}}monitoring.html', linkText: 'See all monitors' }),
@@ -521,7 +523,7 @@ ${[
     solCard({ id: 'ultrasound', img: 'assets/img/solution-ultrasound.jpg', imgCls: 'cover', imgAlt: 'A clinician reviewing a scan on a Mindray ultrasound system', title: 'Ultrasound', text: 'TEX20 Series, TE9, TE5, the wireless TE Air i3P and e5M handhelds, and the MX7 and MX5, for point of care, anaesthesia, emergency, critical care and cardiology.', href: '{{r}}ultrasound.html', linkText: 'See ultrasound systems' }),
     solCard({ id: 'veterinary-ultrasound', imgAlt: '', title: 'Veterinary ultrasound', text: 'The Vetus 80 high-end system and the lightweight Vetus E3/E7 from Mindray Animal Medical.', href: '{{r}}veterinary-ultrasound.html', linkText: 'See veterinary ultrasound' }),
     solCard({ id: 'pendants', img: 'assets/img/products/hyport-p30-60b.jpg', imgAlt: 'Mindray HyPort P30 and P60 surgical pendants', title: 'Pendants', text: 'HyPort P30/P60 surgical pendants for the operating theatre.', href: '{{r}}pendants.html', linkText: 'See pendants' }),
-    solCard({ id: 'vocera', accent: 'green', badge: 'Vocera', badgeCls: 'green', img: 'assets/img/vocera-smart-badge.jpg', imgCls: 'dark cover', imgAlt: 'A clinician wearing a Vocera Smart Badge', title: 'Vocera Voice', text: 'Hands-free clinical communication for hospitals and residential aged care: the Sync Badge and Smart Badge, alarm management, clinical communication software and system integration.', href: '{{r}}vocera.html', linkText: 'See Vocera Voice' })
+    solCard({ id: 'vocera', accent: 'green', badge: 'Vocera', badgeCls: 'green', img: 'assets/img/vocera-smart-badge.jpg', imgCls: 'dark cover', imgAlt: 'A clinician wearing a Vocera Smartbadge', title: 'Vocera', text: 'Hands-free clinical communication for hospitals and residential aged care: the Sync Badge and Smartbadge, alarm notifications, clinical communication software and system integration.', href: '{{r}}vocera.html', linkText: 'See Vocera' })
   ].join('\n')}
     </div>
     <p style="margin:48px 0 0;font:var(--type-body-lg)">Want to see how the equipment works together? <a href="{{r}}patient-journey.html">Follow a patient’s journey</a> from the Emergency Department to recovery.</p>
@@ -557,8 +559,8 @@ write('monitoring.html', {
     </div>
     <div class="mini-grid">
       <div class="mini"><h3>Modular by acuity</h3><p>Configure the same platform for ED, theatre, ICU and the ward.</p></div>
-      <div class="mini"><h3>Alarms to badges and phones</h3><p>Send alarms that need action to Vocera badges and smartphones.</p></div>
-      <div class="mini"><h3>Integration</h3><p>Connects through eGateway and BeneLink, with documented cyber-security.</p></div>
+      <div class="mini"><h3>Alarms to badges and phones</h3><p>Through Vocera Engage, secondary alarm notifications can reach Vocera badges and smartphones.</p></div>
+      <div class="mini"><h3>Integration</h3><p>Connects through eGateway and HL7, with documented cyber-security.</p></div>
       <div class="mini"><h3>Supported locally</h3><p>NZ-held parts, loan units and a 24/7 engineering line.</p></div>
     </div>
   </div>
@@ -583,11 +585,11 @@ ${PRODUCTS.filter((p) => p.group === g.id && !p.hidden).map((p) => productCard(p
     <div>
       <div class="chs-overline" style="margin-bottom:16px">Central monitoring</div>
       <h2 class="h-lg">See every bed from one screen</h2>
-      <p class="lead" style="max-width:none">BeneVision DMS shows charge nurses every bed live, with full disclosure, remote review and mobile viewers for clinicians away from the desk.</p>
+      <p class="lead" style="max-width:none">BeneVision CMS shows charge nurses every bed live, with full disclosure, remote review and mobile viewers for clinicians away from the desk.</p>
       <ul class="feat-list">
         <li>Full disclosure and retrospective review</li>
         <li>Remote and mobile viewers</li>
-        <li>Alarm data server and reporting</li>
+        <li>Alarm statistics and reporting</li>
       </ul>
     </div>
   </div>
@@ -640,7 +642,7 @@ for (const p of PRODUCTS) {
         <div class="chs-overline" style="margin-bottom:14px">Mindray · ${group.title}</div>
         <h1 class="display-2" style="margin-bottom:16px">${esc(p.name)}</h1>
         <p class="lead">${esc(p.summary)}</p>
-        ${p.replaces ? `<p style="font:var(--type-body-sm);margin:-12px 0 24px">Succeeds the BeneVision ${esc(p.replaces)}, which is now end of life.</p>` : ''}
+        ${p.replaces ? `<p style="font:var(--type-body-sm);margin:-12px 0 24px">The V Series is Mindray’s current high-acuity bedside range, building on the BeneVision N Series design. Ask us about upgrade paths from the ${esc(p.replaces)}.</p>` : ''}
         <div class="btn-row">${btn(`{{r}}contact.html?product=${encodeURIComponent(p.name)}`, 'Ask about the ' + esc(p.name.replace('BeneVision ', '')))}</div>
       </div>
       <div class="${imgBox}"><img src="{{r}}${p.image}" alt="${esc(p.imageAlt)}"></div>
@@ -714,7 +716,7 @@ ${MRV.map(([t, d]) => `      <div class="mini"><h3>${t}</h3><p>${d}</p></div>`).
       <p class="lead" style="max-width:none;margin:0">The monitoring network with the BeneVision central station adapts to your existing hospital systems.</p>
     </div>
     <ul class="feat-list">
-      <li>Supports DNS and DHCP, and scales to a network of up to 3,000 beds.</li>
+      <li>Supports DNS and DHCP, and scales to large networks (Mindray’s V Series brochure cites up to 3,000 beds).</li>
       <li>Integrates with EMR, CIS and HIS through the eGateway or built-in HL7 protocols.</li>
       <li>Multi-layered data security, from access control to encrypted transmission and data integrity.</li>
     </ul>
@@ -740,7 +742,7 @@ ${related.map((o) => productCard(o, '{{r}}')).join('\n')}
 const A9_PRODUCT = 'Mindray A9 anaesthesia system';
 write('anaesthesia/mindray-a9.html', {
   title: 'Mindray A9 anaesthesia system',
-  description: 'The Mindray A9 anaesthesia system: classic workstation layout, electronic V90 vaporisers, ICU-level ventilation, Automatic Controlled Anaesthesia and integrated high flow nasal cannula.',
+  description: 'The Mindray A9 anaesthesia system: classic workstation layout, electronic vaporisers, ICU-level ventilation, Automatic Controlled Anaesthesia and integrated high flow nasal cannula.',
   section: 'solutions',
   body: `<section class="band" style="padding:40px 0 72px">
   <div class="wrap">
@@ -749,7 +751,7 @@ write('anaesthesia/mindray-a9.html', {
       <div>
         <div class="chs-overline" style="margin-bottom:14px">Mindray anaesthesia</div>
         <h1 class="display-2" style="margin-bottom:16px">A9 Anaesthesia System</h1>
-        <p class="lead">All-round safety. The A9 keeps the traditional anaesthesia workstation layout and adds electronic vaporisers, ICU-grade ventilation and automation to reduce routine tasks during a case.</p>
+        <p class="lead">All-round safety. The A9 keeps the traditional anaesthesia workstation layout and adds electronic vaporisers, ICU-level ventilation and automation to reduce routine tasks during a case.</p>
         <div class="btn-row">${btn(`{{r}}contact.html?product=${encodeURIComponent(A9_PRODUCT)}`, 'Request a demonstration')}${btn('#specifications', 'Specifications', 'secondary')}</div>
       </div>
       <div class="prod-photo"><img src="{{r}}assets/img/a9-anaesthesia.jpg" alt="Mindray A9 anaesthesia workstation"></div>
@@ -762,8 +764,8 @@ write('anaesthesia/mindray-a9.html', {
 <section class="keystrip" aria-label="Key figures"><div class="wrap">
   <div><b>18.5″</b><span>Capacitive touchscreen, rotating for a 360° angle of view</span></div>
   <div><b>3.5 min</b><span>Full automatic system check before the list starts</span></div>
-  <div><b>30 min</b><span>Safe apnoeic oxygenation time extended by HFNC at induction</span></div>
-  <div><b>5 mL</b><span>Lowest tidal volume setting: neonate to bariatric on one platform</span></div>
+  <div><b>Up to 30 min</b><span>Safe apnoeic oxygenation with HFNC, as cited by Mindray from published studies</span></div>
+  <div><b>5 mL</b><span>Lowest tidal volume setting: from adults to neonates</span></div>
 </div></section>
 <section class="sec" id="overview">
   <div class="wrap split">
@@ -775,7 +777,7 @@ write('anaesthesia/mindray-a9.html', {
       <ol class="numlist">
         <li>18.5-inch capacitive touchscreen with flexible 360° rotation</li>
         <li>Electronic flowmeter with traditional, easy-to-use knobs and multiple setting methods</li>
-        <li>Precise V90 electronic vaporisers, in the familiar position</li>
+        <li>Precise electronic vaporisers, in the familiar position</li>
         <li>System administrator screen for at-a-glance status and fast troubleshooting</li>
         <li>Integrated breathing circuit in a classic panel design</li>
       </ol>
@@ -787,7 +789,7 @@ write('anaesthesia/mindray-a9.html', {
     <div class="sec-head"><div>
       <div class="chs-overline" style="margin-bottom:16px">Ventilation</div>
       <h2>ICU-level ventilation</h2>
-      <p>The volume exchanger (VE) is an innovative breathing system for ICU-level ventilation. It replaces the traditional bellows and delivers precise ventilation for patients from adults to neonates, with tidal volumes down to 5 mL.</p>
+      <p>The volume exchanger (VE) is an innovative breathing system for ICU-level ventilation. It is an alternative to a conventional bellows and delivers precise ventilation for patients from adults to neonates, with tidal volumes down to 5 mL.</p>
     </div></div>
     <div class="three-up">
       <article class="card"><div class="card-body"><h3>Volume exchanger</h3><p>Tidal volumes down to 5 mL, for neonatal and paediatric cases.</p></div></article>
@@ -808,8 +810,8 @@ write('anaesthesia/mindray-a9.html', {
     <img class="fig" src="{{r}}assets/img/a9-volume-exchanger.jpg" alt="The Mindray A9 volume exchanger module" style="margin-bottom:20px" loading="lazy">
     <div class="mini-grid" style="grid-template-columns:1fr">
       <div class="mini"><h3>Precise at the smallest volumes</h3><p>Tidal volumes from 5 mL, delivered precisely.</p></div>
-      <div class="mini"><h3>No bellows to watch</h3><p>The VE replaces the traditional bellows, so ventilation does not depend on a bellows visibly moving. An intuitive VE indicator shows the breathing instead.</p></div>
-      <div class="mini"><h3>Neonate to bariatric</h3><p>The same machine and breathing system are used for every patient size.</p></div>
+      <div class="mini"><h3>No bellows to watch</h3><p>The VE is an alternative to a conventional bellows, so ventilation does not depend on a bellows visibly moving. An intuitive VE indicator shows the breathing instead.</p></div>
+      <div class="mini"><h3>Adults to neonates</h3><p>The same machine and breathing system are used from adults to neonates.</p></div>
       <div class="mini"><h3>No moving components</h3><p>Less risk of malfunction and a longer service life.</p></div>
     </div>
     </div>
@@ -820,7 +822,7 @@ write('anaesthesia/mindray-a9.html', {
     <div>
       <div class="chs-overline" style="margin-bottom:16px">High flow nasal cannula</div>
       <h2 class="h-lg">Integrated HFNC for induction</h2>
-      <p class="lead" style="max-width:none">Integrated HFNC extends safe apnoeic oxygenation time to 30 minutes during induction. This makes intubation easier for patients with poor oxygen saturation, such as bariatric, paediatric and critically ill patients, or those with a known difficult airway.</p>
+      <p class="lead" style="max-width:none">Mindray cites up to 30 minutes of safe apnoeic oxygenation with HFNC in published studies, and the A9 has HFNC built in for induction. This makes intubation easier for patients with poor oxygen saturation, such as bariatric, paediatric and critically ill patients, or those with a known difficult airway.</p>
       <p class="lead" style="max-width:none;margin:0">It is built into the A9, so no separate device is needed.</p>
     </div>
     <img class="fig" src="{{r}}assets/img/a9-hfnc.jpg" alt="The A9 high flow nasal cannula panel, with total flow and O₂ controls, during induction" loading="lazy">
@@ -834,10 +836,10 @@ write('anaesthesia/mindray-a9.html', {
       <p>The A9 automates routine tasks.</p>
     </div></div>
     <div class="mini-grid">
-      <div class="mini"><h3>Automatic Controlled Anaesthesia</h3><p>ACA automatically adjusts fresh gas and vaporiser output to reach the preset target end-tidal agent and inspired oxygen concentration.</p></div>
+      <div class="mini"><h3>Automatic Controlled Anaesthesia</h3><p>ACA automatically adjusts fresh gas and vaporiser output to reach the preset target end-tidal agent and inspiratory oxygen concentration.</p></div>
       <div class="mini"><h3>3.5-minute system check</h3><p>The system checks every part automatically and shows graphic guidance for correcting errors. Checks can be scheduled in advance.</p></div>
       <div class="mini"><h3>Ten configuration profiles</h3><p>Default values, screen layout and system configuration are saved for each scenario and loaded with a tap.</p></div>
-      <div class="mini"><h3>Agent monitoring</h3><p>V90 vaporisers alert clinicians as agent runs low, and wash out the circuit at a preset high flow rate to speed recovery.</p></div>
+      <div class="mini"><h3>Agent monitoring</h3><p>Electronic vaporisers alert clinicians as agent runs low, and wash out the circuit at a preset high flow rate to speed recovery.</p></div>
     </div>
   </div>
 </section>
@@ -877,7 +879,7 @@ write('anaesthesia/mindray-a9.html', {
         <tr><th scope="row">Ventilation modes</th><td>VCV, PCV, PCV-VG, SIMV, CPAP/PS (APRV optional)</td></tr>
         <tr><th scope="row">Tidal volume</th><td>From 5 mL</td></tr>
         <tr><th scope="row">Breathing system</th><td>Volume exchanger (VE), integrated circuit</td></tr>
-        <tr><th scope="row">Vaporisers</th><td>V90 electronic, classic position</td></tr>
+        <tr><th scope="row">Vaporisers</th><td>Electronic, classic position</td></tr>
         <tr><th scope="row">Oxygen therapy</th><td>Integrated high flow nasal cannula</td></tr>
         <tr><th scope="row">Flow control</th><td>Electronic flowmeter with mechanical knobs</td></tr>
         <tr><th scope="row">System check</th><td>Automatic, 3.5 minutes, schedulable</td></tr>
@@ -1168,8 +1170,8 @@ productPage({ ...VENTILATION, brand: 'Mindray' }, {
 for (const p of VOCERA.products) {
   productPage({ ...p, brand: 'Vocera' }, {
     file: `vocera/${p.slug}.html`,
-    crumbs: [['Solutions', 'solutions.html'], ['Vocera Voice', 'vocera.html'], [p.name, '']],
-    kicker: 'Vocera Voice',
+    crumbs: [['Solutions', 'solutions.html'], ['Vocera', 'vocera.html'], [p.name, '']],
+    kicker: 'Vocera',
     related: VOCERA.products.filter((o) => o.slug !== p.slug).map((o) => ({ ...o, brand: 'Vocera' })),
     relatedDir: 'vocera',
     relatedTitle: 'Also from Vocera'
@@ -1182,19 +1184,19 @@ const [syncBadge, smartBadge] = VOCERA.products;
 // The old B3000N address is kept as a redirect so existing links and bookmarks still land somewhere useful.
 fs.mkdirSync(path.join(ROOT, 'vocera/b3000n-badge'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'vocera/b3000n-badge/index.html'), `<!doctype html>
-<html lang="en-NZ"><head><meta charset="utf-8"><title>Vocera Voice | ${SITE}</title>
+<html lang="en-NZ"><head><meta charset="utf-8"><title>Vocera | ${SITE}</title>
 <meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=../"><link rel="canonical" href="../"></head>
-<body><p>This page has moved. <a href="../">Go to Vocera Voice</a>.</p></body></html>
+<body><p>This page has moved. <a href="../">Go to Vocera</a>.</p></body></html>
 `);
 write('vocera.html', {
-  title: 'Vocera Voice',
-  description: 'Vocera Voice clinical communication from Connected Healthcare Systems: the Sync Badge B7000 and Smart Badge V5000, alarm management, clinical communication software and system integration.',
+  title: 'Vocera',
+  description: 'Vocera clinical communication from Connected Healthcare Systems: the Sync Badge B7000 and Smartbadge V5000, alarm management, clinical communication software and system integration.',
   section: 'solutions',
   body: `<section class="band" style="padding:48px 0 56px">
   <div class="wrap">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="{{r}}solutions.html">Solutions</a><span aria-hidden="true">/</span><span aria-current="page">Vocera Voice</span></nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{{r}}solutions.html">Solutions</a><span aria-hidden="true">/</span><span aria-current="page">Vocera</span></nav>
     <div class="chs-overline" style="margin-bottom:16px">Vocera</div>
-    <h1 class="display-2">Vocera Voice</h1>
+    <h1 class="display-2">Vocera</h1>
     <p class="lead" style="margin:0">${esc(VOCERA.tagline)}</p>
   </div>
 </section>
@@ -1227,6 +1229,7 @@ ${VOCERA.connect.steps.map(([t, d]) => `      <li><b>${esc(t)}</b><span>${esc(d)
     <div class="mini-grid" style="margin-top:32px">
 ${VOCERA.connect.groups.map(([t, items]) => `      <div class="mini"><h3>${esc(t)}</h3><ul class="vd-chips">${items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul></div>`).join('\n')}
     </div>
+    <p class="notice">Vocera lists more than 150 integrations. Availability of some integrations may be limited in your country, so ask us about your systems.</p>
   </div>
 </section>
 <section class="sec">
@@ -1275,7 +1278,7 @@ ${VOCERA.products.map((p) => productCard({ ...p, brand: 'Vocera' }, '{{r}}', 'vo
     <h3 style="font:var(--type-h1);margin:56px 0 16px">Compare the badges</h3>
     <div class="cmp-wrap"><table class="cmp">
       <caption class="sr">${esc(syncBadge.name)} compared with ${esc(smartBadge.name)}</caption>
-      <thead><tr><th scope="col">Feature</th><th scope="col">Sync Badge B7000</th><th scope="col">Smart Badge V5000</th></tr></thead>
+      <thead><tr><th scope="col">Feature</th><th scope="col">Sync Badge B7000</th><th scope="col">Smartbadge V5000</th></tr></thead>
       <tbody>
 ${VOCERA.compare.map(([k, a, b]) => `        <tr><th scope="row">${esc(k)}</th><td>${yesNo(a)}</td><td>${yesNo(b)}</td></tr>`).join('\n')}
       </tbody>
