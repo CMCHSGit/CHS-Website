@@ -562,7 +562,7 @@ html{scroll-behavior:smooth}
 .reel-poster{position:absolute;inset:0;background:#f1eff3;transition:opacity .5s}
 .reel-poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:18px;opacity:0;transition:opacity .45s}
 .reel-poster img.cover{object-fit:cover;padding:0}
-.reel-poster img.blend{mix-blend-mode:multiply}
+.reel-poster img:not(.cover){mix-blend-mode:multiply}
 .reel-poster img.is-on{opacity:1}
 .reel-media .vid-frame.is-playing .reel-poster{opacity:0}
 .reel-bar{height:3px;background:var(--chs-black-10);border-radius:3px;margin-top:14px;overflow:hidden}
@@ -715,3 +715,9 @@ html{scroll-padding-top:calc(var(--hdr-total) + 60px)}
 .ft-iso svg.iso-mark{width:44px;height:44px;color:#fff}
 .iso-card .iso-img{width:auto;height:124px;flex:none;object-fit:contain}
 .ft-iso .iso-img{width:auto;height:64px;border-radius:2px}
+
+/* Studio photos have white backgrounds: let them take on the colour of grey frames, and run full-bleed photos edge to edge. */
+.vid-poster:not(.cover){mix-blend-mode:multiply}
+.reel-cards .card-img:not(.cover) img{mix-blend-mode:multiply}
+.prod-photo.cover{padding:0;overflow:hidden;align-items:stretch}
+.prod-photo.cover img{width:100%;height:auto;max-height:none;max-width:none;object-fit:cover}
