@@ -617,3 +617,16 @@
     });
   }
 })();
+
+/* Key features: "Show more" reveals the features beyond the first ten. */
+(function () {
+  var btn = document.querySelector('.feat-toggle');
+  var list = document.getElementById('feat-list');
+  if (!btn || !list) return;
+  btn.addEventListener('click', function () {
+    var open = list.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.textContent = open ? btn.getAttribute('data-less') : btn.getAttribute('data-more');
+    if (!open) list.scrollIntoView({ block: 'nearest' });
+  });
+})();

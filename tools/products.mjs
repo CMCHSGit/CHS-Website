@@ -137,16 +137,16 @@ export const PRODUCTS = [
     ],
     features: [
       'Palm size, weighing 950 g.',
+      '8-hour battery life (without integrated CO₂).',
+      'Flexible transport docking for air and ground transport, and multiple mounting solutions.',
+      'Works as a multi-parameter module for BeneVision patient monitors, and with the MRV Pod for transport.',
       '5.5-inch high-definition screen with a wide viewing angle, gesture-control touchscreen and auto brightness.',
       'Up to 5 waveforms displayed, and more than 10 critical parameters can be monitored.',
-      '8-hour battery life (without integrated CO₂).',
       'Cross-infection control, with IP44 dust and water resistance and 1.2 m drop endurance.',
       'Optional fully integrated sidestream CO₂ module.',
       'The same interface as the rest of the BeneVision family.',
-      'Works as a multi-parameter module for BeneVision patient monitors, and with the MRV Pod for transport.',
-      'Flexible transport docking for air and ground transport, and multiple mounting solutions.',
       'Extensive data storage with reliable offline upload.',
-      'Wired and wireless communication to central stations.'
+      'Wired and wireless communication to central stations.',
     ]
   },
   {
@@ -196,16 +196,16 @@ export const PRODUCTS = [
     features: [
       '10-inch, 12-inch and 15-inch multi-gesture capacitive touchscreens with an intuitive, smartphone-style interface. Standard waveforms: 8 on the ePM 10M, 10 on the 12M and 12 on the 15M.',
       'Reach 90% of common monitoring functions in two gestures. A single swipe shows the patient data in large numerics, and another opens a mini-trend window.',
-      'Parameter list tile that highlights abnormal readings automatically, and up to 18 configurable quick keys.',
-      'HD display with a wide viewing angle of 170° or more, and a flat interface that is the same across the platform.',
-      'Integrated parameters: 3- and 5-lead ECG, Masimo SET SpO₂, NIBP, IBP, respiration and temperature. Optional Nellcor OxiMax SpO₂.',
-      'Arrhythmia analysis with atrial fibrillation (AFib) detection as standard. Optional ST and QT/QTc monitoring on the ePM 12M and 15M.',
       'Plug-and-play modules through an expanding extension rack: optional sidestream or Microstream CO₂, and a multi-gas module on the ePM 12M and 15M that measures inspired and expired O₂, CO₂, N₂O and five anaesthetic agents.',
-      'Extensive storage of trend data, alarms and events, with 48 hours of full disclosure.',
+      'Arrhythmia analysis with atrial fibrillation (AFib) detection as standard. Optional ST and QT/QTc monitoring on the ePM 12M and 15M.',
+      'Integrated parameters: 3- and 5-lead ECG, Masimo SET SpO₂, NIBP, IBP, respiration and temperature. Optional Nellcor OxiMax SpO₂.',
+      'Parameter list tile that highlights abnormal readings automatically, and up to 18 configurable quick keys.',
       'Remote view and alarm watch from bed to bed, with up to 12 patients on screen.',
       'Connects to the BeneVision central station. Integrated HL7 and DIAP protocols, and the Mindray eGateway, for communication with the EMR.',
       'Plastics that withstand medical-grade cleaners, a concealed carry handle with no hard-to-clean crevices, and flexible mounting for bedside and transport.',
-      'Optional 5 GHz wireless and an optional JADAK 2D barcode scanner.'
+      'Extensive storage of trend data, alarms and events, with 48 hours of full disclosure.',
+      'HD display with a wide viewing angle of 170° or more, and a flat interface that is the same across the platform.',
+      'Optional 5 GHz wireless and an optional JADAK 2D barcode scanner.',
     ],
     notes: 'The compact ePM 10 and ePM 12 are covered by the specification sheets below. Ask us about the ePM 10M, 12M and 15M specification.'
   },
@@ -226,17 +226,17 @@ export const PRODUCTS = [
     ],
     features: [
       'Fast blood pressure readings.',
+      'Integrated early warning scoring, an orthostatic blood pressure tool and pain scale charts.',
+      '8-hour battery with an on-screen power indicator.',
       'Optional TrueResp, which records respiration rate from the SpO₂ finger sensor.',
       'SpO₂ options: Masimo SET or Nellcor.',
       'Optional thermometry: Genius 3 tympanic, Exergen TemporalScanner, HeTaiDa contactless forehead, or SmarTemp oral/axilla.',
-      'Integrated early warning scoring, an orthostatic blood pressure tool and pain scale charts.',
-      '30 manual parameters can be entered, with 10 workflow profiles.',
-      '“Vivid 10” touchscreen, validated for UK cleaning agents including Clinell.',
-      '8-hour battery with an on-screen power indicator.',
-      'The trolley can be built in under 40 seconds.',
-      'M-IoT Device Manager for diagnostics, and a large internal memory for trends.',
       'Central Monitoring System (CMS) remote viewing and mobile alerts.',
-      'Vendor-neutral EPR connectivity and a barcode scanner.'
+      'Vendor-neutral EPR connectivity and a barcode scanner.',
+      'The trolley can be built in under 40 seconds.',
+      '30 manual parameters can be entered, with 10 workflow profiles.',
+      'M-IoT Device Manager for diagnostics, and a large internal memory for trends.',
+      '“Vivid 10” touchscreen, validated for UK cleaning agents including Clinell.',
     ]
   },
   {
