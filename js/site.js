@@ -354,7 +354,7 @@
       var endpoint = form.getAttribute('data-endpoint');
       if (!endpoint) {
         // No form service is connected yet, so do not pretend the message was sent.
-        show('Online enquiries are not switched on yet. Please call us on 0800 424 797.', true);
+        show('Sorry, online enquiries are unavailable at the moment. Please call us on 0800 424 797.', true);
         return;
       }
       var data = new FormData(form);
