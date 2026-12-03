@@ -378,8 +378,8 @@ export const CATEGORIES = [
     hubFile: 'pendants.html',
     title: 'Pendants',
     brand: 'Mindray',
-    description: 'Mindray HyPort medical supply pendants for operating theatres and ICU, from Connected Healthcare Systems.',
-    intro: 'Mindray HyPort medical supply units: pendants that bring power, gas and equipment support to the theatre and the ICU bedside.',
+    description: 'Mindray HyPort medical supply pendants for operating theatres, from Connected Healthcare Systems.',
+    intro: 'Mindray HyPort medical supply units: pendants that bring power, gas and equipment support to the operating theatre.',
     products: [
       {
         slug: 'hyport-p30-p60',
@@ -403,27 +403,6 @@ export const CATEGORIES = [
           'Surgical pendant solution: the column maximises the number of electrical sockets and gas outlets, and the front and rear panels can be expanded as component panels.'
         ],
         downloads: [['Mindray HyPort P30/60 brochure', 'hyport-p30-p60-brochure.pdf']]
-      },
-      {
-        slug: 'hyport-r80',
-        name: 'HyPort R80',
-        short: 'ICU bridge pendant',
-        tagline: 'Care for health with optimal workflow in the ICU.',
-        image: P + 'hyport-r80b.jpg',
-        imageAlt: 'Mindray HyPort R80 ICU medical supply unit',
-        summary: 'A medical supply unit for the ICU, built around safety, recovery and efficiency: care for health with optimal workflow.',
-        glance: [
-          ['Safety', 'Built-in oxygen concentration monitoring system'],
-          ['Recovery', 'Lighting for a near-natural light ICU environment'],
-          ['Efficiency', 'Highly integrated bedside device management']
-        ],
-        features: [
-          'Safety: a built-in oxygen concentration monitoring system, cable management, and a reliable, streamlined ICU environment.',
-          'Recovery: a lighting system for a near-natural light ICU environment.',
-          'Efficiency: highly integrated bedside device management that makes efficient use of bedside space.',
-          'Practical details include a folding shelf, bag-valve-mask management, braking technology and partition management.'
-        ],
-        downloads: [['Mindray HyPort R80 brochure', 'hyport-r80-brochure.pdf']]
       }
     ]
   }
