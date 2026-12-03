@@ -557,7 +557,7 @@ export const CATEGORIES = [
       }
     ]
   },
-  // Ultrasound (added 03-Dec-2026). Copy paraphrased from the Mindray product pages. No photos yet, so each page shows the product name.
+  // Ultrasound (added 03-Dec-2026). Copy paraphrased from the Mindray product pages. No photos yet for the TE5, Vetus 80 or Vetus E3/E7, so those pages show the product name.
   {
     id: 'ultrasound',
     dir: 'ultrasound',
@@ -572,8 +572,8 @@ export const CATEGORIES = [
         name: 'TEX20 Series',
         short: 'Point-of-care system with X-Link and a wireless transducer',
         tagline: 'Point of care, reimagined: smart tools, X-Link data integration and a wireless transducer.',
-        image: '',
-        imageAlt: '',
+        image: 'assets/img/products/ultrasound-tex20.jpg',
+        imageAlt: 'Mindray TEX20 Series ultrasound system on its trolley',
         summary: 'A point-of-care diagnostic ultrasound system built on the ZST+ platform. X-Link brings ultrasound together with ECG and other physiological data, and a wireless transducer extends where it can be used.',
         glance: [
           ['Platform', 'ZONE Sonography Technology (ZST+) with 3T technology'],
@@ -597,8 +597,8 @@ export const CATEGORIES = [
         name: 'TE9',
         short: 'Touch-screen system for anaesthesia, emergency and critical care',
         tagline: 'Expanded vision for anaesthesia, emergency and critical care, with a 21.5-inch touch screen.',
-        image: '',
-        imageAlt: '',
+        image: 'assets/img/products/ultrasound-te9.jpg',
+        imageAlt: 'Mindray TE9 ultrasound system on its trolley',
         summary: 'A diagnostic ultrasound system for anaesthesia, emergency and critical care. It has a large touch screen, magnetic needle navigation and smart automation tools that give rapid, reproducible measurements.',
         glance: [
           ['Screen', '21.5-inch high-definition touch screen'],
@@ -652,8 +652,8 @@ export const CATEGORIES = [
         name: 'TE Air i3P',
         short: 'Wireless handheld ultrasound',
         tagline: 'Innovation untethered: a wireless handheld ultrasound system for emergency and critical care.',
-        image: '',
-        imageAlt: '',
+        image: 'assets/img/products/ultrasound-te-air-i3p.jpg',
+        imageAlt: 'Mindray TE Air i3P wireless handheld transducer with a smartphone',
         summary: 'A wireless handheld ultrasound system for fast-paced environments such as emergency and critical care. It is powered by the eWave platform and second-generation single-crystal technology, and runs from an app.',
         glance: [
           ['Platform', 'eWave, with second-generation single-crystal technology'],
@@ -678,8 +678,8 @@ export const CATEGORIES = [
         name: 'TE Air e5M',
         short: 'Wireless handheld ultrasound for whole-body scanning',
         tagline: 'Innovation untethered: a wireless handheld ultrasound system for whole-body scanning.',
-        image: '',
-        imageAlt: '',
+        image: 'assets/img/products/ultrasound-te-air-e5m.jpg',
+        imageAlt: 'Mindray TE Air e5M wireless handheld transducer with a handset',
         summary: 'A wireless handheld ultrasound system that covers whole-body scanning across many clinical scenarios, with smart functions and tutorial tools to build confidence and efficiency.',
         glance: [
           ['Presets', 'More than 20, including abdomen, small organ, vascular, obstetrics, gynaecology and FAST'],
@@ -703,8 +703,8 @@ export const CATEGORIES = [
         name: 'MX7',
         short: 'Lightweight cardiovascular ultrasound',
         tagline: 'A light, mobile ultrasound system with a customisable touch screen and cardiovascular tools.',
-        image: '',
-        imageAlt: '',
+        image: 'assets/img/products/ultrasound-mx7.jpg',
+        imageAlt: 'Mindray MX7 ultrasound system',
         summary: 'An ultrasound system on the ZST+ platform with a customisable touch screen. The main unit is ultra-light and, with the optional U-Bank, can scan for up to 8 hours on battery. It has a full cardiovascular tool set.',
         glance: [
           ['Platform', 'ZST+'],
@@ -727,8 +727,8 @@ export const CATEGORIES = [
         name: 'MX5',
         short: 'Compact ultrasound system',
         tagline: 'Quality care, smart access: a compact ultrasound system focused on imaging quality, smart tools and portability.',
-        image: '',
-        imageAlt: '',
+        image: 'assets/img/products/ultrasound-mx5.jpg',
+        imageAlt: 'Mindray MX5 ultrasound system',
         summary: 'Mindray’s compact ultrasound system, built around quality imaging, smart solutions and portability, with built-in learning tools to help clinicians build their imaging skills.',
         glance: [
           ['Type', 'Compact ultrasound system'],
@@ -815,7 +815,7 @@ export const VENTILATION = {
   name: 'SV900 and SV700 ventilators',
   short: 'Inspire every decision',
   image: 'assets/img/solution-ventilation.jpg',
-  imageAlt: 'Mindray SV900 ventilator',
+  imageAlt: 'The Mindray SV900 and SV700 ventilators',
   summary: 'Mindray’s high-end ventilators, the SV900 and SV700, bring advanced technology and clinical expertise to comprehensive diagnosis and individualised treatment. The SV900 supports neonates through adults and moves between invasive, non-invasive and high-flow oxygen therapy from a single device.',
   glance: [
     ['Touchscreen', 'Frameless HD capacitive touchscreen with a 360-degree view and gesture control'],
@@ -830,6 +830,10 @@ export const VENTILATION = {
     ['Weaning tools', 'On the SV900, a ventilation strategy assessment tool uses multi-source parameters to assess weaning potential, and a spontaneous breathing trial (SBT) tool helps decide whether the patient is ready to wean.'],
     ['Sequential support', 'Seamless support from invasive and non-invasive ventilation to HFNC, with HFNCSight showing the ROX trend to assist clinical decisions.'],
     ['Pmus monitoring', 'Real-time, continuous respiratory muscle pressure (Pmus) monitoring that quantifies spontaneous breathing effort, without external sensors or clinical intervention.']
+  ],
+  figures: [
+    ['assets/img/products/sv-aux-tools.jpg', 'Icons for the Paux, P-V, Pdrive, Pes tool, SI and MP lung mechanics tools', 'Auxiliary pressure and lung mechanics tools: Paux, P-V, Pdrive, Pes tool, SI and MP.'],
+    ['assets/img/products/sv-amv-intellicycle.jpg', 'Adaptive Minute Ventilation with IntelliCycle, adjusting MV%, PEEP and FiO2', 'Adaptive Minute Ventilation (AMV) with IntelliCycle: closed-loop control of minute ventilation, PEEP and FiO₂ (SV900).']
   ],
   features: [
     'Frameless HD capacitive touchscreen with a 360-degree view and gesture control, on a high performance hardware platform.',
