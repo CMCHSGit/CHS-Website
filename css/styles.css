@@ -559,6 +559,7 @@ html{scroll-behavior:smooth}
 .reel-poster{position:absolute;inset:0;background:#f1eff3;transition:opacity .5s}
 .reel-poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:18px;opacity:0;transition:opacity .45s}
 .reel-poster img.cover{object-fit:cover;padding:0}
+.reel-poster img.blend{mix-blend-mode:multiply}
 .reel-poster img.is-on{opacity:1}
 .reel-media .vid-frame.is-playing .reel-poster{opacity:0}
 .reel-bar{height:3px;background:var(--chs-black-10);border-radius:3px;margin-top:14px;overflow:hidden}
@@ -629,3 +630,86 @@ img.img-fade.img-done{opacity:1;transition:opacity .45s var(--ease-standard)}
 }
 .rail .stp .short{display:none}
 @media (max-width:600px){.rail .stp .long{display:none}.rail .stp .short{display:inline}}
+
+/* ---------- Specs, comparison, trace strip, previous/next, sticky phone bar ---------- */
+.spec-table.compact th,.spec-table.compact td{padding:9px 0;font:var(--type-body-sm)}
+.spec-table.compact th{width:38%;padding-right:12px}
+.card .spec-table{margin-top:4px}
+.ask a{font-weight:600}
+.cmp td .ask a{color:var(--chs-purple)}
+.cmp thead th a{color:#fff}
+.wave{margin:14px 0 0;background:#fff;border-radius:var(--radius-card);box-shadow:var(--shadow-card);padding:10px 14px 8px;overflow:hidden}
+.wave svg{display:block;width:100%;height:64px}
+.wave figcaption{font:var(--type-caption);color:var(--chs-black-80);margin-top:4px}
+.prevnext{border-top:1px solid var(--border-hairline);padding:20px 0}
+.prevnext .wrap{display:flex;justify-content:space-between;gap:16px}
+.pn{display:flex;flex-direction:column;gap:2px;padding:10px 0;min-width:0}
+.pn span{font:var(--type-overline);letter-spacing:var(--tracking-overline);text-transform:uppercase;color:var(--chs-black-80)}
+.pn b{font:var(--type-h4);color:var(--chs-purple)}
+.pn.next{text-align:right;margin-left:auto}
+.sticky-cta{display:none}
+@media (max-width:900px){
+  .sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:35;display:flex;gap:10px;padding:10px var(--gutter) calc(10px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -4px 16px rgba(29,29,29,.14);transform:translateY(110%);transition:transform .3s var(--ease-standard)}
+  .sticky-cta[hidden]{display:flex;visibility:hidden}
+  .sticky-cta.is-on{transform:none;visibility:visible}
+  .sticky-cta .btn:first-child{flex:1}
+  body.has-sticky .site-footer{padding-bottom:72px}
+}
+@media (prefers-reduced-motion:reduce){.sticky-cta{transition:none}}
+
+/* Search */
+.search-form{display:flex;gap:12px;flex-wrap:wrap;margin:8px 0 12px}
+.search-form input{flex:1 1 260px;min-height:52px;padding:10px 16px;font:var(--type-body-lg);border:1px solid var(--border-strong);border-radius:var(--radius-md);background:#fff;color:var(--text-strong)}
+.search-form input:focus{outline:none;border-color:var(--border-focus);box-shadow:var(--focus-ring)}
+.search-status{font:var(--type-body-sm);color:var(--chs-black-80);min-height:1.5em;margin:0 0 8px}
+.results{list-style:none;margin:0;padding:0}
+.results li{padding:14px 0;border-top:1px solid var(--border-hairline)}
+.results a{font:var(--type-h4)}
+.results p{margin:2px 0 0;font:var(--type-body-sm)}
+.az-jump{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 24px}
+.az-jump a{display:grid;place-items:center;width:36px;height:36px;border-radius:var(--radius-md);background:var(--surface-brand-tint);font:var(--type-body-strong);text-decoration:none}
+.az-h{font:var(--type-h2);color:var(--chs-purple);margin:28px 0 4px}
+.az-list{list-style:none;margin:0;padding:0}
+.az-list li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:8px 0;border-top:1px solid var(--border-hairline)}
+.az-list a{font:var(--type-body-strong)}
+.az-list span{font:var(--type-caption);color:var(--chs-black-80);text-align:right}
+.navsearch svg{flex:none}
+.navsearch .srch-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.navsearch::after{display:none}
+.navsearch{padding:0 4px}
+@media (max-width:900px){.navsearch .srch-t{position:static;width:auto;height:auto;clip:auto;margin-left:10px}.navsearch{padding:0}}
+
+/* Phones, and anyone who cannot use the pinned video: a plain list of cards instead */
+.reel-cards{display:none;background:var(--surface-subtle);padding:48px 0 56px}
+.reel-cards .card-img{background:#f1eff3}
+.reel-cards .chs-overline{color:var(--chs-purple)}
+@media (max-width:900px){
+  .reel{display:none}
+  .reel-cards{display:block}
+}
+.no-js .reel-cards,.no-reel .reel-cards{display:block}
+.car-pause{font-size:11px;letter-spacing:-1px}
+
+/* Keyboard focus never lands under the sticky header (WCAG 2.4.11) */
+html{scroll-padding-top:calc(var(--hdr-total) + 60px)}
+
+/* Gentle depth: hero photos drift slower than the page, and the carousel image slowly settles. Browsers without scroll-driven animation show them still. */
+@keyframes hero-drift{from{transform:translateY(-6%)}to{transform:translateY(6%)}}
+@keyframes hero-settle{from{transform:scale(1.04)}to{transform:scale(1)}}
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    .page-hero{overflow:hidden}
+    .page-hero>img{height:120%;top:-10%;animation:hero-drift linear both;animation-timeline:view();animation-range:cover}
+  }
+  .slide.is-active .slide-media:not(.cut) img{animation:hero-settle 9s var(--ease-out) both}
+}
+
+/* ISO certification marks */
+.iso-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));max-width:760px}
+.iso-card{display:flex;gap:20px;align-items:center;background:#fff;border-radius:var(--radius-card);box-shadow:var(--shadow-card);padding:22px}
+.iso-card .iso-mark{width:72px;height:72px;flex:none;color:var(--chs-purple)}
+.iso-card h3{font:var(--type-h2);margin:0 0 4px}
+.iso-card p{margin:0}
+.ft-iso{display:flex;gap:12px;align-items:center}
+.ft-iso a{display:block;line-height:0;border-radius:50%}
+.ft-iso .iso-mark{width:44px;height:44px;color:#fff}
