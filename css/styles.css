@@ -352,6 +352,19 @@ html{scroll-behavior:smooth}
   .slide-copy h1,.slide-copy h2{font-size:34px}
 }
 
+/* Light hero: the copy panel is white with dark text instead of black */
+.hero-car{background:#fff;color:var(--text-strong);border-bottom:1px solid var(--border-subtle)}
+.slide-copy .chs-overline{color:var(--chs-purple)}
+.slide-copy h1,.slide-copy h2{color:var(--text-strong)}
+.slide-copy p{color:var(--text-body,var(--text-strong))}
+.slide-copy .btn.light{background:var(--chs-purple);border-color:var(--chs-purple);color:#fff}
+.slide-copy .btn.light:hover{background:var(--text-link-hover);border-color:var(--text-link-hover);color:#fff}
+.slide-copy .btn.ghost{background:transparent;color:var(--chs-purple);border-color:var(--chs-purple)}
+.slide-copy .btn.ghost:hover{background:var(--surface-brand-tint);color:var(--chs-purple)}
+.car-dot::after{background:rgba(29,29,29,.28)}
+.car-btn{border-color:rgba(29,29,29,.55);background:rgba(255,255,255,.85);color:var(--text-strong)}
+.car-btn:hover{background:var(--surface-brand-tint)}
+
 /* ---------- Three-step flow ---------- */
 .flow3{list-style:none;margin:0;padding:0;display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));counter-reset:f}
 .flow3 li{counter-increment:f;position:relative;background:#fff;border-radius:var(--radius-card);box-shadow:var(--shadow-card);border-top:4px solid var(--chs-purple);padding:28px 24px 24px}
