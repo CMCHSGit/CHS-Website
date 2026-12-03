@@ -118,6 +118,19 @@ const DEFAULT_SHARE_IMAGE = 'assets/img/about-team.jpg';
 
 // Version tags so browsers fetch the new CSS and JS after a rebuild.
 const assetHash = (f) => createHash('md5').update(fs.readFileSync(f)).digest('hex').slice(0, 8);
+// Key features: show the first FEATURES_SHOWN, with a button for the rest (all visible without JavaScript).
+const FEATURES_SHOWN = 10;
+function featureList(features) {
+  const extra = features.length - FEATURES_SHOWN;
+  const items = features.map((f, i) => `        <li${i >= FEATURES_SHOWN ? ' class="feat-more"' : ''}>${esc(f)}</li>`).join('\n');
+  if (extra <= 0) return `      <ul class="feat-list">
+${items}
+      </ul>`;
+  return `      <ul class="feat-list is-capped" id="feat-list">
+${items}
+      </ul>
+      <button type="button" class="btn secondary feat-toggle" aria-expanded="false" aria-controls="feat-list" data-more="Show ${extra} more feature${extra === 1 ? '' : 's'}" data-less="Show fewer features">Show ${extra} more feature${extra === 1 ? '' : 's'}</button>`;
+}
 const ASSET_V = { css: assetHash(path.join(ROOT, 'css/styles.css')), js: assetHash(path.join(ROOT, 'js/site.js')) };
 
 // Generic ISO marks (not the certification body's official logo; swap in the certificate marks if CHS has them).
@@ -923,9 +936,7 @@ ${models.map((o) => productCard(o, '{{r}}')).join('\n')}
   <div class="wrap prod-cols">
     <div>
       ${p.features.length ? `<h2 style="font:var(--type-h1);margin:0 0 16px">Key features</h2>
-      <ul class="feat-list">
-${p.features.map((f) => `        <li>${esc(f)}</li>`).join('\n')}
-      </ul>` : ''}
+${featureList(p.features)}` : ''}
       ${p.notes ? `<p style="font:var(--type-body-sm);margin-top:20px">${esc(p.notes)}</p>` : ''}
       ${p.journey ? `<p style="margin-top:20px">See it at work: <a href="{{r}}patient-journey.html">follow a patient’s journey</a>.</p>` : ''}
     </div>
@@ -1345,9 +1356,7 @@ ${p.figures.map(([src, alt, cap]) => `    <figure><img src="{{r}}${src}" alt="${
   <div class="wrap prod-cols">
     <div>
       <h2 style="font:var(--type-h1);margin:0 0 16px">Key features</h2>
-      <ul class="feat-list">
-${p.features.map((f) => `        <li>${esc(f)}</li>`).join('\n')}
-      </ul>
+${featureList(p.features)}
       ${p.notes ? `<p style="font:var(--type-body-sm);margin-top:20px">${esc(p.notes)}</p>` : ''}
     </div>
     <aside>

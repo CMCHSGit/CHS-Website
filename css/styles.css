@@ -721,3 +721,8 @@ html{scroll-padding-top:calc(var(--hdr-total) + 60px)}
 .reel-cards .card-img:not(.cover) img{mix-blend-mode:multiply}
 .prod-photo.cover{padding:0;overflow:hidden;align-items:stretch}
 .prod-photo.cover img{width:100%;height:auto;max-height:none;max-width:none;object-fit:cover}
+
+/* Key features: collapsed to the first 10 with a toggle (no-JS shows all) */
+html:not(.no-js) .feat-list.is-capped:not(.open) .feat-more{display:none}
+.no-js .feat-toggle{display:none}
+.feat-toggle{margin-top:20px}
