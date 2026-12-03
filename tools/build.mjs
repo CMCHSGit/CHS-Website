@@ -110,10 +110,10 @@ const DEFAULT_SHARE_IMAGE = 'assets/img/about-team.jpg';
 
 // Generic ISO marks (not the certification body's official logo; swap in the certificate marks if CHS has them).
 const ISO_STANDARDS = [
-  { n: '9001', name: 'ISO 9001', what: 'Quality management' },
+  { n: '9001', name: 'ISO 9001', what: 'Quality management', img: 'assets/img/iso-9001-telarc.png', alt: 'Telarc registered, Quality ISO 9001', w: 483, h: 948 },
   { n: '27001', name: 'ISO 27001', what: 'Information security' }
 ];
-const isoMark = (std) => `<svg class="iso-mark" viewBox="0 0 64 64" role="img" aria-label="${std.name}"><circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="32" cy="32" r="23" fill="none" stroke="currentColor" stroke-width="1" opacity=".5"/><text x="32" y="28" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" letter-spacing="1">ISO</text><text x="32" y="44" text-anchor="middle" font-size="${std.n.length > 4 ? 12 : 14}" font-weight="700" fill="currentColor">${std.n}</text></svg>`;
+const isoMark = (std, r) => std.img ? `<img class="iso-mark iso-img" src="${r}${std.img}" alt="${std.alt}" width="${std.w}" height="${std.h}" loading="lazy">` : `<svg class="iso-mark" viewBox="0 0 64 64" role="img" aria-label="${std.name}"><circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="32" cy="32" r="23" fill="none" stroke="currentColor" stroke-width="1" opacity=".5"/><text x="32" y="28" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" letter-spacing="1">ISO</text><text x="32" y="44" text-anchor="middle" font-size="${std.n.length > 4 ? 12 : 14}" font-weight="700" fill="currentColor">${std.n}</text></svg>`;
 
 function layout({ file, title, description, section, current, body, image, schema, sticky }) {
   const depth = file.split('/').length - 1;
@@ -261,7 +261,7 @@ ${section === 'solutions' ? `<section class="notice-band"><div class="wrap"><p c
     </div>
   </div>
   <div class="ft-base"><div>
-    <span class="ft-iso" aria-label="Certifications">${ISO_STANDARDS.map((x) => `<a href="${r}index.html#certifications" title="${x.name}: ${x.what}">${isoMark(x)}</a>`).join('')}</span>
+    <span class="ft-iso" aria-label="Certifications">${ISO_STANDARDS.map((x) => `<a href="${r}index.html#certifications" title="${x.name}: ${x.what}">${isoMark(x, r)}</a>`).join('')}</span>
     <span>© ${SITE}. New Zealand owned and operated. <a class="ft-link" href="${r}privacy.html">Privacy</a></span>
     <span class="social">${SOCIAL.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join('')}</span>
   </div></div>
@@ -535,7 +535,7 @@ ${[
       <p>The way we supply, install and support equipment is run to two international standards: one for quality management and one for information security.</p>
     </div></div>
     <div class="iso-grid">
-${ISO_STANDARDS.map((x) => `      <div class="iso-card">${isoMark(x)}<div><h3>${x.name}</h3><p>${x.what}</p></div></div>`).join('\n')}
+${ISO_STANDARDS.map((x) => `      <div class="iso-card">${isoMark(x, '{{r}}')}<div><h3>${x.name}</h3><p>${x.what}</p></div></div>`).join('\n')}
     </div>
   </div>
 </section>

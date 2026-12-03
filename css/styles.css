@@ -713,3 +713,5 @@ html{scroll-padding-top:calc(var(--hdr-total) + 60px)}
 .ft-iso{display:flex;gap:12px;align-items:center}
 .ft-iso a{display:block;line-height:0;border-radius:50%}
 .ft-iso .iso-mark{width:44px;height:44px;color:#fff}
+.iso-card .iso-img{width:auto;height:96px;color:inherit}
+.ft-iso .iso-img{width:auto;height:64px;border-radius:2px}
