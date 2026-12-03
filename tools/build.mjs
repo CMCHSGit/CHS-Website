@@ -145,11 +145,6 @@ function write(file, opts) {
   console.log('wrote', outFile);
 }
 
-const sizeOf = (f) => {
-  const b = fs.statSync(path.join(ROOT, 'assets/docs', f)).size;
-  return b > 1048576 ? `${(b / 1048576).toFixed(1)} MB` : `${Math.round(b / 1024)} KB`;
-};
-
 /* ---------- Shared bits ---------- */
 const arrowLink = (href, text) => `<a class="ext" href="${href}">${text}</a>`;
 const btn = (href, text, cls = '') => `<a class="btn ${cls}" href="${href}">${text}</a>`;
@@ -628,7 +623,7 @@ for (const p of PRODUCTS) {
         <h1 class="display-2" style="margin-bottom:16px">${esc(p.name)}</h1>
         <p class="lead">${esc(p.summary)}</p>
         ${p.replaces ? `<p style="font:var(--type-body-sm);margin:-12px 0 24px">Succeeds the BeneVision ${esc(p.replaces)}, which is now end of life.</p>` : ''}
-        <div class="btn-row">${btn(`{{r}}contact.html?product=${encodeURIComponent(p.name)}`, 'Ask about the ' + esc(p.name.replace('BeneVision ', '')))}${p.downloads.length ? btn('#downloads', 'Brochures and specifications', 'secondary') : ''}</div>
+        <div class="btn-row">${btn(`{{r}}contact.html?product=${encodeURIComponent(p.name)}`, 'Ask about the ' + esc(p.name.replace('BeneVision ', '')))}</div>
       </div>
       <div class="${imgBox}"><img src="{{r}}${p.image}" alt="${esc(p.imageAlt)}"></div>
     </div>
@@ -658,16 +653,11 @@ ${p.features.map((f) => `        <li>${esc(f)}</li>`).join('\n')}
 ${p.glance.map(([k, v]) => `          <div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('\n')}
         </dl>
       </div></div>
-${p.downloads.length ? `      <div class="card green" id="downloads"><div class="card-body">
-        <h2 style="font:var(--type-h3);margin:0">Downloads</h2>
-        <ul class="dl-list">
-${p.downloads.map(([label, file]) => `          <li><a href="{{r}}assets/docs/${file}" download>${esc(label)}</a><span>PDF, ${sizeOf(file)}</span></li>`).join('\n')}
-        </ul>
-      </div></div>` : `      <div class="card green"><div class="card-body">
+      <div class="card green"><div class="card-body">
         <h2 style="font:var(--type-h3);margin:0">Brochure and specifications</h2>
-        <p style="margin:0">Ask us for the brochure and the specification approved for New Zealand.</p>
-        ${arrowLink(`{{r}}contact.html?product=${encodeURIComponent(p.name)}`, 'Request them →')}
-      </div></div>`}
+        <p style="margin:0">Contact us for the brochure and the full specification approved for New Zealand.</p>
+        ${arrowLink(`{{r}}contact.html?product=${encodeURIComponent(p.name)}`, 'Contact us →')}
+      </div></div>
     </aside>
   </div>
 </section>
@@ -742,7 +732,7 @@ write('anaesthesia/mindray-a9.html', {
         <div class="chs-overline" style="margin-bottom:14px">Mindray anaesthesia</div>
         <h1 class="display-2" style="margin-bottom:16px">A9 Anaesthesia System</h1>
         <p class="lead">All-round safety. The A9 keeps the traditional anaesthesia workstation layout and adds electronic vaporisers, ICU-grade ventilation and automation to reduce routine tasks during a case.</p>
-        <div class="btn-row">${btn(`{{r}}contact.html?product=${encodeURIComponent(A9_PRODUCT)}`, 'Request a demonstration')}${btn('#specifications', 'Specifications', 'secondary')}${btn('{{r}}assets/docs/a9-brochure.pdf', 'Brochure (PDF)', 'secondary')}</div>
+        <div class="btn-row">${btn(`{{r}}contact.html?product=${encodeURIComponent(A9_PRODUCT)}`, 'Request a demonstration')}${btn('#specifications', 'Specifications', 'secondary')}</div>
       </div>
       <div class="prod-photo"><img src="{{r}}assets/img/a9-anaesthesia.jpg" alt="Mindray A9 anaesthesia workstation"></div>
     </div>
@@ -1031,7 +1021,7 @@ function productPage(p, { file, crumbs, kicker, related = [], relatedDir = '', r
         <div class="chs-overline" style="margin-bottom:14px">${brand} · ${esc(kicker)}</div>
         <h1 class="display-2" style="margin-bottom:16px">${esc(p.name)}</h1>
         <p class="lead">${esc(p.summary)}</p>
-        <div class="btn-row">${btn(enquiry, 'Ask about the ' + esc(p.name))}${p.downloads.length ? btn('#downloads', 'Brochures and specifications', 'secondary') : ''}</div>
+        <div class="btn-row">${btn(enquiry, 'Ask about the ' + esc(p.name))}</div>
       </div>
       <div class="${imgBox}">${p.image ? `<img src="{{r}}${p.image}" alt="${esc(p.imageAlt)}">` : `<span>${esc(p.name)}</span>`}</div>
     </div>
@@ -1060,16 +1050,11 @@ ${p.features.map((f) => `        <li>${esc(f)}</li>`).join('\n')}
 ${p.glance.map(([k, v]) => `          <div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('\n')}
         </dl>
       </div></div>
-${p.downloads.length ? `      <div class="card green" id="downloads"><div class="card-body">
-        <h2 style="font:var(--type-h3);margin:0">Downloads</h2>
-        <ul class="dl-list">
-${p.downloads.map(([label, f]) => `          <li><a href="{{r}}assets/docs/${f}" download>${esc(label)}</a><span>PDF, ${sizeOf(f)}</span></li>`).join('\n')}
-        </ul>
-      </div></div>` : `      <div class="card green"><div class="card-body">
+      <div class="card green"><div class="card-body">
         <h2 style="font:var(--type-h3);margin:0">Brochure and specifications</h2>
-        <p style="margin:0">Ask us for the brochure and the specification approved for New Zealand.</p>
-        ${arrowLink(enquiry, 'Request them →')}
-      </div></div>`}
+        <p style="margin:0">Contact us for the brochure and the full specification approved for New Zealand.</p>
+        ${arrowLink(enquiry, 'Contact us →')}
+      </div></div>
     </aside>
   </div>
 </section>
@@ -1274,7 +1259,7 @@ ${VOCERA.products.map((p) => productCard({ ...p, brand: 'Vocera' }, '{{r}}', 'vo
 ${VOCERA.compare.map(([k, a, b]) => `        <tr><th scope="row">${esc(k)}</th><td>${yesNo(a)}</td><td>${yesNo(b)}</td></tr>`).join('\n')}
       </tbody>
     </table></div>
-    <p style="font:var(--type-body-sm);margin-top:16px;max-width:760px">Specifications are taken from Vocera’s hands-free communication devices solution brief and can vary with your Vocera system version. Ask us to confirm them for your site.</p>
+    <p style="font:var(--type-body-sm);margin-top:16px;max-width:760px">Specifications can vary with your Vocera system version. Ask us to confirm them for your site.</p>
   </div>
 </section>
 <section class="sec" id="everyday">
@@ -1325,10 +1310,9 @@ ${e.covers.map(([name, href]) => `        <li><a href="{{r}}${href}">${esc(name)
     </div>
     <aside>
       <div class="card green"><div class="card-body">
-        <h2 style="font:var(--type-h3);margin:0">Resources</h2>
-        <ul class="dl-list">
-${e.docs.map(([label, f]) => `          <li><a href="{{r}}assets/docs/${f}" download>${esc(label)}</a><span>PDF, ${sizeOf(f)}</span></li>`).join('\n')}
-        </ul>
+        <h2 style="font:var(--type-h3);margin:0">Training materials</h2>
+        <p style="margin:0">Contact us for training materials and to plan sessions for your team.</p>
+        ${arrowLink(`{{r}}contact.html?product=${encodeURIComponent('education for the ' + e.title)}`, 'Contact us →')}
       </div></div>
     </aside>
   </div>
