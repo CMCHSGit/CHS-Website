@@ -181,6 +181,7 @@ export const CATEGORIES = [
         short: 'Capacitive touchscreen defibrillator/monitor',
         tagline: 'Less than 5 seconds from power on to shock, with CPR feedback on both process and effect.',
         image: P + 'defib-d30.jpg',
+        imageFit: 'cover',
         imageAlt: 'A clinician using the touchscreen of a Mindray BeneHeart D30 defibrillator',
         summary: 'A defibrillator/monitor with a capacitive full-touch screen, QShock technology that takes less than 5 seconds from power on to shock, and CPR feedback on both process and effect.',
         glance: [
@@ -205,6 +206,7 @@ export const CATEGORIES = [
         short: 'Tough defibrillator/monitor',
         tagline: 'A lightweight, compact and sturdy defibrillator/monitor designed for demanding environments.',
         image: P + 'defib-d60b.jpg',
+        imageFit: 'cover',
         imageAlt: 'Mindray BeneHeart D60 defibrillator/monitor with a gloved hand on its touchscreen',
         summary: 'Mindray’s high-end defibrillator/monitor: lightweight, compact and sturdy, and designed to withstand demanding environmental conditions.',
         glance: [
@@ -390,6 +392,7 @@ export const CATEGORIES = [
         short: 'Centralised information management for the theatre',
         tagline: 'Mindray’s digital operating room, for centralised information management across the theatre.',
         image: P + 'mindray-dor.jpg',
+        imageFit: 'cover',
         imageAlt: 'A Mindray digital operating room with ceiling pendants, surgical lights, an operating table and monitors',
         summary: 'Mindray’s digital operating room (DOR) brings information from the equipment in the theatre together for centralised management. The HyPixel UX5 endoscope camera system can be integrated into it.',
         glance: [

@@ -324,7 +324,7 @@ const VID = {
   a7: { id: 'kLpwjLkG2ic', title: 'The Mindray A7 and A5 anaesthesia systems', by: 'Mindray International', poster: 'assets/img/products/a7-new.jpg' },
   sv: { id: 'gJqTSyeHlrA', title: 'The Mindray SV800 ventilator (a related model in Mindray’s ventilator range)', by: 'Mindray International', poster: 'assets/img/solution-ventilation.jpg', fit: 'blend' },
   aed: { id: 'KkykdQxMnnQ', title: 'Mindray AED: responding to cardiac arrest', by: 'Mindray International', poster: 'assets/img/products/defib-d1.jpg' },
-  d60: { id: 'Z5H3slno7gM', title: 'The BeneHeart D30 and D60 defibrillators', by: 'Mindray International', poster: 'assets/img/products/defib-d60b.jpg' },
+  d60: { id: 'Z5H3slno7gM', title: 'The BeneHeart D30 and D60 defibrillators', by: 'Mindray International', poster: 'assets/img/products/defib-d60b.jpg', fit: 'cover' },
   hybase: { id: 'Ces6jrUUzIQ', title: 'The HyBase V8 operating table', by: 'Mindray International', poster: 'assets/img/hybase-table.jpg' },
   hyled: { id: '41LXI6VYz98', title: 'The HyLED C series surgical lights', by: 'Mindray International', poster: 'assets/img/products/hyled-c.jpg' },
   tm80: { id: 'vaTPv1vXWqI', title: 'The BeneVision TM80 telemetry monitor', by: 'Mindray International', poster: 'assets/img/monitors/tm80.jpg' },
