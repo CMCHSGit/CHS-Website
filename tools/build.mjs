@@ -69,6 +69,7 @@ ${analyticsTag()}
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
+<div class="scroll-progress" aria-hidden="true"></div>
 <header class="site-header">
   <div class="hdr-in">
     <a class="logo-link" href="${r}index.html" aria-label="${SITE}, home"><img src="${r}assets/logo/logo-full-colour.png" alt="${SITE}" width="176" height="84"></a>
@@ -133,6 +134,11 @@ function write(file, opts) {
   // page.html is written as page/index.html so addresses have no extension
   const outFile = file === 'index.html' ? file : file.replace(/\.html$/, '/index.html');
   const out = path.join(ROOT, outFile);
+  if (VIDEOS[file]) {
+    // Put the video straight after the first section (the product hero).
+    const cut = opts.body.indexOf('</section>') + '</section>'.length;
+    opts = { ...opts, body: opts.body.slice(0, cut) + '\n' + videoBand(VIDEOS[file]) + opts.body.slice(cut) };
+  }
   fs.mkdirSync(path.dirname(out), { recursive: true });
   fs.writeFileSync(out, layout({ file: outFile, ...opts }));
   console.log('wrote', outFile);
@@ -146,6 +152,95 @@ const sizeOf = (f) => {
 /* ---------- Shared bits ---------- */
 const arrowLink = (href, text) => `<a class="ext" href="${href}">${text}</a>`;
 const btn = (href, text, cls = '') => `<a class="btn ${cls}" href="${href}">${text}</a>`;
+
+/* ---------- Product videos (YouTube, checked as embeddable) ---------- */
+// Each page that has a video gets a band after its first section. The player is only loaded
+// from youtube-nocookie.com when the band nears the screen, and plays muted while it is in view.
+const VID = {
+  vseries: { id: 'kPeVdtK1qmw', title: 'BeneVision V Series: see beyond your vision', by: 'Mindray International' },
+  monitoring: { id: '46lWdi8tESA', title: 'The BeneVision monitoring solution', by: 'Mindray International' },
+  vs: { id: 'sYgVkpVUH6I', title: 'VS Series vital signs monitors: true to life', by: 'Mindray International' },
+  a9: { id: 'XHnWbpG6GKc', title: 'The Mindray A9 anaesthesia system', by: 'Mindray International' },
+  a7: { id: 'kLpwjLkG2ic', title: 'The Mindray A7 and A5 anaesthesia systems', by: 'Mindray International' },
+  sv: { id: 'gJqTSyeHlrA', title: 'The Mindray SV800 ventilator', by: 'Mindray International' },
+  aed: { id: 'KkykdQxMnnQ', title: 'Mindray AED: responding to cardiac arrest', by: 'Mindray International' },
+  d60: { id: 'Z5H3slno7gM', title: 'The BeneHeart D30 and D60 defibrillators', by: 'Mindray International' },
+  hybase: { id: 'Ces6jrUUzIQ', title: 'The HyBase V8 operating table', by: 'Mindray International' },
+  hyled: { id: '41LXI6VYz98', title: 'The HyLED C series surgical lights', by: 'Mindray International' },
+  r80: { id: 'AphKmfQBviE', title: 'The HyPort R80 medical supply unit', by: 'Mindray International' },
+  badge: { id: 'ImBsBTT-SgY', title: 'The Vocera Smart Badge in use', by: 'Stryker' }
+};
+const VIDEOS = {
+  'monitoring/benevision-v-series.html': VID.vseries,
+  'monitoring/benevision-vmax.html': VID.vseries,
+  'monitoring/benevision-v700.html': VID.vseries,
+  'monitoring/benevision-v500.html': VID.vseries,
+  'monitoring/benevision-v200.html': VID.vseries,
+  'monitoring/benevision-n1.html': VID.monitoring,
+  'monitoring/vs9.html': VID.vs,
+  'monitoring/vs600.html': VID.vs,
+  'anaesthesia/mindray-a9.html': VID.a9,
+  'anaesthesia/mindray-a7.html': VID.a7,
+  'anaesthesia/mindray-a5.html': VID.a7,
+  'ventilation.html': VID.sv,
+  'defibrillators/beneheart-c-series.html': VID.aed,
+  'defibrillators/beneheart-d1-pro.html': VID.aed,
+  'defibrillators/beneheart-d30.html': VID.d60,
+  'defibrillators/beneheart-d60.html': VID.d60,
+  'surgical/hybase-v.html': VID.hybase,
+  'surgical/hyled-c.html': VID.hyled,
+  'pendants/hyport-r80.html': VID.r80,
+  'vocera/smart-badge.html': VID.badge
+};
+const videoBand = (v) => `<section class="vid-band" aria-label="Video: ${esc(v.title)}">
+  <div class="wrap">
+    <figure class="vid" data-yt="${v.id}" data-title="${esc(v.title)}">
+      <div class="vid-frame">
+        <div class="vid-host"></div>
+        <button class="vid-load" type="button" aria-label="Play video: ${esc(v.title)}"><span class="vid-play" aria-hidden="true"></span><span class="vid-label">${esc(v.title)}</span></button>
+      </div>
+      <div class="vid-ctl" hidden>
+        <button type="button" data-act="pause" aria-pressed="false">Pause</button>
+        <button type="button" data-act="sound" aria-pressed="false">Sound on</button>
+      </div>
+      <figcaption>${esc(v.title)}. Video by ${esc(v.by)}. <a href="https://www.youtube.com/watch?v=${v.id}" rel="noopener">Watch on YouTube</a></figcaption>
+    </figure>
+  </div>
+</section>`;
+
+/* Home page: one video that changes as the visitor scrolls through the product areas. */
+const REEL = [
+  { id: VID.monitoring.id, kicker: 'Patient monitoring', title: 'BeneVision monitors', text: 'Bedside, transport and central monitoring on one platform.', href: 'monitoring.html' },
+  { id: VID.a9.id, kicker: 'Anaesthesia', title: 'Mindray A9', text: 'Automatic Controlled Anaesthesia with ICU-level ventilation.', href: 'anaesthesia/mindray-a9.html' },
+  { id: VID.sv.id, kicker: 'Ventilation', title: 'SV Series ventilators', text: 'Critical care ventilators from SV600 to SV900.', href: 'ventilation.html' },
+  { id: VID.d60.id, kicker: 'Defibrillators', title: 'BeneHeart D30 and D60', text: 'Defibrillator monitors for hospital and pre-hospital care.', href: 'defibrillators.html' },
+  { id: VID.hybase.id, kicker: 'Surgical', title: 'HyBase operating tables', text: 'Operating tables built around the surgical team.', href: 'surgical.html' },
+  { id: VID.r80.id, kicker: 'Pendants', title: 'HyPort R80', text: 'ICU medical supply units that keep the bed space clear.', href: 'pendants.html' },
+  { id: VID.badge.id, kicker: 'Vocera', title: 'Vocera Smart Badge', text: 'Hands-free calls and alarm routing for the care team.', href: 'vocera.html' }
+];
+const reelSection = () => `<section class="reel" id="reel" aria-label="Product videos">
+  <div class="reel-track" style="--n:${REEL.length}">
+    <div class="reel-stage">
+      <div class="wrap reel-in">
+        <div class="reel-copy">
+          <div class="chs-overline">Scroll to see the range</div>
+          <ol class="reel-list">
+${REEL.map((s, i) => `            <li class="reel-item${i === 0 ? ' is-active' : ''}" data-yt="${s.id}">
+              <button class="reel-row" type="button" aria-label="Show ${esc(s.kicker)} video"><span class="reel-k">${esc(s.kicker)}</span><strong>${esc(s.title)}</strong></button>
+              <div class="reel-more"><div><p>${esc(s.text)}</p>${arrowLink('{{r}}' + s.href, 'View ' + esc(s.kicker.toLowerCase()) + ' →')}</div></div>
+            </li>`).join('\n')}
+          </ol>
+        </div>
+        <figure class="reel-media">
+          <div class="vid-frame"><div class="vid-host"></div><div class="reel-poster" aria-hidden="true"></div></div>
+          <div class="reel-bar" aria-hidden="true"><span></span></div>
+          <div class="reel-ctl"><button type="button" data-act="pause" aria-pressed="false">Pause</button><button type="button" data-act="sound" aria-pressed="false">Sound on</button></div>
+          <figcaption>Videos by Mindray International and Stryker, played from YouTube.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>`;
 
 const TAGLINES = {
   'benevision-n1': 'Goes with the patient and docks as a module, so monitoring continues at handover.',
@@ -175,7 +270,7 @@ const tile = ({ href, img, alt, cls = '', badge, title, text }) => `<a class="ti
 </a>`;
 
 /* ---------- Monitor alarms to nurses' badges (shared section) ---------- */
-const alarmsSection = ({ band = false, headingTag = 'h2' } = {}) => `<section class="${band ? 'band ' : ''}sec" id="alarms">
+const alarmsSection = ({ band = false, headingTag = 'h2', engage = false } = {}) => `<section class="${band ? 'band ' : ''}sec" id="alarms">
   <div class="wrap">
     <div class="sec-head"><div>
       <div class="chs-overline" style="margin-bottom:16px">Monitoring and Vocera together</div>
@@ -185,12 +280,12 @@ const alarmsSection = ({ band = false, headingTag = 'h2' } = {}) => `<section cl
     <ol class="flow3">
       <li><b>The monitor raises an alarm</b><span>For example, SpO₂ low on Bed 4.</span></li>
       <li><b>Vocera routes it</b><span>Vocera alarm management, an event-driven solution designed to reduce interruption fatigue, sends it to the right clinician.</span></li>
-      <li><b>The badge alerts the nurse</b><span>The B3000N or Smart Badge the nurse is already wearing shows the bed and the alarm, so they can respond straight away.</span></li>
+      <li><b>The badge alerts the nurse</b><span>The Sync Badge or Smart Badge the nurse is already wearing shows the bed and the alarm, so they can respond straight away.</span></li>
     </ol>
     <ul class="feat-list" style="max-width:760px;margin-top:32px">
       <li>The alarm goes to the responsible nurse instead of everyone within earshot.</li>
       <li>Fewer interruptions for other staff on the ward.</li>
-      <li>Works over the Wi-Fi you already have, and alarms can also go to smartphones.</li>
+      <li>Works over the Wi-Fi you already have, and alarms can also go to smartphones.</li>${engage ? '\n      <li>Vocera Engage, the workflow engine, filters, routes, escalates and prioritises alarm and event notifications to the device each clinician chooses.</li>' : ''}
     </ul>
     <div class="btn-row" style="margin-top:32px">${btn('{{r}}contact.html?product=' + encodeURIComponent('monitor alarms to Vocera badges'), 'Ask about alarm integration')}${btn('{{r}}vocera.html', 'About Vocera Voice', 'secondary')}</div>
   </div>
@@ -226,6 +321,7 @@ write('index.html', {
   description: 'Connected Healthcare Systems is the New Zealand distributor of Mindray patient monitoring, anaesthesia, ventilation and resuscitation equipment, and Vocera clinical communication.',
   current: 'home',
   body: `${carousel}
+${reelSection()}
 ${SHOW_STATS ? `<section class="stats" aria-label="Key figures"><div class="wrap">
   <div><b>25+</b><span>years serving New Zealand hospitals</span></div>
   <div><b>4,000+</b><span>devices supported nationwide</span></div>
@@ -248,7 +344,7 @@ ${[
     tile({ href: '{{r}}anaesthesia.html', img: 'assets/img/a9-anaesthesia.jpg', alt: 'Mindray A9 anaesthesia workstation', badge: 'Mindray', title: 'Anaesthesia', text: 'A9, A7, A5 and A3 anaesthesia systems' }),
     tile({ href: '{{r}}ventilation.html', img: 'assets/img/solution-ventilation.jpg', alt: 'Mindray SV900 ventilator', badge: 'Mindray', title: 'Ventilation', text: 'SV600, SV800 and SV900 critical care ventilators' }),
     tile({ href: '{{r}}defibrillators.html', img: 'assets/img/products/defib-d1.jpg', alt: 'Mindray BeneHeart D1 Pro AED showing animated guidance on its screen', badge: 'Mindray', title: 'Defibrillators and AEDs', text: 'C series and D1 Pro AEDs, D30 and D60 defibrillators' }),
-    tile({ href: '{{r}}vocera.html', img: 'assets/img/vocera-smart-badge.jpg', alt: 'Clinician wearing a Vocera Smart Badge', cls: 'cover', badge: 'Vocera', title: 'Voice communication', text: 'Smart Badge, B3000N and alarm routing' }),
+    tile({ href: '{{r}}vocera.html', img: 'assets/img/vocera-smart-badge.jpg', alt: 'Clinician wearing a Vocera Smart Badge', cls: 'cover', badge: 'Vocera', title: 'Voice communication', text: 'Sync Badge, Smart Badge and alarm routing' }),
     tile({ href: '{{r}}electrocardiography.html', img: 'assets/img/solution-ecg.jpg', alt: 'Mindray BeneHeart R700 electrocardiograph', badge: 'Mindray', title: 'Electrocardiography', text: 'BeneHeart R300 and R700 ECG systems' }),
     tile({ href: '{{r}}surgical.html', img: 'assets/img/hybase-table.jpg', alt: 'Mindray HyBase operating table', badge: 'Mindray', title: 'Surgical', text: 'HyBase operating tables and HyLED surgical lights' }),
     tile({ href: '{{r}}pendants.html', img: 'assets/img/products/hyport-r80b.jpg', alt: 'Mindray HyPort R80 ICU medical supply unit', badge: 'Mindray', title: 'Pendants', text: 'HyPort P30/P60 surgical and R80 ICU pendants' })
@@ -362,8 +458,8 @@ write('patient-journey.html', {
           <h2 style="font:var(--type-h1);margin:0 0 12px">Post-anaesthetic ward</h2>
           <p>In recovery, an alarm should not depend on someone walking past the bed. Monitor alarms can be routed through Vocera to the badge the clinician is already wearing.</p>
           <div class="prow"><b>Vocera alarm management</b><span>An event-driven alarm solution designed to reduce interruption fatigue.</span></div>
-          <div class="prow"><b>Vocera B3000N badge</b><span>Wearable badge with a call button, voice calls and secure messages of up to 256 characters.</span></div>
-          <div class="prow"><b>Vocera Smart Badge</b><span>2.4-inch touchscreen, a dedicated panic button and secure messages with no character limit.</span></div>
+          <div class="prow"><b>Vocera Sync Badge B7000</b><span>Hands-free badge with a colour display, voice commands and a dedicated panic button.</span></div>
+          <div class="prow"><b>Vocera Smart Badge V5000</b><span>2.4-inch touchscreen, a dedicated panic button and secure messages with no character limit.</span></div>
         </div>
       </div>
       <div class="illus">
@@ -409,7 +505,7 @@ ${[
     solCard({ id: 'ecg', img: 'assets/img/solution-ecg.jpg', imgAlt: 'Mindray BeneHeart R700 electrocardiograph', title: 'Electrocardiography', text: 'BeneHeart R300 and R700 from the R Series electrocardiograph range.', href: '{{r}}electrocardiography.html', linkText: 'See electrocardiographs' }),
     solCard({ id: 'surgical', img: 'assets/img/hybase-table.jpg', imgAlt: 'Mindray HyBase operating table', title: 'Surgical', text: 'HyBase operating tables and HyLED C and HyLED X surgical lights.', href: '{{r}}surgical.html', linkText: 'See surgical equipment' }),
     solCard({ id: 'pendants', img: 'assets/img/products/hyport-r80b.jpg', imgAlt: 'Mindray HyPort R80 ICU medical supply unit', title: 'Pendants', text: 'HyPort P30/P60 surgical pendants and the HyPort R80 ICU medical supply unit.', href: '{{r}}pendants.html', linkText: 'See pendants' }),
-    solCard({ id: 'vocera', accent: 'green', badge: 'Vocera', badgeCls: 'green', img: 'assets/img/vocera-smart-badge.jpg', imgCls: 'dark cover', imgAlt: 'A clinician wearing a Vocera Smart Badge', title: 'Vocera Voice', text: 'Hands-free clinical communication for hospitals and residential aged care: the B3000N and Smart Badge, alarm management, clinical communication software and system integration.', href: '{{r}}vocera.html', linkText: 'See Vocera Voice' })
+    solCard({ id: 'vocera', accent: 'green', badge: 'Vocera', badgeCls: 'green', img: 'assets/img/vocera-smart-badge.jpg', imgCls: 'dark cover', imgAlt: 'A clinician wearing a Vocera Smart Badge', title: 'Vocera Voice', text: 'Hands-free clinical communication for hospitals and residential aged care: the Sync Badge and Smart Badge, alarm management, clinical communication software and system integration.', href: '{{r}}vocera.html', linkText: 'See Vocera Voice' })
   ].join('\n')}
     </div>
     <p style="margin:48px 0 0;font:var(--type-body-lg)">Want to see how the equipment works together? <a href="{{r}}patient-journey.html">Follow a patient’s journey</a> from the Emergency Department to recovery.</p>
@@ -1057,9 +1153,20 @@ for (const p of VOCERA.products) {
     relatedTitle: 'Also from Vocera'
   });
 }
+/* The animated systems diagram is generated from the Vocera PowerPoint: node tools/vocera-diagram.mjs <deck.pptx> */
+const vocSystemsSvg = fs.readFileSync(path.join(ROOT, 'tools/partials/vocera-systems.svg.html'), 'utf8');
+const yesNo = (v) => (v === true ? '<span class="yes"><span aria-hidden="true">✓</span><span class="sr">Yes</span></span>' : esc(v));
+const [syncBadge, smartBadge] = VOCERA.products;
+// The old B3000N address is kept as a redirect so existing links and bookmarks still land somewhere useful.
+fs.mkdirSync(path.join(ROOT, 'vocera/b3000n-badge'), { recursive: true });
+fs.writeFileSync(path.join(ROOT, 'vocera/b3000n-badge/index.html'), `<!doctype html>
+<html lang="en-NZ"><head><meta charset="utf-8"><title>Vocera Voice | ${SITE}</title>
+<meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=../"><link rel="canonical" href="../"></head>
+<body><p>This page has moved. <a href="../">Go to Vocera Voice</a>.</p></body></html>
+`);
 write('vocera.html', {
   title: 'Vocera Voice',
-  description: 'Vocera Voice clinical communication from Connected Healthcare Systems: the B3000N and Smart Badge, alarm management, clinical communication software and system integration.',
+  description: 'Vocera Voice clinical communication from Connected Healthcare Systems: the Sync Badge B7000 and Smart Badge V5000, alarm management, clinical communication software and system integration.',
   section: 'solutions',
   body: `<section class="band" style="padding:48px 0 56px">
   <div class="wrap">
@@ -1079,7 +1186,28 @@ write('vocera.html', {
     <img class="fig" src="{{r}}assets/img/products/vocera-platform.png" alt="The Vocera platform: clinical communication, integration, alarm management, care experience and customer success" loading="lazy">
   </div>
 </section>
-<section class="band sec">
+<section class="band sec" id="connect">
+  <div class="wrap">
+    <div class="sec-head"><div>
+      <div class="chs-overline" style="margin-bottom:16px">Event-driven care</div>
+      <h2>How Vocera brings your systems together</h2>
+      <p>${esc(VOCERA.connect.intro)}</p>
+    </div></div>
+    <figure class="vd" id="vd">
+      <div class="vd-scroll"><div class="vd-stage">
+${vocSystemsSvg}
+      </div></div>
+      <figcaption class="vd-bar"><span>Disparate systems on the way in, context-aware events and critical collaboration on the way out.</span><button type="button" class="btn secondary vd-replay" hidden>Replay animation</button></figcaption>
+    </figure>
+    <ol class="flow3" style="margin-top:32px">
+${VOCERA.connect.steps.map(([t, d]) => `      <li><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join('\n')}
+    </ol>
+    <div class="mini-grid" style="margin-top:32px">
+${VOCERA.connect.groups.map(([t, items]) => `      <div class="mini"><h3>${esc(t)}</h3><ul class="vd-chips">${items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul></div>`).join('\n')}
+    </div>
+  </div>
+</section>
+<section class="sec">
   <div class="wrap">
     <div class="sec-head"><div><h2>What the platform includes</h2></div></div>
     <div class="mini-grid">
@@ -1087,16 +1215,66 @@ ${VOCERA.capabilities.map(([t, d]) => `      <div class="mini"><h3>${t}</h3><p>$
     </div>
   </div>
 </section>
-${alarmsSection()}
 <section class="band sec">
   <div class="wrap">
     <div class="sec-head"><div>
+      <h2>Built around your care team</h2>
+      <p>One directory and one set of workflows connect the people who care for a patient, and the systems that hold the information they need.</p>
+    </div></div>
+    <div class="mini-grid">
+${VOCERA.connect.people.map(([t, d]) => `      <div class="mini"><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('\n')}
+    </div>
+    <div class="prod-cols" style="margin-top:40px;gap:40px">
+      <div>
+        <h3 style="font:var(--type-h2);margin:0 0 12px">Inside the platform</h3>
+        <ul class="feat-list">
+${VOCERA.connect.functions.map((f) => `          <li>${esc(f)}</li>`).join('\n')}
+        </ul>
+      </div>
+      <div>
+        <h3 style="font:var(--type-h2);margin:0 0 12px">Connected systems</h3>
+        <ul class="feat-list">
+${VOCERA.connect.systems.map((f) => `          <li>${esc(f)}</li>`).join('\n')}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+${alarmsSection({ engage: true })}
+<section class="band sec" id="badges">
+  <div class="wrap">
+    <div class="sec-head"><div>
       <h2>Smartphones and wearable badges</h2>
-      <p>Choose a bring-your-own-device model, shared devices, or a mix of both. The Vocera Vina app brings the platform to iOS and Android smartphones.</p>
+      <p>${esc(VOCERA.badgeIntro)}</p>
     </div></div>
     <div class="card-grid">
 ${VOCERA.products.map((p) => productCard({ ...p, brand: 'Vocera' }, '{{r}}', 'vocera')).join('\n')}
     </div>
+    <h3 style="font:var(--type-h1);margin:56px 0 16px">Compare the badges</h3>
+    <div class="cmp-wrap"><table class="cmp">
+      <caption class="sr">${esc(syncBadge.name)} compared with ${esc(smartBadge.name)}</caption>
+      <thead><tr><th scope="col">Feature</th><th scope="col">Sync Badge B7000</th><th scope="col">Smart Badge V5000</th></tr></thead>
+      <tbody>
+${VOCERA.compare.map(([k, a, b]) => `        <tr><th scope="row">${esc(k)}</th><td>${yesNo(a)}</td><td>${yesNo(b)}</td></tr>`).join('\n')}
+      </tbody>
+    </table></div>
+    <p style="font:var(--type-body-sm);margin-top:16px;max-width:760px">Specifications are from the Vocera hands-free communication devices solution brief. Ask us to confirm them for your Vocera system version.</p>
+  </div>
+</section>
+<section class="sec" id="everyday">
+  <div class="wrap">
+    <div class="split" style="margin-bottom:48px">
+      <div>
+        <div class="chs-overline" style="margin-bottom:16px">Everyday use</div>
+        <h2 class="h-lg">Hands-free, from the first day</h2>
+        <p class="lead" style="max-width:none;margin:0">${esc(VOCERA.use.intro)}</p>
+      </div>
+      <figure style="margin:0"><img class="fig" src="{{r}}assets/img/vocera-speech-zone.jpg" alt="Front and side drawings of a person wearing a badge on a lanyard, with a cone showing the speech zone in front of the badge" loading="lazy"><figcaption style="font:var(--type-caption);margin-top:8px">Wear the badge so that your mouth sits inside the speech zone.</figcaption></figure>
+    </div>
+    <div class="mini-grid">
+${VOCERA.use.items.map(([t, d]) => `      <div class="mini"><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('\n')}
+    </div>
+    <div class="btn-row" style="margin-top:32px">${btn('{{r}}education/vocera.html', 'Vocera education and training')}${btn('{{r}}contact.html?product=Vocera%20Voice', 'Ask about Vocera', 'secondary')}</div>
   </div>
 </section>
 <section class="cta-band"><div class="wrap">
@@ -1163,6 +1341,8 @@ write('privacy.html', {
     <p>Please do not send patient information in a message or attachment. We do not need it to answer an enquiry.</p>
     <h2 style="font:var(--type-h2);margin:40px 0 12px">Website statistics</h2>
     <p>${statsText}</p>
+    <h2 style="font:var(--type-h2);margin:40px 0 12px">Videos</h2>
+    <p>Some pages show product videos from YouTube. A video is loaded from YouTube’s privacy-enhanced domain (youtube-nocookie.com) only when you scroll to it, and it plays without sound. Once it loads, YouTube receives your IP address and browser details as it would for any embedded video. If you do not want that, block embedded content from youtube-nocookie.com in your browser, and use the “Watch on YouTube” links instead. Visitors who ask their device to reduce motion get a play button and nothing loads until they press it.</p>
     <h2 style="font:var(--type-h2);margin:40px 0 12px">Who handles your information</h2>
     <p>The contact form passes through Cloudflare, which delivers it to our Microsoft 365 email. These services may process information outside New Zealand.</p>
     <h2 style="font:var(--type-h2);margin:40px 0 12px">Keeping it</h2>

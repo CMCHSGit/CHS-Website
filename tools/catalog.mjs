@@ -484,58 +484,155 @@ export const VOCERA = {
     ['Care experience software', 'Software that supports the patient and family experience of care.'],
     ['Customer success services', 'Services that help your team use the platform.']
   ],
+  // The animated systems diagram on the Vocera page (taken from the Vocera PowerPoint).
+  connect: {
+    intro: 'Hospitals run many separate clinical and operational systems. Vocera brings the events and context from those systems together, and turns them into the right message, call or alarm for the right person at the right time.',
+    steps: [
+      ['Many systems, many signals', 'Patient monitors, nurse call, the electronic health record, beds, lab and radiology, scheduling and more each produce their own events.'],
+      ['Vocera brings them together', 'An aggregation of patient events and context is combined with who is on duty and where they are. This is event-driven care and team communication.'],
+      ['Context-aware events reach the team', 'The people responsible get context-aware events and can respond and collaborate straight away, on a badge, a smartphone or another device.']
+    ],
+    groups: [
+      ['Clinical and operational systems', ['ADT', 'EHR orders and assignments', 'Lab and radiology', 'Smart beds', 'Medical devices (Capsule)', 'Patient monitoring', 'Building management systems', 'Nurse call', 'Proximity and RFID/RTLS', 'Interactive patient care', 'Attendant console', 'On-call scheduling', 'Bed management', 'Staff assignments']],
+      ['Interfaces and data', ['HL7', 'TAP, ESPA and SIP', 'Web services', 'SMTP', 'SQL data export', 'EHR events', 'Databases']],
+      ['Devices the messages reach', ['Vocera badges', 'Smartphones and tablets (Apple and Android)', 'Pagers', 'Data phones and tablets', 'Ascom, Cisco and Spectralink handsets']]
+    ],
+    people: [
+      ['Physicians', 'Collaborate whether inside or outside the hospital.'],
+      ['Nurses', 'Reach the right person without needing names or numbers.'],
+      ['Patients', 'Keep patients safer.'],
+      ['Hospitalists', 'Receive timely, relevant patient information.'],
+      ['Housekeeping teams', 'Increase bed turnover.']
+    ],
+    functions: ['Staff assignment and on-call scheduling', 'Master directory with care team sync', 'Analytics and reporting', 'Certified security', 'Communication and clinical workflows', 'Clinical system integrations'],
+    systems: ['Electronic health record', 'Nurse call', 'Physiologic monitor', 'Bed management', 'Real-time location system', 'Laboratory information system']
+  },
+  badgeIntro: 'Choose a bring-your-own-device model, shared devices, or a mix of both. The Vocera Vina app brings the platform to iOS and Android smartphones. For wearable badges we supply the Vocera Sync Badge B7000 and the Vocera Smart Badge V5000.',
+  // Side-by-side table [feature, Sync Badge B7000, Smart Badge V5000]. true = yes.
+  compare: [
+    ['Size', '98 × 38 × 17.5 mm', '100 × 52 × 17 mm'],
+    ['Weight', '75 g', '89 g'],
+    ['Screen', '1.3-inch colour LCD, 240 × 240 pixels', '2.4-inch touchscreen with haptic touch call button'],
+    ['Context shown with notifications', 'Patient and event context', 'Patient, event and care team context'],
+    ['Send text messages', 'Not applicable', true],
+    ['LED indicators for call status and presence', true, true],
+    ['Dedicated panic button', true, true],
+    ['Do not disturb button', true, true],
+    ['Microphone array and hands-free speaker', true, true],
+    ['Dedicated handset-mode receiver', true, true],
+    ['USB-C charging and 8-bay charging stations', true, true],
+    ['802.11ac dual-band Wi-Fi', true, true],
+    ['Supports shared devices', true, true],
+    ['Removable battery', '3.5 hours talk time, 45 hours standby', '4.6 hours talk time, 37 hours standby'],
+    ['Wearable accessories', true, true],
+    ['System requirements', 'Ask us about compatibility with your Vocera system version', 'Vocera Voice Server 5.3.1 or later, Vocera Messaging Server 5.3.1 or later, Vocera Platform 6.1 or later']
+  ],
+  // Everyday use, from the Vocera training material.
+  use: {
+    intro: 'Vocera badges are designed to be mostly hands-free. These are the basics every user learns in training.',
+    items: [
+      ['Call by voice', 'Press the call button, wait for the Vocera Genie, then say who you want. A Sync Badge can also be woken by saying “Okay Vocera”. Calls can go to a colleague, a group, a role, a room, an extension or an outside number.'],
+      ['Say it the way you would to a colleague', '“Call” and a first and last name. “Call” and a group name, staff assignment, room number or role, such as “ICU Nurse”. “Dial extension” and a number. “Urgently call” a person or group. Say “Yes” or “No” to accept or decline a call.'],
+      ['Keep a call private', 'Both badges have a handset-mode receiver. Hold a Sync Badge to your ear and it switches to handset mode automatically. On the Smart Badge, take it out of speaker mode when a call is confidential.'],
+      ['Do not disturb', 'Press the DND button to open the preset options, and press it again to go back to Available.'],
+      ['Panic button', 'A dedicated panic button places an emergency call to the group your facility chooses, so help is a single press away.'],
+      ['Wear it in the speech zone', 'Wear the badge on a lanyard or clip so your mouth sits in the speech zone in front of the microphones. Volume is changed with the up and down buttons.'],
+      ['Messages, reminders and groups', 'Record, play and delete voice messages, and record voice reminders for yourself or others. Ask “What groups am I in?”, or add or remove yourself from a group by voice.'],
+      ['Calling etiquette', 'The person who makes the call hangs up. The person who receives it speaks first, says who they are and whether it is safe to talk.'],
+      ['Charging and cleaning', 'Charge through the USB-C port with the battery in, or put the battery in an 8-bay charger. Clean the Smart Badge with a damp cloth or alcohol wipe, before you remove the battery. It is water resistant but not waterproof.']
+    ]
+  },
   products: [
     {
-      slug: 'b3000n-badge',
-      name: 'Vocera B3000N Badge',
-      short: 'Wearable badge with a call button',
-      tagline: 'A 60 g wearable badge with a call button, voice calls and secure messages.',
-      image: P + 'b3000n.jpg',
-      imageAlt: 'Vocera B3000N badge with callouts for voice calls, secure text messages and alert notifications',
-      summary: 'A lightweight wearable badge with a call button: place and receive voice calls, receive secure messages and use the integrated panic function.',
+      slug: 'sync-badge',
+      name: 'Vocera Sync Badge B7000',
+      short: 'Hands-free badge with a colour display',
+      tagline: 'A 75 g hands-free badge with a colour display, voice commands and a dedicated panic button.',
+      image: P + 'sync-badge.jpg',
+      imageFit: 'black',
+      imageAlt: 'Vocera Sync Badge B7000 with its colour display, navigation buttons and call button',
+      summary: 'A wearable, hands-free communication badge with a 1.3-inch colour display, a three-section inbox, voice commands and a dedicated panic button, designed for fast, reliable collaboration in hands-on patient care.',
       glance: [
-        ['Display', '1-inch OLED with call button'],
-        ['Size', '98 × 36 × 20 mm'],
-        ['Weight', '60 g'],
-        ['Battery', '3 hours active, 30 hours standby'],
-        ['Messages', 'Secure messages up to 256 characters']
+        ['Display', '1.3-inch colour LCD, 240 × 240 pixels'],
+        ['Size', '98 × 38 × 17.5 mm'],
+        ['Weight', '75 g'],
+        ['Battery', 'Removable: 3.5 hours talk time, 45 hours standby'],
+        ['Wi-Fi', '802.11ac dual-band'],
+        ['Charging', 'USB-C, or 8-bay charging station'],
+        ['Text messages', 'Received on the badge; sending is not applicable']
       ],
       features: [
-        '1-inch OLED display screen with a call button.',
-        '98 mm × 36 mm × 20 mm and 60 g, comfortable to wear.',
-        '3 hours of active battery life and 30 hours of standby.',
-        'Panic function integrated into the call button.',
-        'Place and receive voice calls.',
-        'Receive secure messages with a 256-character limit.',
-        'Search for users and groups by voice command.'
+        '1.3-inch colour LCD (240 × 240 pixels) with colour coding that shows what is most important first.',
+        'A three-section inbox for new messages, seen messages and calls.',
+        'Voice commands to reach contacts by name, role, group or extension. Press the call button, or say “Okay Vocera”.',
+        'Hold it to your ear and it switches to handset mode automatically, for extra privacy.',
+        'Dedicated panic button to open a communication channel with your response or security team.',
+        'Do not disturb button, and LED indicators for call status and presence.',
+        'Receive alarms, critical lab results and STAT order notifications directly, through integration with Vocera Engage and your EHR, nurse call, medical devices and scheduling systems.',
+        'Reach team members across units and roles, whether they use a badge, a smartphone, a VoIP or landline phone, or a pager.',
+        'Microphone array, hands-free speaker and shared-device support over 802.11ac dual-band Wi-Fi.'
       ],
-      downloads: [['Vocera B3000N badge brochure', 'vocera-b3000n-brochure.pdf']]
+      notes: 'Ask us about compatibility with your Vocera system version.',
+      sections: [{
+        id: 'using',
+        kicker: 'Using the Sync Badge',
+        title: 'Everything a nurse needs, within reach',
+        intro: 'The Sync Badge keeps the controls simple, and the colour screen is designed to be read at a glance.',
+        items: [
+          ['Call button', 'Summons the Vocera Genie. Say “Call” and a name, group, role or room, or “Dial extension” and a number. Say “Urgently call” when it cannot wait.'],
+          ['Do not disturb', 'Opens the preset options and holds calls. Press it again to return to Available.'],
+          ['Up and down buttons', 'Move through the inbox and adjust the volume.'],
+          ['Panic button', 'Places an emergency call to the group your facility has chosen.'],
+          ['Alarms and notifications', 'Alarms, critical lab results and STAT order notifications arrive on the badge, so the right clinician sees them without being at a central station.'],
+          ['Speech zone', 'Wear the badge on a lanyard or clip so your mouth sits in front of the microphones, and the Genie hears you clearly.']
+        ]
+      }],
+      downloads: [['Vocera hands-free communication devices solution brief', 'vocera-hands-free-solution-brief.pdf'], ['Sync Badge quick tips', 'vocera-sync-badge-quick-tips.pdf']]
     },
     {
       slug: 'smart-badge',
-      name: 'Vocera Smart Badge',
+      name: 'Vocera Smart Badge V5000',
       short: '2.4-inch touchscreen and panic button',
       tagline: 'A 2.4-inch touchscreen, a dedicated panic button and secure messages with no character limit.',
       image: P + 'smartbadge.jpg',
-      imageAlt: 'Vocera Smart Badge showing a caller’s photo and name on its touchscreen',
-      summary: 'A wearable badge with a 2.4-inch touchscreen, a dedicated one-touch panic button and secure messaging with no character limit.',
+      imageAlt: 'Vocera Smart Badge V5000 showing a caller’s photo and name on its touchscreen',
+      summary: 'A wearable badge with a 2.4-inch touchscreen, a dedicated one-touch panic button and secure messaging with no character limit, showing patient, event and care team context with notifications.',
       glance: [
         ['Display', '2.4-inch touchscreen with haptic call button'],
         ['Size', '100 × 52 × 17 mm'],
         ['Weight', '89 g'],
-        ['Battery', '4 hours active, 40 hours standby'],
+        ['Battery', 'Removable: 4.6 hours talk time, 37 hours standby'],
+        ['Wi-Fi', '802.11ac dual-band'],
+        ['Charging', 'USB-C, or 8-bay charging station'],
         ['Messages', 'Secure messages with no character limit']
       ],
       features: [
         '2.4-inch touchscreen with a haptic touch call button.',
-        '100 mm × 52 mm × 17 mm and 89 g, comfortable to wear.',
+        'Type text messages and see patient, event and care team context with notifications.',
         'Search user and group directories on screen, and see presence and availability.',
-        '4 hours of active battery life and 40 hours of standby.',
+        'Place and receive voice calls, with the caller’s name and photo shown on the screen.',
         'Dedicated one-touch panic button.',
-        'Place and receive voice calls.',
-        'Send and receive secure messages with no character limit.'
+        'Send and receive secure messages with no character limit.',
+        'Do not disturb button, LED indicators for call status and presence, and a dedicated handset-mode receiver.',
+        'Microphone array, hands-free speaker and shared-device support over 802.11ac dual-band Wi-Fi.',
+        '100 mm × 52 mm × 17 mm and 89 g. The battery is removable and charges in the badge by USB-C or in an 8-bay charger.'
       ],
-      downloads: [['Vocera Smart Badge brochure', 'vocera-smart-badge-brochure.pdf']]
+      notes: 'Requires Vocera Voice Server 5.3.1 or later, Vocera Messaging Server 5.3.1 or later and Vocera Platform 6.1 or later.',
+      sections: [{
+        id: 'using',
+        kicker: 'Using the Smart Badge',
+        title: 'A touchscreen you can learn in minutes',
+        intro: 'The screen has three layers, and you move between them by swiping. The screens loop, so you can swipe down or up.',
+        items: [
+          ['Home', 'Lists chat messages, unexpired alerts and calls. Tap the chevron to show only calls or only messages.'],
+          ['Directory', 'Search for people and groups. Tap the star to make a person or group a favourite, then find them under My Favorites or My Groups.'],
+          ['Settings', 'Schedule yourself for Do Not Disturb, open badge settings and log out. Swipe left to right to go back.'],
+          ['Chat and call', 'From a contact or a missed call, choose Chat or Call. The exclamation points beside a message set its priority.'],
+          ['A second call', 'Decline to send it to voicemail, End & Accept, or Hold & Accept. The Merge Calls icon joins the two. Pressing the call button answers an incoming call.'],
+          ['Panic button', 'The panic button on the lower right side places a call to the group your facility has chosen.']
+        ]
+      }],
+      downloads: [['Vocera Smart Badge brochure', 'vocera-smart-badge-brochure.pdf'], ['Vocera hands-free communication devices solution brief', 'vocera-hands-free-solution-brief.pdf']]
     }
   ]
 };
@@ -549,5 +646,5 @@ export const EDUCATION = [
   { slug: 'mindray-ecg', title: 'Mindray ECG', covers: [['BeneHeart R300', 'electrocardiography/beneheart-r300.html'], ['BeneHeart R700', 'electrocardiography/beneheart-r700.html']], docs: [['BeneHeart R300 brochure', 'beneheart-r300-brochure.pdf'], ['BeneHeart R700 brochure', 'beneheart-r700-brochure.pdf']], videos: ['Mindray BeneHeart R12 ECG Education', 'Mindray BeneHeart R700 ECG Education'] },
   { slug: 'mindray-vs9', title: 'Mindray VS9', covers: [['VS 9', 'monitoring/vs9.html']], docs: [['VS 9 brochure', 'vs9-brochure.pdf']], videos: ['VS9 Education'] },
   { slug: 'mindray-d30-d60', title: 'Mindray D30/D60 Defibrillator', covers: [['BeneHeart D30', 'defibrillators/beneheart-d30.html'], ['BeneHeart D60', 'defibrillators/beneheart-d60.html']], docs: [['BeneHeart D30 brochure', 'beneheart-d30-brochure.pdf'], ['BeneHeart D60 brochure', 'beneheart-d60-brochure.pdf']], videos: ['D30/D60 Education'] },
-  { slug: 'vocera', title: 'Vocera', covers: [['Vocera Voice', 'vocera.html'], ['Vocera B3000N Badge', 'vocera/b3000n-badge.html'], ['Vocera Smart Badge', 'vocera/smart-badge.html']], docs: [['Vocera B3000N badge brochure', 'vocera-b3000n-brochure.pdf'], ['Vocera Smart Badge brochure', 'vocera-smart-badge-brochure.pdf']], videos: ['Vocera In a Minute', 'Wellington ED Vocera Training'] }
+  { slug: 'vocera', title: 'Vocera', covers: [['Vocera Voice', 'vocera.html'], ['Vocera Sync Badge B7000', 'vocera/sync-badge.html'], ['Vocera Smart Badge V5000', 'vocera/smart-badge.html']], docs: [['Vocera Smart Badge brochure', 'vocera-smart-badge-brochure.pdf'], ['Vocera hands-free communication devices solution brief', 'vocera-hands-free-solution-brief.pdf'], ['Sync Badge quick tips', 'vocera-sync-badge-quick-tips.pdf']], videos: ['Vocera In a Minute', 'Wellington ED Vocera Training'] }
 ];
