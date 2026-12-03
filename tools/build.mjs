@@ -220,7 +220,7 @@ const videoBand = (v) => `<section class="vid-band" aria-label="Video: ${esc(v.t
 const REEL = [
   { id: VID.monitoring.id, kicker: 'Patient monitoring', title: 'BeneVision monitors', text: 'Bedside, transport and central monitoring on one platform.', href: 'monitoring.html' },
   { id: VID.a9.id, kicker: 'Anaesthesia', title: 'Mindray A9', text: 'Automatic Controlled Anaesthesia with ICU-level ventilation.', href: 'anaesthesia/mindray-a9.html' },
-  { id: VID.sv.id, kicker: 'Ventilation', title: 'SV Series ventilators', text: 'Critical care ventilators from SV600 to SV900.', href: 'ventilation.html' },
+  { id: VID.sv.id, kicker: 'Ventilation', title: 'SV Series ventilators', text: 'High-end critical care ventilators: the SV900 and SV700.', href: 'ventilation.html' },
   { id: VID.d60.id, kicker: 'Defibrillators', title: 'BeneHeart D30 and D60', text: 'Defibrillator monitors for hospital and pre-hospital care.', href: 'defibrillators.html' },
   { id: VID.hybase.id, kicker: 'Surgical', title: 'HyBase operating tables', text: 'Operating tables built around the surgical team.', href: 'surgical.html' },
   { id: VID.badge.id, kicker: 'Vocera', title: 'Vocera Smart Badge', text: 'Hands-free calls and alarm routing for the care team.', href: 'vocera.html' }
@@ -349,7 +349,7 @@ ${SHOW_STATS ? `<section class="stats" aria-label="Key figures"><div class="wrap
 ${[
     tile({ href: '{{r}}monitoring.html', img: 'assets/img/monitors/v-series-range.jpg', alt: 'The Mindray BeneVision V Series range of patient monitors', badge: 'Mindray', title: 'Patient monitoring', text: 'BeneVision V Series, N1, ePM, VS 9 and telemetry' }),
     tile({ href: '{{r}}anaesthesia.html', img: 'assets/img/a9-anaesthesia.jpg', alt: 'Mindray A9 anaesthesia workstation', badge: 'Mindray', title: 'Anaesthesia', text: 'A9, A7, A5 and A3 anaesthesia systems' }),
-    tile({ href: '{{r}}ventilation.html', img: 'assets/img/solution-ventilation.jpg', alt: 'Mindray SV900 ventilator', badge: 'Mindray', title: 'Ventilation', text: 'SV600, SV800 and SV900 critical care ventilators' }),
+    tile({ href: '{{r}}ventilation.html', img: 'assets/img/solution-ventilation.jpg', alt: 'Mindray SV900 ventilator', badge: 'Mindray', title: 'Ventilation', text: 'SV900 and SV700 critical care ventilators' }),
     tile({ href: '{{r}}defibrillators.html', img: 'assets/img/products/defib-d1.jpg', alt: 'Mindray BeneHeart D1 Pro AED showing animated guidance on its screen', badge: 'Mindray', title: 'Defibrillators and AEDs', text: 'C series and D1 Pro AEDs, D30 and D60 defibrillators' }),
     tile({ href: '{{r}}vocera.html', img: 'assets/img/vocera-smart-badge.jpg', alt: 'Clinician wearing a Vocera Smart Badge', cls: 'cover', badge: 'Vocera', title: 'Voice communication', text: 'Sync Badge, Smart Badge and alarm routing' }),
     tile({ href: '{{r}}electrocardiography.html', img: 'assets/img/solution-ecg.jpg', alt: 'Mindray BeneHeart R700 electrocardiograph', badge: 'Mindray', title: 'Electrocardiography', text: 'BeneHeart R300 and R700 ECG systems' }),
@@ -513,7 +513,7 @@ write('solutions.html', {
 ${[
     solCard({ id: 'monitoring', img: 'assets/img/monitors/v-series-range.jpg', imgAlt: 'The Mindray BeneVision V Series range of patient monitors, including the portrait VMAX', title: 'Patient monitoring', text: 'High acuity: BeneVision V Series (VMAX, V700, V500 and V200, with the wireless MRV Pod) and the N1 transport monitor. Mid acuity: TM80 telemetry and ePM. Vital signs: VS 9, VS-600 and PM-60.', extra: '<p style="font:var(--type-body-sm)">The V Series is the bedside range. The VS 9 and VS-600 belong to the separate Vital Sign range.</p>', href: '{{r}}monitoring.html', linkText: 'See all monitors' }),
     solCard({ id: 'anaesthesia', img: 'assets/img/a9-anaesthesia.jpg', imgAlt: 'Mindray A9 anaesthesia system', title: 'Anaesthesia', text: 'A9, A7, A5 and A3 anaesthesia systems. The A9 adds Automatic Controlled Anaesthesia, which works towards a target end-tidal agent concentration and FiO₂.', href: '{{r}}anaesthesia.html', linkText: 'See anaesthesia systems' }),
-    solCard({ id: 'ventilation', img: 'assets/img/solution-ventilation.jpg', imgAlt: 'Mindray SV900 ventilator', title: 'Ventilation', text: 'SV600, SV800 and SV900 ventilators with modes for neonatal, paediatric and adult patients, and tools including Adaptive Minute Ventilation, IntelliCycle, CPRV and PulmoSight.', href: '{{r}}ventilation.html', linkText: 'See ventilators' }),
+    solCard({ id: 'ventilation', img: 'assets/img/solution-ventilation.jpg', imgAlt: 'Mindray SV900 ventilator', title: 'Ventilation', text: 'SV900 and SV700 ventilators with sequential support from invasive and non-invasive ventilation to high-flow oxygen, and tools for asynchrony analysis, weaning and respiratory muscle pressure monitoring.', href: '{{r}}ventilation.html', linkText: 'See ventilators' }),
     solCard({ id: 'defibrillation', img: 'assets/img/products/defib-d1.jpg', imgAlt: 'Mindray BeneHeart D1 Pro AED showing animated guidance on its screen', title: 'Defibrillators and AEDs', text: 'BeneHeart C series and D1 Pro AEDs, and the BeneHeart D30 and D60 defibrillators.', href: '{{r}}defibrillators.html', linkText: 'See defibrillators and AEDs' }),
     solCard({ id: 'ecg', img: 'assets/img/solution-ecg.jpg', imgAlt: 'Mindray BeneHeart R700 electrocardiograph', title: 'Electrocardiography', text: 'BeneHeart R300 and R700 from the R Series electrocardiograph range.', href: '{{r}}electrocardiography.html', linkText: 'See electrocardiographs' }),
     solCard({ id: 'surgical', img: 'assets/img/hybase-table.jpg', imgAlt: 'Mindray HyBase operating table', title: 'Surgical', text: 'HyBase operating tables, HyLED C, HyLED X and HyLED 600 surgical lights, and the Mindray digital operating room.', href: '{{r}}surgical.html', linkText: 'See surgical equipment' }),
@@ -1047,7 +1047,7 @@ function productPage(p, { file, crumbs, kicker, related = [], relatedDir = '', r
 </section>
 ${p.tools ? `<section class="sec" style="padding-bottom:24px"><div class="wrap">
   <h2 style="font:var(--type-h1);margin:0 0 8px">Intelligent tools for the clinician</h2>
-  <p style="max-width:640px;margin:0 0 24px">Four tools built into the SV Series.</p>
+  <p style="max-width:640px;margin:0 0 24px">Four tools from the SV900 and SV700.</p>
   <div class="mini-grid">
 ${p.tools.map(([t, d]) => `    <div class="mini"><h3>${t}</h3><p>${d}</p></div>`).join('\n')}
   </div>

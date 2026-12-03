@@ -812,37 +812,36 @@ export const CATEGORIES = [
 
 export const VENTILATION = {
   slug: 'ventilation',
-  name: 'SV600, SV800 and SV900 ventilators',
-  short: 'Intelligent tools for the clinician',
+  name: 'SV900 and SV700 ventilators',
+  short: 'Inspire every decision',
   image: 'assets/img/solution-ventilation.jpg',
   imageAlt: 'Mindray SV900 ventilator',
-  summary: 'Mindray critical care ventilators with intelligent tools for the clinician. The SV900 supports neonates through adults and moves between invasive, non-invasive and high-flow oxygen therapy from a single device.',
+  summary: 'Mindray’s high-end ventilators, the SV900 and SV700, bring advanced technology and clinical expertise to comprehensive diagnosis and individualised treatment. The SV900 supports neonates through adults and moves between invasive, non-invasive and high-flow oxygen therapy from a single device.',
   glance: [
-    ['Screens', '15.6-inch (SV600) and 18.5-inch (SV800) TFT touchscreen'],
-    ['Patients', 'Neonatal, paediatric and adult'],
-    ['Neonatal', 'Integrated module, tidal volumes as low as 2 ml'],
-    ['Therapy', 'High-flow oxygen, non-invasive and invasive ventilation'],
-    ['SV800', 'Dual-channel auxiliary pressure measurements'],
+    ['Touchscreen', 'Frameless HD capacitive touchscreen with a 360-degree view and gesture control'],
+    ['Therapy', 'Sequential support from invasive and non-invasive ventilation to high-flow oxygen (HFNC)'],
+    ['Auxiliary pressure', 'Oesophageal (Pes) and transpulmonary (Ptp) pressure'],
+    ['Modules', 'Plug-and-play: EIT, metabolic monitoring, SpO₂ and CO₂'],
+    ['Connectivity', 'Wired or wireless to a central monitoring system'],
     ['SV900', '18.5-inch 1080p customisable capacitive touchscreen, integrated backup air turbine, up to 3 hours of battery time']
   ],
   tools: [
-    ['Adaptive Minute Ventilation (AMV)', 'Uses Otis’s Minimum Breathing Work Principle to choose tidal volume and respiratory rate, switching between mandatory and spontaneous breaths.'],
-    ['IntelliCycle', 'Tracks the waveforms to adjust the cycling point of spontaneous breaths, to reduce asynchrony.'],
-    ['CPRV', 'A CPR emergency ventilation mode started with a button, which adjusts alarm limits automatically and integrates CO₂ monitoring.'],
-    ['PulmoSight', 'Shows real-time resistance, compliance and spontaneous breathing status.']
+    ['Asynchrony analysis', 'Waveform analytics (Paw, flow and Pes) identify different patient-ventilator asynchrony patterns, with real-time, continuous monitoring to guide intervention.'],
+    ['Weaning tools', 'On the SV900, a ventilation strategy assessment tool uses multi-source parameters to assess weaning potential, and a spontaneous breathing trial (SBT) tool helps decide whether the patient is ready to wean.'],
+    ['Sequential support', 'Seamless support from invasive and non-invasive ventilation to HFNC, with HFNCSight showing the ROX trend to assist clinical decisions.'],
+    ['Pmus monitoring', 'Real-time, continuous respiratory muscle pressure (Pmus) monitoring that quantifies spontaneous breathing effort, without external sensors or clinical intervention.']
   ],
   features: [
-    'Two sizes of TFT touchscreen: 15.6 inch (SV600) and 18.5 inch (SV800), with a configurable interface.',
-    'Extensive ventilation modes for neonatal, paediatric and adult patients.',
-    'Supports high-flow oxygen therapy, non-invasive ventilation and invasive ventilation.',
-    'Plug-and-play modules: SpO₂, and mainstream or sidestream etCO₂.',
-    'Integrated neonatal module with tidal volumes as low as 2 ml.',
-    'Detachable, autoclavable expiration and inspiration valves.',
-    'Dual-channel auxiliary pressure measurements (SV800 only).',
-    'Lung protection kit: Vt/IBW, C20/C, low flow PV tool and lung recruitment tool.',
-    'Routine maintenance needs no tools.',
-    'Optional backup air supply for an air supply failure.',
-    'Connects to Mindray patient monitors, and to many third-party clinical information systems, through the BeneLink integration module.',
+    'Frameless HD capacitive touchscreen with a 360-degree view and gesture control, on a high performance hardware platform.',
+    'Patient-ventilator asynchrony analysis from Paw, flow and Pes waveforms, with real-time, continuous monitoring.',
+    'Evidence-based weaning protocols and post-extubation support, including a spontaneous breathing trial (SBT) tool.',
+    'Sequential support from invasive and non-invasive ventilation to HFNC, with HFNCSight showing the ROX trend.',
+    'Auxiliary pressure solution for oesophageal pressure (Pes) and transpulmonary pressure (Ptp): guidance for balloon catheter placement, baseline correction, and filtering of cardiac noise from the waveform.',
+    'Respiratory muscle pressure (Pmus) monitoring without external sensors.',
+    'Configurable layout based on clinician preference, with a graphical guide that gives intuitive suggestions.',
+    'Autoclavable inspiratory and expiratory valves that come apart without tools, and a non-consuming oxygen sensor that needs no replacement or calibration.',
+    'Plug-and-play modules, including electrical impedance tomography (EIT), metabolic monitoring, SpO₂ and CO₂.',
+    'Connects to a central monitoring system through wired or wireless interfaces, with multi-device interconnection at the bedside (humidifier, patient monitor), ward management (remote control, Silent ICU) and department management (a patient profile platform with ventilatory reports and patient grouping).',
     'SV900: an 18.5-inch 1080p customisable capacitive touchscreen with an intuitive interface and minimal menus. Screen layouts and quick keys can be customised, and graphical alarms identify issues and guide corrective action.',
     'SV900: treats neonates through adults, and moves between invasive, non-invasive and high-flow oxygen therapy from a single device.',
     'SV900: PulmoSight gives real-time insight into lung compliance and airway resistance, with dynamic visual feedback on the ventilator screen.',
@@ -851,7 +850,8 @@ export const VENTILATION = {
     'SV900: the system check completes in under three minutes with no special tools.',
     'SV900: an integrated turbine means no air source is needed. Dual e-cylinder holders and up to three hours of battery time support patient transport.',
     'SV900: connects to BeneVision patient monitors through BeneLink, so ventilator data can be seen on workstations and mobile viewers.'
-  ]
+  ],
+  notes: 'Functions and products are available in a country once the required registration is complete. Contact us to confirm what is available in New Zealand.'
 };
 
 export const VOCERA = {
@@ -1020,7 +1020,7 @@ export const EDUCATION = [
   { slug: 'mindray-a9', title: 'Mindray A9 Anaesthesia System', covers: [['Mindray A9', 'anaesthesia/mindray-a9.html']], },
   { slug: 'patient-monitoring', title: 'Mindray Patient Monitoring', covers: [['BeneVision V Series', 'monitoring/benevision-v-series.html'], ['BeneVision N1', 'monitoring/benevision-n1.html'], ['ePM', 'monitoring/epm.html']], },
   { slug: 'mindray-aed', title: 'Mindray AED', covers: [['BeneHeart D1 Pro', 'defibrillators/beneheart-d1-pro.html'], ['BeneHeart C Series (C1A and C2)', 'defibrillators/beneheart-c-series.html']], },
-  { slug: 'mindray-ventilator', title: 'Mindray Ventilator', covers: [['SV600, SV800 and SV900', 'ventilation.html']], videos: ['SV800 Education'] },
+  { slug: 'mindray-ventilator', title: 'Mindray Ventilator', covers: [['SV900 and SV700', 'ventilation.html']], videos: ['SV800 Education'] },
   { slug: 'mindray-ecg', title: 'Mindray ECG', covers: [['BeneHeart R300', 'electrocardiography/beneheart-r300.html'], ['BeneHeart R700', 'electrocardiography/beneheart-r700.html']], videos: ['Mindray BeneHeart R12 ECG Education', 'Mindray BeneHeart R700 ECG Education'] },
   { slug: 'mindray-vs9', title: 'Mindray VS9', covers: [['VS 9', 'monitoring/vs9.html']], videos: ['VS9 Education'] },
   { slug: 'mindray-d30-d60', title: 'Mindray D30/D60 Defibrillator', covers: [['BeneHeart D30', 'defibrillators/beneheart-d30.html'], ['BeneHeart D60', 'defibrillators/beneheart-d60.html']], videos: ['D30/D60 Education'] },
