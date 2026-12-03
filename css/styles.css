@@ -420,7 +420,7 @@ html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){.vd-anim .vd-tiles *,.vd-anim .vd-reveal,.vd-anim .vd-caps{animation:none!important}}
 
 /* Badge comparison table */
-.cmp-wrap{overflow-x:auto;background:#fff;border-radius:var(--radius-card);box-shadow:var(--shadow-card)}
+.cmp-wrap{position:relative;overflow-x:auto;background:#fff;border-radius:var(--radius-card);box-shadow:var(--shadow-card)}
 .cmp{width:100%;min-width:640px;border-collapse:collapse;font:var(--type-body-sm)}
 .cmp th,.cmp td{padding:12px 16px;text-align:left;vertical-align:top;border-top:1px solid var(--border-subtle)}
 .cmp thead th{border-top:0;background:var(--chs-black);color:#fff;font:var(--type-body-strong)}

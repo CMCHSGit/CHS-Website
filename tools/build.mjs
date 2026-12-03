@@ -118,7 +118,7 @@ ${body.replaceAll('{{r}}', r)}
   </div>
   <div class="ft-base"><div>
     <span>© ${SITE}. New Zealand owned and operated. <a href="${r}privacy.html" style="color:inherit;text-decoration:underline">Privacy</a></span>
-    <span class="social">${SOCIAL.map(([n, u]) => `<a href="${u}" rel="noopener">${n}</a>`).join('')}</span>
+    <span class="social">${SOCIAL.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join('')}</span>
   </div></div>
 </footer>
 <script src="${r}js/site.js" defer></script>
@@ -211,7 +211,7 @@ const videoBand = (v) => `<section class="vid-band" aria-label="Video: ${esc(v.t
         <button type="button" data-act="pause" aria-pressed="false">Pause</button>
         <button type="button" data-act="sound" aria-pressed="false">Sound on</button>
       </div>
-      <figcaption>${esc(v.title)}. Video by ${esc(v.by)}. <a href="https://www.youtube.com/watch?v=${v.id}" rel="noopener">Watch on YouTube</a></figcaption>
+      <figcaption>${esc(v.title)}. Video by ${esc(v.by)}. <a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">Watch on YouTube</a></figcaption>
     </figure>
   </div>
 </section>`;
