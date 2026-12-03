@@ -102,6 +102,7 @@ ${body.replaceAll('{{r}}', r)}
       <a href="${r}defibrillators.html">Defibrillators and AEDs</a>
       <a href="${r}electrocardiography.html">Electrocardiography</a>
       <a href="${r}surgical.html">Surgical</a>
+      <a href="${r}minimally-invasive-surgery.html">Minimally invasive surgery</a>
       <a href="${r}pendants.html">Pendants</a>
       <a href="${r}vocera.html">Vocera Voice</a>
     </div>
@@ -248,10 +249,10 @@ const TAGLINES = {
 
 function productCard(p, r = '', dir = 'monitoring') {
   const group = p.group === 'vitals' ? 'green' : p.group === 'mid' ? 'orange' : '';
-  const imgCls = `card-img ${p.imageFit || ''}`;
+  const imgCls = `card-img ${p.imageFit || ''}${p.image ? '' : ' noimg'}`;
   const line = p.tagline || TAGLINES[p.slug] || p.short;
   return `<article class="card ${group}">
-  <div class="${imgCls}"><img src="${r}${p.image}" alt="${esc(p.imageAlt)}" loading="lazy"></div>
+  <div class="${imgCls}">${p.image ? `<img src="${r}${p.image}" alt="${esc(p.imageAlt)}" loading="lazy">` : `<span>${esc(p.name)}</span>`}</div>
   <div class="card-body">
     <div><span class="badge ${p.brand === 'Vocera' ? 'green' : 'purple'}">${p.brand || 'Mindray'}</span></div>
     <h3>${esc(p.name)}</h3>
@@ -344,6 +345,7 @@ ${[
     tile({ href: '{{r}}vocera.html', img: 'assets/img/vocera-smart-badge.jpg', alt: 'Clinician wearing a Vocera Smart Badge', cls: 'cover', badge: 'Vocera', title: 'Voice communication', text: 'Sync Badge, Smart Badge and alarm routing' }),
     tile({ href: '{{r}}electrocardiography.html', img: 'assets/img/solution-ecg.jpg', alt: 'Mindray BeneHeart R700 electrocardiograph', badge: 'Mindray', title: 'Electrocardiography', text: 'BeneHeart R300 and R700 ECG systems' }),
     tile({ href: '{{r}}surgical.html', img: 'assets/img/hybase-table.jpg', alt: 'Mindray HyBase operating table', badge: 'Mindray', title: 'Surgical', text: 'HyBase operating tables and HyLED surgical lights' }),
+    tile({ href: '{{r}}minimally-invasive-surgery.html', img: 'assets/img/products/hypixel-ux5.jpg', alt: 'Mindray HyPixel UX5 endoscope camera system', badge: 'Mindray', title: 'Minimally invasive surgery', text: 'HyPixel UX5 camera system, light source, insufflator and energy platform' }),
     tile({ href: '{{r}}pendants.html', img: 'assets/img/products/hyport-p30-60b.jpg', alt: 'Mindray HyPort P30 and P60 surgical pendants', badge: 'Mindray', title: 'Pendants', text: 'HyPort P30/P60 surgical pendants' })
   ].join('\n')}
     </div>
@@ -500,7 +502,8 @@ ${[
     solCard({ id: 'ventilation', img: 'assets/img/solution-ventilation.jpg', imgAlt: 'Mindray SV900 ventilator', title: 'Ventilation', text: 'SV600, SV800 and SV900 ventilators with modes for neonatal, paediatric and adult patients, and tools including Adaptive Minute Ventilation, IntelliCycle, CPRV and PulmoSight.', href: '{{r}}ventilation.html', linkText: 'See ventilators' }),
     solCard({ id: 'defibrillation', img: 'assets/img/products/defib-d1.jpg', imgAlt: 'Mindray BeneHeart D1 Pro AED showing animated guidance on its screen', title: 'Defibrillators and AEDs', text: 'BeneHeart C series and D1 Pro AEDs, and the BeneHeart D30 and D60 defibrillators.', href: '{{r}}defibrillators.html', linkText: 'See defibrillators and AEDs' }),
     solCard({ id: 'ecg', img: 'assets/img/solution-ecg.jpg', imgAlt: 'Mindray BeneHeart R700 electrocardiograph', title: 'Electrocardiography', text: 'BeneHeart R300 and R700 from the R Series electrocardiograph range.', href: '{{r}}electrocardiography.html', linkText: 'See electrocardiographs' }),
-    solCard({ id: 'surgical', img: 'assets/img/hybase-table.jpg', imgAlt: 'Mindray HyBase operating table', title: 'Surgical', text: 'HyBase operating tables and HyLED C and HyLED X surgical lights.', href: '{{r}}surgical.html', linkText: 'See surgical equipment' }),
+    solCard({ id: 'surgical', img: 'assets/img/hybase-table.jpg', imgAlt: 'Mindray HyBase operating table', title: 'Surgical', text: 'HyBase operating tables, HyLED C, HyLED X and HyLED 600 surgical lights, and the Mindray digital operating room.', href: '{{r}}surgical.html', linkText: 'See surgical equipment' }),
+    solCard({ id: 'minimally-invasive-surgery', img: 'assets/img/products/hypixel-ux5.jpg', imgAlt: 'Mindray HyPixel UX5 endoscope camera system', title: 'Minimally invasive surgery', text: 'The HyPixel UX5 endoscope camera system with 4K fluorescence or 3D imaging, the HyLux HB500 light source, HS-50F insufflator and UP700 energy platform.', href: '{{r}}minimally-invasive-surgery.html', linkText: 'See minimally invasive surgery' }),
     solCard({ id: 'pendants', img: 'assets/img/products/hyport-p30-60b.jpg', imgAlt: 'Mindray HyPort P30 and P60 surgical pendants', title: 'Pendants', text: 'HyPort P30/P60 surgical pendants for the operating theatre.', href: '{{r}}pendants.html', linkText: 'See pendants' }),
     solCard({ id: 'vocera', accent: 'green', badge: 'Vocera', badgeCls: 'green', img: 'assets/img/vocera-smart-badge.jpg', imgCls: 'dark cover', imgAlt: 'A clinician wearing a Vocera Smart Badge', title: 'Vocera Voice', text: 'Hands-free clinical communication for hospitals and residential aged care: the Sync Badge and Smart Badge, alarm management, clinical communication software and system integration.', href: '{{r}}vocera.html', linkText: 'See Vocera Voice' })
   ].join('\n')}
@@ -995,7 +998,7 @@ write('contact.html', {
 /* ---------- Generic product pages (everything outside patient monitoring) ---------- */
 function productPage(p, { file, crumbs, kicker, related = [], relatedDir = '', relatedTitle = '' }) {
   const brand = p.brand || 'Mindray';
-  const imgBox = `prod-photo ${p.imageFit || ''}`;
+  const imgBox = `prod-photo ${p.imageFit || ''}${p.image ? '' : ' noimg'}`;
   const crumbHtml = crumbs.map(([label, href], i) => i === crumbs.length - 1
     ? `<span aria-current="page">${esc(label)}</span>`
     : `<a href="{{r}}${href}">${esc(label)}</a>`).join('<span aria-hidden="true">/</span>');
@@ -1014,7 +1017,7 @@ function productPage(p, { file, crumbs, kicker, related = [], relatedDir = '', r
         <p class="lead">${esc(p.summary)}</p>
         <div class="btn-row">${btn(enquiry, 'Ask about the ' + esc(p.name))}${p.downloads.length ? btn('#downloads', 'Brochures and specifications', 'secondary') : ''}</div>
       </div>
-      <div class="${imgBox}"><img src="{{r}}${p.image}" alt="${esc(p.imageAlt)}"></div>
+      <div class="${imgBox}">${p.image ? `<img src="{{r}}${p.image}" alt="${esc(p.imageAlt)}">` : `<span>${esc(p.name)}</span>`}</div>
     </div>
   </div>
 </section>

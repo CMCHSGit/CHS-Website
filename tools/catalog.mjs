@@ -369,6 +369,53 @@ export const CATEGORIES = [
           'Multifunctional handle with a special sensor design, and a low-resistance joint design.'
         ],
         downloads: [['Mindray HyLED X brochure', 'hyled-x-brochure.pdf']]
+      },
+      {
+        slug: 'hyled-600',
+        name: 'HyLED 600',
+        short: 'Surgical light for day and minor surgery',
+        tagline: 'High quality illumination for day and minor surgery, with natural colour and better tissue differentiation.',
+        image: P + 'hyled-600.jpg',
+        imageAlt: 'Mindray HyLED 600 surgical light',
+        summary: 'A surgical light designed for day and minor surgery. It gives high quality illumination, with better tissue differentiation and natural colour. The HyLED 600M is a mobile version for emergency theatres and minor surgery.',
+        glance: [
+          ['Illuminance', '130,000 lux'],
+          ['Colour rendering', 'Ra and R9 both at 96'],
+          ['Ambient mode', 'Separate control key'],
+          ['LED warranty', 'Five years on the LED bulb'],
+          ['Mobile version', 'HyLED 600M, with up to 10 hours of battery (normal state)']
+        ],
+        features: [
+          '130,000 lux illuminance, designed for day and minor surgery.',
+          'Better tissue differentiation, with a colour rendering index (Ra and R9) of 96.',
+          'Ambient mode, from a separate control key.',
+          'Five-year warranty on the LED bulb.',
+          'HyLED 600M mobile light for emergency theatres and minor surgery: an agile mobile base, a four-castor locking system and an ergonomic handle.',
+          'HyLED 600M power module supports up to 10 hours of use in the normal state.',
+          'HyLED 600M controls in the light head: on/off, ambient mode and 10-step brightness control.'
+        ],
+        downloads: []
+      },
+      // PLACEHOLDER (added 03-Dec-2026): no Mindray public page exists. "DOR" is read as Mindray's digital operating room, which the
+      // HyPixel UX5 page mentions. Confirm the name and replace with real content from Mindray.
+      {
+        slug: 'mindray-dor',
+        name: 'Digital operating room (DOR)',
+        short: 'Centralised information management for the theatre',
+        tagline: 'Mindray’s digital operating room, for centralised information management across the theatre.',
+        image: '',
+        imageAlt: '',
+        summary: 'Mindray’s digital operating room (DOR) brings information from the equipment in the theatre together for centralised management. The HyPixel UX5 endoscope camera system can be integrated into it.',
+        glance: [
+          ['Purpose', 'Centralised information management for the operating room'],
+          ['Integrates with', 'HyPixel UX5 endoscope camera system']
+        ],
+        features: [
+          'Centralised information management for the operating room.',
+          'The HyPixel UX5 endoscope camera system can be integrated into the Mindray digital operating room.'
+        ],
+        notes: 'Full features and specifications for this system are being added. Contact us to discuss your theatre.',
+        downloads: []
       }
     ]
   },
@@ -388,21 +435,144 @@ export const CATEGORIES = [
         tagline: 'Customised design with future-proof flexibility for the operating theatre.',
         image: P + 'hyport-p30-60b.jpg',
         imageAlt: 'Mindray HyPort P30 mechanical pendant and P60 motorised pendant',
-        summary: 'Medical supply units for the operating theatre: customised design with future-proof flexibility. The P30 is a mechanical pendant and the P60 is motorised.',
+        summary: 'Medical supply units for the operating theatre: customised design with future-proof flexibility. The P30 is a mechanical pendant and the P60 is motorised. Both have a compact head-distribution design for anaesthesia, which leaves a large operating space for the surgical team.',
         glance: [
           ['Models', 'P30 mechanical pendant, P60 motorised pendant'],
+          ['Anaesthesia pendant', 'Compact design with head distribution only'],
           ['Cable management', 'Innovative, for a clean workstation'],
+          ['Brakes', 'Standard friction brake, with pneumatic or electromagnetic as an option'],
           ['Panels', 'Front and rear panels can be expanded as component panels']
         ],
         features: [
           'Supports solutions for different medical devices.',
-          'Innovative cable management for a clean workstation.',
-          'Ergonomic functionality.',
+          'Innovative cable management for a clean workstation, with cables hidden inside the column cavity.',
+          'Ergonomic functionality, for better workflow efficiency.',
           'Infection control and safety system.',
-          'Safety: pendants that lift and support heavy machines.',
-          'Surgical pendant solution: the column maximises the number of electrical sockets and gas outlets, and the front and rear panels can be expanded as component panels.'
+          'Safety: pendants that lift and support heavy machines. The standard friction brake can be upgraded to a pneumatic or electromagnetic brake for additional safety.',
+          'Infection control: a screwless design with no snags or cuts, and an antimicrobial powder-coated surface.',
+          'Oxygen concentration monitoring: 24-hour continuous monitoring with a built-in alarm system.',
+          'Anaesthesia pendant solution: the compact P30/P60 design has head distribution only, giving the surgical team a large operating space.',
+          'Surgical pendant solution: the column maximises the number of electrical sockets and gas outlets, and the front and rear panels can be expanded as component panels.',
+          'Imaging mounting solution: adaptive display holders for different clinical imaging needs, with screens up to 65 inches.'
         ],
         downloads: [['Mindray HyPort P30/60 brochure', 'hyport-p30-p60-brochure.pdf']]
+      }
+    ]
+  },
+  {
+    id: 'minimally-invasive-surgery',
+    dir: 'minimally-invasive-surgery',
+    hubFile: 'minimally-invasive-surgery.html',
+    title: 'Minimally invasive surgery',
+    brand: 'Mindray',
+    description: 'Mindray HyPixel endoscope camera systems for laparoscopic and minimally invasive surgery, from Connected Healthcare Systems.',
+    intro: 'Mindray’s imaging platform for laparoscopic and other minimally invasive procedures, from 4K cameras with fluorescence and 3D to a trolley that carries the whole set.',
+    products: [
+      {
+        slug: 'hypixel-ux5',
+        name: 'HyPixel UX5',
+        short: 'Endoscope camera system with 4K fluorescence or 3D',
+        tagline: 'Vision beyond imagination: an all-in-one imaging platform for the operating room, with 4K fluorescence and 3D.',
+        image: P + 'hypixel-ux5.jpg',
+        imageAlt: 'Mindray HyPixel UX5 endoscope camera system on its master control trolley',
+        summary: 'Mindray’s UX Series endoscope camera system integrates 4K fluorescence and 3D technologies, with configurations for different departments. The UX5 comes as a 4K and NIR (near-infrared) system or a 4K and 3D system, and the whole set runs from one trolley.',
+        glance: [
+          ['Configurations', '4K and NIR fluorescence, or 4K and 3D'],
+          ['Monitor', '32 or 55 inch, in 2D or 3D'],
+          ['Endoscope', '4K 3D video endoscope with 0° and 30° viewing angles'],
+          ['Rigid endoscope', 'Diameters of 10 mm, 5 mm and 3 mm'],
+          ['Camera head', 'White light 190 g, fluorescence 240 g, with multiple focal lengths'],
+          ['Recording', 'Medical digital video recorder with PACS access and dual-channel recording'],
+          ['Sterilisation', 'Video endoscope supports autoclave, low-temperature plasma and EO']
+        ],
+        features: [
+          'An “all in one imaging platform” for the operating room: light source, rigid endoscope, sensor, image algorithm, customised monitor and 4K recording, with a master control trolley that starts the whole set with one touch.',
+          'Endoscope light source with white light and fluorescence.',
+          'Dual-chip true 4K 3D imaging that reproduces the structure of the cavity. A 5.6 mm pupil distance enhances depth perception, so small differences in depth can be seen for more precise positioning.',
+          'Anti-fog: intelligent fog recognition with an anti-fog algorithm, and a chip-on-tip design that heats and defogs the lens, so the lens is wiped less often during surgery.',
+          'AutoRotate correction: a built-in attitude sensor tracks the movement of the endoscope, for an all-around view.',
+          'Video endoscope weighs 420 g, with a titanium alloy handle. A focus-free design with a large depth of field means the surgeon does not need to focus.',
+          'Integrated auto and manual focus: autofocus and a high quality image with one touch.',
+          'Smart exposure with automatic scene recognition, matching exposure to the scene (for example a laparoscope or a small-diameter scope such as a hysteroscope) without manual switching between department modes.',
+          'Image algorithms that compensate for uneven lighting, local overexposure and thick fog: homogeneous brightness, high dynamic range, anti-fog optimisation and detail enhancement.',
+          'Fluorescence-guided surgery: the eFlo stabilisation algorithm keeps fluorescence stable as distance and angle change, white light and fluorescence images are fused pixel by pixel, and tone enhancement helps to see the mucosal vascular network.',
+          'High fluorescence sensitivity: signal capture down to nmol levels, to help detect low-dose micro-metastases.',
+          'Multimodal image fusion: ultrasound images and a 3D reconstruction of the organs can be shown on the endoscope screen with the surgical view.',
+          'Data sharing: patient vital signs, and insufflation pressure and flow volume, can be shown on the endoscope screen.',
+          'Integrates into the Mindray digital operating room for centralised information management.'
+        ],
+        downloads: [],
+        sections: [
+          {
+            id: 'fluorescence',
+            kicker: 'Fluorescence',
+            title: 'Precise navigation during surgery',
+            intro: 'Mindray documents the UX Series fluorescence imaging with clinical cases covering the following procedures.',
+            items: [
+              ['Colorectal surgery', 'Evaluation of colorectal anastomotic blood supply.'],
+              ['Liver surgery', 'Laparoscopic liver watershed resection.'],
+              ['Gynaecology', 'Sentinel lymph node (SLN) mapping in endometrial cancer.'],
+              ['Thoracic surgery', 'Anatomic subpulmonary lobe resection.']
+            ]
+          }
+        ]
+      },
+      // PLACEHOLDERS (added 03-Dec-2026): no Mindray public page exists for the next three. The few facts below come from tender brochures
+      // and need checking against the brochure or datasheet. No image yet, so the page shows the product name. Replace with real content.
+      {
+        slug: 'hylux-hb500',
+        name: 'HyLux HB500',
+        short: 'Endoscope light source',
+        tagline: 'Endoscope light source from Mindray’s minimally invasive surgery range.',
+        image: '',
+        imageAlt: '',
+        summary: 'The HyLux HB500 is an endoscope light source from Mindray’s minimally invasive surgery range.',
+        glance: [
+          ['Type', 'Endoscope light source'],
+          ['Range', 'Mindray minimally invasive surgery']
+        ],
+        features: ['Endoscope light source for minimally invasive surgery.'],
+        notes: 'Full features and specifications for this product are being added. Contact us for the brochure.',
+        downloads: []
+      },
+      {
+        slug: 'hs-50f',
+        name: 'HS-50F insufflator',
+        short: 'Insufflator with heating and smoke evacuation',
+        tagline: 'High-flow insufflator with a heating function, smoke evacuation and a colour touch screen.',
+        image: '',
+        imageAlt: '',
+        summary: 'The HS-50F is an insufflator for minimally invasive surgery, with a 50 L/min flow rate, a heating function, smoke evacuation and a 7-inch colour touch screen.',
+        glance: [
+          ['Flow rate', '50 L/min'],
+          ['Heating', 'Heating function, temperature up to 41 °C'],
+          ['Smoke evacuation', 'Yes'],
+          ['Screen', '7-inch colour touch screen']
+        ],
+        features: [
+          'Flow rate of 50 L/min.',
+          'Heating function, with temperature up to 41 °C.',
+          'Smoke evacuation.',
+          '7-inch colour touch screen.'
+        ],
+        notes: 'Full features and specifications for this product are being added. Contact us for the brochure.',
+        downloads: []
+      },
+      {
+        slug: 'up700',
+        name: 'UP700',
+        short: 'Energy platform generator',
+        tagline: 'Energy platform generator from Mindray’s minimally invasive surgery range.',
+        image: '',
+        imageAlt: '',
+        summary: 'The UP700 is an energy platform generator from Mindray’s minimally invasive surgery range.',
+        glance: [
+          ['Type', 'Energy platform generator'],
+          ['Range', 'Mindray minimally invasive surgery']
+        ],
+        features: ['Energy platform generator for minimally invasive surgery.'],
+        notes: 'Full features and specifications for this product are being added. Contact us for the brochure.',
+        downloads: []
       }
     ]
   }

@@ -325,6 +325,7 @@ html{scroll-behavior:smooth}
 .prod-cols aside #downloads{order:-1;margin-bottom:24px}
 
 /* Product shots photographed on black */
+.card-img.noimg,.prod-photo.noimg{display:flex;align-items:center;justify-content:center;text-align:center;background:#e2dfe3;font:var(--type-h3);opacity:.8}
 .card-img.black,.prod-photo.black{background:#000}
 .card-img.black img{padding:0;object-fit:contain}
 .prod-photo.black{padding:0;overflow:hidden}
