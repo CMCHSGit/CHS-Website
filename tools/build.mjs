@@ -851,14 +851,7 @@ ${SPEC_ROWS.map((k) => `        <tr><th scope="row">${k}</th>${list.map((o) => `
 const detailHref = (what) => `{{r}}contact.html?product=${encodeURIComponent(what)}`;
 const moreDetail = (name, cls = 'band') => `<section class="${cls}" style="padding:64px 0 72px" id="more-detail">
   <div class="wrap">
-    <h2 style="font:var(--type-h1);margin:0 0 8px">More detail for your assessment</h2>
-    <p style="max-width:680px;margin:0 0 24px">Talk to us and we will confirm the details of the ${esc(name)} as supplied in New Zealand, and send the information that suits your role.</p>
-    <div class="three-up">
-      <article class="card"><div class="card-body"><h3>For clinical teams</h3><p>Intended use, patient groups, compatible accessories and consumables, cleaning guidance and training.</p>${arrowLink(detailHref('intended use, patient groups, accessories and training for the ' + name), 'Ask a clinical question →')}</div></article>
-      <article class="card green"><div class="card-body"><h3>For buyers</h3><p>Regulatory status in New Zealand, pricing and lead time, warranty, service plans and consumables.</p>${arrowLink(detailHref('regulatory status, pricing, warranty and service plans for the ' + name), 'Ask about buying →')}</div></article>
-      <article class="card orange"><div class="card-body"><h3>For clinical engineering and IT</h3><p>Dimensions, power and battery, standards, interfaces, cybersecurity information and installation needs.</p>${arrowLink(detailHref('technical and cybersecurity details for the ' + name), 'Ask a technical question →')}</div></article>
-    </div>
-    <h3 style="font:var(--type-h3);margin:40px 0 16px">Supported in New Zealand</h3>
+    <h2 style="font:var(--type-h1);margin:0 0 24px">Supported in New Zealand</h2>
     <div class="mini-grid">
       <div class="mini"><h3>Local engineers</h3><p>Engineers across both islands, and a 24/7 line to New Zealand-based biomedical engineers.</p></div>
       <div class="mini"><h3>Parts and loan equipment</h3><p>New Zealand parts stock, with remote diagnostics and loan equipment while yours is being repaired.</p></div>
