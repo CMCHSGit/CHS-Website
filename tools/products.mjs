@@ -244,7 +244,7 @@ export const PRODUCTS = [
     group: 'vitals',
     name: 'VS-600',
     short: 'Lightweight vital signs, 22-hour battery',
-    image: 'assets/img/monitors/vs600.png',
+    image: 'assets/img/monitors/vs600.jpg',
     imageAlt: 'Mindray VS-600 vital signs monitor with a SmarTemp thermometer',
     summary: 'A lightweight vital signs monitor with a high-definition display and a battery rated for more than 22 hours of continuous monitoring.',
     glance: [
@@ -266,7 +266,7 @@ export const PRODUCTS = [
     group: 'vitals',
     name: 'PM-60',
     short: 'Handheld SpO₂ and pulse rate',
-    image: 'assets/img/monitors/pm60.png',
+    image: 'assets/img/monitors/pm60.jpg',
     imageAlt: 'Mindray PM-60 handheld pulse oximeter showing SpO2 and pulse rate',
     summary: 'A compact handheld pulse oximeter for spot-check or continuous monitoring of adult, paediatric and neonatal patients.',
     glance: [

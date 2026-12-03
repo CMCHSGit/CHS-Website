@@ -48,6 +48,26 @@
 
     window.addEventListener('scroll', queue, { passive: true });
     window.addEventListener('resize', queue);
+    // If the visitor stops scrolling while two stages are blended into one picture, settle on the nearer stage.
+    var snapTimer = 0;
+    var settle = function () {
+      var top = parseFloat(getComputedStyle(stage).top) || 0;
+      var travel = section.offsetHeight - stage.offsetHeight;
+      if (travel <= 0) return;
+      var p = (top - section.getBoundingClientRect().top) / travel;
+      var zones = [[0.34, 0.40], [0.68, 0.74]];
+      for (var z = 0; z < zones.length; z++) {
+        var a = zones[z][0], b = zones[z][1];
+        if (p > a + 0.003 && p < b - 0.003) {
+          var to = p - a < b - p ? a : b;
+          window.scrollTo({ top: window.pageYOffset + (to - p) * travel, behavior: 'smooth' });
+          return;
+        }
+      }
+    };
+    if (!reduceMotion) {
+      window.addEventListener('scroll', function () { clearTimeout(snapTimer); snapTimer = setTimeout(settle, 220); }, { passive: true });
+    }
     // The stage buttons jump to the point where that stage is fully shown.
     var stops = [0.32, 0.66, 0.98];
     Array.prototype.forEach.call(steps, function (btn, n) {
@@ -323,6 +343,7 @@
   if (reel) {
     if (!hasIO || reduceMotion) {
       reel.hidden = true;
+      document.documentElement.classList.add('no-reel'); // show the plain cards instead
     } else {
       var track = reel.querySelector('.reel-track');
       var reelStage = reel.querySelector('.reel-stage');
@@ -398,7 +419,20 @@
         if (dots[i]) { if (on) dots[i].setAttribute('aria-current', 'true'); else dots[i].removeAttribute('aria-current'); }
       }
     };
-    var start = function () { stop(); if (!reduce) timer = setInterval(function () { if (!paused) go(idx + 1); }, 7000); };
+    var userPaused = false;
+    var start = function () { stop(); if (!reduce && !userPaused) timer = setInterval(function () { if (!paused) go(idx + 1); }, 7000); };
+    // A pause button, so the slides never move on without the visitor's say (WCAG 2.2.2).
+    var pauseBtn = document.getElementById('car-pause');
+    if (pauseBtn) {
+      if (reduce) pauseBtn.hidden = true;
+      pauseBtn.addEventListener('click', function () {
+        userPaused = !userPaused;
+        pauseBtn.setAttribute('aria-pressed', userPaused ? 'true' : 'false');
+        pauseBtn.setAttribute('aria-label', userPaused ? 'Play slides automatically' : 'Pause automatic slides');
+        pauseBtn.textContent = userPaused ? '▶' : '❚❚';
+        start();
+      });
+    }
     var stop = function () { if (timer) { clearInterval(timer); timer = null; } };
     for (var d = 0; d < dots.length; d++) (function (n) { dots[n].addEventListener('click', function () { go(n); start(); }); })(d);
     document.getElementById('car-prev').addEventListener('click', function () { go(idx - 1); start(); });
@@ -408,6 +442,74 @@
     car.addEventListener('focusin', function () { paused = true; });
     car.addEventListener('focusout', function () { paused = false; });
     start();
+  }
+
+  /* ---------- Site search (the index is a small JSON file built with the pages) ---------- */
+  var sform = document.querySelector('.search-form');
+  if (sform && window.fetch) {
+    var sq = sform.elements['q'];
+    var sstatus = document.getElementById('search-status');
+    var sresults = document.getElementById('search-results');
+    var index = null;
+    var base = sform.getAttribute('data-index').replace('search-index.json', '');
+    var run = function () {
+      var terms = sq.value.toLowerCase().split(/\s+/).filter(Boolean);
+      sresults.innerHTML = '';
+      if (!terms.length) { sstatus.textContent = ''; return; }
+      var hits = [];
+      index.forEach(function (e) {
+        var title = e.t.toLowerCase(), desc = (e.d || '').toLowerCase(), kw = (e.k || '').toLowerCase();
+        var score = 0;
+        for (var i = 0; i < terms.length; i++) {
+          var t = terms[i], s = 0;
+          if (title.indexOf(t) > -1) s += title.indexOf(t) === 0 ? 5 : 3;
+          if (kw.indexOf(t) > -1) s += 2;
+          if (desc.indexOf(t) > -1) s += 1;
+          if (!s) { score = 0; break; }   // every word must match somewhere
+          score += s;
+        }
+        if (score) hits.push({ e: e, score: score });
+      });
+      hits.sort(function (a, b) { return b.score - a.score || a.e.t.localeCompare(b.e.t); });
+      sstatus.textContent = hits.length ? hits.length + (hits.length === 1 ? ' result' : ' results') : 'No results. Try a product name, or browse the A to Z list below.';
+      hits.slice(0, 20).forEach(function (h) {
+        var li = document.createElement('li');
+        var a = document.createElement('a');
+        a.href = base + h.e.u;
+        a.textContent = h.e.t;
+        var p = document.createElement('p');
+        var d = h.e.d || '';
+        p.textContent = d.length > 150 ? d.slice(0, 147).replace(/\s+\S*$/, '') + '…' : d;
+        li.appendChild(a);
+        li.appendChild(p);
+        sresults.appendChild(li);
+      });
+    };
+    var load = function () {
+      if (index) return Promise.resolve();
+      return fetch(sform.getAttribute('data-index')).then(function (r) { return r.json(); }).then(function (j) { index = j; });
+    };
+    var go = function () {
+      load().then(run).catch(function () { sstatus.textContent = 'Search is unavailable at the moment. Browse the A to Z list below.'; });
+      if (window.history && history.replaceState) history.replaceState(null, '', sq.value ? '?q=' + encodeURIComponent(sq.value) : window.location.pathname);
+    };
+    sform.addEventListener('submit', function (e) { e.preventDefault(); go(); });
+    sq.addEventListener('input', go);
+    var initial = new URLSearchParams(window.location.search).get('q');
+    if (initial) { sq.value = initial; go(); }
+  }
+
+  /* ---------- Sticky call to action on phones: appears once the first screen has scrolled past ---------- */
+  var sticky = document.getElementById('sticky-cta');
+  if (sticky && hasIO) {
+    var first = document.querySelector(sticky.getAttribute('data-after'));
+    if (first) {
+      sticky.hidden = false;
+      document.body.classList.add('has-sticky');
+      new IntersectionObserver(function (en) {
+        sticky.classList.toggle('is-on', !en[0].isIntersecting && en[0].boundingClientRect.top < 0);
+      }).observe(first);
+    }
   }
 
   /* ---------- Enquiry form ---------- */

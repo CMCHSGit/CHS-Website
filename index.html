@@ -11,10 +11,15 @@
 <meta property="og:locale" content="en_NZ">
 <meta property="og:title" content="Connected Healthcare Systems">
 <meta property="og:description" content="Connected Healthcare Systems is the New Zealand distributor of Mindray patient monitoring, anaesthesia, ventilation and resuscitation equipment, and Vocera clinical communication.">
+<link rel="canonical" href="https://cmchsgit.github.io/CHS-Website/">
+<meta property="og:url" content="https://cmchsgit.github.io/CHS-Website/">
+<meta property="og:image" content="https://cmchsgit.github.io/CHS-Website/assets/img/about-team.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="assets/logo/logo-mark.png">
 <link rel="stylesheet" href="css/styles.css">
 <script>document.documentElement.classList.remove('no-js')</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Connected Healthcare Systems","telephone":"+64 800 424 797","address":{"@type":"PostalAddress","streetAddress":"6C Jack Conway Avenue","addressLocality":"Manukau","addressRegion":"Auckland","postalCode":"2104","addressCountry":"NZ"},"sameAs":["https://nz.linkedin.com/company/connected-healthcare-systems","https://www.youtube.com/channel/UCMGFXrx8RJpcwmuJ5k-FYyA","https://www.facebook.com/connectedhealthcaresystems/","https://www.instagram.com/connectedhealthcare/?hl=en"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Connected Healthcare Systems","url":"https://cmchsgit.github.io/CHS-Website","logo":"https://cmchsgit.github.io/CHS-Website/assets/logo/logo-full-colour.png","telephone":"+64 800 424 797","address":{"@type":"PostalAddress","streetAddress":"6C Jack Conway Avenue","addressLocality":"Manukau","addressRegion":"Auckland","postalCode":"2104","addressCountry":"NZ"},"sameAs":["https://nz.linkedin.com/company/connected-healthcare-systems","https://www.youtube.com/channel/UCMGFXrx8RJpcwmuJ5k-FYyA","https://www.facebook.com/connectedhealthcaresystems/","https://www.instagram.com/connectedhealthcare/?hl=en"]}</script>
+
 
 </head>
 <body>
@@ -66,6 +71,7 @@
           <ul>
             <li><a href="patient-journey/">Patient journey</a></li>
             <li><a href="education/">Education programmes</a></li>
+            <li><a href="search/">Search products</a></li>
           </ul>
           <p class="mega-all"><a href="solutions/">All solutions →</a></p>
         </div>
@@ -73,6 +79,7 @@
     </div>
       <a class="navlink" href="education/">Education</a>
       <a class="navlink" href="about/">About us</a>
+      <a class="navlink navsearch" href="search/"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="srch-t">Search</span></a>
       <a class="btn nav-contact" href="contact/">Contact us</a>
     </nav>
   </div>
@@ -113,6 +120,7 @@
     <button class="car-dot" type="button" aria-label="Show slide 1: Patient monitoring" aria-current="true"></button>
     <button class="car-dot" type="button" aria-label="Show slide 2: Anaesthesia"></button>
     <button class="car-dot" type="button" aria-label="Show slide 3: Vocera"></button>
+    <button class="car-btn car-pause" type="button" id="car-pause" aria-pressed="false" aria-label="Pause automatic slides">❚❚</button>
     <button class="car-btn" type="button" id="car-prev" aria-label="Previous slide">‹</button>
     <button class="car-btn" type="button" id="car-next" aria-label="Next slide">›</button>
   </div></div>
@@ -152,12 +160,44 @@
         </div>
         <figure class="reel-media">
           <div class="vid-frame"><div class="vid-host"></div><div class="reel-poster" aria-hidden="true">
-<img width="1600" height="600" class="cover is-on" src="assets/img/solution-monitoring.jpg" alt="" loading="lazy"><img width="900" height="1165" class="" src="assets/img/a9-anaesthesia.jpg" alt="" loading="lazy"><img width="1000" height="813" class="" src="assets/img/solution-ventilation.jpg" alt="" loading="lazy"><img width="630" height="473" class="" src="assets/img/products/defib-d60b.jpg" alt="" loading="lazy"><img width="800" height="587" class="" src="assets/img/hybase-table.jpg" alt="" loading="lazy"><img width="1440" height="960" class="cover " src="assets/img/vocera-smart-badge.jpg" alt="" loading="lazy"></div></div>
+<img width="1600" height="600" class="cover is-on" src="assets/img/solution-monitoring.jpg" alt="" loading="lazy"><img width="900" height="1165" class="blend " src="assets/img/a9-anaesthesia.jpg" alt="" loading="lazy"><img width="1000" height="813" class="blend " src="assets/img/solution-ventilation.jpg" alt="" loading="lazy"><img width="630" height="473" class="" src="assets/img/products/defib-d60b.jpg" alt="" loading="lazy"><img width="800" height="587" class="" src="assets/img/hybase-table.jpg" alt="" loading="lazy"><img width="1440" height="960" class="cover " src="assets/img/vocera-smart-badge.jpg" alt="" loading="lazy"></div></div>
           <div class="reel-bar" aria-hidden="true"><span></span></div>
           <div class="reel-ctl"><button type="button" data-act="pause" aria-pressed="false">Pause</button><button type="button" data-act="sound" aria-pressed="false">Turn sound on</button></div>
           <figcaption>Videos by Mindray International and Stryker, played from YouTube.</figcaption>
         </figure>
       </div>
+    </div>
+  </div>
+</section>
+<section class="reel-cards" aria-labelledby="reel-cards-h">
+  <div class="wrap">
+    <div class="chs-overline" style="margin-bottom:12px">The range</div>
+    <h2 id="reel-cards-h" style="font:var(--type-h1);margin:0 0 20px">Six areas, one team</h2>
+    <div class="card-grid">
+      <article class="card">
+        <div class="card-img cover"><img width="1600" height="600" srcset="assets/img/solution-monitoring-w480.jpg 480w, assets/img/solution-monitoring.jpg 1600w" src="assets/img/solution-monitoring.jpg" alt="" loading="lazy" sizes="(max-width: 700px) 92vw, 360px"></div>
+        <div class="card-body"><div class="chs-overline">Patient monitoring</div><h3>BeneVision monitors</h3><p>Bedside, transport and central monitoring on one platform.</p><a class="ext" href="monitoring/">View patient monitoring<span class="arr" aria-hidden="true">→</span></a></div>
+      </article>
+      <article class="card">
+        <div class="card-img"><img width="900" height="1165" srcset="assets/img/a9-anaesthesia-w480.jpg 480w, assets/img/a9-anaesthesia.jpg 900w" src="assets/img/a9-anaesthesia.jpg" alt="" loading="lazy" sizes="(max-width: 700px) 92vw, 360px"></div>
+        <div class="card-body"><div class="chs-overline">Anaesthesia</div><h3>Mindray A9</h3><p>Automatic Controlled Anaesthesia with ICU-level ventilation.</p><a class="ext" href="anaesthesia/mindray-a9/">View anaesthesia<span class="arr" aria-hidden="true">→</span></a></div>
+      </article>
+      <article class="card">
+        <div class="card-img"><img width="1000" height="813" srcset="assets/img/solution-ventilation-w480.jpg 480w, assets/img/solution-ventilation.jpg 1000w" src="assets/img/solution-ventilation.jpg" alt="" loading="lazy" sizes="(max-width: 700px) 92vw, 360px"></div>
+        <div class="card-body"><div class="chs-overline">Ventilation</div><h3>SV Series ventilators</h3><p>High-end critical care ventilators: the SV900 and SV700.</p><a class="ext" href="ventilation/">View ventilation<span class="arr" aria-hidden="true">→</span></a></div>
+      </article>
+      <article class="card">
+        <div class="card-img"><img width="630" height="473" src="assets/img/products/defib-d60b.jpg" alt="" loading="lazy" sizes="(max-width: 700px) 92vw, 360px"></div>
+        <div class="card-body"><div class="chs-overline">Defibrillators</div><h3>BeneHeart D30 and D60</h3><p>Defibrillator monitors for hospital and emergency care.</p><a class="ext" href="defibrillators/">View defibrillators<span class="arr" aria-hidden="true">→</span></a></div>
+      </article>
+      <article class="card">
+        <div class="card-img"><img width="800" height="587" src="assets/img/hybase-table.jpg" alt="" loading="lazy" sizes="(max-width: 700px) 92vw, 360px"></div>
+        <div class="card-body"><div class="chs-overline">Surgical</div><h3>HyBase operating tables</h3><p>Operating tables built around the surgical team.</p><a class="ext" href="surgical/">View surgical<span class="arr" aria-hidden="true">→</span></a></div>
+      </article>
+      <article class="card">
+        <div class="card-img cover"><img width="1440" height="960" srcset="assets/img/vocera-smart-badge-w480.jpg 480w, assets/img/vocera-smart-badge.jpg 1440w" src="assets/img/vocera-smart-badge.jpg" alt="" loading="lazy" sizes="(max-width: 700px) 92vw, 360px"></div>
+        <div class="card-body"><div class="chs-overline">Vocera</div><h3>Vocera Smartbadge</h3><p>Hands-free calls and alarm notifications for the care team.</p><a class="ext" href="vocera/">View vocera<span class="arr" aria-hidden="true">→</span></a></div>
+      </article>
     </div>
   </div>
 </section>
@@ -174,45 +214,58 @@
     </div>
     <div class="tile-grid">
 <a class="tile" href="monitoring/">
-  <div class="ph "><img width="1400" height="506" src="assets/img/monitors/v-series-range.jpg" alt="The Mindray BeneVision V Series range of patient monitors" loading="lazy"></div>
+  <div class="ph "><img width="1400" height="506" srcset="assets/img/monitors/v-series-range-w480.jpg 480w, assets/img/monitors/v-series-range.jpg 1400w" src="assets/img/monitors/v-series-range.jpg" alt="The Mindray BeneVision V Series range of patient monitors" loading="lazy" sizes="(max-width: 700px) 92vw, 300px"></div>
   <div class="tb"><span class="badge purple">Mindray</span><h3>Patient monitoring</h3><p>BeneVision V Series, N1, ePM, VS 9 and telemetry</p></div>
 </a>
 <a class="tile" href="anaesthesia/">
-  <div class="ph "><img width="900" height="1165" src="assets/img/a9-anaesthesia.jpg" alt="Mindray A9 anaesthesia workstation" loading="lazy"></div>
+  <div class="ph "><img width="900" height="1165" srcset="assets/img/a9-anaesthesia-w480.jpg 480w, assets/img/a9-anaesthesia.jpg 900w" src="assets/img/a9-anaesthesia.jpg" alt="Mindray A9 anaesthesia workstation" loading="lazy" sizes="(max-width: 700px) 92vw, 300px"></div>
   <div class="tb"><span class="badge purple">Mindray</span><h3>Anaesthesia</h3><p>A9, A7, A5 and A3 anaesthesia systems</p></div>
 </a>
 <a class="tile" href="ventilation/">
-  <div class="ph "><img width="1000" height="813" src="assets/img/solution-ventilation.jpg" alt="The Mindray SV900 and SV700 ventilators" loading="lazy"></div>
+  <div class="ph "><img width="1000" height="813" srcset="assets/img/solution-ventilation-w480.jpg 480w, assets/img/solution-ventilation.jpg 1000w" src="assets/img/solution-ventilation.jpg" alt="The Mindray SV900 and SV700 ventilators" loading="lazy" sizes="(max-width: 700px) 92vw, 300px"></div>
   <div class="tb"><span class="badge purple">Mindray</span><h3>Ventilation</h3><p>SV900 and SV700 critical care ventilators</p></div>
 </a>
 <a class="tile" href="defibrillators/">
-  <div class="ph "><img width="348" height="455" src="assets/img/products/defib-d1.jpg" alt="Mindray BeneHeart D1 Pro AED showing animated guidance on its screen" loading="lazy"></div>
+  <div class="ph "><img width="348" height="455" src="assets/img/products/defib-d1.jpg" alt="Mindray BeneHeart D1 Pro AED showing animated guidance on its screen" loading="lazy" sizes="(max-width: 700px) 92vw, 300px"></div>
   <div class="tb"><span class="badge purple">Mindray</span><h3>Defibrillators and AEDs</h3><p>C series and D1 Pro AEDs, D30 and D60 defibrillators</p></div>
 </a>
 <a class="tile" href="vocera/">
-  <div class="ph cover"><img width="1440" height="960" src="assets/img/vocera-smart-badge.jpg" alt="Clinician wearing a Vocera Smartbadge" loading="lazy"></div>
+  <div class="ph cover"><img width="1440" height="960" srcset="assets/img/vocera-smart-badge-w480.jpg 480w, assets/img/vocera-smart-badge.jpg 1440w" src="assets/img/vocera-smart-badge.jpg" alt="Clinician wearing a Vocera Smartbadge" loading="lazy" sizes="(max-width: 700px) 92vw, 300px"></div>
   <div class="tb"><span class="badge green">Vocera</span><h3>Voice communication</h3><p>Sync Badge, Smartbadge and alarm notifications</p></div>
 </a>
 <a class="tile" href="electrocardiography/">
-  <div class="ph "><img width="800" height="611" src="assets/img/solution-ecg.jpg" alt="Mindray BeneHeart R700 electrocardiograph" loading="lazy"></div>
+  <div class="ph "><img width="800" height="611" src="assets/img/solution-ecg.jpg" alt="Mindray BeneHeart R700 electrocardiograph" loading="lazy" sizes="(max-width: 700px) 92vw, 300px"></div>
   <div class="tb"><span class="badge purple">Mindray</span><h3>Electrocardiography</h3><p>BeneHeart R300 and R700 ECG systems</p></div>
 </a>
 <a class="tile" href="surgical/">
-  <div class="ph "><img width="800" height="587" src="assets/img/hybase-table.jpg" alt="Mindray HyBase operating table" loading="lazy"></div>
+  <div class="ph "><img width="800" height="587" src="assets/img/hybase-table.jpg" alt="Mindray HyBase operating table" loading="lazy" sizes="(max-width: 700px) 92vw, 300px"></div>
   <div class="tb"><span class="badge purple">Mindray</span><h3>Surgical</h3><p>HyBase operating tables and HyLED surgical lights</p></div>
 </a>
 <a class="tile" href="minimally-invasive-surgery/">
-  <div class="ph "><img width="1000" height="1000" src="assets/img/products/hypixel-ux5.jpg" alt="Mindray HyPixel UX5 endoscope camera system" loading="lazy"></div>
+  <div class="ph "><img width="1000" height="1000" srcset="assets/img/products/hypixel-ux5-w480.jpg 480w, assets/img/products/hypixel-ux5.jpg 1000w" src="assets/img/products/hypixel-ux5.jpg" alt="Mindray HyPixel UX5 endoscope camera system" loading="lazy" sizes="(max-width: 700px) 92vw, 300px"></div>
   <div class="tb"><span class="badge purple">Mindray</span><h3>Minimally invasive surgery</h3><p>HyPixel UX5 camera system, light source, insufflator and energy platform</p></div>
 </a>
 <a class="tile" href="ultrasound/">
-  <div class="ph cover"><img width="1200" height="469" src="assets/img/solution-ultrasound.jpg" alt="A clinician reviewing a scan on a Mindray ultrasound system" loading="lazy"></div>
+  <div class="ph cover"><img width="1200" height="469" srcset="assets/img/solution-ultrasound-w480.jpg 480w, assets/img/solution-ultrasound.jpg 1200w" src="assets/img/solution-ultrasound.jpg" alt="A clinician reviewing a scan on a Mindray ultrasound system" loading="lazy" sizes="(max-width: 700px) 92vw, 300px"></div>
   <div class="tb"><span class="badge purple">Mindray</span><h3>Ultrasound</h3><p>TEX20, TE9, TE5, TE Air, MX7 and MX5</p></div>
 </a>
 <a class="tile" href="pendants/">
-  <div class="ph "><img width="849" height="561" src="assets/img/products/hyport-p30-60b.jpg" alt="Mindray HyPort P30 and P60 surgical pendants" loading="lazy"></div>
+  <div class="ph "><img width="849" height="561" src="assets/img/products/hyport-p30-60b.jpg" alt="Mindray HyPort P30 and P60 surgical pendants" loading="lazy" sizes="(max-width: 700px) 92vw, 300px"></div>
   <div class="tb"><span class="badge purple">Mindray</span><h3>Pendants</h3><p>HyPort P30/P60 surgical pendants</p></div>
 </a>
+    </div>
+  </div>
+</section>
+<section class="sec" id="certifications" aria-labelledby="iso-h">
+  <div class="wrap">
+    <div class="sec-head"><div>
+      <div class="chs-overline" style="margin-bottom:16px">Quality and security</div>
+      <h2 id="iso-h">Certified to ISO 9001 and ISO 27001</h2>
+      <p>The way we supply, install and support equipment is run to two international standards: one for quality management and one for information security.</p>
+    </div></div>
+    <div class="iso-grid">
+      <div class="iso-card"><svg class="iso-mark" viewBox="0 0 64 64" role="img" aria-label="ISO 9001"><circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="32" cy="32" r="23" fill="none" stroke="currentColor" stroke-width="1" opacity=".5"/><text x="32" y="28" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" letter-spacing="1">ISO</text><text x="32" y="44" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">9001</text></svg><div><h3>ISO 9001</h3><p>Quality management</p></div></div>
+      <div class="iso-card"><svg class="iso-mark" viewBox="0 0 64 64" role="img" aria-label="ISO 27001"><circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="32" cy="32" r="23" fill="none" stroke="currentColor" stroke-width="1" opacity=".5"/><text x="32" y="28" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" letter-spacing="1">ISO</text><text x="32" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">27001</text></svg><div><h3>ISO 27001</h3><p>Information security</p></div></div>
     </div>
   </div>
 </section>
@@ -320,11 +373,13 @@
       <div class="chs-overline">Connected Healthcare</div>
       <a href="patient-journey/">Patient journey</a>
       <a href="education/">Education</a>
+      <a href="search/">Search</a>
       <a href="about/">About us</a>
       <a href="contact/">Contact us</a>
     </div>
   </div>
   <div class="ft-base"><div>
+    <span class="ft-iso" aria-label="Certifications"><a href="./#certifications" title="ISO 9001: Quality management"><svg class="iso-mark" viewBox="0 0 64 64" role="img" aria-label="ISO 9001"><circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="32" cy="32" r="23" fill="none" stroke="currentColor" stroke-width="1" opacity=".5"/><text x="32" y="28" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" letter-spacing="1">ISO</text><text x="32" y="44" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">9001</text></svg></a><a href="./#certifications" title="ISO 27001: Information security"><svg class="iso-mark" viewBox="0 0 64 64" role="img" aria-label="ISO 27001"><circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="32" cy="32" r="23" fill="none" stroke="currentColor" stroke-width="1" opacity=".5"/><text x="32" y="28" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" letter-spacing="1">ISO</text><text x="32" y="44" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">27001</text></svg></a></span>
     <span>© Connected Healthcare Systems. New Zealand owned and operated. <a class="ft-link" href="privacy/">Privacy</a></span>
     <span class="social"><a href="https://nz.linkedin.com/company/connected-healthcare-systems" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.youtube.com/channel/UCMGFXrx8RJpcwmuJ5k-FYyA" target="_blank" rel="noopener">YouTube</a><a href="https://www.facebook.com/connectedhealthcaresystems/" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/connectedhealthcare/?hl=en" target="_blank" rel="noopener">Instagram</a></span>
   </div></div>

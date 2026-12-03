@@ -32,4 +32,4 @@ The site is plain files, so it can be served by GitHub Pages or any static host.
 
 ## Site address
 
-`SITE_URL` near the top of `tools/build.mjs` is empty until the live address is known. Set it (no trailing slash) and rebuild to add the canonical link and social-sharing image to every page.
+`SITE_URL` near the top of `tools/build.mjs` is set to the GitHub Pages staging address. Change it to the final address (no trailing slash) at launch and rebuild; it drives the canonical link, og:url and the social-sharing image on every page.

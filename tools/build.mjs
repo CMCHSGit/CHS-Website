@@ -9,9 +9,8 @@ import { CATEGORIES, VENTILATION, VOCERA, EDUCATION } from './catalog.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'Connected Healthcare Systems';
 const PHONE = '0800 424 797';
-// Public address of the live site, with no trailing slash (for example https://www.example.co.nz). Leave empty until it is known:
-// the canonical link, og:url, og:image and the organisation's web address are then left out, because they must be absolute.
-const SITE_URL = '';
+// Public address of the site, with no trailing slash. Used for the canonical link, og:url, og:image and organisation data, which must be absolute.
+const SITE_URL = 'https://cmchsgit.github.io/CHS-Website'; // current staging address; change to the live address at launch
 // Address of the service that receives enquiries. Leave empty until it is connected: the form then asks people to call.
 const FORM_ENDPOINT = '';
 // Visitor statistics. provider: 'umami' | 'cloudflare' | 'ga4'. id: the website ID (umami), beacon token (cloudflare) or measurement ID (ga4).
@@ -61,7 +60,14 @@ const withImageSizes = (html, outFile) => html.replace(/<img\b[^>]*>/g, (tag) =>
   const m = tag.match(/\ssrc="([^"]+)"/);
   if (!m || /^(https?:|data:|\/)/.test(m[1])) return tag;
   const dim = imageSize(path.join(ROOT, path.dirname(outFile), m[1]));
-  return dim ? tag.replace(/^<img/, `<img width="${dim[0]}" height="${dim[1]}"`) : tag;
+  if (!dim) return tag;
+  // Images that declare their display width (sizes) get a 480 px copy for phones when one exists.
+  let srcset = '';
+  const small = m[1].replace(/\.jpg$/, '-w480.jpg');
+  if (/\ssizes="/.test(tag) && small !== m[1] && fs.existsSync(path.join(ROOT, path.dirname(outFile), small))) {
+    srcset = ` srcset="${small} 480w, ${m[1]} ${dim[0]}w"`;
+  }
+  return tag.replace(/^<img/, `<img width="${dim[0]}" height="${dim[1]}"${srcset}`);
 });
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -102,7 +108,14 @@ const MENU_MONITORS = ['benevision-v-series', 'benevision-v700', 'benevision-v50
 
 const DEFAULT_SHARE_IMAGE = 'assets/img/about-team.jpg';
 
-function layout({ file, title, description, section, current, body, image }) {
+// Generic ISO marks (not the certification body's official logo; swap in the certificate marks if CHS has them).
+const ISO_STANDARDS = [
+  { n: '9001', name: 'ISO 9001', what: 'Quality management' },
+  { n: '27001', name: 'ISO 27001', what: 'Information security' }
+];
+const isoMark = (std) => `<svg class="iso-mark" viewBox="0 0 64 64" role="img" aria-label="${std.name}"><circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="32" cy="32" r="23" fill="none" stroke="currentColor" stroke-width="1" opacity=".5"/><text x="32" y="28" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" letter-spacing="1">ISO</text><text x="32" y="44" text-anchor="middle" font-size="${std.n.length > 4 ? 12 : 14}" font-weight="700" fill="currentColor">${std.n}</text></svg>`;
+
+function layout({ file, title, description, section, current, body, image, schema, sticky }) {
   const depth = file.split('/').length - 1;
   const r = '../'.repeat(depth);
   const fullTitle = title === SITE ? SITE : `${title} | ${SITE}`;
@@ -131,6 +144,7 @@ function layout({ file, title, description, section, current, body, image }) {
           <ul>
             <li><a href="${r}patient-journey.html">Patient journey</a></li>
             <li><a href="${r}education.html">Education programmes</a></li>
+            <li><a href="${r}search.html">Search products</a></li>
           </ul>
           <p class="mega-all"><a href="${r}solutions.html">All solutions →</a></p>
         </div>
@@ -144,6 +158,7 @@ function layout({ file, title, description, section, current, body, image }) {
     </div>`,
     navLink(byId.education),
     navLink(byId.about),
+    `<a class="navlink navsearch"${current === 'search' ? ' aria-current="page"' : ''} href="${r}search.html"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="srch-t">Search</span></a>`,
     `<a class="btn nav-contact"${current === 'contact' ? ' aria-current="page"' : ''} href="${r}contact.html">Contact us</a>`
   ].join('\n      ');
   const shareImage = image || DEFAULT_SHARE_IMAGE;
@@ -172,6 +187,21 @@ function layout({ file, title, description, section, current, body, image }) {
     address: { '@type': 'PostalAddress', streetAddress: '6C Jack Conway Avenue', addressLocality: 'Manukau', addressRegion: 'Auckland', postalCode: '2104', addressCountry: 'NZ' },
     sameAs: SOCIAL.map(([, u]) => u)
   })}</script>` : '';
+  // Product details for search engines (no price or reviews: CHS quotes on request).
+  const productData = schema && SITE_URL ? `<script type="application/ld+json">${JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: schema.name,
+    description: schema.description,
+    brand: { '@type': 'Brand', name: schema.brand },
+    ...(schema.image ? { image: `${SITE_URL}/${schema.image}` } : {}),
+    url: `${SITE_URL}/${pagePath}`
+  })}</script>` : '';
+  // Phone-only bar that follows the reader down a product page, shown once the first screen has scrolled past.
+  const stickyBar = sticky ? `<div class="sticky-cta" id="sticky-cta" data-after="${sticky.after || 'main > section:first-child'}" hidden>
+  <a class="btn" href="${sticky.href.replaceAll('{{r}}', r)}">${sticky.label}</a><a class="btn secondary" href="tel:0800424797">Call</a>
+</div>
+` : '';
   const html = `<!doctype html>
 <html lang="en-NZ" class="no-js">
 <head>
@@ -184,6 +214,7 @@ ${meta}
 <link rel="stylesheet" href="${r}css/styles.css">
 <script>document.documentElement.classList.remove('no-js')</script>
 ${orgData}
+${productData}
 ${analyticsTag()}
 </head>
 <body>
@@ -224,16 +255,18 @@ ${section === 'solutions' ? `<section class="notice-band"><div class="wrap"><p c
       <div class="chs-overline">Connected Healthcare</div>
       <a href="${r}patient-journey.html">Patient journey</a>
       <a href="${r}education.html">Education</a>
+      <a href="${r}search.html">Search</a>
       <a href="${r}about.html">About us</a>
       <a href="${r}contact.html">Contact us</a>
     </div>
   </div>
   <div class="ft-base"><div>
+    <span class="ft-iso" aria-label="Certifications">${ISO_STANDARDS.map((x) => `<a href="${r}index.html#certifications" title="${x.name}: ${x.what}">${isoMark(x)}</a>`).join('')}</span>
     <span>© ${SITE}. New Zealand owned and operated. <a class="ft-link" href="${r}privacy.html">Privacy</a></span>
     <span class="social">${SOCIAL.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join('')}</span>
   </div></div>
 </footer>
-<script src="${r}js/site.js" defer></script>
+${stickyBar}<script src="${r}js/site.js" defer></script>
 </body>
 </html>
 `;
@@ -256,8 +289,13 @@ function write(file, opts) {
   }
   fs.mkdirSync(path.dirname(out), { recursive: true });
   fs.writeFileSync(out, layout({ file: outFile, ...opts }));
+  if (!['search.html', 'privacy.html', 'index.html'].includes(file)) {
+    SEARCH.push({ t: opts.title, u: file.replace(/\.html$/, '/'), d: opts.description, k: opts.keywords || '' });
+  }
   console.log('wrote', outFile);
 }
+// Every page, for the on-site search (written to search-index.json at the end of the build).
+const SEARCH = [];
 
 /* ---------- Shared bits ---------- */
 const arrowLink = (href, text) => `<a class="ext" href="${href}">${String(text).replace(/\s*→\s*$/, '')}<span class="arr" aria-hidden="true">→</span></a>`;
@@ -270,9 +308,9 @@ const VID = {
   vseries: { id: 'kPeVdtK1qmw', title: 'BeneVision V Series: see beyond your vision', by: 'Mindray International', poster: 'assets/img/monitors/v-series-range.jpg' },
   monitoring: { id: '46lWdi8tESA', title: 'The BeneVision monitoring solution', by: 'Mindray International', poster: 'assets/img/solution-monitoring.jpg', fit: 'cover' },
   vs: { id: 'sYgVkpVUH6I', title: 'VS Series vital signs monitors: true to life', by: 'Mindray International', poster: 'assets/img/monitors/vs9.jpg' },
-  a9: { id: 'XHnWbpG6GKc', title: 'The Mindray A9 anaesthesia system', by: 'Mindray International', poster: 'assets/img/a9-anaesthesia.jpg' },
+  a9: { id: 'XHnWbpG6GKc', title: 'The Mindray A9 anaesthesia system', by: 'Mindray International', poster: 'assets/img/a9-anaesthesia.jpg', fit: 'blend' },
   a7: { id: 'kLpwjLkG2ic', title: 'The Mindray A7 and A5 anaesthesia systems', by: 'Mindray International', poster: 'assets/img/products/a7-new.jpg' },
-  sv: { id: 'gJqTSyeHlrA', title: 'The Mindray SV800 ventilator (a related model in Mindray’s ventilator range)', by: 'Mindray International', poster: 'assets/img/solution-ventilation.jpg' },
+  sv: { id: 'gJqTSyeHlrA', title: 'The Mindray SV800 ventilator (a related model in Mindray’s ventilator range)', by: 'Mindray International', poster: 'assets/img/solution-ventilation.jpg', fit: 'blend' },
   aed: { id: 'KkykdQxMnnQ', title: 'Mindray AED: responding to cardiac arrest', by: 'Mindray International', poster: 'assets/img/products/defib-d1.jpg' },
   d60: { id: 'Z5H3slno7gM', title: 'The BeneHeart D30 and D60 defibrillators', by: 'Mindray International', poster: 'assets/img/products/defib-d60b.jpg' },
   hybase: { id: 'Ces6jrUUzIQ', title: 'The HyBase V8 operating table', by: 'Mindray International', poster: 'assets/img/hybase-table.jpg' },
@@ -353,12 +391,24 @@ ${REEL.map((s, i) => `            <li class="reel-item${i === 0 ? ' is-active' :
         </div>
         <figure class="reel-media">
           <div class="vid-frame"><div class="vid-host"></div><div class="reel-poster" aria-hidden="true">
-${REEL.map((s, i) => `<img class="${s.v.fit === 'cover' ? 'cover ' : ''}${i === 0 ? 'is-on' : ''}" src="{{r}}${s.v.poster}" alt="" loading="lazy">`).join('')}</div></div>
+${REEL.map((s, i) => `<img class="${s.v.fit === 'cover' ? 'cover ' : ''}${s.v.fit === 'blend' ? 'blend ' : ''}${i === 0 ? 'is-on' : ''}" src="{{r}}${s.v.poster}" alt="" loading="lazy">`).join('')}</div></div>
           <div class="reel-bar" aria-hidden="true"><span></span></div>
           <div class="reel-ctl"><button type="button" data-act="pause" aria-pressed="false">Pause</button><button type="button" data-act="sound" aria-pressed="false">Turn sound on</button></div>
           <figcaption>Videos by Mindray International and Stryker, played from YouTube.</figcaption>
         </figure>
       </div>
+    </div>
+  </div>
+</section>
+<section class="reel-cards" aria-labelledby="reel-cards-h">
+  <div class="wrap">
+    <div class="chs-overline" style="margin-bottom:12px">The range</div>
+    <h2 id="reel-cards-h" style="font:var(--type-h1);margin:0 0 20px">Six areas, one team</h2>
+    <div class="card-grid">
+${REEL.map((s) => `      <article class="card">
+        <div class="card-img${s.v.fit === 'cover' ? ' cover' : ''}"><img src="{{r}}${s.v.poster}" alt="" loading="lazy" sizes="(max-width: 700px) 92vw, 360px"></div>
+        <div class="card-body"><div class="chs-overline">${esc(s.kicker)}</div><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p>${arrowLink('{{r}}' + s.href, 'View ' + esc(s.kicker.toLowerCase()))}</div>
+      </article>`).join('\n')}
     </div>
   </div>
 </section>`;
@@ -375,7 +425,7 @@ function productCard(p, r = '', dir = 'monitoring') {
   const imgCls = `card-img ${p.imageFit || ''}${p.image ? '' : ' noimg'}`;
   const line = p.tagline || TAGLINES[p.slug] || p.short;
   return `<article class="card ${group}">
-  <div class="${imgCls}">${p.image ? `<img src="${r}${p.image}" alt="${esc(p.imageAlt)}" loading="lazy">` : `<span>${esc(p.name)}</span>`}</div>
+  <div class="${imgCls}">${p.image ? `<img src="${r}${p.image}" alt="${esc(p.imageAlt)}" loading="lazy" sizes="(max-width: 700px) 92vw, 380px">` : `<span>${esc(p.name)}</span>`}</div>
   <div class="card-body">
     <div><span class="badge ${p.brand === 'Vocera' ? 'green' : 'purple'}">${p.brand || 'Mindray'}</span></div>
     <h3>${esc(p.name)}</h3>
@@ -386,7 +436,7 @@ function productCard(p, r = '', dir = 'monitoring') {
 }
 
 const tile = ({ href, img, alt, cls = '', badge, title, text }) => `<a class="tile" href="${href}">
-  <div class="ph ${cls}${img ? '' : ' noimg'}">${img ? `<img src="{{r}}${img}" alt="${esc(alt)}" loading="lazy">` : `<span>${title}</span>`}</div>
+  <div class="ph ${cls}${img ? '' : ' noimg'}">${img ? `<img src="{{r}}${img}" alt="${esc(alt)}" loading="lazy" sizes="(max-width: 700px) 92vw, 300px">` : `<span>${title}</span>`}</div>
   <div class="tb">${badge ? `<span class="badge ${badge === 'Vocera' ? 'green' : 'purple'}">${badge}</span>` : ''}<h3>${title}</h3><p>${text}</p></div>
 </a>`;
 
@@ -433,6 +483,7 @@ ${SLIDES.map((s, i) => `    <div class="slide${i === 0 ? ' is-active' : ''}" rol
   </div>
   <div class="car-ctl"><div class="wrap">
 ${SLIDES.map((s, i) => `    <button class="car-dot" type="button" aria-label="Show slide ${i + 1}: ${esc(s.kicker)}"${i === 0 ? ' aria-current="true"' : ''}></button>`).join('\n')}
+    <button class="car-btn car-pause" type="button" id="car-pause" aria-pressed="false" aria-label="Pause automatic slides">❚❚</button>
     <button class="car-btn" type="button" id="car-prev" aria-label="Previous slide">‹</button>
     <button class="car-btn" type="button" id="car-next" aria-label="Next slide">›</button>
   </div></div>
@@ -473,6 +524,18 @@ ${[
     tile({ href: '{{r}}ultrasound.html', img: 'assets/img/solution-ultrasound.jpg', alt: 'A clinician reviewing a scan on a Mindray ultrasound system', cls: 'cover', badge: 'Mindray', title: 'Ultrasound', text: 'TEX20, TE9, TE5, TE Air, MX7 and MX5' }),
     tile({ href: '{{r}}pendants.html', img: 'assets/img/products/hyport-p30-60b.jpg', alt: 'Mindray HyPort P30 and P60 surgical pendants', badge: 'Mindray', title: 'Pendants', text: 'HyPort P30/P60 surgical pendants' })
   ].join('\n')}
+    </div>
+  </div>
+</section>
+<section class="sec" id="certifications" aria-labelledby="iso-h">
+  <div class="wrap">
+    <div class="sec-head"><div>
+      <div class="chs-overline" style="margin-bottom:16px">Quality and security</div>
+      <h2 id="iso-h">Certified to ISO 9001 and ISO 27001</h2>
+      <p>The way we supply, install and support equipment is run to two international standards: one for quality management and one for information security.</p>
+    </div></div>
+    <div class="iso-grid">
+${ISO_STANDARDS.map((x) => `      <div class="iso-card">${isoMark(x)}<div><h3>${x.name}</h3><p>${x.what}</p></div></div>`).join('\n')}
     </div>
   </div>
 </section>
@@ -613,7 +676,7 @@ ${scenes}
 
 /* ---------- Solutions ---------- */
 const solCard = ({ id, accent = '', badge = 'Mindray', badgeCls = 'purple', img, imgCls = '', imgAlt, title, text, extra = '', href, linkText }) => `<article class="card ${accent}" id="${id}">
-  ${img ? `<div class="card-img ${imgCls}"><img src="{{r}}${img}" alt="${esc(imgAlt)}" loading="lazy"></div>` : `<div class="card-img noimg"><span>${title}</span></div>`}
+  ${img ? `<div class="card-img ${imgCls}"><img src="{{r}}${img}" alt="${esc(imgAlt)}" loading="lazy" sizes="(max-width: 700px) 92vw, 380px"></div>` : `<div class="card-img noimg"><span>${title}</span></div>`}
   <div class="card-body">
     <div><span class="badge ${badgeCls}">${badge}</span></div>
     <h3>${title}</h3>
@@ -645,7 +708,8 @@ ${[
     solCard({ id: 'vocera', accent: 'green', badge: 'Vocera', badgeCls: 'green', img: 'assets/img/vocera-smart-badge.jpg', imgCls: 'dark cover', imgAlt: 'A clinician wearing a Vocera Smartbadge', title: 'Vocera', text: 'Hands-free clinical communication for hospitals and residential aged care: the Sync Badge and Smartbadge, alarm notifications, clinical communication software and system integration.', href: '{{r}}vocera.html', linkText: 'See Vocera' })
   ].join('\n')}
     </div>
-    <p style="margin:48px 0 0;font:var(--type-body-lg)">Want to see how the equipment works together? <a href="{{r}}patient-journey.html">Follow a patient’s journey</a> from the Emergency Department to recovery.</p>
+    <p style="margin:48px 0 0;font:var(--type-body-lg)">Looking for a particular product? <a href="{{r}}search.html">Search the site</a> or <a href="{{r}}search.html#a-to-z">browse every product from A to Z</a>.</p>
+    <p style="margin:16px 0 0;font:var(--type-body-lg)">Want to see how the equipment works together? <a href="{{r}}patient-journey.html">Follow a patient’s journey</a> from the Emergency Department to recovery.</p>
   </div>
 </section>`
 });
@@ -743,13 +807,57 @@ const MRV = [
   ['1.5 m drop test', 'Built for use on the ward and in transport.']
 ];
 
+/* One spec table with the same rows on every monitor. Figures come only from the product data; where none is stated the cell says "Ask us". */
+const SPEC_ROWS = ['Display', 'Waveforms', 'Screen angle', 'Weight', 'Battery', 'Wireless', 'Alarm lights'];
+const FAMILY_DEFAULTS = { Wireless: 'Bluetooth, NFC and Wi-Fi 6', 'Alarm lights': '360° visible' }; // stated for the whole V Series
+const specValue = (p, key) => {
+  const hit = p.glance.find(([k]) => k === key);
+  if (hit) return hit[1];
+  return p.platform && FAMILY_DEFAULTS[key] ? FAMILY_DEFAULTS[key] : null;
+};
+const askCell = (p) => `<a href="{{r}}contact.html?product=${encodeURIComponent(p.name)}">Ask us</a>`;
+const specTable = (p) => {
+  const extra = p.glance.filter(([k]) => !SPEC_ROWS.includes(k) && k !== 'Models');
+  const rows = [...SPEC_ROWS.map((k) => [k, specValue(p, k)]), ...extra];
+  return `<table class="spec-table compact">
+          <caption class="sr">${esc(p.name)} specifications</caption>
+          <tbody>
+${rows.map(([k, v]) => `            <tr><th scope="row">${esc(k)}</th><td>${v ? esc(v) : `<span class="ask">${askCell(p)}</span>`}</td></tr>`).join('\n')}
+          </tbody>
+        </table>`;
+};
+const compareTable = (list) => `<div class="cmp-wrap"><table class="cmp">
+      <caption class="sr">Comparison of the BeneVision V Series monitors and the N1 transport monitor</caption>
+      <thead><tr><th scope="col">Feature</th>${list.map((o) => `<th scope="col"><a href="{{r}}monitoring/${o.slug}.html" style="color:#fff;text-decoration:underline">${esc(o.name.replace('BeneVision ', ''))}</a></th>`).join('')}</tr></thead>
+      <tbody>
+${SPEC_ROWS.map((k) => `        <tr><th scope="row">${k}</th>${list.map((o) => `<td>${specValue(o, k) ? esc(specValue(o, k)) : `<span class="ask">${askCell(o)}</span>`}</td>`).join('')}</tr>`).join('\n')}
+      </tbody>
+    </table></div>`;
+
+/* A quiet looping trace under the monitor photo. Always labelled as an example, and still when the visitor asks for reduced motion. */
+const beat = (x) => `M${x} 22 h18 l4 -4 l4 4 h12 l4 6 l6 -26 l6 34 l4 -14 h14 q10 -12 20 0 h${28}`;
+const wavePath = Array.from({ length: 7 }, (_, i) => beat(i * 120)).join(' ');
+const pleth = Array.from({ length: 7 }, (_, i) => `M${i * 120} 78 C${i * 120 + 14} 78 ${i * 120 + 20} 52 ${i * 120 + 40} 52 S${i * 120 + 70} 78 ${i * 120 + 120} 78`).join(' ');
+const waveStrip = `<figure class="wave"><svg viewBox="0 0 480 90" preserveAspectRatio="none" aria-hidden="true" focusable="false"><g class="w120"><path d="${wavePath}" fill="none" stroke="var(--chs-green)" stroke-width="2.5" stroke-linejoin="round"/><path d="${pleth}" fill="none" stroke="var(--chs-purple)" stroke-width="2.5"/></g></svg><figcaption>Example trace, not patient data</figcaption></figure>`;
+
+/* Previous and next links at the foot of a product page. */
+const prevNext = (list, i, urlOf, label) => {
+  const link = (o, cls, dir) => o ? `<a class="pn ${cls}" href="${urlOf(o)}"><span>${dir}</span><b>${esc(o.name)}</b></a>` : '<span></span>';
+  if (list.length < 2) return '';
+  return `<nav class="prevnext" aria-label="${label}"><div class="wrap">${link(list[i - 1], 'prev', '← Previous')}${link(list[i + 1], 'next', 'Next →')}</div></nav>`;
+};
+
 for (const p of PRODUCTS) {
   const group = GROUPS.find((g) => g.id === p.group);
   const related = PRODUCTS.filter((o) => o.group === p.group && o.slug !== p.slug && !o.hidden);
   const isFamily = p.slug === 'benevision-v-series';
   const imgBox = `prod-photo ${p.imageFit || ''}`;
   const models = PRODUCTS.filter((o) => o.replaces);
+  const order = PRODUCTS.filter((o) => !o.hidden);
+  const enquiryHref = `{{r}}contact.html?product=${encodeURIComponent(p.name)}`;
   write(`monitoring/${p.slug}.html`, {
+    sticky: { href: enquiryHref, label: 'Ask about the ' + p.name.replace('BeneVision ', '') },
+    schema: { name: p.name, description: p.summary, brand: 'Mindray', image: p.image },
     title: `${p.name} patient monitor`,
     description: `${p.name}: ${p.summary}`,
     image: p.image,
@@ -765,7 +873,7 @@ for (const p of PRODUCTS) {
         ${p.replaces ? `<p style="font:var(--type-body-sm);margin:-12px 0 24px">The V Series is Mindray’s current high-acuity bedside range, building on the BeneVision N Series design. Ask us about upgrade paths from the ${esc(p.replaces)}.</p>` : ''}
         <div class="btn-row">${btn(`{{r}}contact.html?product=${encodeURIComponent(p.name)}`, 'Ask about the ' + esc(p.name.replace('BeneVision ', '')))}</div>
       </div>
-      <div class="${imgBox}"><img src="{{r}}${p.image}" alt="${esc(p.imageAlt)}"></div>
+      <div><div class="${imgBox}"><img src="{{r}}${p.image}" alt="${esc(p.imageAlt)}"></div>${p.group !== 'vitals' ? waveStrip : ''}</div>
     </div>
   </div>
 </section>
@@ -775,6 +883,11 @@ ${isFamily ? `<section class="sec" style="padding-bottom:48px"><div class="wrap"
   <div class="card-grid">
 ${models.map((o) => productCard(o, '{{r}}')).join('\n')}
   </div>
+</div></section>
+<section class="band" id="compare" style="padding:64px 0 72px"><div class="wrap">
+  <h2 style="font:var(--type-h1);margin:0 0 8px">Compare the models</h2>
+  <p style="max-width:640px;margin:0 0 24px">The same rows for every monitor. Where we have no confirmed figure the cell says “Ask us”: we will give you the specification approved for New Zealand.</p>
+  ${compareTable([...models, PRODUCTS.find((o) => o.slug === 'benevision-n1')])}
 </div></section>` : ''}
 <section class="sec" style="padding-bottom:72px">
   <div class="wrap prod-cols">
@@ -788,15 +901,13 @@ ${p.features.map((f) => `        <li>${esc(f)}</li>`).join('\n')}
     </div>
     <aside>
       <div class="card" style="margin-bottom:24px"><div class="card-body">
-        <h2 style="font:var(--type-h3);margin:0">At a glance</h2>
-        <dl class="glance">
-${p.glance.map(([k, v]) => `          <div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('\n')}
-        </dl>
+        <h2 style="font:var(--type-h3);margin:0">Specifications</h2>
+        ${specTable(p)}
       </div></div>
       <div class="card green"><div class="card-body">
-        <h2 style="font:var(--type-h3);margin:0">Brochure and specifications</h2>
-        <p style="margin:0">Contact us for the brochure and the full specification approved for New Zealand.</p>
-        ${arrowLink(`{{r}}contact.html?product=${encodeURIComponent(p.name)}`, 'Contact us →')}
+        <h2 style="font:var(--type-h3);margin:0">Request the brochure</h2>
+        <p style="margin:0">Ask for the brochure and the full specification approved for New Zealand. We will start your message for you.</p>
+        ${arrowLink(enquiryHref.replace(encodeURIComponent(p.name), encodeURIComponent('brochure for the ' + p.name)), 'Request the brochure →')}
       </div></div>
     </aside>
   </div>
@@ -850,6 +961,7 @@ ${related.map((o) => productCard(o, '{{r}}')).join('\n')}
     </div>
   </div>
 </section>` : ''}
+${isFamily ? prevNext([{ name: 'All monitors', slug: '' }, order[0]], 1, (o) => o.slug ? '{{r}}monitoring/' + o.slug + '.html' : '{{r}}monitoring.html', 'More monitors') : prevNext(order, order.findIndex((o) => o.slug === p.slug), (o) => '{{r}}monitoring/' + o.slug + '.html', 'More monitors')}
 <section class="wrap" style="padding:64px var(--gutter) 88px">
   <h2 style="font:var(--type-h1);margin:0 0 12px">Talk to our team</h2>
   <p class="lead">Tell us about your ward or theatre and we will recommend the right monitor, and arrange a demonstration.</p>
@@ -862,6 +974,9 @@ ${related.map((o) => productCard(o, '{{r}}')).join('\n')}
 const A9_PRODUCT = 'Mindray A9 anaesthesia system';
 write('anaesthesia/mindray-a9.html', {
   title: 'Mindray A9 anaesthesia system',
+  image: 'assets/img/a9-anaesthesia.jpg',
+  sticky: { href: `{{r}}contact.html?product=${encodeURIComponent(A9_PRODUCT)}`, label: 'Request an A9 demonstration' },
+  schema: { name: 'Mindray A9 anaesthesia system', description: 'Classic workstation layout, electronic vaporisers, ICU-level ventilation and Automatic Controlled Anaesthesia.', brand: 'Mindray', image: 'assets/img/a9-anaesthesia.jpg' },
   description: 'The Mindray A9 anaesthesia system: classic workstation layout, electronic vaporisers, ICU-level ventilation, Automatic Controlled Anaesthesia and integrated high flow nasal cannula.',
   section: 'solutions',
   body: `<section class="band" style="padding:40px 0 72px">
@@ -1115,7 +1230,7 @@ write('contact.html', {
       <p class="lead" style="max-width:460px;margin-bottom:32px">Call or send a message for sales enquiries, demonstrations, education bookings and service requests.</p>
       <dl class="contact-list">
         <div><dt>Phone</dt><dd><a href="tel:0800424797">${PHONE}</a></dd></div>
-        <div><dt>Office</dt><dd>6C Jack Conway Avenue<br>Manukau, Auckland 2104</dd></div>
+        <div><dt>Office</dt><dd>6C Jack Conway Avenue<br>Manukau, Auckland 2104<br><a href="https://www.google.com/maps/search/?api=1&amp;query=6C+Jack+Conway+Avenue+Manukau+Auckland+2104" target="_blank" rel="noopener" style="font:var(--type-body-strong);font-size:16px">View on a map<span class="sr"> (opens in a new tab)</span></a></dd></div>
       </dl>
     </div>
     <form class="form-card" id="enquiry" method="post" enctype="multipart/form-data" data-endpoint="${FORM_ENDPOINT}" novalidate>
@@ -1155,7 +1270,7 @@ write('contact.html', {
 });
 
 /* ---------- Generic product pages (everything outside patient monitoring) ---------- */
-function productPage(p, { file, crumbs, kicker, related = [], relatedDir = '', relatedTitle = '' }) {
+function productPage(p, { file, crumbs, kicker, related = [], relatedDir = '', relatedTitle = '', all = [] }) {
   const brand = p.brand || 'Mindray';
   const imgBox = `prod-photo ${p.imageFit || ''}${p.image ? '' : ' noimg'}`;
   const crumbHtml = crumbs.map(([label, href], i) => i === crumbs.length - 1
@@ -1166,6 +1281,8 @@ function productPage(p, { file, crumbs, kicker, related = [], relatedDir = '', r
     title: p.name,
     description: `${p.name}: ${p.summary}`,
     image: p.image,
+    sticky: { href: enquiry, label: 'Ask about the ' + p.name },
+    schema: { name: p.name, description: p.summary, brand, image: p.image },
     section: 'solutions',
     body: `<section class="band" style="padding:40px 0 72px">
   <div class="wrap">
@@ -1208,9 +1325,9 @@ ${p.glance.map(([k, v]) => `          <div><dt>${esc(k)}</dt><dd>${esc(v)}</dd><
         </dl>
       </div></div>
       <div class="card green"><div class="card-body">
-        <h2 style="font:var(--type-h3);margin:0">Brochure and specifications</h2>
-        <p style="margin:0">Contact us for the brochure and the full specification approved for New Zealand.</p>
-        ${arrowLink(enquiry, 'Contact us →')}
+        <h2 style="font:var(--type-h3);margin:0">Request the brochure</h2>
+        <p style="margin:0">Ask for the brochure and the full specification approved for New Zealand. We will start your message for you.</p>
+        ${arrowLink(`{{r}}contact.html?product=${encodeURIComponent('brochure for the ' + p.name)}`, 'Request the brochure →')}
       </div></div>
     </aside>
   </div>
@@ -1233,6 +1350,7 @@ ${related.map((o) => productCard(o, '{{r}}', relatedDir)).join('\n')}
     </div>
   </div>
 </section>` : ''}
+${all.length ? prevNext(all, all.findIndex((o) => o.slug === p.slug), (o) => `{{r}}${relatedDir}/${o.slug}.html`, `More in ${kicker}`) : ''}
 <section class="cta-band"><div class="wrap">
   <div><h2>Talk to our team</h2><p>Tell us about your department and we will recommend the right equipment, and arrange a demonstration.</p></div>
   <div class="btn-row">${btn(enquiry, 'Send an enquiry', 'light lg')}<a class="btn ghost lg" href="tel:0800424797">Call ${PHONE}</a></div>
@@ -1287,6 +1405,7 @@ for (const cat of CATEGORIES) {
       kicker: cat.title,
       related: cat.products.filter((o) => o.slug !== p.slug),
       relatedDir: cat.dir,
+      all: cat.products,
       relatedTitle: `Also in ${cat.title.toLowerCase()}`
     });
   }
@@ -1308,6 +1427,7 @@ for (const p of VOCERA.products) {
     kicker: 'Vocera',
     related: VOCERA.products.filter((o) => o.slug !== p.slug).map((o) => ({ ...o, brand: 'Vocera' })),
     relatedDir: 'vocera',
+    all: VOCERA.products,
     relatedTitle: 'Also from Vocera'
   });
 }
@@ -1515,3 +1635,48 @@ write('privacy.html', {
   </div>
 </section>`
 });
+
+/* ---------- Search and A to Z ---------- */
+// A to Z of every product page. The A9 has its own page; the SV Series is one page.
+const AZ = [
+  ...VISIBLE.map((p) => ({ name: p.name, href: `monitoring/${p.slug}.html`, area: 'Patient monitoring' })),
+  { name: 'Mindray A9', href: 'anaesthesia/mindray-a9.html', area: 'Anaesthesia' },
+  { name: VENTILATION.name, href: 'ventilation.html', area: 'Ventilation' },
+  ...CATEGORIES.flatMap((c) => c.products.map((p) => ({ name: p.name, href: `${c.dir}/${p.slug}.html`, area: c.title }))),
+  ...VOCERA.products.map((p) => ({ name: p.name, href: `vocera/${p.slug}.html`, area: 'Vocera' }))
+].sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }));
+const azLetters = [...new Set(AZ.map((p) => p.name[0].toUpperCase()))];
+write('search.html', {
+  title: 'Search',
+  description: 'Search the Connected Healthcare Systems website, or browse every product from A to Z.',
+  current: 'search',
+  body: `<section class="band" style="padding:56px 0 64px">
+  <div class="wrap" style="max-width:820px">
+    <div class="chs-overline" style="margin-bottom:16px">Search</div>
+    <h1 class="display-2">Find a product or page</h1>
+    <form class="search-form" role="search" action="{{r}}search.html" method="get" data-index="{{r}}search-index.json">
+      <label class="sr" for="q">Search the website</label>
+      <input id="q" name="q" type="search" placeholder="For example: V700, ventilator, badge" autocomplete="off">
+      <button class="btn lg" type="submit">Search</button>
+    </form>
+    <p id="search-status" role="status" class="search-status"></p>
+    <ul id="search-results" class="results"></ul>
+  </div>
+</section>
+<section class="sec" id="a-to-z">
+  <div class="wrap" style="max-width:820px">
+    <h2 class="h-lg" style="font:var(--type-display-2);margin:0 0 16px">Products from A to Z</h2>
+    <p class="az-jump" aria-label="Jump to letter">${azLetters.map((l) => `<a href="#az-${l}">${l}</a>`).join('')}</p>
+${azLetters.map((l) => `    <h3 id="az-${l}" class="az-h">${l}</h3>
+    <ul class="az-list">
+${AZ.filter((p) => p.name[0].toUpperCase() === l).map((p) => `      <li><a href="{{r}}${p.href}">${esc(p.name)}</a><span>${esc(p.area)}</span></li>`).join('\n')}
+    </ul>`).join('\n')}
+  </div>
+</section>`
+});
+// The index the search page loads. Titles, summaries and keywords only; no personal data.
+fs.writeFileSync(path.join(ROOT, 'search-index.json'), JSON.stringify(
+  [...SEARCH, ...AZ.map((p) => ({ t: p.name, u: p.href.replace(/\.html$/, '/'), d: p.area, k: '' }))]
+    .filter((e, i, all) => all.findIndex((o) => o.u === e.u) === i)
+));
+console.log('wrote search-index.json');
