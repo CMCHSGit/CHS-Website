@@ -154,8 +154,8 @@ export const PRODUCTS = [
     group: 'mid',
     name: 'TM80 Telemetry',
     short: '5-inch colour touchscreen telemetry monitor',
-    image: 'assets/img/monitors/tm80.png',
-    imageAlt: 'Mindray TM80 telemetry monitor showing heart rate and SpO2',
+    image: 'assets/img/monitors/tm80.jpg',
+    imageAlt: 'Mindray BP10 NIBP monitor beside the TM80 telemetry monitor',
     summary: 'A compact telemetry monitor with a 5-inch colour touchscreen, so patients can move around the ward and stay monitored.',
     glance: [
       ['Display', '5-inch colour TFT LCD touchscreen'],
@@ -182,7 +182,7 @@ export const PRODUCTS = [
     group: 'mid',
     name: 'ePM',
     short: 'Smartphone-style touchscreen monitors, 10M, 12M and 15M',
-    image: 'assets/img/monitors/epm.png',
+    image: 'assets/img/monitors/epm.jpg',
     imageAlt: 'Mindray ePM 12 patient monitor',
     summary: 'The evolution of simplicity: touchscreen patient monitors with a smartphone-style interface that reaches 90% of common monitoring functions in two gestures. Available as the ePM 10M, 12M and 15M.',
     glance: [
@@ -214,8 +214,8 @@ export const PRODUCTS = [
     group: 'vitals',
     name: 'VS 9',
     short: 'Vital signs with 5-second blood pressure',
-    image: 'assets/img/monitors/vs9.png',
-    imageAlt: 'Mindray VS 9 vital signs monitor on a trolley with a tympanic thermometer',
+    image: 'assets/img/monitors/vs9.jpg',
+    imageAlt: 'Mindray VS 9 vital signs monitor with a thermometer in its dock',
     summary: 'A touchscreen vital signs monitor with 5-second blood pressure readings, integrated NEWS2 scoring and a choice of temperature options.',
     glance: [
       ['Blood pressure', '5-second readings'],
