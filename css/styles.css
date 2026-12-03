@@ -23,16 +23,16 @@
 
 /* ---------- Header ---------- */
 /* --hdr-h is the header bar; --hdr-total adds the 4px stripe. Pinned sections and sticky menus sit below it. */
-:root{--hdr-h:92px;--hdr-total:calc(var(--hdr-h) + 4px)}
-@media (min-width:901px){html.hdr-small{--hdr-h:68px}}
-@media (max-width:900px){:root{--hdr-h:60px}}
+:root{--hdr-h:96px;--hdr-total:calc(var(--hdr-h) + 4px)}
+@media (min-width:901px){html.hdr-small{--hdr-h:72px}}
+@media (max-width:900px){:root{--hdr-h:64px}}
 .site-header{position:sticky;top:0;z-index:40;background:#fff;box-shadow:var(--shadow-card);transition:transform .3s var(--ease-standard),box-shadow .3s var(--ease-standard)}
 html.hdr-small .site-header{box-shadow:0 4px 16px rgba(29,29,29,.12)}
 .site-header.is-away{transform:translateY(-100%)}
 .hdr-in{position:relative;max-width:var(--container-max);margin:0 auto;padding:0 var(--gutter);height:var(--hdr-h);display:flex;align-items:center;gap:32px;transition:height .25s var(--ease-standard)}
 .logo-link{display:block;line-height:0;flex:none}
-.logo-link img{width:176px;height:auto;transition:width .25s var(--ease-standard)}
-html.hdr-small .logo-link img{width:140px}
+.logo-link img{width:160px;height:auto;transition:width .25s var(--ease-standard)}
+html.hdr-small .logo-link img{width:116px}
 .hdr-nav{display:flex;gap:26px;margin-left:auto;align-items:stretch;align-self:stretch}
 .hdr-nav>.navlink,.nav-item{display:flex;align-items:center}
 .navlink{position:relative;display:inline-flex;align-items:center;min-height:40px;font:var(--type-body);color:var(--text-body);text-decoration:none}
@@ -70,7 +70,7 @@ html.hdr-small .logo-link img{width:140px}
 
 @media (max-width:900px){
   .hdr-in{gap:10px}
-  .logo-link img{width:116px}
+  .logo-link img{width:100px}
   .btn.hdr-cta-m{display:inline-flex;margin-left:auto;min-height:44px;padding:6px 14px}
   .menu-btn{display:inline-grid;place-items:center;flex:none;width:44px;height:44px;border:2px solid var(--chs-purple);border-radius:var(--radius-md);background:#fff;cursor:pointer;padding:0}
   .menu-btn span,.menu-btn span::before,.menu-btn span::after{display:block;width:18px;height:2px;background:var(--chs-purple);border-radius:1px;transition:transform .25s var(--ease-standard),background-color .2s}
