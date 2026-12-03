@@ -133,14 +133,14 @@ export const CATEGORIES = [
           ['First shock', 'Under 8 seconds'],
           ['Power on', '2 seconds'],
           ['ECG analysis', '5 seconds'],
-          ['Warranty', '8 years on the device'],
+          ['Warranty', '5 years'],
           ['Battery and pads', 'Five-year life cycle'],
           ['Durability', '1.5 m drop tested, IP55']
         ],
         features: [
           'Under 8 seconds to first shock: powers on in 2 seconds, analyses the ECG in 5 seconds, with no extra charging time.',
           'Language switch between English and Te Reo Māori.',
-          '8-year device warranty. Battery and pad life is a five-year life cycle.',
+          '5-year device warranty. Battery and pad life is a five-year life cycle.',
           '360 J BTE (biphasic truncated exponential) waveform with automatic compensation for patient impedance.',
           'Follows AHA/ERC guidelines: 200 J first shock, 300 J second shock, 360 J third shock.',
           'ResQNavi technology gives rescue instructions tailored to the ability of the user.',
@@ -623,8 +623,8 @@ export const CATEGORIES = [
         name: 'TE5',
         short: 'Touch-screen system for anaesthesia and needle procedures',
         tagline: 'Simple, smart and focused: a specialty ultrasound system for anaesthetists and physicians.',
-        image: '',
-        imageAlt: '',
+        image: 'assets/img/products/ultrasound-te5.jpg',
+        imageAlt: 'The Mindray TE5 ultrasound system on its trolley, with a transducer holder and a 15-inch touch screen',
         summary: 'A specialty ultrasound system designed for anaesthetists and physicians, with magnetic needle navigation, an ultra-high-frequency linear transducer and a seamless touch screen that is easy to clean and disinfect.',
         glance: [
           ['Screen', '15-inch anti-glare touch screen'],
