@@ -556,7 +556,7 @@ export const CATEGORIES = [
       }
     ]
   },
-  // Ultrasound (added 03-Dec-2026). Copy paraphrased from the Mindray product pages. No photos yet for the TE5, Vetus 80 or Vetus E3/E7, so those pages show the product name.
+  // Ultrasound (added 03-Dec-2026). Copy paraphrased from the Mindray product pages. No photo yet for the TE5, so that page shows the product name.
   {
     id: 'ultrasound',
     dir: 'ultrasound',
@@ -742,68 +742,6 @@ export const CATEGORIES = [
           'Designed for portability and easy use.'
         ],
         notes: 'Full specifications are being added. Contact us for details.'
-      }
-    ]
-  },
-  // Veterinary ultrasound (added 03-Dec-2026). Vetus 80 and Vetus E7 are paraphrased from the Mindray Animal Medical pages.
-  // Mindray has no Vetus E3 page, so E3 is mentioned only as a model to come.
-  {
-    id: 'veterinary-ultrasound',
-    dir: 'veterinary-ultrasound',
-    hubFile: 'veterinary-ultrasound.html',
-    title: 'Veterinary ultrasound',
-    brand: 'Mindray',
-    description: 'Mindray Vetus veterinary ultrasound systems from Connected Healthcare Systems, the New Zealand distributor.',
-    intro: 'Mindray Animal Medical’s Vetus ultrasound range, from a high-end cart system to a lightweight laptop-style scanner for the veterinary practice.',
-    products: [
-      {
-        slug: 'vetus-80',
-        name: 'Vetus 80',
-        short: 'High-end veterinary ultrasound',
-        tagline: 'Born extraordinary, leading expertise: a high-end veterinary ultrasound system on the ZST+ platform.',
-        image: '',
-        imageAlt: '',
-        summary: 'Mindray Animal Medical’s high-end veterinary ultrasound system. It runs on the ZST+ platform with advanced applications including exotic species scanning and UWN+ contrast imaging.',
-        glance: [
-          ['Platform', 'ZST+ (Zone Imaging, Zone Focusing and Zone Processing)'],
-          ['Contrast', 'UWN+ contrast imaging'],
-          ['Exotic species', 'Dedicated presets, and an L16-4Hs hockey stick probe'],
-          ['Body', 'Compact, with a total storage height of under 1 m, and a built-in battery']
-        ],
-        features: [
-          'ZST+ platform, built on three core technologies: Zone Imaging, Zone Focusing and Zone Processing.',
-          'UWN+ (Ultra-Wideband Non-linear Plus) technology detects both the second harmonic and non-linear fundamental signals, for greater sensitivity to minor signals and longer contrast agent duration at a lower mechanical index.',
-          'Glazing Flow shows micro-vascular perfusion and vessel borders using 3D visualisation.',
-          'TT QA (Tissue Tracking Quantitative Analysis) can be done at the bedside, improving tracking accuracy and efficiency.',
-          'Exotic species solution: dedicated presets and the L16-4Hs hockey stick probe, for animals such as guinea pigs, mice, lizards and turtles.',
-          'Compact, agile body that moves through narrow spaces, and is convenient for scanning large animals.',
-          'Built-in battery, an innovative control panel and a magnetic front cover.'
-        ]
-      },
-      {
-        slug: 'vetus-e3-e7',
-        name: 'Vetus E3/E7',
-        short: 'Lightweight laptop-style veterinary ultrasound',
-        tagline: 'Envision, enlighten and explore: a thin, light veterinary ultrasound system powered by ZST+.',
-        image: '',
-        imageAlt: '',
-        summary: 'The Vetus E7 is a hand-carried laptop-style veterinary ultrasound system, the first of its kind powered by ZST+. It is about 3 kg and 4.3 cm thick, with a sealed user interface that is easy to clean.',
-        glance: [
-          ['Vetus E7 weight', 'About 3 kg (6.6 lb)'],
-          ['Vetus E7 thickness', 'About 4.3 cm (1.7 in)'],
-          ['Platform', 'ZST+'],
-          ['Battery', 'U-Bank companion supports up to eight hours of continuous scanning'],
-          ['Vetus E3', 'Details to follow']
-        ],
-        features: [
-          'One of the lightest and thinnest laptop ultrasound machines, with a software-based beamformer on the ZST+ platform.',
-          'Sealed touchpad and seamless control panel: sturdy, resists corrosion from harsh cleaning agents and prevents residue build-up.',
-          'Magnetic power socket for easy connection and to prevent cable strain.',
-          'U-Bank battery companion for up to eight hours of continuous scanning.',
-          'Specialised transducer holder that makes it easy to apply a sterile cover.',
-          'Trolley with three interchangeable storage baskets and flexible height adjustment.'
-        ],
-        notes: 'Features listed are for the Vetus E7. Full details for the Vetus E3 are being added, so contact us to discuss the right model for your practice.'
       }
     ]
   }
