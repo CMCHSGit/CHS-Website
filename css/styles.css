@@ -419,6 +419,9 @@ html{scroll-behavior:smooth}
 @keyframes vd-fade{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.vd-anim .vd-tiles *,.vd-anim .vd-reveal,.vd-anim .vd-caps{animation:none!important}}
 
+.notice{font:var(--type-body-sm);color:var(--chs-black-80);margin:24px 0 0;max-width:760px}
+.notice-band{padding:24px 0;border-top:1px solid var(--border-hairline)}
+.notice-band .notice{margin:0}
 /* Badge comparison table */
 .cmp-wrap{position:relative;overflow-x:auto;background:#fff;border-radius:var(--radius-card);box-shadow:var(--shadow-card)}
 .cmp{width:100%;min-width:640px;border-collapse:collapse;font:var(--type-body-sm)}
