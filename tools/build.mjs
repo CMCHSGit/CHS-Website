@@ -447,10 +447,13 @@ write('patient-journey.html', {
         <div class="panel" style="opacity:var(--o2)" aria-hidden="true">
           <div class="chs-overline">Stage 2 of 3</div>
           <h2 style="font:var(--type-h1);margin:0 0 12px">Theatres</h2>
-          <p>In theatre the N1 docks into the Mindray A9 anaesthesia system, so the patient’s monitoring carries on into the case. The patient is positioned on the operating table.</p>
+          <p>In theatre the N1 docks into the Mindray A9 anaesthesia system, so the patient’s monitoring carries on into the case. The operating table, surgical lights and pendants complete the theatre.</p>
           <div class="prow"><b>Mindray A9</b><span>Automatic Controlled Anaesthesia: set a target end-tidal agent concentration and FiO₂, and the system adjusts fresh gas and vaporiser output.</span></div>
           <div class="prow"><b>BeneVision N1</b><span>Docks into the A9, then travels on with the patient afterwards.</span></div>
-          <div class="prow"><b>Mindray HyBase</b><span>Operating tables from the Mindray surgical range, alongside HyLED lights and HyPort supply units.</span></div>
+          <div class="prow"><b>Mindray HyBase</b><span>Operating tables from the Mindray surgical range.</span></div>
+          <div class="prow"><b>Mindray HyLED</b><span>HyLED C, HyLED X and HyLED 600 surgical lights.</span></div>
+          <div class="prow"><b>Mindray HyPort</b><span>P30 and P60 pendants that bring power and gas to the theatre.</span></div>
+          <div class="prow"><b>Mindray digital operating room</b><span>Centralised information management for the theatre.</span></div>
         </div>
         <div class="panel" style="opacity:var(--o3)" aria-hidden="true">
           <div class="chs-overline">Stage 3 of 3</div>
