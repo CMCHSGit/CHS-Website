@@ -414,7 +414,7 @@ export const CATEGORIES = [
           'Centralised information management for the operating room.',
           'The HyPixel UX5 endoscope camera system can be integrated into the Mindray digital operating room.'
         ],
-        notes: 'Full features and specifications for this system are being added. Contact us to discuss your theatre.',
+        notes: 'Contact us to discuss your theatre and to receive the full specification.',
         downloads: []
       }
     ]
@@ -532,7 +532,7 @@ export const CATEGORIES = [
           ['Range', 'Mindray minimally invasive surgery']
         ],
         features: ['Endoscope light source for minimally invasive surgery.'],
-        notes: 'Full features and specifications for this product are being added. Contact us for the brochure.',
+        notes: 'Contact us for the brochure and the full specification.',
         downloads: []
       },
       {
@@ -555,7 +555,7 @@ export const CATEGORIES = [
           'Smoke evacuation.',
           '7-inch colour touch screen.'
         ],
-        notes: 'Full features and specifications for this product are being added. Contact us for the brochure.',
+        notes: 'Contact us for the brochure and the full specification.',
         downloads: []
       },
       {
@@ -571,7 +571,7 @@ export const CATEGORIES = [
           ['Range', 'Mindray minimally invasive surgery']
         ],
         features: ['Energy platform generator for minimally invasive surgery.'],
-        notes: 'Full features and specifications for this product are being added. Contact us for the brochure.',
+        notes: 'Contact us for the brochure and the full specification.',
         downloads: []
       }
     ]
