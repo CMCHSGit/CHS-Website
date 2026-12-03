@@ -499,3 +499,9 @@ html{scroll-behavior:smooth}
   .reel-item{border-bottom:0}
   .reel-media figcaption{display:none}
 }
+
+/* Figures under the ventilation tools */
+.fig-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-top:32px}
+.fig-row figure{margin:0;background:#fff;border-radius:var(--radius-card);box-shadow:var(--shadow-card);padding:20px}
+.fig-row img{display:block;width:100%;max-width:498px;height:auto;margin:0 auto}
+.fig-row figcaption{font:var(--type-body-sm);margin-top:12px}
