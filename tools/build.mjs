@@ -725,7 +725,7 @@ write('monitoring.html', {
   title: 'Patient monitoring',
   description: 'The Mindray patient monitoring range from Connected Healthcare Systems: BeneVision V Series bedside monitors, the N1 transport monitor, TM80 telemetry, ePM, VS 9, VS-600 and PM-60.',
   section: 'solutions',
-  body: `<section class="page-hero">
+  body: `<section class="page-hero show-all">
   <img src="{{r}}assets/img/solution-monitoring.jpg" alt="">
   <div class="shade"></div>
   <div class="wrap">
