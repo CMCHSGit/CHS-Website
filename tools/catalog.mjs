@@ -741,7 +741,7 @@ export const CATEGORIES = [
           'Comprehensive image sharing, with remote collaboration and training on MiCo+.',
           'Designed for portability and easy use.'
         ],
-        notes: 'Full specifications are being added. Contact us for details.'
+        notes: 'Contact us for the full specification.'
       }
     ]
   }

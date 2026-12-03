@@ -1,6 +1,7 @@
 // Generates the static pages. Run from the project root: node tools/build.mjs
 // Output is plain HTML/CSS/JS, so the site can be hosted anywhere. No dependencies.
 import fs from 'node:fs';
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { GROUPS, PRODUCTS } from './products.mjs';
@@ -108,6 +109,10 @@ const MENU_MONITORS = ['benevision-v-series', 'benevision-v700', 'benevision-v50
 
 const DEFAULT_SHARE_IMAGE = 'assets/img/about-team.jpg';
 
+// Version tags so browsers fetch the new CSS and JS after a rebuild.
+const assetHash = (f) => createHash('md5').update(fs.readFileSync(f)).digest('hex').slice(0, 8);
+const ASSET_V = { css: assetHash(path.join(ROOT, 'css/styles.css')), js: assetHash(path.join(ROOT, 'js/site.js')) };
+
 // Generic ISO marks (not the certification body's official logo; swap in the certificate marks if CHS has them).
 const ISO_STANDARDS = [
   { n: '9001', name: 'ISO 9001', what: 'Quality management', img: 'assets/img/iso-9001-telarc.png', alt: 'Telarc registered, Quality ISO 9001', w: 483, h: 948 },
@@ -211,7 +216,7 @@ function layout({ file, title, description, section, current, body, image, schem
 <meta name="description" content="${esc(description)}">
 ${meta}
 <link rel="icon" type="image/png" href="${r}assets/logo/logo-mark.png">
-<link rel="stylesheet" href="${r}css/styles.css">
+<link rel="stylesheet" href="${r}css/styles.css?v=${ASSET_V.css}">
 <script>document.documentElement.classList.remove('no-js')</script>
 ${orgData}
 ${productData}
@@ -234,7 +239,7 @@ ${analyticsTag()}
 <main id="main">
 ${body.replaceAll('{{r}}', r)}
 </main>
-${section === 'solutions' ? `<section class="notice-band"><div class="wrap"><p class="notice">Features, specifications and availability vary by region, model and software version, and may depend on New Zealand registration. Talk to us for the specification approved for New Zealand. Our clinical products are intended for healthcare professionals.</p></div></section>
+${section === 'solutions' ? `<section class="notice-band"><div class="wrap"><p class="notice">Features, specifications and availability vary by region, model and software version, and may depend on New Zealand registration. Talk to us for the specification for the configuration supplied in New Zealand, and for its regulatory status. Our clinical products are intended for healthcare professionals.</p></div></section>
 ` : ''}<footer class="site-footer">
   <div class="stripe-rule t5" aria-hidden="true"><span></span><span></span><span></span></div>
   <div class="ft-in">
@@ -266,7 +271,7 @@ ${section === 'solutions' ? `<section class="notice-band"><div class="wrap"><p c
     <span class="social">${SOCIAL.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join('')}</span>
   </div></div>
 </footer>
-${stickyBar}<script src="${r}js/site.js" defer></script>
+${stickyBar}<script src="${r}js/site.js?v=${ASSET_V.js}" defer></script>
 </body>
 </html>
 `;
@@ -807,18 +812,25 @@ const MRV = [
   ['1.5 m drop test', 'Built for use on the ward and in transport.']
 ];
 
-/* One spec table with the same rows on every monitor. Figures come only from the product data; where none is stated the cell says "Ask us". */
+/* One spec table on every monitor. Figures come only from the product data; where none is stated the cell says "On request" and starts an enquiry.
+   Bedside (high acuity) monitors show every row so the V Series can be compared. Other monitors always show Display, Weight and Battery, and show
+   the other rows only when there is a figure, so a pulse oximeter is not asked for a screen angle or alarm lights. */
 const SPEC_ROWS = ['Display', 'Waveforms', 'Screen angle', 'Weight', 'Battery', 'Wireless', 'Alarm lights'];
+const CORE_ROWS = { high: SPEC_ROWS, mid: ['Display', 'Weight', 'Battery'], vitals: ['Display', 'Weight', 'Battery'] };
+const ALIASES = { Battery: ['Battery', 'Power'] };
 const FAMILY_DEFAULTS = { Wireless: 'Bluetooth, NFC and Wi-Fi 6', 'Alarm lights': '360° visible' }; // stated for the whole V Series
 const specValue = (p, key) => {
-  const hit = p.glance.find(([k]) => k === key);
+  const names = ALIASES[key] || [key];
+  const hit = p.glance.find(([k]) => names.includes(k));
   if (hit) return hit[1];
   return p.platform && FAMILY_DEFAULTS[key] ? FAMILY_DEFAULTS[key] : null;
 };
-const askCell = (p) => `<a href="{{r}}contact.html?product=${encodeURIComponent(p.name)}">Ask us</a>`;
+const askCell = (p) => `<a href="{{r}}contact.html?product=${encodeURIComponent('the full specification for the ' + p.name)}">On request</a>`;
 const specTable = (p) => {
-  const extra = p.glance.filter(([k]) => !SPEC_ROWS.includes(k) && k !== 'Models');
-  const rows = [...SPEC_ROWS.map((k) => [k, specValue(p, k)]), ...extra];
+  const aliased = Object.values(ALIASES).flat();
+  const extra = p.glance.filter(([k]) => !SPEC_ROWS.includes(k) && !aliased.includes(k) && k !== 'Models');
+  const core = CORE_ROWS[p.group] || SPEC_ROWS;
+  const rows = [...SPEC_ROWS.filter((k) => core.includes(k) || specValue(p, k)).map((k) => [k, specValue(p, k)]), ...extra];
   return `<table class="spec-table compact">
           <caption class="sr">${esc(p.name)} specifications</caption>
           <tbody>
@@ -833,6 +845,29 @@ const compareTable = (list) => `<div class="cmp-wrap"><table class="cmp">
 ${SPEC_ROWS.map((k) => `        <tr><th scope="row">${k}</th>${list.map((o) => `<td>${specValue(o, k) ? esc(specValue(o, k)) : `<span class="ask">${askCell(o)}</span>`}</td>`).join('')}</tr>`).join('\n')}
       </tbody>
     </table></div>`;
+
+/* Shown on every product page. There are no downloads: visitors ask us, and the enquiry form starts with the product and the question filled in.
+   The support points repeat what the About page says. Have CHS confirm they are current. */
+const detailHref = (what) => `{{r}}contact.html?product=${encodeURIComponent(what)}`;
+const moreDetail = (name, cls = 'band') => `<section class="${cls}" style="padding:64px 0 72px" id="more-detail">
+  <div class="wrap">
+    <h2 style="font:var(--type-h1);margin:0 0 8px">More detail for your assessment</h2>
+    <p style="max-width:680px;margin:0 0 24px">Talk to us and we will confirm the details of the ${esc(name)} as supplied in New Zealand, and send the information that suits your role.</p>
+    <div class="three-up">
+      <article class="card"><div class="card-body"><h3>For clinical teams</h3><p>Intended use, patient groups, compatible accessories and consumables, cleaning guidance and training.</p>${arrowLink(detailHref('intended use, patient groups, accessories and training for the ' + name), 'Ask a clinical question →')}</div></article>
+      <article class="card green"><div class="card-body"><h3>For buyers</h3><p>Regulatory status in New Zealand, pricing and lead time, warranty, service plans and consumables.</p>${arrowLink(detailHref('regulatory status, pricing, warranty and service plans for the ' + name), 'Ask about buying →')}</div></article>
+      <article class="card orange"><div class="card-body"><h3>For clinical engineering and IT</h3><p>Dimensions, power and battery, standards, interfaces, cybersecurity information and installation needs.</p>${arrowLink(detailHref('technical and cybersecurity details for the ' + name), 'Ask a technical question →')}</div></article>
+    </div>
+    <h3 style="font:var(--type-h3);margin:40px 0 16px">Supported in New Zealand</h3>
+    <div class="mini-grid">
+      <div class="mini"><h3>Local engineers</h3><p>Engineers across both islands, and a 24/7 line to New Zealand-based biomedical engineers.</p></div>
+      <div class="mini"><h3>Parts and loan equipment</h3><p>New Zealand parts stock, with remote diagnostics and loan equipment while yours is being repaired.</p></div>
+      <div class="mini"><h3>Service agreements</h3><p>Planned maintenance and calibration, with agreements of up to ten years.</p></div>
+      <div class="mini"><h3>Certified</h3><p>ISO 9001 and ISO 27001, so quality and information security are audited.</p></div>
+    </div>
+    <p style="margin:20px 0 0">${arrowLink(detailHref('service plans for the ' + name), 'Ask about service plans for the ' + esc(name) + ' →')}  <a href="{{r}}about.html" style="margin-left:20px">About our support</a></p>
+  </div>
+</section>`;
 
 /* A quiet looping trace under the monitor photo. Always labelled as an example, and still when the visitor asks for reduced motion. */
 const beat = (x) => `M${x} 22 h18 l4 -4 l4 4 h12 l4 6 l6 -26 l6 34 l4 -14 h14 q10 -12 20 0 h${28}`;
@@ -886,7 +921,7 @@ ${models.map((o) => productCard(o, '{{r}}')).join('\n')}
 </div></section>
 <section class="band" id="compare" style="padding:64px 0 72px"><div class="wrap">
   <h2 style="font:var(--type-h1);margin:0 0 8px">Compare the models</h2>
-  <p style="max-width:640px;margin:0 0 24px">The same rows for every monitor. Where we have no confirmed figure the cell says “Ask us”: we will give you the specification approved for New Zealand.</p>
+  <p style="max-width:640px;margin:0 0 24px">The same rows for every monitor. Where we have no confirmed figure the cell says “On request”: ask us and we will give you the specification for the configuration supplied in New Zealand.</p>
   ${compareTable([...models, PRODUCTS.find((o) => o.slug === 'benevision-n1')])}
 </div></section>` : ''}
 <section class="sec" style="padding-bottom:72px">
@@ -906,7 +941,7 @@ ${p.features.map((f) => `        <li>${esc(f)}</li>`).join('\n')}
       </div></div>
       <div class="card green"><div class="card-body">
         <h2 style="font:var(--type-h3);margin:0">Request the brochure</h2>
-        <p style="margin:0">Ask for the brochure and the full specification approved for New Zealand. We will start your message for you.</p>
+        <p style="margin:0">Ask for the brochure and the full specification for the configuration supplied in New Zealand. We will start your message for you.</p>
         ${arrowLink(enquiryHref.replace(encodeURIComponent(p.name), encodeURIComponent('brochure for the ' + p.name)), 'Request the brochure →')}
       </div></div>
     </aside>
@@ -953,7 +988,8 @@ ${MRV.map(([t, d]) => `      <div class="mini"><h3>${t}</h3><p>${d}</p></div>`).
     </ul>
   </div>
 </section>` : ''}
-${related.length ? `<section class="${p.platform ? '' : 'band'}" style="padding:64px 0 80px">
+${moreDetail(p.name, p.platform ? '' : 'band')}
+${related.length ? `<section class="${p.platform ? 'band' : ''}" style="padding:64px 0 80px">
   <div class="wrap">
     <h2 style="font:var(--type-h1);margin:0 0 24px">Also in the ${group.title.toLowerCase()}</h2>
     <div class="card-grid">
@@ -1120,10 +1156,11 @@ write('anaesthesia/mindray-a9.html', {
         <tr><th scope="row">System check</th><td>Automatic, 3.5 minutes, schedulable</td></tr>
       </tbody>
     </table>
-    <p style="margin-top:16px;font:var(--type-body-sm)">Configuration varies by order. Talk to CHS for the specification approved for New Zealand.</p>
+    <p style="margin-top:16px;font:var(--type-body-sm)">Configuration varies by order. Talk to CHS for the specification for the configuration supplied in New Zealand.</p>
   </div>
 </section>
-<section class="band sec">
+${moreDetail('Mindray A9', 'band')}
+<section class="sec">
   <div class="wrap">
     <div class="sec-head"><h2 style="font:var(--type-h1);margin:0">Related products</h2>${btn('{{r}}solutions.html', 'All solutions', 'secondary')}</div>
     <div class="tile-grid">
@@ -1326,7 +1363,7 @@ ${p.glance.map(([k, v]) => `          <div><dt>${esc(k)}</dt><dd>${esc(v)}</dd><
       </div></div>
       <div class="card green"><div class="card-body">
         <h2 style="font:var(--type-h3);margin:0">Request the brochure</h2>
-        <p style="margin:0">Ask for the brochure and the full specification approved for New Zealand. We will start your message for you.</p>
+        <p style="margin:0">Ask for the brochure and the full specification for the configuration supplied in New Zealand. We will start your message for you.</p>
         ${arrowLink(`{{r}}contact.html?product=${encodeURIComponent('brochure for the ' + p.name)}`, 'Request the brochure →')}
       </div></div>
     </aside>
@@ -1342,7 +1379,8 @@ ${sec.items.map(([t, d]) => `      <div class="mini"><h3>${esc(t)}</h3><p>${esc(
     </div>
   </div>
 </section>`).join('\n')}
-${related.length ? `<section class="${(p.sections || []).length ? '' : 'band'}" style="padding:64px 0 80px">
+${moreDetail(p.name, (p.sections || []).length ? '' : 'band')}
+${related.length ? `<section class="${(p.sections || []).length ? 'band' : ''}" style="padding:64px 0 80px">
   <div class="wrap">
     <h2 style="font:var(--type-h1);margin:0 0 24px">${esc(relatedTitle)}</h2>
     <div class="card-grid">
