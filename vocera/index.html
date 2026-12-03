@@ -5,9 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vocera | Connected Healthcare Systems</title>
 <meta name="description" content="Vocera clinical communication from Connected Healthcare Systems: the Sync Badge B7000 and Smartbadge V5000, alarm management, clinical communication software and system integration.">
+<meta name="theme-color" content="#554596">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Connected Healthcare Systems">
+<meta property="og:locale" content="en_NZ">
+<meta property="og:title" content="Vocera | Connected Healthcare Systems">
+<meta property="og:description" content="Vocera clinical communication from Connected Healthcare Systems: the Sync Badge B7000 and Smartbadge V5000, alarm management, clinical communication software and system integration.">
 <link rel="icon" type="image/png" href="../assets/logo/logo-mark.png">
 <link rel="stylesheet" href="../css/styles.css">
 <script>document.documentElement.classList.remove('no-js')</script>
+
 
 </head>
 <body>
@@ -16,12 +23,57 @@
 <header class="site-header">
   <div class="hdr-in">
     <a class="logo-link" href="../" aria-label="Connected Healthcare Systems, home"><img src="../assets/logo/logo-full-colour.png" alt="Connected Healthcare Systems" width="176" height="84"></a>
-    <nav class="hdr-nav" aria-label="Main">
+    <a class="btn hdr-cta-m" href="../contact/">Contact us</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span aria-hidden="true"></span></button>
+    <nav class="hdr-nav" id="site-nav" aria-label="Main">
       <a class="navlink" href="../">Home</a>
+      <div class="nav-item">
       <a class="navlink is-section" href="../solutions/">Solutions</a>
+      <button class="sub-toggle" type="button" data-name="Solutions" aria-expanded="false" aria-controls="menu-solutions" aria-label="Show Solutions menu"></button>
+      <div class="mega" id="menu-solutions">
+        <div class="mega-col mega-areas">
+          <p class="mega-h">Product areas</p>
+          <ul>
+            <li><a href="../monitoring/">Patient monitoring</a></li>
+            <li><a href="../anaesthesia/">Anaesthesia</a></li>
+            <li><a href="../ventilation/">Ventilation</a></li>
+            <li><a href="../defibrillators/">Defibrillators and AEDs</a></li>
+            <li><a href="../electrocardiography/">Electrocardiography</a></li>
+            <li><a href="../surgical/">Surgical</a></li>
+            <li><a href="../minimally-invasive-surgery/">Minimally invasive surgery</a></li>
+            <li><a href="../ultrasound/">Ultrasound</a></li>
+            <li><a href="../pendants/">Pendants</a></li>
+            <li><a href="../vocera/">Vocera</a></li>
+          </ul>
+        </div>
+        <div class="mega-col mega-mon">
+          <p class="mega-h">Patient monitors</p>
+          <ul>
+            <li><a href="../monitoring/benevision-v-series/">BeneVision V Series</a></li>
+            <li><a href="../monitoring/benevision-v700/">BeneVision V700</a></li>
+            <li><a href="../monitoring/benevision-v500/">BeneVision V500</a></li>
+            <li><a href="../monitoring/benevision-v200/">BeneVision V200</a></li>
+            <li><a href="../monitoring/benevision-vmax/">BeneVision VMAX</a></li>
+            <li><a href="../monitoring/benevision-n1/">BeneVision N1</a></li>
+            <li><a href="../monitoring/tm80/">TM80 Telemetry</a></li>
+            <li><a href="../monitoring/epm/">ePM</a></li>
+            <li><a href="../monitoring/vs9/">VS 9</a></li>
+          </ul>
+          <p class="mega-all"><a href="../monitoring/">All monitors →</a></p>
+        </div>
+        <div class="mega-col mega-more">
+          <p class="mega-h">See it working</p>
+          <ul>
+            <li><a href="../patient-journey/">Patient journey</a></li>
+            <li><a href="../education/">Education programmes</a></li>
+          </ul>
+          <p class="mega-all"><a href="../solutions/">All solutions →</a></p>
+        </div>
+      </div>
+    </div>
       <a class="navlink" href="../education/">Education</a>
       <a class="navlink" href="../about/">About us</a>
-      <a class="navlink" href="../contact/">Contact us</a>
+      <a class="btn nav-contact" href="../contact/">Contact us</a>
     </nav>
   </div>
   <div class="stripe-rule t4" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -35,14 +87,18 @@
     <p class="lead" style="margin:0">Communicate and collaborate in real time: directly, intuitively and effectively.</p>
   </div>
 </section>
-<section class="sec">
+<div class="subnav"><div class="wrap" role="navigation" aria-label="On this page">
+  <a href="#platform">Platform</a><a href="#connect">Integrations</a><a href="#included">What’s included</a><a href="#teams">Care teams</a><a href="#alarms">Alarms</a><a href="#badges">Devices</a><a href="#everyday">Everyday use</a>
+  <a class="btn sm" href="../contact/?product=Vocera%20demonstration">Book a Vocera demo</a>
+</div></div>
+<section class="sec" id="platform">
   <div class="wrap split">
     <div>
       <div class="chs-overline" style="margin-bottom:16px">The Vocera platform</div>
       <h2 class="h-lg">Real-time awareness of patients and care teams</h2>
       <p class="lead" style="max-width:none;margin:0">The Vocera platform is a secure, scalable communication system. Clinicians and staff, inside and outside the hospital, can call, send secure text messages and get the information they need using a Vocera device or a smartphone. It scales from a single department to a whole network.</p>
     </div>
-    <img class="fig" src="../assets/img/products/vocera-platform.png" alt="The Vocera platform: clinical communication, integration, alarm management, care experience and customer success" loading="lazy">
+    <img width="1100" height="513" class="fig" src="../assets/img/products/vocera-platform.png" alt="The Vocera platform: clinical communication, integration, alarm management, care experience and customer success" loading="lazy">
   </div>
 </section>
 <section class="band sec" id="connect">
@@ -113,7 +169,7 @@
     <p class="notice">Vocera lists more than 150 integrations. Availability of some integrations may be limited in your country, so ask us about your systems.</p>
   </div>
 </section>
-<section class="sec">
+<section class="sec" id="included">
   <div class="wrap">
     <div class="sec-head"><div><h2>What the platform includes</h2></div></div>
     <div class="mini-grid">
@@ -125,7 +181,7 @@
     </div>
   </div>
 </section>
-<section class="band sec">
+<section class="band sec" id="teams">
   <div class="wrap">
     <div class="sec-head"><div>
       <h2>Built around your care team</h2>
@@ -194,21 +250,21 @@
     </div></div>
     <div class="card-grid">
 <article class="card ">
-  <div class="card-img black"><img src="../assets/img/products/sync-badge.jpg" alt="Vocera Sync Badge B7000 with its colour display, navigation buttons and call button" loading="lazy"></div>
+  <div class="card-img black"><img width="305" height="773" src="../assets/img/products/sync-badge.jpg" alt="Vocera Sync Badge B7000 with its colour display, navigation buttons and call button" loading="lazy"></div>
   <div class="card-body">
     <div><span class="badge green">Vocera</span></div>
     <h3>Vocera Sync Badge B7000</h3>
     <p>A 75 g hands-free badge with a colour display, voice commands and a dedicated panic button.</p>
-    <a class="ext" href="../vocera/sync-badge/">View Vocera Sync Badge B7000</a>
+    <a class="ext" href="../vocera/sync-badge/">View Vocera Sync Badge B7000<span class="arr" aria-hidden="true">→</span></a>
   </div>
 </article>
 <article class="card ">
-  <div class="card-img "><img src="../assets/img/products/smartbadge.jpg" alt="Vocera Smartbadge V5000 showing a caller’s photo and name on its touchscreen" loading="lazy"></div>
+  <div class="card-img "><img width="193" height="361" src="../assets/img/products/smartbadge.jpg" alt="Vocera Smartbadge V5000 showing a caller’s photo and name on its touchscreen" loading="lazy"></div>
   <div class="card-body">
     <div><span class="badge green">Vocera</span></div>
     <h3>Vocera Smartbadge V5000</h3>
     <p>A 2.4-inch touchscreen, a dedicated panic button and secure messages with no character limit.</p>
-    <a class="ext" href="../vocera/smart-badge/">View Vocera Smartbadge V5000</a>
+    <a class="ext" href="../vocera/smart-badge/">View Vocera Smartbadge V5000<span class="arr" aria-hidden="true">→</span></a>
   </div>
 </article>
     </div>
@@ -246,7 +302,7 @@
         <h2 class="h-lg">Hands-free, from the first day</h2>
         <p class="lead" style="max-width:none;margin:0">Vocera badges are designed to be mostly hands-free. These are the basics every user learns in training.</p>
       </div>
-      <figure style="margin:0"><img class="fig" src="../assets/img/vocera-speech-zone.jpg" alt="Front and side drawings of a person wearing a badge on a lanyard, with a cone showing the speech zone in front of the badge" loading="lazy"><figcaption style="font:var(--type-caption);margin-top:8px">Wear the badge so that your mouth sits inside the speech zone.</figcaption></figure>
+      <figure style="margin:0"><img width="670" height="366" class="fig" src="../assets/img/vocera-speech-zone.jpg" alt="Front and side drawings of a person wearing a badge on a lanyard, with a cone showing the speech zone in front of the badge" loading="lazy"><figcaption style="font:var(--type-caption);margin-top:8px">Wear the badge so that your mouth sits inside the speech zone.</figcaption></figure>
     </div>
     <div class="mini-grid">
       <div class="mini"><h3>Call by voice</h3><p>Press the call button, wait for the Vocera Genie, then say who you want. A Sync Badge can also be woken by saying “Okay Vocera”. Calls can go to a colleague, a group, a role, a room, an extension or an outside number.</p></div>
@@ -311,7 +367,7 @@
     </div>
   </div>
   <div class="ft-base"><div>
-    <span>© Connected Healthcare Systems. New Zealand owned and operated. <a href="../privacy/" style="color:inherit;text-decoration:underline">Privacy</a></span>
+    <span>© Connected Healthcare Systems. New Zealand owned and operated. <a class="ft-link" href="../privacy/">Privacy</a></span>
     <span class="social"><a href="https://nz.linkedin.com/company/connected-healthcare-systems" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.youtube.com/channel/UCMGFXrx8RJpcwmuJ5k-FYyA" target="_blank" rel="noopener">YouTube</a><a href="https://www.facebook.com/connectedhealthcaresystems/" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/connectedhealthcare/?hl=en" target="_blank" rel="noopener">Instagram</a></span>
   </div></div>
 </footer>

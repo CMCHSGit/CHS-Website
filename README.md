@@ -29,3 +29,7 @@ Commit the regenerated HTML along with the source change.
 ## Hosting
 
 The site is plain files, so it can be served by GitHub Pages or any static host.
+
+## Site address
+
+`SITE_URL` near the top of `tools/build.mjs` is empty until the live address is known. Set it (no trailing slash) and rebuild to add the canonical link and social-sharing image to every page.

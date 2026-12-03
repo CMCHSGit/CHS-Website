@@ -5,9 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Solutions | Connected Healthcare Systems</title>
 <meta name="description" content="Mindray patient monitoring, anaesthesia, ventilation, defibrillation, electrocardiography and surgical equipment, and Vocera, supplied across New Zealand.">
+<meta name="theme-color" content="#554596">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Connected Healthcare Systems">
+<meta property="og:locale" content="en_NZ">
+<meta property="og:title" content="Solutions | Connected Healthcare Systems">
+<meta property="og:description" content="Mindray patient monitoring, anaesthesia, ventilation, defibrillation, electrocardiography and surgical equipment, and Vocera, supplied across New Zealand.">
 <link rel="icon" type="image/png" href="../assets/logo/logo-mark.png">
 <link rel="stylesheet" href="../css/styles.css">
 <script>document.documentElement.classList.remove('no-js')</script>
+
 
 </head>
 <body>
@@ -16,12 +23,57 @@
 <header class="site-header">
   <div class="hdr-in">
     <a class="logo-link" href="../" aria-label="Connected Healthcare Systems, home"><img src="../assets/logo/logo-full-colour.png" alt="Connected Healthcare Systems" width="176" height="84"></a>
-    <nav class="hdr-nav" aria-label="Main">
+    <a class="btn hdr-cta-m" href="../contact/">Contact us</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span aria-hidden="true"></span></button>
+    <nav class="hdr-nav" id="site-nav" aria-label="Main">
       <a class="navlink" href="../">Home</a>
+      <div class="nav-item">
       <a class="navlink" href="../solutions/" aria-current="page">Solutions</a>
+      <button class="sub-toggle" type="button" data-name="Solutions" aria-expanded="false" aria-controls="menu-solutions" aria-label="Show Solutions menu"></button>
+      <div class="mega" id="menu-solutions">
+        <div class="mega-col mega-areas">
+          <p class="mega-h">Product areas</p>
+          <ul>
+            <li><a href="../monitoring/">Patient monitoring</a></li>
+            <li><a href="../anaesthesia/">Anaesthesia</a></li>
+            <li><a href="../ventilation/">Ventilation</a></li>
+            <li><a href="../defibrillators/">Defibrillators and AEDs</a></li>
+            <li><a href="../electrocardiography/">Electrocardiography</a></li>
+            <li><a href="../surgical/">Surgical</a></li>
+            <li><a href="../minimally-invasive-surgery/">Minimally invasive surgery</a></li>
+            <li><a href="../ultrasound/">Ultrasound</a></li>
+            <li><a href="../pendants/">Pendants</a></li>
+            <li><a href="../vocera/">Vocera</a></li>
+          </ul>
+        </div>
+        <div class="mega-col mega-mon">
+          <p class="mega-h">Patient monitors</p>
+          <ul>
+            <li><a href="../monitoring/benevision-v-series/">BeneVision V Series</a></li>
+            <li><a href="../monitoring/benevision-v700/">BeneVision V700</a></li>
+            <li><a href="../monitoring/benevision-v500/">BeneVision V500</a></li>
+            <li><a href="../monitoring/benevision-v200/">BeneVision V200</a></li>
+            <li><a href="../monitoring/benevision-vmax/">BeneVision VMAX</a></li>
+            <li><a href="../monitoring/benevision-n1/">BeneVision N1</a></li>
+            <li><a href="../monitoring/tm80/">TM80 Telemetry</a></li>
+            <li><a href="../monitoring/epm/">ePM</a></li>
+            <li><a href="../monitoring/vs9/">VS 9</a></li>
+          </ul>
+          <p class="mega-all"><a href="../monitoring/">All monitors →</a></p>
+        </div>
+        <div class="mega-col mega-more">
+          <p class="mega-h">See it working</p>
+          <ul>
+            <li><a href="../patient-journey/">Patient journey</a></li>
+            <li><a href="../education/">Education programmes</a></li>
+          </ul>
+          <p class="mega-all"><a href="../solutions/">All solutions →</a></p>
+        </div>
+      </div>
+    </div>
       <a class="navlink" href="../education/">Education</a>
       <a class="navlink" href="../about/">About us</a>
-      <a class="navlink" href="../contact/">Contact us</a>
+      <a class="btn nav-contact" href="../contact/">Contact us</a>
     </nav>
   </div>
   <div class="stripe-rule t4" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -34,103 +86,103 @@
     <p class="lead" style="max-width:680px;margin-bottom:48px">We are the New Zealand distributor for Mindray Medical, and the representative for Vocera, now part of Stryker.</p>
     <div class="card-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr))">
 <article class="card " id="monitoring">
-  <div class="card-img "><img src="../assets/img/monitors/v-series-range.jpg" alt="The Mindray BeneVision V Series range of patient monitors, including the portrait VMAX" loading="lazy"></div>
+  <div class="card-img "><img width="1400" height="506" src="../assets/img/monitors/v-series-range.jpg" alt="The Mindray BeneVision V Series range of patient monitors, including the portrait VMAX" loading="lazy"></div>
   <div class="card-body">
     <div><span class="badge purple">Mindray</span></div>
     <h3>Patient monitoring</h3>
     <p>High acuity: BeneVision V Series (VMAX, V700, V500 and V200, with the wireless MRV Pod) and the N1 transport monitor. Mid acuity: TM80 telemetry and ePM. Vital signs: VS 9, VS-600 and PM-60.</p>
     <p style="font:var(--type-body-sm)">The V Series is the bedside range. The VS 9 and VS-600 belong to the separate Vital Sign range.</p>
-    <a class="ext" href="../monitoring/">See all monitors</a>
+    <a class="ext" href="../monitoring/">See all monitors<span class="arr" aria-hidden="true">→</span></a>
   </div>
 </article>
 <article class="card " id="anaesthesia">
-  <div class="card-img "><img src="../assets/img/a9-anaesthesia.jpg" alt="Mindray A9 anaesthesia system" loading="lazy"></div>
+  <div class="card-img "><img width="900" height="1165" src="../assets/img/a9-anaesthesia.jpg" alt="Mindray A9 anaesthesia system" loading="lazy"></div>
   <div class="card-body">
     <div><span class="badge purple">Mindray</span></div>
     <h3>Anaesthesia</h3>
     <p>A9, A7, A5 and A3 anaesthesia systems. The A9 adds Automatic Controlled Anaesthesia, which works towards a target end-tidal agent concentration and FiO₂.</p>
     
-    <a class="ext" href="../anaesthesia/">See anaesthesia systems</a>
+    <a class="ext" href="../anaesthesia/">See anaesthesia systems<span class="arr" aria-hidden="true">→</span></a>
   </div>
 </article>
 <article class="card " id="ventilation">
-  <div class="card-img "><img src="../assets/img/solution-ventilation.jpg" alt="The Mindray SV900 and SV700 ventilators" loading="lazy"></div>
+  <div class="card-img "><img width="1000" height="813" src="../assets/img/solution-ventilation.jpg" alt="The Mindray SV900 and SV700 ventilators" loading="lazy"></div>
   <div class="card-body">
     <div><span class="badge purple">Mindray</span></div>
     <h3>Ventilation</h3>
     <p>SV900 and SV700 ventilators with sequential support from invasive and non-invasive ventilation to high-flow oxygen, and tools for asynchrony analysis, weaning and respiratory muscle pressure monitoring.</p>
     
-    <a class="ext" href="../ventilation/">See ventilators</a>
+    <a class="ext" href="../ventilation/">See ventilators<span class="arr" aria-hidden="true">→</span></a>
   </div>
 </article>
 <article class="card " id="defibrillation">
-  <div class="card-img "><img src="../assets/img/products/defib-d1.jpg" alt="Mindray BeneHeart D1 Pro AED showing animated guidance on its screen" loading="lazy"></div>
+  <div class="card-img "><img width="348" height="455" src="../assets/img/products/defib-d1.jpg" alt="Mindray BeneHeart D1 Pro AED showing animated guidance on its screen" loading="lazy"></div>
   <div class="card-body">
     <div><span class="badge purple">Mindray</span></div>
     <h3>Defibrillators and AEDs</h3>
     <p>BeneHeart C series and D1 Pro AEDs, and the BeneHeart D30 and D60 defibrillators.</p>
     
-    <a class="ext" href="../defibrillators/">See defibrillators and AEDs</a>
+    <a class="ext" href="../defibrillators/">See defibrillators and AEDs<span class="arr" aria-hidden="true">→</span></a>
   </div>
 </article>
 <article class="card " id="ecg">
-  <div class="card-img "><img src="../assets/img/solution-ecg.jpg" alt="Mindray BeneHeart R700 electrocardiograph" loading="lazy"></div>
+  <div class="card-img "><img width="800" height="611" src="../assets/img/solution-ecg.jpg" alt="Mindray BeneHeart R700 electrocardiograph" loading="lazy"></div>
   <div class="card-body">
     <div><span class="badge purple">Mindray</span></div>
     <h3>Electrocardiography</h3>
     <p>BeneHeart R300 and R700 from the R Series electrocardiograph range.</p>
     
-    <a class="ext" href="../electrocardiography/">See electrocardiographs</a>
+    <a class="ext" href="../electrocardiography/">See electrocardiographs<span class="arr" aria-hidden="true">→</span></a>
   </div>
 </article>
 <article class="card " id="surgical">
-  <div class="card-img "><img src="../assets/img/hybase-table.jpg" alt="Mindray HyBase operating table" loading="lazy"></div>
+  <div class="card-img "><img width="800" height="587" src="../assets/img/hybase-table.jpg" alt="Mindray HyBase operating table" loading="lazy"></div>
   <div class="card-body">
     <div><span class="badge purple">Mindray</span></div>
     <h3>Surgical</h3>
     <p>HyBase operating tables, HyLED C, HyLED X and HyLED 600 surgical lights, and the Mindray digital operating room.</p>
     
-    <a class="ext" href="../surgical/">See surgical equipment</a>
+    <a class="ext" href="../surgical/">See surgical equipment<span class="arr" aria-hidden="true">→</span></a>
   </div>
 </article>
 <article class="card " id="minimally-invasive-surgery">
-  <div class="card-img "><img src="../assets/img/products/hypixel-ux5.jpg" alt="Mindray HyPixel UX5 endoscope camera system" loading="lazy"></div>
+  <div class="card-img "><img width="1000" height="1000" src="../assets/img/products/hypixel-ux5.jpg" alt="Mindray HyPixel UX5 endoscope camera system" loading="lazy"></div>
   <div class="card-body">
     <div><span class="badge purple">Mindray</span></div>
     <h3>Minimally invasive surgery</h3>
     <p>The HyPixel UX5 endoscope camera system with 4K fluorescence or 3D imaging, the HyLux HB500 light source, HS-50F insufflator and UP700 energy platform.</p>
     
-    <a class="ext" href="../minimally-invasive-surgery/">See minimally invasive surgery</a>
+    <a class="ext" href="../minimally-invasive-surgery/">See minimally invasive surgery<span class="arr" aria-hidden="true">→</span></a>
   </div>
 </article>
 <article class="card " id="ultrasound">
-  <div class="card-img cover"><img src="../assets/img/solution-ultrasound.jpg" alt="A clinician reviewing a scan on a Mindray ultrasound system" loading="lazy"></div>
+  <div class="card-img cover"><img width="1200" height="469" src="../assets/img/solution-ultrasound.jpg" alt="A clinician reviewing a scan on a Mindray ultrasound system" loading="lazy"></div>
   <div class="card-body">
     <div><span class="badge purple">Mindray</span></div>
     <h3>Ultrasound</h3>
     <p>TEX20 Series, TE9, TE5, the wireless TE Air i3P and e5M handhelds, and the MX7 and MX5, for point of care, anaesthesia, emergency, critical care and cardiology.</p>
     
-    <a class="ext" href="../ultrasound/">See ultrasound systems</a>
+    <a class="ext" href="../ultrasound/">See ultrasound systems<span class="arr" aria-hidden="true">→</span></a>
   </div>
 </article>
 <article class="card " id="pendants">
-  <div class="card-img "><img src="../assets/img/products/hyport-p30-60b.jpg" alt="Mindray HyPort P30 and P60 surgical pendants" loading="lazy"></div>
+  <div class="card-img "><img width="849" height="561" src="../assets/img/products/hyport-p30-60b.jpg" alt="Mindray HyPort P30 and P60 surgical pendants" loading="lazy"></div>
   <div class="card-body">
     <div><span class="badge purple">Mindray</span></div>
     <h3>Pendants</h3>
     <p>HyPort P30/P60 surgical pendants for the operating theatre.</p>
     
-    <a class="ext" href="../pendants/">See pendants</a>
+    <a class="ext" href="../pendants/">See pendants<span class="arr" aria-hidden="true">→</span></a>
   </div>
 </article>
 <article class="card green" id="vocera">
-  <div class="card-img dark cover"><img src="../assets/img/vocera-smart-badge.jpg" alt="A clinician wearing a Vocera Smartbadge" loading="lazy"></div>
+  <div class="card-img dark cover"><img width="1440" height="960" src="../assets/img/vocera-smart-badge.jpg" alt="A clinician wearing a Vocera Smartbadge" loading="lazy"></div>
   <div class="card-body">
     <div><span class="badge green">Vocera</span></div>
     <h3>Vocera</h3>
     <p>Hands-free clinical communication for hospitals and residential aged care: the Sync Badge and Smartbadge, alarm notifications, clinical communication software and system integration.</p>
     
-    <a class="ext" href="../vocera/">See Vocera</a>
+    <a class="ext" href="../vocera/">See Vocera<span class="arr" aria-hidden="true">→</span></a>
   </div>
 </article>
     </div>
@@ -181,7 +233,7 @@
     </div>
   </div>
   <div class="ft-base"><div>
-    <span>© Connected Healthcare Systems. New Zealand owned and operated. <a href="../privacy/" style="color:inherit;text-decoration:underline">Privacy</a></span>
+    <span>© Connected Healthcare Systems. New Zealand owned and operated. <a class="ft-link" href="../privacy/">Privacy</a></span>
     <span class="social"><a href="https://nz.linkedin.com/company/connected-healthcare-systems" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.youtube.com/channel/UCMGFXrx8RJpcwmuJ5k-FYyA" target="_blank" rel="noopener">YouTube</a><a href="https://www.facebook.com/connectedhealthcaresystems/" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/connectedhealthcare/?hl=en" target="_blank" rel="noopener">Instagram</a></span>
   </div></div>
 </footer>

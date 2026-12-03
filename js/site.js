@@ -3,10 +3,13 @@
   'use strict';
 
   /* ---------- Patient journey scroll scene ---------- */
+  var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var hasIO = 'IntersectionObserver' in window;
   var section = document.getElementById('journey');
   var stage = document.getElementById('stage');
   if (section && stage) {
     var raf = 0;
+    var steps = stage.querySelectorAll('.stp');
     var clamp = function (v) { return Math.min(1, Math.max(0, v)); };
     var ramp = function (p, a, b) { return clamp((p - a) / (b - a)); };
 
@@ -37,11 +40,24 @@
       for (var i = 0; i < panels.length; i++) {
         panels[i].setAttribute('aria-hidden', i === active ? 'false' : 'true');
       }
+      for (var j = 0; j < steps.length; j++) {
+        if (j === active) steps[j].setAttribute('aria-current', 'step'); else steps[j].removeAttribute('aria-current');
+      }
     };
     var queue = function () { if (!raf) raf = requestAnimationFrame(sync); };
 
     window.addEventListener('scroll', queue, { passive: true });
     window.addEventListener('resize', queue);
+    // The stage buttons jump to the point where that stage is fully shown.
+    var stops = [0.32, 0.66, 0.98];
+    Array.prototype.forEach.call(steps, function (btn, n) {
+      btn.addEventListener('click', function () {
+        var top = parseFloat(getComputedStyle(stage).top) || 0;
+        var travel = section.offsetHeight - stage.offsetHeight;
+        var y = window.pageYOffset + section.getBoundingClientRect().top - top + travel * stops[n];
+        window.scrollTo({ top: y, behavior: reduceMotion ? 'auto' : 'smooth' });
+      });
+    });
     queue();
     setTimeout(queue, 250);
   }
@@ -68,8 +84,99 @@
     if (replay) { replay.hidden = false; replay.addEventListener('click', playVd); }
   }
 
-  var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  var hasIO = 'IntersectionObserver' in window;
+  /* ---------- Header: menu button, Solutions menu, shrink on scroll, hide on scroll down (phones) ---------- */
+  var header = document.querySelector('.site-header');
+  var nav = document.getElementById('site-nav');
+  var menuBtn = document.querySelector('.menu-btn');
+  var phone = window.matchMedia ? window.matchMedia('(max-width: 900px)') : { matches: false };
+  var setMenu = function (open) {
+    if (!nav || !menuBtn) return;
+    nav.classList.toggle('is-open', open);
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    if (open && header) header.classList.remove('is-away');
+  };
+  if (menuBtn && nav) {
+    menuBtn.addEventListener('click', function () { setMenu(!nav.classList.contains('is-open')); });
+  }
+  var navItems = document.querySelectorAll('.nav-item');
+  var setItem = function (item, open) {
+    var t = item.querySelector('.sub-toggle');
+    item.classList.toggle('is-open', open);
+    if (t) {
+      t.setAttribute('aria-expanded', open ? 'true' : 'false');
+      t.setAttribute('aria-label', (open ? 'Hide ' : 'Show ') + t.getAttribute('data-name') + ' menu');
+    }
+  };
+  Array.prototype.forEach.call(navItems, function (item) {
+    var t = item.querySelector('.sub-toggle');
+    if (!t) return;
+    t.addEventListener('click', function () { setItem(item, !item.classList.contains('is-open')); });
+    item.addEventListener('focusout', function (e) {
+      if (e.relatedTarget && !item.contains(e.relatedTarget)) setItem(item, false);
+    });
+  });
+  document.addEventListener('click', function (e) {
+    Array.prototype.forEach.call(navItems, function (item) { if (!item.contains(e.target)) setItem(item, false); });
+    if (nav && menuBtn && phone.matches && !nav.contains(e.target) && !menuBtn.contains(e.target)) setMenu(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    var closedItem = false;
+    Array.prototype.forEach.call(navItems, function (item) {
+      if (item.classList.contains('is-open')) {
+        closedItem = true;
+        var hadFocus = item.contains(document.activeElement);
+        setItem(item, false);
+        var t = item.querySelector('.sub-toggle');
+        if (t && hadFocus) t.focus();
+      }
+    });
+    if (!closedItem && nav && nav.classList.contains('is-open')) { setMenu(false); if (menuBtn) menuBtn.focus(); }
+  });
+  if (phone.addEventListener) phone.addEventListener('change', function () { if (!phone.matches) setMenu(false); });
+
+  if (header) {
+    var lastY = window.pageYOffset, hdrRaf = 0;
+    // Pinned scenes and in-page menus need the header to stay put, so it only hides on pages without them.
+    var canHide = !document.getElementById('journey') && !document.getElementById('reel') && !document.querySelector('.subnav');
+    var hdrTick = function () {
+      hdrRaf = 0;
+      var y = window.pageYOffset;
+      var root = document.documentElement;
+      if (y > 80) root.classList.add('hdr-small'); else if (y < 24) root.classList.remove('hdr-small');
+      if (canHide && phone.matches && !reduceMotion) {
+        var menuOpen = nav && nav.classList.contains('is-open');
+        if (y > lastY + 6 && y > 140 && !menuOpen) header.classList.add('is-away');
+        else if (y < lastY - 6 || y < 140) header.classList.remove('is-away');
+      }
+      if (Math.abs(y - lastY) > 6) lastY = y;
+    };
+    window.addEventListener('scroll', function () { if (!hdrRaf) hdrRaf = requestAnimationFrame(hdrTick); }, { passive: true });
+    header.addEventListener('focusin', function () { header.classList.remove('is-away'); });
+    hdrTick();
+  }
+
+  /* ---------- In-page menus: highlight the section being read ---------- */
+  var subLinks = document.querySelectorAll('.subnav a[href^="#"]');
+  if (subLinks.length && hasIO) {
+    var byId = {};
+    Array.prototype.forEach.call(subLinks, function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        Array.prototype.forEach.call(subLinks, function (a) { a.classList.remove('is-current'); a.removeAttribute('aria-current'); });
+        var a = byId[en.target.id];
+        if (a) {
+          a.classList.add('is-current');
+          a.setAttribute('aria-current', 'true');
+          var bar = a.parentNode;
+          if (bar.scrollWidth > bar.clientWidth) bar.scrollLeft = a.offsetLeft - 24;
+        }
+      });
+    }, { rootMargin: '-25% 0px -65% 0px' });
+    Object.keys(byId).forEach(function (id) { var el = document.getElementById(id); if (el) spy.observe(el); });
+  }
 
   /* ---------- Scroll progress bar ---------- */
   var bar = document.querySelector('.scroll-progress');
@@ -119,6 +226,18 @@
     });
   }
 
+  /* ---------- Images fade in once loaded (lazy images that scroll-reveal does not already handle) ---------- */
+  if (!reduceMotion) {
+    Array.prototype.forEach.call(document.querySelectorAll('img[loading="lazy"]'), function (img) {
+      // Posters and revealed images already manage their own opacity.
+      if (img.complete || img.classList.contains('rv') || img.closest('.reel-poster, .vid-frame')) return;
+      img.classList.add('img-fade');
+      var done = function () { img.classList.add('img-done'); };
+      img.addEventListener('load', done);
+      img.addEventListener('error', done);
+    });
+  }
+
   /* ---------- YouTube players: product video bands and the home reel ---------- */
   var ytQueue = [], ytState = 0; // 0 not requested, 1 loading, 2 ready
   var withYT = function (cb) {
@@ -160,7 +279,7 @@
       var p = getPlayer(); if (!p || !p.isMuted) return;
       var muted = p.isMuted();
       if (muted) p.unMute(); else p.mute();
-      soundBtn.textContent = muted ? 'Sound off' : 'Sound on';
+      soundBtn.textContent = muted ? 'Turn sound off' : 'Turn sound on';
       soundBtn.setAttribute('aria-pressed', muted ? 'true' : 'false');
     });
   };
@@ -211,11 +330,15 @@
       var frameEl = reel.querySelector('.vid-frame');
       var fill = reel.querySelector('.reel-bar span');
       var rp = null, rReady = false, current = -1, inView = false, rManual = false, rRaf = 0;
+      var posters = reel.querySelectorAll('.reel-poster img');
       var idOf = function (i) { return items[i].getAttribute('data-yt'); };
       var reelShow = function (i) {
         if (i === current) return;
         current = i;
-        for (var k = 0; k < items.length; k++) items[k].classList.toggle('is-active', k === i);
+        for (var k = 0; k < items.length; k++) {
+          items[k].classList.toggle('is-active', k === i);
+          if (posters[k]) posters[k].classList.toggle('is-on', k === i);
+        }
         if (rReady) { rp.loadVideoById({ videoId: idOf(i) }); frameEl.classList.remove('is-playing'); if (rManual || !inView) rp.pauseVideo(); }
       };
       var rSync = function () {
@@ -303,11 +426,18 @@
     if (product && message && !message.value) {
       message.value = 'I would like to know more about the ' + product + '.\n\n';
     }
+    // Pre-select the enquiry type from the page the visitor came from; they can change it.
+    var topic = form.elements['topic'];
+    if (product && topic && !topic.value) {
+      topic.value = /education/i.test(product) ? 'Education booking' : /demonstration|demo\b/i.test(product) ? 'Demonstration' : 'Sales enquiry';
+    }
 
-    var show = function (text, isError) {
+    // focus: move keyboard and screen-reader users to the result, but not for the interim "Sending…" message.
+    var show = function (text, isError, focus) {
       status.textContent = text;
       status.className = 'form-status' + (isError ? ' error' : '');
       status.hidden = false;
+      if (focus) { status.setAttribute('tabindex', '-1'); status.focus(); }
     };
     var mb = function (n) { return (n / 1048576).toFixed(1) + ' MB'; };
     var total = function () { return chosen.reduce(function (t, f) { return t + f.size; }, 0); };
@@ -348,13 +478,18 @@
       e.preventDefault();
       if (form.elements['website'] && form.elements['website'].value) return; // spam trap
       if (!form.elements['name'].value.trim() || !form.elements['email'].validity.valid || !form.elements['email'].value) {
-        show('Please enter your name and a valid email address.', true);
+        show('Please enter your name and a valid email address.', true, true);
+        return;
+      }
+      if (topic && !topic.value) {
+        show('Please choose what your enquiry is about, so that it reaches the right person.', true, true);
+        topic.focus();
         return;
       }
       var endpoint = form.getAttribute('data-endpoint');
       if (!endpoint) {
         // No form service is connected yet, so do not pretend the message was sent.
-        show('Sorry, online enquiries are unavailable at the moment. Please call us on 0800 424 797.', true);
+        show('Sorry, online enquiries are unavailable at the moment. Please call us on 0800 424 797.', true, true);
         return;
       }
       var data = new FormData(form);
@@ -370,10 +505,11 @@
           form.reset();
           chosen = [];
           drawFiles();
-          show('Thank you. We will reply within one working day.', false);
+          show('Thank you. We will reply within one working day.', false, true);
         })
         .catch(function () {
-          show('Sorry, that did not send. Please call us on 0800 424 797.', true);
+          // The form is left as typed, so nothing needs re-entering.
+          show('Sorry, that did not send. Please call us on 0800 424 797.', true, true);
         })
         .then(function () { button.disabled = false; });
     });
