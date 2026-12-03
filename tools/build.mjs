@@ -832,11 +832,8 @@ const MRV = [
   ['1.5 m drop test', 'Built for use on the ward and in transport.']
 ];
 
-/* One spec table on every monitor. Figures come only from the product data; where none is stated the cell says "On request" and starts an enquiry.
-   Bedside (high acuity) monitors show every row so the V Series can be compared. Other monitors always show Display, Weight and Battery, and show
-   the other rows only when there is a figure, so a pulse oximeter is not asked for a screen angle or alarm lights. */
+/* One spec table on every monitor. Figures come only from the product data, and a row appears only when there is a figure. */
 const SPEC_ROWS = ['Display', 'Waveforms', 'Screen angle', 'Weight', 'Battery', 'Wireless', 'Alarm lights'];
-const CORE_ROWS = { high: SPEC_ROWS, mid: ['Display', 'Weight', 'Battery'], vitals: ['Display', 'Weight', 'Battery'] };
 const ALIASES = { Battery: ['Battery', 'Power'] };
 const FAMILY_DEFAULTS = { Wireless: 'Bluetooth, NFC and Wi-Fi 6', 'Alarm lights': '360° visible' }; // stated for the whole V Series
 const specValue = (p, key) => {
@@ -845,16 +842,14 @@ const specValue = (p, key) => {
   if (hit) return hit[1];
   return p.platform && FAMILY_DEFAULTS[key] ? FAMILY_DEFAULTS[key] : null;
 };
-const askCell = (p) => `<a href="{{r}}contact.html?product=${encodeURIComponent('the full specification for the ' + p.name)}">On request</a>`;
 const specTable = (p) => {
   const aliased = Object.values(ALIASES).flat();
   const extra = p.glance.filter(([k]) => !SPEC_ROWS.includes(k) && !aliased.includes(k) && k !== 'Models');
-  const core = CORE_ROWS[p.group] || SPEC_ROWS;
-  const rows = [...SPEC_ROWS.filter((k) => core.includes(k) || specValue(p, k)).map((k) => [k, specValue(p, k)]), ...extra];
+  const rows = [...SPEC_ROWS.filter((k) => specValue(p, k)).map((k) => [k, specValue(p, k)]), ...extra];
   return `<table class="spec-table compact">
           <caption class="sr">${esc(p.name)} specifications</caption>
           <tbody>
-${rows.map(([k, v]) => `            <tr><th scope="row">${esc(k)}</th><td>${v ? esc(v) : `<span class="ask">${askCell(p)}</span>`}</td></tr>`).join('\n')}
+${rows.map(([k, v]) => `            <tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join('\n')}
           </tbody>
         </table>`;
 };
@@ -862,7 +857,7 @@ const compareTable = (list) => `<div class="cmp-wrap"><table class="cmp">
       <caption class="sr">Comparison of the BeneVision V Series monitors and the N1 transport monitor</caption>
       <thead><tr><th scope="col">Feature</th>${list.map((o) => `<th scope="col"><a href="{{r}}monitoring/${o.slug}.html" style="color:#fff;text-decoration:underline">${esc(o.name.replace('BeneVision ', ''))}</a></th>`).join('')}</tr></thead>
       <tbody>
-${SPEC_ROWS.map((k) => `        <tr><th scope="row">${k}</th>${list.map((o) => `<td>${specValue(o, k) ? esc(specValue(o, k)) : `<span class="ask">${askCell(o)}</span>`}</td>`).join('')}</tr>`).join('\n')}
+${SPEC_ROWS.map((k) => `        <tr><th scope="row">${k}</th>${list.map((o) => `<td>${specValue(o, k) ? esc(specValue(o, k)) : '–'}</td>`).join('')}</tr>`).join('\n')}
       </tbody>
     </table></div>`;
 
@@ -929,7 +924,7 @@ ${models.map((o) => productCard(o, '{{r}}')).join('\n')}
 </div></section>
 <section class="band" id="compare" style="padding:64px 0 72px"><div class="wrap">
   <h2 style="font:var(--type-h1);margin:0 0 8px">Compare the models</h2>
-  <p style="max-width:640px;margin:0 0 24px">The same rows for every monitor. Where we have no confirmed figure the cell says “On request”: ask us and we will give you the specification for the configuration supplied in New Zealand.</p>
+  <p style="max-width:640px;margin:0 0 24px">The same rows for every monitor. A dash means we do not yet list a figure: ask us and we will give you the specification for the configuration supplied in New Zealand.</p>
   ${compareTable([...models, PRODUCTS.find((o) => o.slug === 'benevision-n1')])}
 </div></section>` : ''}
 <section class="sec" style="padding-bottom:72px">
