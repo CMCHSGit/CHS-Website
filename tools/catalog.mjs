@@ -363,8 +363,8 @@ export const CATEGORIES = [
         name: 'HyLED 600',
         short: 'Surgical light for day and minor surgery',
         tagline: 'High quality illumination for day and minor surgery, with natural colour and better tissue differentiation.',
-        image: P + 'hyled-600.jpg',
-        imageAlt: 'Mindray HyLED 600 surgical light',
+        image: '',
+        imageAlt: '',
         summary: 'A surgical light designed for day and minor surgery. It gives high quality illumination, with better tissue differentiation and natural colour. The HyLED 600M is a mobile version for emergency theatres and minor surgery.',
         glance: [
           ['Illuminance', '130,000 lux'],
@@ -390,8 +390,8 @@ export const CATEGORIES = [
         name: 'Digital operating room (DOR)',
         short: 'Centralised information management for the theatre',
         tagline: 'Mindray’s digital operating room, for centralised information management across the theatre.',
-        image: '',
-        imageAlt: '',
+        image: P + 'mindray-dor.jpg',
+        imageAlt: 'A Mindray digital operating room with ceiling pendants, surgical lights, an operating table and monitors',
         summary: 'Mindray’s digital operating room (DOR) brings information from the equipment in the theatre together for centralised management. The HyPixel UX5 endoscope camera system can be integrated into it.',
         glance: [
           ['Purpose', 'Centralised information management for the operating room'],
