@@ -167,7 +167,6 @@ const VID = {
   d60: { id: 'Z5H3slno7gM', title: 'The BeneHeart D30 and D60 defibrillators', by: 'Mindray International' },
   hybase: { id: 'Ces6jrUUzIQ', title: 'The HyBase V8 operating table', by: 'Mindray International' },
   hyled: { id: '41LXI6VYz98', title: 'The HyLED C series surgical lights', by: 'Mindray International' },
-  r80: { id: 'AphKmfQBviE', title: 'The HyPort R80 medical supply unit', by: 'Mindray International' },
   badge: { id: 'ImBsBTT-SgY', title: 'The Vocera Smart Badge in use', by: 'Stryker' }
 };
 const VIDEOS = {
@@ -189,7 +188,6 @@ const VIDEOS = {
   'defibrillators/beneheart-d60.html': VID.d60,
   'surgical/hybase-v.html': VID.hybase,
   'surgical/hyled-c.html': VID.hyled,
-  'pendants/hyport-r80.html': VID.r80,
   'vocera/smart-badge.html': VID.badge
 };
 const videoBand = (v) => `<section class="vid-band" aria-label="Video: ${esc(v.title)}">
@@ -215,7 +213,6 @@ const REEL = [
   { id: VID.sv.id, kicker: 'Ventilation', title: 'SV Series ventilators', text: 'Critical care ventilators from SV600 to SV900.', href: 'ventilation.html' },
   { id: VID.d60.id, kicker: 'Defibrillators', title: 'BeneHeart D30 and D60', text: 'Defibrillator monitors for hospital and pre-hospital care.', href: 'defibrillators.html' },
   { id: VID.hybase.id, kicker: 'Surgical', title: 'HyBase operating tables', text: 'Operating tables built around the surgical team.', href: 'surgical.html' },
-  { id: VID.r80.id, kicker: 'Pendants', title: 'HyPort R80', text: 'ICU medical supply units that keep the bed space clear.', href: 'pendants.html' },
   { id: VID.badge.id, kicker: 'Vocera', title: 'Vocera Smart Badge', text: 'Hands-free calls and alarm routing for the care team.', href: 'vocera.html' }
 ];
 const reelSection = () => `<section class="reel" id="reel" aria-label="Product videos">
@@ -347,7 +344,7 @@ ${[
     tile({ href: '{{r}}vocera.html', img: 'assets/img/vocera-smart-badge.jpg', alt: 'Clinician wearing a Vocera Smart Badge', cls: 'cover', badge: 'Vocera', title: 'Voice communication', text: 'Sync Badge, Smart Badge and alarm routing' }),
     tile({ href: '{{r}}electrocardiography.html', img: 'assets/img/solution-ecg.jpg', alt: 'Mindray BeneHeart R700 electrocardiograph', badge: 'Mindray', title: 'Electrocardiography', text: 'BeneHeart R300 and R700 ECG systems' }),
     tile({ href: '{{r}}surgical.html', img: 'assets/img/hybase-table.jpg', alt: 'Mindray HyBase operating table', badge: 'Mindray', title: 'Surgical', text: 'HyBase operating tables and HyLED surgical lights' }),
-    tile({ href: '{{r}}pendants.html', img: 'assets/img/products/hyport-r80b.jpg', alt: 'Mindray HyPort R80 ICU medical supply unit', badge: 'Mindray', title: 'Pendants', text: 'HyPort P30/P60 surgical and R80 ICU pendants' })
+    tile({ href: '{{r}}pendants.html', img: 'assets/img/products/hyport-p30-60b.jpg', alt: 'Mindray HyPort P30 and P60 surgical pendants', badge: 'Mindray', title: 'Pendants', text: 'HyPort P30/P60 surgical pendants' })
   ].join('\n')}
     </div>
   </div>
@@ -504,7 +501,7 @@ ${[
     solCard({ id: 'defibrillation', img: 'assets/img/products/defib-d1.jpg', imgAlt: 'Mindray BeneHeart D1 Pro AED showing animated guidance on its screen', title: 'Defibrillators and AEDs', text: 'BeneHeart C series and D1 Pro AEDs, and the BeneHeart D30 and D60 defibrillators.', href: '{{r}}defibrillators.html', linkText: 'See defibrillators and AEDs' }),
     solCard({ id: 'ecg', img: 'assets/img/solution-ecg.jpg', imgAlt: 'Mindray BeneHeart R700 electrocardiograph', title: 'Electrocardiography', text: 'BeneHeart R300 and R700 from the R Series electrocardiograph range.', href: '{{r}}electrocardiography.html', linkText: 'See electrocardiographs' }),
     solCard({ id: 'surgical', img: 'assets/img/hybase-table.jpg', imgAlt: 'Mindray HyBase operating table', title: 'Surgical', text: 'HyBase operating tables and HyLED C and HyLED X surgical lights.', href: '{{r}}surgical.html', linkText: 'See surgical equipment' }),
-    solCard({ id: 'pendants', img: 'assets/img/products/hyport-r80b.jpg', imgAlt: 'Mindray HyPort R80 ICU medical supply unit', title: 'Pendants', text: 'HyPort P30/P60 surgical pendants and the HyPort R80 ICU medical supply unit.', href: '{{r}}pendants.html', linkText: 'See pendants' }),
+    solCard({ id: 'pendants', img: 'assets/img/products/hyport-p30-60b.jpg', imgAlt: 'Mindray HyPort P30 and P60 surgical pendants', title: 'Pendants', text: 'HyPort P30/P60 surgical pendants for the operating theatre.', href: '{{r}}pendants.html', linkText: 'See pendants' }),
     solCard({ id: 'vocera', accent: 'green', badge: 'Vocera', badgeCls: 'green', img: 'assets/img/vocera-smart-badge.jpg', imgCls: 'dark cover', imgAlt: 'A clinician wearing a Vocera Smart Badge', title: 'Vocera Voice', text: 'Hands-free clinical communication for hospitals and residential aged care: the Sync Badge and Smart Badge, alarm management, clinical communication software and system integration.', href: '{{r}}vocera.html', linkText: 'See Vocera Voice' })
   ].join('\n')}
     </div>
