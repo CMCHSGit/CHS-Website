@@ -707,11 +707,11 @@ html{scroll-padding-top:calc(var(--hdr-total) + 60px)}
 /* ISO certification marks */
 .iso-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));max-width:760px}
 .iso-card{display:flex;gap:20px;align-items:center;background:#fff;border-radius:var(--radius-card);box-shadow:var(--shadow-card);padding:22px}
-.iso-card .iso-mark{width:72px;height:72px;flex:none;color:var(--chs-purple)}
+.iso-card svg.iso-mark{width:88px;height:88px;flex:none;color:var(--chs-purple)}
 .iso-card h3{font:var(--type-h2);margin:0 0 4px}
 .iso-card p{margin:0}
 .ft-iso{display:flex;gap:12px;align-items:center}
 .ft-iso a{display:block;line-height:0;border-radius:50%}
-.ft-iso .iso-mark{width:44px;height:44px;color:#fff}
-.iso-card .iso-img{width:auto;height:96px;color:inherit}
+.ft-iso svg.iso-mark{width:44px;height:44px;color:#fff}
+.iso-card .iso-img{width:auto;height:124px;flex:none;object-fit:contain}
 .ft-iso .iso-img{width:auto;height:64px;border-radius:2px}
