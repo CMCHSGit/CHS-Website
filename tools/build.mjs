@@ -794,7 +794,7 @@ ${PRODUCTS.filter((p) => p.group === g.id && !p.hidden).map((p) => productCard(p
 </section>
 <section class="sec" id="central">
   <div class="wrap split">
-    <img class="fig" src="{{r}}assets/img/central-station.png" alt="BeneVision central monitoring station" loading="lazy">
+    <img class="fig" src="{{r}}assets/img/monitors/benevision-cms.jpg" alt="A BeneVision central monitoring workstation with two screens showing the live vital signs of many beds" loading="lazy">
     <div>
       <div class="chs-overline" style="margin-bottom:16px">Central monitoring</div>
       <h2 class="h-lg">See every bed from one screen</h2>
@@ -804,6 +804,7 @@ ${PRODUCTS.filter((p) => p.group === g.id && !p.hidden).map((p) => productCard(p
         <li>Remote and mobile viewers</li>
         <li>Alarm statistics and reporting</li>
       </ul>
+      <p style="margin:24px 0 0">${btn('{{r}}monitoring/benevision-cms.html', 'See BeneVision CMS', 'secondary')}</p>
     </div>
   </div>
 </section>
