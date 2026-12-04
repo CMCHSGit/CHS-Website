@@ -427,8 +427,7 @@ export const RADIOLOGY = {
 CATEGORIES.push(RADIOLOGY);
 
 /* ---------- Patient monitoring: central monitoring, wearables and apps ---------- */
-const connectedAt = GROUPS.findIndex((g) => g.id === 'mri');
-GROUPS.splice(connectedAt, 0, {
+GROUPS.push({
   id: 'connected',
   title: 'Central monitoring, wearables and apps',
   blurb: 'Central stations, a wearable monitor, integration software and mobile apps that bring patient data together.'
