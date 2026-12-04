@@ -1217,7 +1217,7 @@ write('about.html', {
     <nav class="crumbs" aria-label="Breadcrumb"><a href="{{r}}index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">About us</span></nav>
     <div class="chs-overline" style="margin-bottom:16px">About us</div>
     <h1 class="display-2">About Connected Healthcare Systems</h1>
-    <p class="lead" style="margin:0">Connected Healthcare Systems NZ (CHSNZ) is a 100% New Zealand owned and operated medical technology company. We supply, install, commission, integrate, maintain and support clinical technology for hospitals throughout the country: theatre, intensive care, emergency, maternity and neonatal, wards, cardiology and primary care.</p>
+    <p class="lead" style="margin:0">Connected Healthcare Systems NZ (CHSNZ) is a 100% New Zealand owned and operated medical technology company. We supply, install, commission, integrate, maintain and support clinical technology for hospitals throughout the country.</p>
   </div>
 </section>
 <section class="sec">
