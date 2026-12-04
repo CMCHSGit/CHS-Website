@@ -177,6 +177,39 @@ export const PRODUCTS = [
     platform: true
   },
   {
+    slug: 'benevision-mrv-pod',
+    group: 'high',
+    hidden: true, // linked from the V Series pages, not shown as a card
+    name: 'BeneVision MRV Pod',
+    short: 'Wireless, cable-lite monitoring pod',
+    image: 'assets/img/monitors/v-series-mrv-n1.jpg',
+    imageAlt: 'A BeneVision V Series monitor with an N1 transport monitor and a wireless MRV Pod',
+    summary: 'A full-parameter, wireless, cable-lite pod for the V Series: it frees critical care patients from bedside cables and keeps monitoring going through transport and CT.',
+    glance: [
+      ['Parameters', '3/5/12-lead ECG, respiration, SpO₂ (Mindray, Nellcor or Masimo), NIBP, 2-channel IBP, 2-channel temperature'],
+      ['Compatible with', 'BeneVision VMAX, V700, V500 and V200, and the N1 transport monitor'],
+      ['Size', '147 × 70 × 28.5 mm'],
+      ['Weight', '295 g'],
+      ['Battery', '4 hours, 1900 mAh lithium-ion, 6 hours to 90% charge'],
+      ['Power', '12 VDC (8 to 13 VDC)'],
+      ['Drop resistance', 'No damage from a 1.5 m drop onto six faces'],
+      ['Cabling', 'Bedside cable length cut by 40%, cable management time by up to 30%']
+    ],
+    features: [
+      'The industry’s first full-parameter, wireless, cable-lite pod, built for the vital signs monitoring needs of critical care patients.',
+      'Cuts bedside cable length by 40% and cable management time by up to 30%, which eases nursing workloads during daily care and transport.',
+      'Frees patients from bedside cables, so they can begin early mobilisation under continuous vital signs monitoring and rehabilitation can start sooner.',
+      'Pairs with the N1 transport monitor to give a smooth transport solution: stable monitoring with less accessory management during patient transfer.',
+      'During CT exams, wireless communication with the N1 lets clinicians watch vital signs from outside the room and start an NIBP measurement if needed.',
+      'Small and light at 295 g, and built to survive a 1.5 m drop.'
+    ],
+    notes: 'Parameters and accessories can vary by region and configuration, so ask us what is supplied in New Zealand.',
+    figures: [
+      ['assets/img/monitors/v700-mrv-pod.jpg', 'Mindray BeneVision V700 patient monitor with an MRV Pod', 'With the V700 at the bedside.'],
+      ['assets/img/monitors/vmax-n1-mrv.jpg', 'Mindray BeneVision VMAX with an N1 transport monitor and an MRV Pod', 'With the VMAX and the N1 transport monitor.']
+    ]
+  },
+  {
     slug: 'benevision-n1',
     group: 'high',
     name: 'BeneVision N1',

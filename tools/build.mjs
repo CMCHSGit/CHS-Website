@@ -832,13 +832,6 @@ const PLATFORM = [
   ['Ultrasound integration', 'Cast TE Air (i3P) handheld ultrasound images to the monitor, review them later through U-View on the central station, and see ultrasound haemodynamic parameters aligned with vital signs in HemoSight.'],
   ['Configuration profiles', 'Save default values, screen layout and system configuration for different clinical scenarios, and load them with a tap.']
 ];
-const MRV = [
-  ['3/5/12-lead ECG, RESP', 'Full-parameter monitoring in a wireless pod.'],
-  ['SpO₂, NIBP, 2-ch IBP, 2-ch Temp', 'Mindray, Nellcor or Masimo SpO₂.'],
-  ['40% less bedside cable', 'Bedside cable length is cut by 40%, and cable management time by up to 30%.'],
-  ['295 g, 4-hour battery', 'A small pod (147 × 70 × 28.5 mm) with a 1900 mAh battery, charged to 90% in 6 hours.'],
-  ['1.5 m drop test', 'Built for use on the ward and in transport: no damage from a drop from 1.5 m onto six faces.']
-];
 /* Shared V Series detail, from the BeneVision V Series brochure and the VMAX and V700/V500/V200 datasheets (April–May 2025). */
 const PARAMS = [
   ['Circulatory system', 'ECG with arrhythmia, ST and QT analysis (3/5/6/12-lead, with automatic lead recognition), SpO₂ (Mindray, Masimo or Nellcor), NIBP, up to 8 IBP channels, up to 8 temperature channels, cardiac output (C.O.), PiCCO, FloTrac, ICG, ICP, rSO₂ and CPR quality (CQI).'],
@@ -923,7 +916,7 @@ for (const p of PRODUCTS) {
   write(`monitoring/${p.slug}.html`, {
     sticky: { href: enquiryHref, label: 'Ask about the ' + p.name.replace('BeneVision ', '') },
     schema: { name: p.name, description: p.summary, brand: 'Mindray', image: p.image },
-    title: `${p.name} patient monitor`,
+    title: p.slug === 'benevision-mrv-pod' ? `${p.name}: wireless pod for the V Series` : `${p.name} patient monitor`,
     description: `${p.name}: ${p.summary}`,
     image: p.image,
     section: 'solutions',
@@ -1032,24 +1025,14 @@ ${STORAGE.map(([t, d]) => `      <div class="mini"><h3>${t}</h3><p>${d}</p></div
     </div>
   </div>
 </section>
-<section class="band" style="padding:72px 0">
-  <div class="wrap split" style="align-items:start">
-    <div>
+<section class="band" style="padding:56px 0">
+  <div class="wrap" style="display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap">
+    <div style="flex:1 1 420px">
       <div class="chs-overline" style="margin-bottom:12px">MRV Pod</div>
-      <h2 class="h-lg">Care for every individual in critical care</h2>
-      <p class="lead" style="max-width:none">The MRV Pod is a full-parameter, wireless, cable-lite solution for the vital signs monitoring needs of critical care patients.</p>
-      <ul class="feat-list">
-        <li>Frees patients from bedside cables, so they can begin early mobilisation under continuous vital signs monitoring.</li>
-        <li>Pairs with the N1 transport monitor, so monitoring continues during transport with less accessory management.</li>
-        <li>During CT exams, wireless communication with the N1 lets clinicians watch vital signs from outside the room and start an NIBP measurement if needed.</li>
-      </ul>
+      <h2 class="h-lg" style="margin:0 0 10px">Cable-lite monitoring with the MRV Pod</h2>
+      <p style="margin:0;max-width:640px">${isFamily ? 'Every V Series monitor works with' : `The ${esc(p.name.replace('BeneVision ', ''))} works with`} the wireless MRV Pod, a full-parameter pod that cuts bedside cable length by 40% and keeps monitoring going through transport and CT.</p>
     </div>
-    <div>
-      <figure class="fig-single"><img src="{{r}}assets/img/monitors/v-series-mrv-n1.jpg" alt="The MRV Pod and an N1 transport monitor working together" loading="lazy" style="width:100%;height:auto;border-radius:12px;background:#fff;box-shadow:var(--shadow-1, 0 1px 3px rgba(0,0,0,.12))"><figcaption style="font:var(--type-body-sm);margin-top:8px">The MRV Pod and N1 transport monitor give one smooth transport solution.</figcaption></figure>
-      <div class="mini-grid" style="grid-template-columns:1fr;margin-top:20px">
-${MRV.map(([t, d]) => `      <div class="mini"><h3>${t}</h3><p>${d}</p></div>`).join('\n')}
-      </div>
-    </div>
+    ${btn('{{r}}monitoring/benevision-mrv-pod.html', 'About the MRV Pod', 'secondary')}
   </div>
 </section>
 <section class="sec" style="padding:64px 0 72px">
@@ -1066,8 +1049,17 @@ ${MRV.map(([t, d]) => `      <div class="mini"><h3>${t}</h3><p>${d}</p></div>`).
     </ul>
   </div>
 </section>` : ''}
+${p.slug === 'benevision-mrv-pod' ? `<section class="sec" style="padding:64px 0 72px">
+  <div class="wrap">
+    <h2 style="font:var(--type-h1);margin:0 0 8px">Works with</h2>
+    <p style="max-width:640px;margin:0 0 24px">The MRV Pod pairs with the V Series bedside monitors, and with the N1 transport monitor for transport and CT.</p>
+    <div class="card-grid">
+${[...models, PRODUCTS.find((o) => o.slug === 'benevision-n1')].map((o) => productCard(o, '{{r}}')).join('\n')}
+    </div>
+  </div>
+</section>` : ''}
 ${moreDetail(p.name, p.platform ? '' : 'band')}
-${related.length ? `<section class="${p.platform ? 'band' : ''}" style="padding:64px 0 80px">
+${related.length && p.slug !== 'benevision-mrv-pod' ? `<section class="${p.platform ? 'band' : ''}" style="padding:64px 0 80px">
   <div class="wrap">
     <h2 style="font:var(--type-h1);margin:0 0 24px">Also in the ${group.title.toLowerCase()}</h2>
     <div class="card-grid">
