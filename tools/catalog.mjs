@@ -918,6 +918,13 @@ export const INFUSION = {
       name: 'BeneFusion MRI Station',
       short: 'MRI-compatible infusion station',
       tagline: 'Secure the care, free the flow',
+      image: P + 'mri-station.jpg',
+      imageAlt: 'The Mindray BeneFusion MRI Station: a trolley with an integrated IV pole, four pumps behind a clear door and a storage table',
+      figures: [
+        [P + 'mri-station-magsense.jpg', 'The front of the MRI Station showing the MagSense indicator strip with its green light and MR symbol above the handle', 'MagSense: the indicator strip shows the magnetic field level at a glance.'],
+        [P + 'mri-station-alarm.jpg', 'The MRI Station with a close-up of the red alarm light band around the front', 'The alarm light is visible from 270°, and the station and pump alarms are synchronised.'],
+        [P + 'mri-station-remote.jpg', 'Two staff in the MRI control room watching infusion data on a screen, with the scanner visible through the window', 'Wireless remote control: pumps can be watched and controlled from the control room during a scan.']
+      ],
       summary: 'A mobile, shielded station that holds up to four dedicated BeneFusion pumps inside the MRI room, so infusions continue during a scan without long extension lines running out to pumps in the corridor. Works with 1.5T and 3.0T scanners.',
       glance: [
         ['MRI compatibility', '1.5T and 3.0T scanners'],
@@ -942,7 +949,9 @@ export const INFUSION = {
         'MagSense field monitoring: continuous, real-time magnetic field monitoring with LED and audible alarms, so the station is not moved to where the field is too strong.',
         'Shielding: protects the pumps from the scanner’s magnetic field and isolates electromagnetic interference from the pumps to protect image quality.',
         'Wireless remote control: start or stop infusions, change rate and manage alarms from outside the room, or from a central monitoring station, without interrupting the scan.',
-        'Four-channel flexible combination of pumps, with an integrated IV pole, IV set management slots and a storage table.',
+        'Four-channel flexible combination of pumps, with an integrated IV pole, IV set management slots, a door handle and a storage table.',
+        'A large, clear observation window, so the pumps can be checked without opening the door.',
+        'The pump and station alarms are synchronised, so staff can find the one that needs attention quickly.',
         'Transport and safety: an automatic handle brake (the wheels lock when the handle is released), front and back handles, an observation window and a 270° alarm light.',
         'A safety tether, and a Magnet Indicator unit that runs for about 30 days on one charge.',
         'Network security: enterprise-grade encryption for the medical network.',
