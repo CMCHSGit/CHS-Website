@@ -99,10 +99,21 @@ export const CATEGORIES = [
         glance: [
           ['Screen', '12.1-inch capacitive HD touchscreen'],
           ['Waveforms', 'Up to 3 ventilation waveforms plus a spirometry loop'],
-          ['Profiles', '10 customised profiles']
+          ['Profiles', '10 customised profiles'],
+          ['Ventilation', 'Full range of controlled and support modes, for neonates to adults; tidal volume as low as 10 mL (5 mL in PCV-VG)'],
+          ['Gas monitoring', 'Plug-and-play multi-gas module: breath-by-breath analysis, with automatic detection of five anaesthetic agents'],
+          ['Gas supply', 'Optional automatic switch to a back-up driving gas, or an optional built-in turbine'],
+          ['Breathing system', 'Compact and heated, tool-free to take apart, all parts autoclavable']
         ],
         features: [
           'Electronic flow measurement, with a virtual flowmeter on the main screen, for accurate and fast setting of O₂ concentration and fresh gas flow.',
+          'Adapts to different settings, from the main operating room to anaesthesia outside the operating room (NORA), with a compact, modular main unit.',
+          'A full range of controlled and support modes, with dynamic tidal volume compensation. Tidal volume down to 10 mL (5 mL in PCV-VG) suits patients from neonates to adults.',
+          'Plug-and-play multi-gas module, with a single-slot CO₂ option or a double-slot anaesthetic agent option, for breath-by-breath analysis of O₂, CO₂ and N₂O and automatic detection of five anaesthetic agents. Modules are compatible with Mindray modular patient monitors.',
+          'High flow nasal cannula (HFNC) oxygen therapy, to improve oxygenation before intubation and support extubation.',
+          'Easy to maintain: the compact breathing system has a heating module to reduce condensation, comes apart without tools and has few parts. All parts are autoclavable, which helps prevent cross-infection.',
+          'Works with reusable or disposable soda lime canisters, and FlowSecure keeps the flow sensors accurate over a long service life.',
+          'Optional driving gas auto-switch moves to a back-up gas source if the main supply fails. An optional built-in turbine can supply the driving gas where high-pressure gas is not available.',
           '12.1-inch high-resolution capacitive touchscreen.',
           'Shows up to 3 ventilation waveforms (etCO₂, anaesthetic agent, pressure, and flow and volume as optional) and a spirometry loop at the same time.',
           'Screen contents can be configured for individual procedures, with 10 customised profiles.',
@@ -165,10 +176,19 @@ export const CATEGORIES = [
         glance: [
           ['Energy', 'Biphasic, escalating to 300 J and 360 J'],
           ['Patients', 'Adult and paediatric, switched with one button'],
-          ['Electrodes', 'Pre-connected pads that adjust energy to the patient type']
+          ['Electrodes', 'Pre-connected pads that adjust energy to the patient type'],
+          ['ECG monitoring', 'Independent 3-lead ECG through a separate socket, while the pads stay connected'],
+          ['Manual mode', 'Manual energy selection'],
+          ['Cardioversion', 'Synchronised cardioversion available'],
+          ['Configuration', 'Profiles for default values, screen layout and system settings can be customised and loaded']
         ],
         features: [
           'Lightweight, compact and durable, with a manual mode, designed for BLS and ALS teams.',
+          'Pre-connected pads save time, and the patient type is identified through the pad connector so a lower energy dose is delivered to paediatric patients.',
+          'Manual mode with energy level selection, so a clinician can deliver shocks step by step.',
+          'Independent 3-lead ECG monitoring through a separate socket shows more leads or arrhythmias while the pads are in use.',
+          'Synchronised cardioversion is available in the compact unit.',
+          'Configuration profiles for different clinical scenarios, covering default values, screen layout and system settings, can be customised and loaded easily.',
           'Voice prompts and animated guidance.',
           'A single button switches between adult and paediatric modes.',
           'Pre-connected pads adjust the shock energy to the patient type.',
@@ -435,14 +455,18 @@ export const CATEGORIES = [
         glance: [
           ['Colour temperature', '3,500 to 5,100 K in five ranks'],
           ['Light field', 'Large, 60 cm, for minimally invasive surgery'],
-          ['Joints', 'Full rotation across five joints']
+          ['Joints', 'Full rotation across five joints'],
+          ['LED life', 'Stable illumination for up to 60,000 hours'],
+          ['Controls', 'Multifunction handle, touch screen and touch keypad, and a control app on a tablet']
         ],
         features: [
           'Multi-patch Superposition Technology (MPST): the light field stays uniform even when obstructed by surgeons’ heads.',
           'Open surgery: adjustable colour temperature from 3,500 to 5,100 K in five ranks.',
           'Minimally invasive surgery: a large 60 cm light field, from a bionic compound-eye lens design.',
-          'Ease of use: full rotation across five joints.',
-          'Flexible control methods.'
+          'Ease of use: rotation without stops across five joints, so the light can be positioned at any angle over the surgical field.',
+          'Flexible control: a multifunction handle, a touch screen and touch keypad, or a control app on a tablet.',
+          'Anti-attenuation THERMO technology compensates for the ageing of the LED beads, to keep illumination stable for up to 60,000 hours.',
+          'Designed for energy saving and long battery life, and with infection control in mind.'
         ]
       },
       {
@@ -780,20 +804,26 @@ export const CATEGORIES = [
         name: 'HS-50F insufflator',
         short: 'Insufflator with heating and smoke evacuation',
         tagline: 'High-flow insufflator with a heating function, smoke evacuation and a colour touch screen.',
-        image: '',
-        imageAlt: '',
-        summary: 'The HS-50F is an insufflator for minimally invasive surgery, with a 50 L/min flow rate, a heating function, smoke evacuation and a 7-inch colour touch screen.',
+        image: P + 'hs-50f.jpg',
+        imageAlt: 'The front of a Mindray Hyflator insufflator, with a large touchscreen, a gas outlet and a power button',
+        summary: 'The HS-50F is an insufflator for minimally invasive surgery, with a 50 L/min flow rate, a heating function, smoke evacuation and a 7-inch colour touch screen. It adjusts the flow automatically and offers several insufflation modes.',
         glance: [
-          ['Flow rate', '50 L/min'],
+          ['Flow rate', 'Up to 50 L/min'],
           ['Heating', 'Heating function, temperature up to 41 °C'],
           ['Smoke evacuation', 'Yes'],
-          ['Screen', '7-inch colour touch screen']
+          ['Screen', '7-inch colour touch screen'],
+          ['Flow compensation', 'Automatic'],
+          ['Modes', 'Automatic switchover between Veress needle and trocar modes; up to five insufflation modes']
         ],
         features: [
-          'Flow rate of 50 L/min.',
+          'Flow rate of up to 50 L/min.',
           'Heating function, with temperature up to 41 °C.',
           'Smoke evacuation.',
-          '7-inch colour touch screen.'
+          'A large 7-inch colour touch screen.',
+          'Automatic flow compensation.',
+          'Automatic switchover between Veress needle mode and trocar mode.',
+          'Up to five insufflation modes, to suit different procedures.',
+          'Works with Mindray’s HD3 camera system, which Mindray lists with its HS50 insufflator, the HB200L LED light source and a full HD monitor.'
         ],
         notes: 'Contact us for the brochure and the full specification.'
       },
@@ -802,14 +832,28 @@ export const CATEGORIES = [
         name: 'UP700',
         short: 'Energy platform generator',
         tagline: 'Energy platform generator from Mindray’s minimally invasive surgery range.',
-        image: '',
-        imageAlt: '',
-        summary: 'The UP700 is an energy platform generator from Mindray’s minimally invasive surgery range.',
+        image: P + 'up700.jpg',
+        imageAlt: 'The Mindray UP700 energy platform generator with its ultrasonic surgical instrument resting above it',
+        figures: [
+          [P + 'up700-tip.jpg', 'The jaw of the ultrasonic instrument, with callouts for the anti-adhesion design and the anti-scratch blade tip', 'The instrument tip: an anti-adhesion design and an anti-scratch blade tip.']
+        ],
+        summary: 'The UP700 is Mindray’s ultrasonic surgical and electrosurgical energy platform. One compact generator drives both ultrasonic surgical and high-frequency instruments, with sensing that helps protect tissue and vessel sealing for vessels up to 7 mm.',
         glance: [
-          ['Type', 'Energy platform generator'],
+          ['Type', 'Ultrasonic surgical and electrosurgical (HF) energy platform'],
+          ['Vessel sealing', 'Up to 7 mm vessels, with EVS (Enhanced Vessel Sealing)'],
+          ['Tissue sensing', 'STS (Smart Tissue Sensing) reduces output power automatically after the tissue is disconnected'],
+          ['Controls', 'Mode switching and power level adjustment in one tap'],
           ['Range', 'Mindray minimally invasive surgery']
         ],
-        features: ['Energy platform generator for minimally invasive surgery.'],
+        features: [
+          'Compact: ultrasonic surgical and HF instruments are integrated in one platform, which frees up space in the operating room and needs less maintenance.',
+          'Simple to use: switch mode and change the power level in one tap.',
+          'STS (Smart Tissue Sensing) automatically reduces the output power after the tissue is disconnected, which lowers the risk of accidental scalding from the ultrasonic instrument.',
+          'EVS (Enhanced Vessel Sealing) delivers energy according to the state of the vessel, for firmer, safer sealing of vessels up to 7 mm.',
+          'A thin, narrow instrument design for greater manoeuvrability in tight spaces, with rounded edges and corners to avoid scratching blood vessels.',
+          'An anti-adhesion design to reduce adhesion and wiping during surgery. Mindray notes the coating is not available in every country, so ask us what is supplied in New Zealand.',
+          'Mindray’s EP300 electrosurgical platform is the related product in the range.'
+        ],
         notes: 'Contact us for the brochure and the full specification.'
       }
     ]
