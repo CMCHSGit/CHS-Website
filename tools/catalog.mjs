@@ -234,33 +234,9 @@ export const CATEGORIES = [
     hubFile: 'electrocardiography.html',
     title: 'Electrocardiography',
     brand: 'Mindray',
-    description: 'Mindray BeneHeart R300 and R700 electrocardiographs from Connected Healthcare Systems.',
-    intro: 'The BeneHeart R Series electrocardiographs, from the compact R300 for resting ECG to the R700 for busy departments.',
+    description: 'The Mindray BeneHeart R700 electrocardiograph from Connected Healthcare Systems.',
+    intro: 'The Mindray BeneHeart R700 electrocardiograph, for busy departments.',
     products: [
-      {
-        slug: 'beneheart-r300',
-        name: 'BeneHeart R300',
-        short: 'Resting ECG, light and mobile',
-        tagline: 'Your faithful consultant for resting ECG diagnosis: 1.28 kg and at least 10 hours of paperless recording.',
-        image: P + 'ecg-r300b.jpg',
-        imageAlt: 'Mindray BeneHeart R300 electrocardiograph with its 5-inch colour screen and printout',
-        summary: 'Your faithful consultant for resting ECG diagnosis: light, compact and easy to move to wherever it is needed.',
-        glance: [
-          ['Screen', '5-inch colour'],
-          ['Weight', '1.28 kg with battery'],
-          ['Storage', 'Over 1,000 reports'],
-          ['Operating time', 'At least 10 hours of paperless recording'],
-          ['Paper', 'Rolling and Z-fold']
-        ],
-        features: [
-          'Clear display: 5-inch colour screen for observing real-time waveforms.',
-          'Versatile recorder that supports both rolling and Z-fold paper.',
-          'Light weight: only 1.28 kg with battery, and a compact size.',
-          'Large capacity: stores over 1,000 reports.',
-          'Longer operating time: at least 10 hours of paperless recording.',
-          'Mobility: the trolley lets the R300 move to the patient.'
-        ]
-      },
       {
         slug: 'beneheart-r700',
         name: 'BeneHeart R700',
@@ -881,8 +857,7 @@ export const INFUSION = {
         'A safety tether, and a Magnet Indicator unit that runs for about 30 days on one charge.',
         'Network security: enterprise-grade encryption for the medical network.',
         'Monitor integration: connects to BeneVision N Series monitors (not the N1) through a BeneLink module, and to the BeneVision central monitoring system within 50 m.'
-      ],
-      notes: 'For MRI-compatible infusion only with the dedicated pumps, which must carry the “MRI station compatible” label. Standard pumps cannot be upgraded. Use it only as described in Mindray’s instructions for use, and talk to us about your scanner and MRI safety process.'
+      ]
     }
   ]
 };
@@ -1103,7 +1078,7 @@ export const EDUCATION = [
   { slug: 'patient-monitoring', title: 'Mindray Patient Monitoring', covers: [['BeneVision V Series', 'monitoring/benevision-v-series.html'], ['BeneVision N1', 'monitoring/benevision-n1.html'], ['ePM', 'monitoring/epm.html']], },
   { slug: 'mindray-aed', title: 'Mindray AED', covers: [['BeneHeart D1 Pro', 'defibrillators/beneheart-d1-pro.html'], ['BeneHeart C Series (C1A and C2)', 'defibrillators/beneheart-c-series.html']], },
   { slug: 'mindray-ventilator', title: 'Mindray Ventilator', covers: [['SV900 and SV700', 'ventilation.html']], videos: ['SV800 Education'] },
-  { slug: 'mindray-ecg', title: 'Mindray ECG', covers: [['BeneHeart R300', 'electrocardiography/beneheart-r300.html'], ['BeneHeart R700', 'electrocardiography/beneheart-r700.html']], videos: ['Mindray BeneHeart R12 ECG Education', 'Mindray BeneHeart R700 ECG Education'] },
+  { slug: 'mindray-ecg', title: 'Mindray ECG', covers: [['BeneHeart R700', 'electrocardiography/beneheart-r700.html']], videos: ['Mindray BeneHeart R12 ECG Education', 'Mindray BeneHeart R700 ECG Education'] },
   { slug: 'mindray-vs9', title: 'Mindray VS9', covers: [['VS 9', 'monitoring/vs9.html']], videos: ['VS9 Education'] },
   { slug: 'mindray-d30-d60', title: 'Mindray D30/D60 Defibrillator', covers: [['BeneHeart D30', 'defibrillators/beneheart-d30.html'], ['BeneHeart D60', 'defibrillators/beneheart-d60.html']], videos: ['D30/D60 Education'] },
   { slug: 'vocera', title: 'Vocera', covers: [['Vocera', 'vocera.html'], ['Vocera Sync Badge B7000', 'vocera/sync-badge.html'], ['Vocera Smartbadge V5000', 'vocera/smart-badge.html']], videos: ['Vocera In a Minute', 'Wellington ED Vocera Training'] }
