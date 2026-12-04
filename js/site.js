@@ -526,7 +526,7 @@
     var message = form.elements['message'];
     var fileInput = document.getElementById('f-files');
     var fileList = document.getElementById('file-list');
-    var MAX_FILES = 5, MAX_TOTAL = 10 * 1024 * 1024;
+    var MAX_FILES = 5, MAX_TOTAL = 10 * 1024 * 1024, MAX_FILE = 5 * 1024 * 1024;
     var ALLOWED = /\.(pdf|docx?|xlsx?|txt|png|jpe?g)$/i;
     var chosen = [];
 
@@ -605,6 +605,7 @@
         var problems = [];
         Array.prototype.forEach.call(fileInput.files, function (f) {
           if (!ALLOWED.test(f.name)) { problems.push(f.name + ' is not a supported file type.'); return; }
+          if (f.size > MAX_FILE) { problems.push(f.name + ' is over 5 MB. Please send a smaller file.'); return; }
           if (chosen.length >= MAX_FILES) { problems.push('Only ' + MAX_FILES + ' files can be attached.'); return; }
           if (total() + f.size > MAX_TOTAL) { problems.push(f.name + ' would take the attachments over 10 MB.'); return; }
           chosen.push(f);
@@ -634,16 +635,36 @@
         show('Sorry, online enquiries are unavailable at the moment. Please call us on 0800 424 797.', true, true);
         return;
       }
-      var data = new FormData(form);
-      data.delete('attachments');
-      chosen.forEach(function (f) { data.append('attachments', f, f.name); });
-      data.append('page', window.location.pathname);
       var button = form.querySelector('button[type="submit"]');
       button.disabled = true;
       show('Sending…', false);
-      fetch(endpoint, { method: 'POST', body: data, headers: { 'Accept': 'application/json' } })
+      // The enquiry goes to the CMCHS Hub as one JSON body (sent as text/plain so the browser makes no pre-flight request),
+      // with each attachment as base64. The hub checks everything again; these limits are only for the visitor's convenience.
+      var readFile = function (f) {
+        return new Promise(function (resolve, reject) {
+          var r = new FileReader();
+          r.onload = function () { var s = String(r.result); resolve({ name: f.name, type: f.type || '', data: s.slice(s.indexOf(',') + 1) }); };
+          r.onerror = function () { reject(new Error('Could not read ' + f.name)); };
+          r.readAsDataURL(f);
+        });
+      };
+      Promise.all(chosen.map(readFile))
+        .then(function (files) {
+          var body = { page: window.location.pathname, website: form.elements['website'] ? form.elements['website'].value : '', files: files };
+          ['name', 'organisation', 'email', 'phone', 'topic', 'message', 'product'].forEach(function (n) { if (form.elements[n]) body[n] = form.elements[n].value; });
+          if (!body.product && product) body.product = product;
+          return fetch(endpoint, { method: 'POST', body: JSON.stringify(body), headers: { 'Content-Type': 'text/plain;charset=utf-8' } });
+        })
         .then(function (res) {
           if (!res.ok) throw new Error('Request failed');
+          return res.json();
+        })
+        .then(function (reply) {
+          if (!reply || !reply.success) {
+            // The hub says why (a file that is too big, a missing field). The form is left as typed.
+            show((reply && reply.error) || 'Sorry, that did not send. Please call us on 0800 424 797.', true, true);
+            return;
+          }
           form.reset();
           chosen = [];
           drawFiles();
