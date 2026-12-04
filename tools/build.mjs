@@ -938,6 +938,9 @@ ${models.map((o) => productCard(o, '{{r}}')).join('\n')}
       ${p.features.length ? `<h2 style="font:var(--type-h1);margin:0 0 16px">Key features</h2>
 ${featureList(p.features)}` : ''}
       ${p.notes ? `<p style="font:var(--type-body-sm);margin-top:20px">${esc(p.notes)}</p>` : ''}
+      ${p.figures ? `<div class="fig-row">
+${p.figures.map(([src, alt, cap]) => `        <figure><img src="{{r}}${src}" alt="${esc(alt)}" loading="lazy" sizes="(max-width: 700px) 92vw, 480px"><figcaption>${cap}</figcaption></figure>`).join('\n')}
+      </div>` : ''}
       ${p.journey ? `<p style="margin-top:20px">See it at work: <a href="{{r}}patient-journey.html">follow a patient’s journey</a>.</p>` : ''}
     </div>
     <aside>

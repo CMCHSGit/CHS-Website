@@ -289,7 +289,7 @@ export const PRODUCTS = [
     ]
   },
   // Added 04-Dec-2026 from the Mindray brochure (14-Aug-2025), the operator manual (CE, v3.0) and the service manual. The datasheet PDF has no readable text.
-  // The brochure says the pods are drop-tested to 1.5 m, the operator manual says 0.75 m: neither is shown. No photo of the full monitor yet: the image is the wireless pods.
+  // The brochure says the pods are drop-tested to 1.5 m, the operator manual says 0.75 m: neither is shown.
   {
     slug: 'benevision-mri',
     group: 'mri',
@@ -297,7 +297,10 @@ export const PRODUCTS = [
     short: 'MRI-compatible patient monitor',
     tagline: 'Seamless monitoring, every scan assured.',
     image: 'assets/img/monitors/benevision-mri.jpg',
-    imageAlt: 'The BeneVision MRI wireless ECG pod and SpO2 pod, each marked with the MR symbol, with their leadwire and sensor cable',
+    imageAlt: 'The Mindray BeneVision MRI patient monitor: a 15.6-inch touchscreen on a mobile trolley with a push handle, MR symbol and accessory basket',
+    figures: [
+      ['assets/img/monitors/benevision-mri-modules.jpg', 'The BeneVision MRI wireless ECG pod and SpO2 pod, each marked with the MR symbol, with their leadwire and sensor cable', 'The wireless ECG and SpO₂ modules.']
+    ],
     summary: 'A wireless patient monitor built for the MRI suite: ECG, SpO₂, blood pressure, temperature, invasive pressure and anaesthetic gas monitoring through the scan, with real-time magnetic field sensing and remote monitoring from the central station.',
     glance: [
       ['Display', '15.6-inch HD capacitive touchscreen, 1920 × 1080'],
