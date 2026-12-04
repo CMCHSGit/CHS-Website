@@ -234,9 +234,33 @@ export const CATEGORIES = [
     hubFile: 'electrocardiography.html',
     title: 'Electrocardiography',
     brand: 'Mindray',
-    description: 'The Mindray BeneHeart R700 electrocardiograph from Connected Healthcare Systems.',
-    intro: 'The Mindray BeneHeart R700 electrocardiograph, for busy departments.',
+    description: 'Mindray BeneHeart R300 and R700 electrocardiographs from Connected Healthcare Systems.',
+    intro: 'The BeneHeart R Series electrocardiographs, from the compact R300 for resting ECG to the R700 for busy departments.',
     products: [
+      {
+        slug: 'beneheart-r300',
+        name: 'BeneHeart R300',
+        short: 'Resting ECG, light and mobile',
+        tagline: 'Your faithful consultant for resting ECG diagnosis: 1.28 kg and at least 10 hours of paperless recording.',
+        image: P + 'ecg-r300b.jpg',
+        imageAlt: 'Mindray BeneHeart R300 electrocardiograph with its 5-inch colour screen and printout',
+        summary: 'Your faithful consultant for resting ECG diagnosis: light, compact and easy to move to wherever it is needed.',
+        glance: [
+          ['Screen', '5-inch colour'],
+          ['Weight', '1.28 kg with battery'],
+          ['Storage', 'Over 1,000 reports'],
+          ['Operating time', 'At least 10 hours of paperless recording'],
+          ['Paper', 'Rolling and Z-fold']
+        ],
+        features: [
+          'Clear display: 5-inch colour screen for observing real-time waveforms.',
+          'Versatile recorder that supports both rolling and Z-fold paper.',
+          'Light weight: only 1.28 kg with battery, and a compact size.',
+          'Large capacity: stores over 1,000 reports.',
+          'Longer operating time: at least 10 hours of paperless recording.',
+          'Mobility: the trolley lets the R300 move to the patient.'
+        ]
+      },
       {
         slug: 'beneheart-r700',
         name: 'BeneHeart R700',
@@ -749,23 +773,8 @@ export const CATEGORIES = [
           }
         ]
       },
-      // PLACEHOLDERS (added 03-Dec-2026): no Mindray public page exists for the next three. The few facts below come from tender brochures
+      // PLACEHOLDERS (added 03-Dec-2026): no Mindray public page exists for the next two. The few facts below come from tender brochures
       // and need checking against the brochure or datasheet. No image yet, so the page shows the product name. Replace with real content.
-      {
-        slug: 'hylux-hb500',
-        name: 'HyLux HB500',
-        short: 'Endoscope light source',
-        tagline: 'Endoscope light source from Mindray’s minimally invasive surgery range.',
-        image: '',
-        imageAlt: '',
-        summary: 'The HyLux HB500 is an endoscope light source from Mindray’s minimally invasive surgery range.',
-        glance: [
-          ['Type', 'Endoscope light source'],
-          ['Range', 'Mindray minimally invasive surgery']
-        ],
-        features: ['Endoscope light source for minimally invasive surgery.'],
-        notes: 'Contact us for the brochure and the full specification.'
-      },
       {
         slug: 'hs-50f',
         name: 'HS-50F insufflator',
@@ -802,195 +811,6 @@ export const CATEGORIES = [
         ],
         features: ['Energy platform generator for minimally invasive surgery.'],
         notes: 'Contact us for the brochure and the full specification.'
-      }
-    ]
-  },
-  // Ultrasound (added 03-Dec-2026). Copy paraphrased from the Mindray product pages. No photo yet for the TE5, so that page shows the product name.
-  {
-    id: 'ultrasound',
-    dir: 'ultrasound',
-    hubFile: 'ultrasound.html',
-    title: 'Ultrasound',
-    brand: 'Mindray',
-    description: 'Mindray TEX20, TE9, TE5, TE Air, MX7 and MX5 ultrasound systems from Connected Healthcare Systems, the New Zealand distributor.',
-    intro: 'Mindray ultrasound for point of care, anaesthesia, emergency and critical care, cardiology and general use, from wireless handhelds to touch-screen cart systems.',
-    products: [
-      {
-        slug: 'tex20-series',
-        name: 'TEX20 Series',
-        short: 'Point-of-care system with X-Link and a wireless transducer',
-        tagline: 'Point of care, reimagined: smart tools, X-Link data integration and a wireless transducer.',
-        image: 'assets/img/products/ultrasound-tex20.jpg',
-        imageAlt: 'Mindray TEX20 Series ultrasound system on its trolley',
-        summary: 'A point-of-care diagnostic ultrasound system built on the ZST+ platform. X-Link brings ultrasound together with ECG and other physiological data, and a wireless transducer extends where it can be used.',
-        glance: [
-          ['Platform', 'ZONE Sonography Technology (ZST+) with 3T technology'],
-          ['Information integration', 'X-Link: Physio-View and U-View'],
-          ['Transducers', 'Convex, linear, phased array, endocavity, TEE and wireless'],
-          ['Wireless transducer', 'IP68 waterproof rating, fast charging, works with the TEX20 Series and mobile devices']
-        ],
-        features: [
-          'X-Link integrates ultrasound with ECG, respiratory and other bedside signals. With Physio-View, ECG and other physiological waves overlay the ultrasound image. With U-View, the ultrasound image and other physiological information go to the central station for review.',
-          'AutoEF Plus automatically recognises and traces the endocardium in real time, and gives EDV, ESV and EF by the Simpson method.',
-          'Auto DFR calculates E/A and E/E’ automatically, for faster evaluation of diastolic function.',
-          'Smart Echovue recognises the standard cardiac view, captures images and clips, and guides the user to the next scanning plane.',
-          'Smart Fluid Management tools: Smart VTI, Smart IVC and Smart B-line.',
-          'Smart Nerve recognises the brachial plexus and highlights the nerve, to support nerve blocks.',
-          'Wireless transducer: light, easy to carry, IP68 rated for full immersion during disinfection, with fast charging.',
-          'Mindray’s 3T technology (triple-matching layers, total-cut design and thermal control), and single-crystal phased array and convex transducers for wider bandwidth, better penetration and higher resolution in technically difficult patients.'
-        ]
-      },
-      {
-        slug: 'te9',
-        name: 'TE9',
-        short: 'Touch-screen system for anaesthesia, emergency and critical care',
-        tagline: 'Expanded vision for anaesthesia, emergency and critical care, with a 21.5-inch touch screen.',
-        image: 'assets/img/products/ultrasound-te9.jpg',
-        imageAlt: 'Mindray TE9 ultrasound system on its trolley',
-        summary: 'A diagnostic ultrasound system for anaesthesia, emergency and critical care. It has a large touch screen, magnetic needle navigation and smart automation tools that give rapid, reproducible measurements.',
-        glance: [
-          ['Screen', '21.5-inch high-definition touch screen'],
-          ['Transducer connectors', 'Three'],
-          ['Battery', 'Up to two hours of continuous scanning'],
-          ['Connectivity', 'Wi-Fi, and eGateway to the hospital network'],
-          ['Mounting', 'Trolley, table stand, anaesthesia machine or wall mount']
-        ],
-        features: [
-          'eSpacial Navi: 4D magnetic needle navigation that shows the needle tip and trajectory for in-plane and out-of-plane procedures.',
-          'iNeedle: advanced needle visualisation, including at steep angles.',
-          'Auto GA: automatically identifies the edge of the gastric antrum and calculates its area with one tap, to help assess gastric content.',
-          'L12-3VNs: an all-in-one transducer for needle-guided procedures, with eSpacial Navi and programmable buttons.',
-          'iVocal: voice commands through a wireless microphone, so the system can be controlled without touching it.',
-          'Smart Fluid Management: Smart VTI, Smart IVC and Smart B-Line, plus Smart FHR OB1 for first-trimester fetal heart rate.',
-          'Disinfection: a seamless, non-porous touch screen, a 10-second screen lock for cleaning, and Z-Tracking, which tracks the transducers used in exams to reduce the chance of cross-contamination.',
-          'Cable management and a retractable cord to protect transducers and reduce trip hazards.',
-          'eGateway connectivity to bring patient data from the ultrasound system and patient monitor into the hospital network, and to send images and reports to the EMR.'
-        ]
-      },
-      {
-        slug: 'te5',
-        name: 'TE5',
-        short: 'Touch-screen system for anaesthesia and needle procedures',
-        tagline: 'Simple, smart and focused: a specialty ultrasound system for anaesthetists and physicians.',
-        image: 'assets/img/products/ultrasound-te5.jpg',
-        imageAlt: 'The Mindray TE5 ultrasound system on its trolley, with a transducer holder and a 15-inch touch screen',
-        summary: 'A specialty ultrasound system designed for anaesthetists and physicians, with magnetic needle navigation, an ultra-high-frequency linear transducer and a seamless touch screen that is easy to clean and disinfect.',
-        glance: [
-          ['Screen', '15-inch anti-glare touch screen'],
-          ['Start-up', '3 seconds from standby'],
-          ['Transducer connectors', 'Three'],
-          ['Battery', 'More than two hours of real-time scanning'],
-          ['Connectivity', 'Built-in Wi-Fi with hotspot']
-        ],
-        features: [
-          'eSpacial Navi: 4D magnetic needle navigation, so you can plan the needle trajectory before puncturing.',
-          'iNeedle+: needle visualisation for linear and convex transducers that tracks the needle angle and optimises the beam.',
-          'Linear transducer of up to 20 MHz, to see fine nerves and fibres at high resolution.',
-          'Touch control that works with gloves on, and a customisable layout that keeps common functions on the top half of the screen.',
-          'Seamless, non-porous touch screen with a 10-second clean-lock, and high chemical resistance for a wide range of disinfectants.',
-          'L12-3RCs transducer with three programmable buttons, and iVocal voice control.',
-          'Smart Track optimises the colour box and the PW sample volume automatically for vascular exams.',
-          'MedTouch app for remote control and patient data, and the built-in iScanHelper tutorial software.',
-          'Retractable power cable and cable management that keeps cables clear of the wheels.'
-        ],
-        notes: 'System configuration is subject to local registration.'
-      },
-      {
-        slug: 'te-air-i3p',
-        name: 'TE Air i3P',
-        short: 'Wireless handheld ultrasound',
-        tagline: 'Innovation untethered: a wireless handheld ultrasound system for emergency and critical care.',
-        image: 'assets/img/products/ultrasound-te-air-i3p.jpg',
-        imageAlt: 'Mindray TE Air i3P wireless handheld transducer with a smartphone',
-        summary: 'A wireless handheld ultrasound system for fast-paced environments such as emergency and critical care. It is powered by the eWave platform and second-generation single-crystal technology, and runs from an app.',
-        glance: [
-          ['Platform', 'eWave, with second-generation single-crystal technology'],
-          ['Scanning modes', 'B, colour, M, TDI, PW and power'],
-          ['Durability', 'IP68 waterproof and dustproof, fully immersible for disinfection'],
-          ['Charging', '0% to 90% in about 35 minutes by fast cable charging. The Air Capsule case recharges wirelessly'],
-          ['Connects to', 'Smartphone app, and TEX20 Series']
-        ],
-        features: [
-          'Cable-free Wi-Fi connection, light and small enough for a good intercostal window.',
-          'Acoustic Boost Technology, multistage enhanced beamforming and Radio Turbo Technology for image quality with low power use.',
-          'Dedicated exam presets.',
-          'Air Capsule: a protective case that is also a portable charger, to keep the device running for a full day.',
-          'One-handed operation from the app, with gesture control.',
-          'Smart Bladder: automatically detects three bladder diameters and calculates volume.',
-          'Works with a smartphone for quick assessment, and with the TEX20 Series for advanced assessment of difficult patients.',
-          'Connects to the hospital information system, with de-identified data for teaching, training, consultation and case sharing.'
-        ]
-      },
-      {
-        slug: 'te-air-e5m',
-        name: 'TE Air e5M',
-        short: 'Wireless handheld ultrasound for whole-body scanning',
-        tagline: 'Innovation untethered: a wireless handheld ultrasound system for whole-body scanning.',
-        image: 'assets/img/products/ultrasound-te-air-e5m.jpg',
-        imageAlt: 'Mindray TE Air e5M wireless handheld transducer with a handset',
-        summary: 'A wireless handheld ultrasound system that covers whole-body scanning across many clinical scenarios, with smart functions and tutorial tools to build confidence and efficiency.',
-        glance: [
-          ['Presets', 'More than 20, including abdomen, small organ, vascular, obstetrics, gynaecology and FAST'],
-          ['Scanning modes', 'B, M, colour Doppler, power Doppler and PW Doppler'],
-          ['Durability', 'IP68 waterproof and dustproof'],
-          ['Charging', '0% to 90% in about 35 minutes by fast cable charging. The Air Capsule case recharges wirelessly']
-        ],
-        features: [
-          'iTouch+ optimises image quality with one click, and automatically detects the anatomy to switch presets for the abdomen, thyroid and carotid.',
-          'Automatic measurements: Smart Bladder, Smart Calc for lesion diameter and area, and PW Auto Calc for PS, ED, TAMAX, TAMEAN, RI, PI, S/D and HR.',
-          'iWorks guides a full set of scans through a standard workflow.',
-          'iScanHelper: built-in guidance with anatomical illustrations, standard images and scanning tips.',
-          'Remote Help: with MiCo+, ultrasound exams can be shared in real time (images, audio and video) for guidance, training, quality control and case discussion.',
-          'TE Air app with one-handed operation, patient data management and interconnection with your information system.',
-          'Air Capsule protective case and portable charger, and a fully enclosed sterile cover for infection control.',
-          'Works with AirSight, a robust main unit for medical environments, and Air Realm AR glasses.'
-        ]
-      },
-      {
-        slug: 'mx7',
-        name: 'MX7',
-        short: 'Lightweight cardiovascular ultrasound',
-        tagline: 'A light, mobile ultrasound system with a customisable touch screen and cardiovascular tools.',
-        image: 'assets/img/products/ultrasound-mx7.jpg',
-        imageAlt: 'Mindray MX7 ultrasound system',
-        summary: 'An ultrasound system on the ZST+ platform with a customisable touch screen. The main unit is ultra-light and, with the optional U-Bank, can scan for up to 8 hours on battery. It has a full cardiovascular tool set.',
-        glance: [
-          ['Platform', 'ZST+'],
-          ['Control', 'Fully customisable touch screen'],
-          ['Battery', 'Up to 8 hours of continuous scanning with the optional U-Bank'],
-          ['Focus', 'Cardiovascular']
-        ],
-        features: [
-          'Tissue Doppler Imaging with multiple TDI modes (TVI, TEI, TVD and TVM), with real-time and offline comparison.',
-          'Tissue tracking and quantification analysis, online and offline.',
-          'Auto EF: recognises A2C or A4C views, the endocardial border, and diastole and systole frames.',
-          'Stress echo with multiple load protocols, cardiac wall motion score, stress imaging under LVO, and evaluation of myocardial perfusion and viability.',
-          'LVO (left ventricle opacification) for a clearer endocardial border in difficult patients.',
-          'RIMT: radio-frequency-based intima-media thickness measurement over six cardiac cycles, for early diagnosis of cardiovascular disease.',
-          'Optional U-Bank battery, which fits on the trolley or the main unit.'
-        ]
-      },
-      {
-        slug: 'mx5',
-        name: 'MX5',
-        short: 'Compact ultrasound system',
-        tagline: 'Quality care, smart access: a compact ultrasound system focused on imaging quality, smart tools and portability.',
-        image: 'assets/img/products/ultrasound-mx5.jpg',
-        imageAlt: 'Mindray MX5 ultrasound system',
-        summary: 'Mindray’s compact ultrasound system, built around quality imaging, smart solutions and portability, with built-in learning tools to help clinicians build their imaging skills.',
-        glance: [
-          ['Type', 'Compact ultrasound system'],
-          ['Learning', 'Built-in learning functions, and the MiCo+ app'],
-          ['Sharing', 'Image sharing, and remote collaboration and training on MiCo+'],
-          ['Applications', 'Abdomen, kidney, thyroid, carotid, cardiology and fetus']
-        ],
-        features: [
-          'Intelligent clinical application solutions and smart imaging IT solutions.',
-          'Built-in learning functions, and the MiCo+ app for more learning resources.',
-          'Comprehensive image sharing, with remote collaboration and training on MiCo+.',
-          'Designed for portability and easy use.'
-        ],
-        notes: 'Contact us for the full specification.'
       }
     ]
   }
@@ -1348,7 +1168,7 @@ export const EDUCATION = [
   { slug: 'patient-monitoring', title: 'Mindray Patient Monitoring', covers: [['BeneVision V Series', 'monitoring/benevision-v-series.html'], ['BeneVision N1', 'monitoring/benevision-n1.html'], ['ePM', 'monitoring/epm.html']], },
   { slug: 'mindray-aed', title: 'Mindray AED', covers: [['BeneHeart D1 Pro', 'defibrillators/beneheart-d1-pro.html'], ['BeneHeart C Series (C1A and C2)', 'defibrillators/beneheart-c-series.html']], },
   { slug: 'mindray-ventilator', title: 'Mindray Ventilator', covers: [['SV900 and SV700', 'ventilation.html']], videos: ['SV800 Education'] },
-  { slug: 'mindray-ecg', title: 'Mindray ECG', covers: [['BeneHeart R700', 'electrocardiography/beneheart-r700.html']], videos: ['Mindray BeneHeart R12 ECG Education', 'Mindray BeneHeart R700 ECG Education'] },
+  { slug: 'mindray-ecg', title: 'Mindray ECG', covers: [['BeneHeart R300', 'electrocardiography/beneheart-r300.html'], ['BeneHeart R700', 'electrocardiography/beneheart-r700.html']], videos: ['Mindray BeneHeart R12 ECG Education', 'Mindray BeneHeart R700 ECG Education'] },
   { slug: 'mindray-vs9', title: 'Mindray VS9', covers: [['VS 9', 'monitoring/vs9.html']], videos: ['VS9 Education'] },
   { slug: 'mindray-d30-d60', title: 'Mindray D30/D60 Defibrillator', covers: [['BeneHeart D30', 'defibrillators/beneheart-d30.html'], ['BeneHeart D60', 'defibrillators/beneheart-d60.html']], videos: ['D30/D60 Education'] },
   { slug: 'vocera', title: 'Vocera', covers: [['Vocera', 'vocera.html'], ['Vocera Sync Badge B7000', 'vocera/sync-badge.html'], ['Vocera Smartbadge V5000', 'vocera/smart-badge.html']], videos: ['Vocera In a Minute', 'Wellington ED Vocera Training'] }
