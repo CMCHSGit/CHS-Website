@@ -1382,7 +1382,10 @@ ${(p.sections || []).map((sec) => `<section class="band" style="padding:72px 0" 
     <div class="mini-grid">
 ${sec.items.map(([t, d]) => `      <div class="mini"><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('\n')}
     </div>
-  </div>
+${sec.figures ? `    <div class="fig-row">
+${sec.figures.map(([src, alt, cap, wide]) => `      <figure${wide ? ' style="grid-column:1/-1"' : ''}><img src="{{r}}${src}" alt="${esc(alt)}" loading="lazy" sizes="${wide ? '(max-width: 900px) 92vw, 1100px' : '(max-width: 700px) 92vw, 400px'}"${wide ? ' style="max-width:100%"' : ''}><figcaption>${cap}</figcaption></figure>`).join('\n')}
+    </div>
+` : ''}  </div>
 </section>`).join('\n')}
 ${moreDetail(p.name, (p.sections || []).length ? '' : 'band')}
 ${related.length ? `<section class="${(p.sections || []).length ? 'band' : ''}" style="padding:64px 0 80px">
