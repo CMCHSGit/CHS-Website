@@ -329,7 +329,6 @@ export const PRODUCTS = [
       'Central station integration: vital signs and infusion data in one view, with remote monitoring and control of the MRI monitor and infusion pumps without interrupting the scan.',
       'Enterprise-grade encryption protects data on the medical network.',
       'A 15.6-inch HD capacitive touchscreen on a mobile trolley.'
-    ],
-    notes: 'The main unit must stay where the magnetic field is 20 mT or less, and only the accessories specified by Mindray may be used in the MRI room. Talk to us about your scanner, your MRI safety process and the instructions for use.'
+    ]
   }
 ];
