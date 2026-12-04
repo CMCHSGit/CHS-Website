@@ -159,7 +159,7 @@
   if (header) {
     var lastY = window.pageYOffset, hdrRaf = 0;
     // Pinned scenes and in-page menus need the header to stay put, so it only hides on pages without them.
-    var canHide = !document.getElementById('journey') && !document.getElementById('reel') && !document.querySelector('.subnav');
+    var canHide = !document.getElementById('journey') && !document.getElementById('reel') && !document.querySelector('.subnav:not(.pdp)');
     var hdrTick = function () {
       hdrRaf = 0;
       var y = window.pageYOffset;
@@ -471,7 +471,14 @@
         if (score) hits.push({ e: e, score: score });
       });
       hits.sort(function (a, b) { return b.score - a.score || a.e.t.localeCompare(b.e.t); });
-      sstatus.textContent = hits.length ? hits.length + (hits.length === 1 ? ' result' : ' results') : 'No results. Try a product name, or browse the A to Z list below.';
+      sstatus.textContent = hits.length ? hits.length + (hits.length === 1 ? ' result' : ' results') : 'No results. Try a product name, or browse the A to Z list below. If you cannot find what you need, ';
+      if (!hits.length) {
+        var ask = document.createElement('a');
+        ask.href = base + 'contact/?product=' + encodeURIComponent(sq.value);
+        ask.textContent = 'ask us about “' + sq.value.trim() + '”';
+        sstatus.appendChild(ask);
+        sstatus.appendChild(document.createTextNode(' or call 0800 424 797.'));
+      }
       hits.slice(0, 20).forEach(function (h) {
         var li = document.createElement('li');
         var a = document.createElement('a');
@@ -534,6 +541,38 @@
       topic.value = /education/i.test(product) ? 'Education booking' : /demonstration|demo\b/i.test(product) ? 'Demonstration' : 'Sales enquiry';
     }
 
+    // ?topic=Service request (for example) pre-selects the enquiry type.
+    var wantTopic = params.get('topic');
+    if (wantTopic && topic && !topic.value) {
+      Array.prototype.forEach.call(topic.options, function (o) { if (o.value === wantTopic || o.text === wantTopic) topic.value = o.value || o.text; });
+    }
+
+    // Field-level messages: shown beside the field, announced to screen readers, and cleared as soon as the field is corrected.
+    var setError = function (field, text) {
+      var id = field.id + '-err';
+      var msg = document.getElementById(id);
+      if (field.dataset.d0 === undefined) field.dataset.d0 = field.getAttribute('aria-describedby') || '';
+      if (!text) {
+        if (msg) msg.remove();
+        field.removeAttribute('aria-invalid');
+        if (field.dataset.d0) field.setAttribute('aria-describedby', field.dataset.d0); else field.removeAttribute('aria-describedby');
+        return;
+      }
+      if (!msg) {
+        msg = document.createElement('p');
+        msg.id = id;
+        msg.className = 'field-err';
+        field.parentNode.insertBefore(msg, field.nextSibling);
+      }
+      msg.textContent = text;
+      field.setAttribute('aria-invalid', 'true');
+      field.setAttribute('aria-describedby', (field.dataset.d0 + ' ' + id).trim());
+    };
+    ['name', 'email', 'topic'].forEach(function (n) {
+      var el = form.elements[n];
+      if (el) ['input', 'change'].forEach(function (ev) { el.addEventListener(ev, function () { if (el.getAttribute('aria-invalid')) setError(el, ''); }); });
+    });
+
     // focus: move keyboard and screen-reader users to the result, but not for the interim "Sending…" message.
     var show = function (text, isError, focus) {
       status.textContent = text;
@@ -579,13 +618,14 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (form.elements['website'] && form.elements['website'].value) return; // spam trap
-      if (!form.elements['name'].value.trim() || !form.elements['email'].validity.valid || !form.elements['email'].value) {
-        show('Please enter your name and a valid email address.', true, true);
-        return;
-      }
-      if (topic && !topic.value) {
-        show('Please choose what your enquiry is about, so that it reaches the right person.', true, true);
-        topic.focus();
+      var nameEl = form.elements['name'], emailEl = form.elements['email'];
+      var firstBad = null;
+      if (!nameEl.value.trim()) { setError(nameEl, 'Please enter your name.'); firstBad = firstBad || nameEl; }
+      if (!emailEl.value || !emailEl.validity.valid) { setError(emailEl, emailEl.value ? 'That email address does not look right. Please check it.' : 'Please enter your email address, so that we can reply.'); firstBad = firstBad || emailEl; }
+      if (topic && !topic.value) { setError(topic, 'Please choose what your enquiry is about, so that it reaches the right person.'); firstBad = firstBad || topic; }
+      if (firstBad) {
+        show('Please check the highlighted fields.', true);
+        firstBad.focus();
         return;
       }
       var endpoint = form.getAttribute('data-endpoint');
