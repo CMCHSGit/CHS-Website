@@ -266,9 +266,15 @@ mis.products.splice(hs, 0,
     glance: [
       ['Imaging', '4K, NIR fluorescence and 3D'],
       ['System', 'Light source, rigid endoscope, sensor, image algorithm and monitor on one platform'],
-      ['Departments', 'Configurations for multiple surgical departments']
+      ['Departments', 'Configurations for multiple surgical departments'],
+      ['Fluorescence', 'Signal capture sensitivity down to nmol levels, with eFlo stabilisation and pixel-level fusion with white light'],
+      ['Vessel view', 'Tone enhancement to see through the mucosal vascular network']
     ],
     features: [
+      'eFlo stabilisation algorithm reproduces the distribution of the contrast agent and avoids signal loss from changes in distance and angle, so boundaries stay consistent.',
+      'Pixel-level fusion: strict control of assembly keeps the white light and fluorescence images aligned pixel by pixel, so the fluorescence image keeps the texture detail of white light.',
+      'Tone enhancement filters the image to see through the mucosal vascular network and tell abnormal vessels apart.',
+      'Very high fluorescence sensitivity, from optimising both the excitation and imaging paths: signal capture down to nmol levels, to help detect low-dose micro-metastases, with greater penetration at the same dose.',
       'Built on Mindray’s own research and development across the whole chain, from light source and optics to sensor and image algorithm.',
       'Brings 4K, fluorescence and 3D technologies together to improve imaging performance and the operating experience in complex procedures.',
       'Supports real-time navigation and accurate display of the structure inside the cavity.',
@@ -287,9 +293,14 @@ mis.products.splice(hs, 0,
     glance: [
       ['Imaging', '4K, with fluorescence imaging'],
       ['System', 'Light source, rigid endoscope, camera head, image algorithm, customised monitor and 4K recording'],
-      ['Image tools', 'AutoFocus, automatic scene recognition and an intelligent image algorithm']
+      ['Image tools', 'AutoFocus, automatic scene recognition and an intelligent image algorithm'],
+      ['Exposure', 'Smart exposure and automatic dimming of the light source'],
+      ['Image processing', 'Homogeneous brightness, detail enhancement and colour enhancement']
     ],
     features: [
+      'Smart exposure: the system identifies different areas of the scene and matches the exposure parameters, so there is no need to switch department modes by hand. This covers small-diameter scopes such as a hysteroscope and laparoscope scenes.',
+      'Automatic dimming adjusts the light source intensity in real time to the exposure the current image needs.',
+      'Image post-processing algorithms make up for uneven lighting, local overexposure and thick fog, for clear, structured, layered images even in extreme conditions.',
       'A new hardware platform with new software algorithms for a clear step up in image quality.',
       'AutoFocus, automatic scene recognition and the intelligent image algorithm work together to give a high-quality image.',
       'Fluorescence imaging helps make hidden lesions and stained boundaries visible, for more accurate surgical navigation.',
@@ -308,9 +319,11 @@ mis.products.splice(hs, 0,
     glance: [
       ['Focus', 'AutoFocus with one touch'],
       ['Scene recognition', 'Automatic, including small-diameter scopes such as a hysteroscope and laparoscope scenes'],
-      ['Brightness', 'Smart exposure and automatic dimming of the light source']
+      ['Brightness', 'Smart exposure and automatic dimming of the light source'],
+      ['Platform', 'Part of Mindray’s UX Series endoscope camera systems']
     ],
     features: [
+      'Smart exposure identifies different areas of the scene and matches the exposure parameters, with no need to switch department modes by hand.',
       'AutoFocus: the optical design, mechanical structure and the image chip’s computing power give precise, quick focusing, so there is less manual adjustment.',
       'Automatic scene recognition with smart exposure: the system identifies the scene, such as a small-diameter scope or a laparoscope, and matches the exposure without switching modes by hand.',
       'Automatic dimming adjusts the light source in real time to suit the exposure the image needs.'
