@@ -263,7 +263,7 @@ ${analyticsTag()}
 <main id="main">
 ${body.replaceAll('{{r}}', r)}
 </main>
-${section === 'solutions' ? `<section class="notice-band"><div class="wrap"><p class="notice">Features, specifications and availability vary by region, model and software version, and may depend on New Zealand registration. Talk to us for the specification for the configuration supplied in New Zealand, and for its regulatory status. Our clinical products are intended for healthcare professionals.</p></div></section>
+${section === 'solutions' && schema ? `<section class="notice-band"><div class="wrap"><p class="notice">Specifications and availability vary by model, region and software version. Talk to us for the configuration supplied in New Zealand and its regulatory status. Our clinical products are for healthcare professionals.</p></div></section>
 ` : ''}<footer class="site-footer">
   <div class="stripe-rule t5" aria-hidden="true"><span></span><span></span><span></span></div>
   <div class="ft-in">
@@ -291,7 +291,7 @@ ${section === 'solutions' ? `<section class="notice-band"><div class="wrap"><p c
   </div>
   <div class="ft-base"><div>
     <span class="ft-iso" aria-label="Certifications">${ISO_STANDARDS.map((x) => `<a href="${r}index.html#certifications" title="${x.name}: ${x.what}">${isoMark(x, r)}</a>`).join('')}</span>
-    <span>© ${SITE}. New Zealand owned and operated. <a class="ft-link" href="${r}privacy.html">Privacy</a></span>
+    <span>© ${SITE}. New Zealand owned and operated. <a class="ft-link" href="${r}privacy.html">Privacy</a> <a class="ft-link" href="${r}terms.html">Terms and conditions</a></span>
     <span class="social">${SOCIAL.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join('')}</span>
   </div></div>
 </footer>
@@ -318,7 +318,7 @@ function write(file, opts) {
   }
   fs.mkdirSync(path.dirname(out), { recursive: true });
   fs.writeFileSync(out, layout({ file: outFile, ...opts }));
-  if (!['search.html', 'privacy.html', 'index.html'].includes(file)) {
+  if (!['search.html', 'privacy.html', 'terms.html', 'index.html'].includes(file)) {
     SEARCH.push({ t: opts.title, u: file.replace(/\.html$/, '/'), d: opts.description, k: opts.keywords || '' });
   }
   console.log('wrote', outFile);
@@ -1751,6 +1751,37 @@ write('privacy.html', {
     <h2 style="font:var(--type-h2);margin:40px 0 12px">Your rights</h2>
     <p>You can ask to see the information we hold about you, or ask us to correct it. Call us on ${PHONE} or write to 6C Jack Conway Avenue, Manukau, Auckland 2104. If you are not happy with how we have handled your information, you can complain to the Office of the Privacy Commissioner at privacy.org.nz.</p>
     <p style="color:var(--chs-black-80);font:var(--type-body-sm);margin-top:32px">Last updated 01-Dec-2026.</p>
+  </div>
+</section>`
+});
+
+/* ---------- Terms and conditions ---------- */
+write('terms.html', {
+  title: 'Terms and conditions',
+  description: 'The terms for using the Connected Healthcare Systems website.',
+  body: `<section class="sec">
+  <div class="wrap" style="max-width:820px">
+    <div class="chs-overline" style="margin-bottom:16px">Terms</div>
+    <h1 class="display-2">Website terms and conditions</h1>
+    <p class="lead">These terms apply when you use the Connected Healthcare Systems website. By using the site you agree to them. They do not cover buying equipment or services from us, which is done under a written quotation or agreement.</p>
+    <h2 style="font:var(--type-h2);margin:40px 0 12px">Information on this site</h2>
+    <p>The site gives general information about the equipment and services we supply. Product details come from the manufacturers and can change, and what is supplied in New Zealand can differ from what is shown. Contact us to confirm the details, the registration status and the configuration for your needs. Photos and videos are for illustration.</p>
+    <p>The site is not clinical advice. Use equipment as the manufacturer’s instructions for use describe.</p>
+    <h2 style="font:var(--type-h2);margin:40px 0 12px">Quotes and orders</h2>
+    <p>Nothing on this site is an offer to sell. Prices, availability, warranty, delivery and service are set out in our written quotation or agreement for each purchase.</p>
+    <h2 style="font:var(--type-h2);margin:40px 0 12px">Enquiries and patient information</h2>
+    <p>If you contact us through the site, we use your details as described in our <a href="{{r}}privacy.html">privacy statement</a>. Please do not send patient information in a message or attachment.</p>
+    <h2 style="font:var(--type-h2);margin:40px 0 12px">Our content and other people’s trade marks</h2>
+    <p>The text, layout and images on this site belong to Connected Healthcare Systems or are used with permission. You may view the site and share its pages by link. Please ask us before you copy or reuse its content. Mindray, Vocera and other product and company names are trade marks of their owners.</p>
+    <h2 style="font:var(--type-h2);margin:40px 0 12px">Links and videos</h2>
+    <p>The site links to other websites and shows videos from YouTube. We do not control those sites and are not responsible for their content or how they handle your information.</p>
+    <h2 style="font:var(--type-h2);margin:40px 0 12px">Our responsibility</h2>
+    <p>We take care to keep the site accurate and available, but we cannot promise that it is free of errors or always working. To the extent the law allows, we are not liable for loss that comes from using the site or relying on it. Nothing in these terms limits any rights you have under New Zealand law.</p>
+    <h2 style="font:var(--type-h2);margin:40px 0 12px">Changes and law</h2>
+    <p>We may change these terms by updating this page. They are governed by New Zealand law, and the New Zealand courts have jurisdiction.</p>
+    <h2 style="font:var(--type-h2);margin:40px 0 12px">Contact</h2>
+    <p>Call us on ${PHONE} or write to 6C Jack Conway Avenue, Manukau, Auckland 2104, or use the <a href="{{r}}contact.html">contact form</a>.</p>
+    <p style="color:var(--chs-black-80);font:var(--type-body-sm);margin-top:32px">Last updated 04-Dec-2026.</p>
   </div>
 </section>`
 });
