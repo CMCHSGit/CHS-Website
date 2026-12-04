@@ -422,9 +422,7 @@ ${REEL.map((s, i) => `            <li class="reel-item${i === 0 ? ' is-active' :
           <div class="vid-frame"><div class="vid-host"></div><div class="reel-poster" aria-hidden="true">
 ${REEL.map((s, i) => `<img class="${s.v.fit === 'cover' ? 'cover ' : ''}${s.v.fit === 'blend' ? 'blend ' : ''}${i === 0 ? 'is-on' : ''}" src="{{r}}${s.v.poster}" alt="" loading="lazy">`).join('')}</div></div>
           <div class="reel-bar" aria-hidden="true"><span></span></div>
-          <div class="reel-ctl"><button type="button" data-act="pause" aria-pressed="false">Pause</button><button type="button" data-act="sound" aria-pressed="false">Turn sound on</button></div>
-          <figcaption>Videos by Mindray International and Stryker, played from YouTube.</figcaption>
-        </figure>
+          <div class="reel-ctl"><button type="button" data-act="pause" aria-pressed="false">Pause</button><button type="button" data-act="sound" aria-pressed="false">Turn sound on</button></div>        </figure>
       </div>
     </div>
   </div>
