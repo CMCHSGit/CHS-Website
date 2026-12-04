@@ -6,18 +6,20 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { GROUPS, PRODUCTS } from './products.mjs';
 import { CATEGORIES, VENTILATION, TV80, VOCERA, EDUCATION } from './catalog.mjs';
+import { VENT_MORE } from './catalog-additions.mjs'; // also adds the products from the 04-Dec-2026 product list to CATEGORIES, GROUPS and PRODUCTS
 import { applySpecEntries } from './spec-entries.mjs';
 
 /* Warranty periods, set by CHS: five years on the BeneHeart R700, D1 Pro, D30, D60 and C Series (C1A, C2); two years on everything else.
    Vocera is not covered by this rule, so it is left out. Each product's own Warranty line in the data is replaced so there is one figure per product. */
 const FIVE_YEAR = ['BeneHeart R700', 'BeneHeart D1 Pro', 'BeneHeart D30', 'BeneHeart D60', 'BeneHeart C Series'];
-for (const p of [...PRODUCTS, ...CATEGORIES.flatMap((c) => c.products), VENTILATION, TV80]) {
+// Software and apps (noWarranty) have no hardware warranty line.
+for (const p of [...PRODUCTS, ...CATEGORIES.flatMap((c) => c.products), VENTILATION, TV80, ...VENT_MORE].filter((x) => !x.noWarranty)) {
   p.glance = [...(p.glance || []).filter(([k]) => k !== 'Warranty'), ['Warranty', FIVE_YEAR.includes(p.name) ? '5 years' : '2 years']];
 }
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 // Figures typed into tools/spec-entries.txt (plain text, safe to edit on a phone) are merged into the product data here.
-applySpecEntries([...PRODUCTS, ...CATEGORIES.flatMap((c) => c.products), VENTILATION, TV80, ...VOCERA.products], path.join(ROOT, 'tools/spec-entries.txt'));
+applySpecEntries([...PRODUCTS, ...CATEGORIES.flatMap((c) => c.products), VENTILATION, TV80, ...VENT_MORE, ...VOCERA.products], path.join(ROOT, 'tools/spec-entries.txt'));
 const SITE = 'Connected Healthcare Systems';
 const PHONE = '0800 424 797';
 // Public address of the site, with no trailing slash. Used for the canonical link, og:url, og:image and organisation data, which must be absolute.
@@ -100,7 +102,7 @@ const SOCIAL = [
 
 const VISIBLE = PRODUCTS.filter((p) => !p.hidden);
 
-// The eleven product areas: used by the Solutions menu and the footer.
+// The product areas: used by the Solutions menu and the footer.
 const AREAS = [
   ['monitoring.html', 'Patient monitoring'],
   ['anaesthesia.html', 'Anaesthesia'],
@@ -111,6 +113,7 @@ const AREAS = [
   ['surgical.html', 'Surgical'],
   ['minimally-invasive-surgery.html', 'Minimally invasive surgery'],
   ['pendants.html', 'Pendants'],
+  ['radiology.html', 'Radiology'],
   ['vocera.html', 'Vocera']
 ];
 // Monitors listed in the Solutions menu (the V Series family, N1 and the other ranges' lead products).
@@ -539,15 +542,16 @@ ${SHOW_STATS ? `<section class="stats" aria-label="Key figures"><div class="wrap
     </div>
     <div class="tile-grid">
 ${[
-    tile({ href: '{{r}}monitoring.html', img: 'assets/img/monitors/v-series-range.jpg', alt: 'The Mindray BeneVision V Series range of patient monitors', badge: 'Mindray', title: 'Patient monitoring', text: 'BeneVision V Series, N1, ePM, VS 9 and telemetry' }),
+    tile({ href: '{{r}}monitoring.html', img: 'assets/img/monitors/v-series-range.jpg', alt: 'The Mindray BeneVision V Series range of patient monitors', badge: 'Mindray', title: 'Patient monitoring', text: 'BeneVision V Series, N1, ePM, VS 9, telemetry, central stations and apps' }),
     tile({ href: '{{r}}anaesthesia.html', img: 'assets/img/a9-anaesthesia.jpg', alt: 'Mindray A9 anaesthesia workstation', badge: 'Mindray', title: 'Anaesthesia', text: 'A9, A7, A5 and A3 anaesthesia systems' }),
-    tile({ href: '{{r}}ventilation.html', img: 'assets/img/solution-ventilation.jpg', alt: 'The Mindray SV900 and SV700 ventilators', badge: 'Mindray', title: 'Ventilation', text: 'SV900 and SV700 critical care ventilators' }),
-    tile({ href: '{{r}}defibrillators.html', img: 'assets/img/products/defib-d1.jpg', alt: 'Mindray BeneHeart D1 Pro AED showing animated guidance on its screen', badge: 'Mindray', title: 'Defibrillators and AEDs', text: 'C series and D1 Pro AEDs, D30 and D60 defibrillators' }),
+    tile({ href: '{{r}}ventilation.html', img: 'assets/img/solution-ventilation.jpg', alt: 'The Mindray SV900 and SV700 ventilators', badge: 'Mindray', title: 'Ventilation', text: 'SV900, SV700 and SV300, TV80 and TV50 transport, NB350 neonatal' }),
+    tile({ href: '{{r}}defibrillators.html', img: 'assets/img/products/defib-d1.jpg', alt: 'Mindray BeneHeart D1 Pro AED showing animated guidance on its screen', badge: 'Mindray', title: 'Defibrillators and AEDs', text: 'C series and D1 Pro AEDs, D30, D60 and DX defibrillators' }),
     tile({ href: '{{r}}vocera.html', img: 'assets/img/products/vocera-badges.jpg', alt: 'The Vocera Smartbadge and Sync Badge', badge: 'Vocera', title: 'Voice communication', text: 'Sync Badge, Smartbadge and alarm notifications' }),
     tile({ href: '{{r}}electrocardiography.html', img: 'assets/img/solution-ecg.jpg', alt: 'Mindray BeneHeart R700 electrocardiograph', badge: 'Mindray', title: 'Electrocardiography', text: 'BeneHeart R300 and R700 ECG systems' }),
-    tile({ href: '{{r}}surgical.html', img: 'assets/img/hybase-table.jpg', alt: 'Mindray HyBase operating table', badge: 'Mindray', title: 'Surgical', text: 'HyBase operating tables and HyLED surgical lights' }),
-    tile({ href: '{{r}}minimally-invasive-surgery.html', img: 'assets/img/products/hypixel-ux5.jpg', alt: 'Mindray HyPixel UX5 endoscope camera system', badge: 'Mindray', title: 'Minimally invasive surgery', text: 'HyPixel UX5 camera system, light source, insufflator and energy platform' }),
-    tile({ href: '{{r}}pendants.html', img: 'assets/img/products/hyport-p30-60b.jpg', alt: 'Mindray HyPort P30 and P60 surgical pendants', badge: 'Mindray', title: 'Pendants', text: 'HyPort P30/P60 surgical pendants' })
+    tile({ href: '{{r}}surgical.html', img: 'assets/img/hybase-table.jpg', alt: 'Mindray HyBase operating table', badge: 'Mindray', title: 'Surgical', text: 'HyBase operating tables and HyLED surgical lights, including the HyBase V5 and HyLED Q Series' }),
+    tile({ href: '{{r}}minimally-invasive-surgery.html', img: 'assets/img/products/hypixel-ux5.jpg', alt: 'Mindray HyPixel UX5 endoscope camera system', badge: 'Mindray', title: 'Minimally invasive surgery', text: 'HyPixel UX7, UX5, UX3 and UX1 camera systems, insufflator and energy platforms' }),
+    tile({ href: '{{r}}pendants.html', img: 'assets/img/products/hyport-p30-60b.jpg', alt: 'Mindray HyPort P30 and P60 surgical pendants', badge: 'Mindray', title: 'Pendants', text: 'HyPort P30/P60 surgical pendants and the R80 ICU unit' }),
+    tile({ href: '{{r}}radiology.html', img: 'assets/img/products/digieye-350.jpg', alt: 'The Mindray DigiEye 350 digital radiography system', badge: 'Mindray', title: 'Radiology', text: 'DigiEye digital radiography and MobiEye mobile radiography' })
   ].join('\n')}
     </div>
   </div>
@@ -721,15 +725,16 @@ write('solutions.html', {
     <p class="lead" style="max-width:680px;margin-bottom:48px">We are the New Zealand distributor for Mindray Medical, and the representative for Vocera, now part of Stryker.</p>
     <div class="card-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr))">
 ${[
-    solCard({ id: 'monitoring', img: 'assets/img/monitors/v-series-range.jpg', imgAlt: 'The Mindray BeneVision V Series range of patient monitors, including the portrait VMAX', title: 'Patient monitoring', text: 'High acuity: BeneVision V Series (VMAX, V700, V500 and V200, with the wireless MRV Pod) and the N1 transport monitor. Mid acuity: TM80 telemetry and ePM. Vital signs: VS 9, VS-600 and PM-60.', extra: '<p style="font:var(--type-body-sm)">The V Series is the bedside range. The VS 9 and VS-600 belong to the separate Vital Sign range.</p>', href: '{{r}}monitoring.html', linkText: 'See all monitors' }),
+    solCard({ id: 'monitoring', img: 'assets/img/monitors/v-series-range.jpg', imgAlt: 'The Mindray BeneVision V Series range of patient monitors, including the portrait VMAX', title: 'Patient monitoring', text: 'High acuity: BeneVision V Series (VMAX, V700, V500 and V200, with the wireless MRV Pod) and the N1 transport monitor. Mid acuity: TM80 telemetry and ePM. Vital signs: VS 9, VS-600 and PM-60. Also the mWear wearable monitor, the BeneVision central monitoring system, eGateway integration and the Mobile Viewer and AlarmGUARD apps.', extra: '<p style="font:var(--type-body-sm)">The V Series is the bedside range. The VS 9 and VS-600 belong to the separate Vital Sign range.</p>', href: '{{r}}monitoring.html', linkText: 'See all monitors' }),
     solCard({ id: 'anaesthesia', img: 'assets/img/a9-anaesthesia.jpg', imgAlt: 'Mindray A9 anaesthesia system', title: 'Anaesthesia', text: 'A9, A7, A5 and A3 anaesthesia systems. The A9 adds Automatic Controlled Anaesthesia, which works towards a target end-tidal agent concentration and FiO₂.', href: '{{r}}anaesthesia.html', linkText: 'See anaesthesia systems' }),
-    solCard({ id: 'ventilation', img: 'assets/img/solution-ventilation.jpg', imgAlt: 'The Mindray SV900 and SV700 ventilators', title: 'Ventilation', text: 'SV900 and SV700 ventilators with sequential support from invasive and non-invasive ventilation to high-flow oxygen, and tools for asynchrony analysis, weaning and respiratory muscle pressure monitoring. Also the TV80 transport ventilator.', href: '{{r}}ventilation.html', linkText: 'See ventilators' }),
-    solCard({ id: 'infusion', img: '', imgAlt: '', title: 'Infusion', text: 'The BeneFusion MRI Station holds up to four dedicated pumps inside the MRI room, with magnetic field monitoring and wireless remote control.', href: '{{r}}infusion.html', linkText: 'See infusion' }),
-    solCard({ id: 'defibrillation', img: 'assets/img/products/defib-d1.jpg', imgAlt: 'Mindray BeneHeart D1 Pro AED showing animated guidance on its screen', title: 'Defibrillators and AEDs', text: 'BeneHeart C series and D1 Pro AEDs, and the BeneHeart D30 and D60 defibrillators.', href: '{{r}}defibrillators.html', linkText: 'See defibrillators and AEDs' }),
+    solCard({ id: 'ventilation', img: 'assets/img/solution-ventilation.jpg', imgAlt: 'The Mindray SV900 and SV700 ventilators', title: 'Ventilation', text: 'SV900 and SV700 ventilators with sequential support from invasive and non-invasive ventilation to high-flow oxygen, and tools for asynchrony analysis, weaning and respiratory muscle pressure monitoring. Also the compact SV300, the TV80 and TV50 transport ventilators, and the NB350 neonatal non-invasive ventilator.', href: '{{r}}ventilation.html', linkText: 'See ventilators' }),
+    solCard({ id: 'infusion', img: 'assets/img/products/benefusion-n.jpg', imgAlt: 'A stack of Mindray BeneFusion n Series infusion pumps and syringe pumps', title: 'Infusion', text: 'The BeneFusion n Series pumps, with a full-touch screen, flexible docking and a built-in drug library, and the BeneFusion MRI Station for the MRI room.', href: '{{r}}infusion.html', linkText: 'See infusion' }),
+    solCard({ id: 'defibrillation', img: 'assets/img/products/defib-d1.jpg', imgAlt: 'Mindray BeneHeart D1 Pro AED showing animated guidance on its screen', title: 'Defibrillators and AEDs', text: 'BeneHeart C series and D1 Pro AEDs, and the BeneHeart D30, D60 and DX defibrillators.', href: '{{r}}defibrillators.html', linkText: 'See defibrillators and AEDs' }),
     solCard({ id: 'ecg', img: 'assets/img/solution-ecg.jpg', imgAlt: 'Mindray BeneHeart R700 electrocardiograph', title: 'Electrocardiography', text: 'BeneHeart R300 and R700 from the R Series electrocardiograph range.', href: '{{r}}electrocardiography.html', linkText: 'See electrocardiographs' }),
-    solCard({ id: 'surgical', img: 'assets/img/hybase-table.jpg', imgAlt: 'Mindray HyBase operating table', title: 'Surgical', text: 'HyBase operating tables, HyLED C, HyLED X and HyLED 600 surgical lights, and the Mindray digital operating room.', href: '{{r}}surgical.html', linkText: 'See surgical equipment' }),
-    solCard({ id: 'minimally-invasive-surgery', img: 'assets/img/products/hypixel-ux5.jpg', imgAlt: 'Mindray HyPixel UX5 endoscope camera system', title: 'Minimally invasive surgery', text: 'The HyPixel UX5 endoscope camera system with 4K fluorescence or 3D imaging, the HS-50F insufflator and UP700 energy platform.', href: '{{r}}minimally-invasive-surgery.html', linkText: 'See minimally invasive surgery' }),
-    solCard({ id: 'pendants', img: 'assets/img/products/hyport-p30-60b.jpg', imgAlt: 'Mindray HyPort P30 and P60 surgical pendants', title: 'Pendants', text: 'HyPort P30/P60 surgical pendants for the operating theatre.', href: '{{r}}pendants.html', linkText: 'See pendants' }),
+    solCard({ id: 'surgical', img: 'assets/img/hybase-table.jpg', imgAlt: 'Mindray HyBase operating table', title: 'Surgical', text: 'HyBase operating tables (including the V5 and V3), HyLED C, HyLED X, HyLED Q and HyLED 600 surgical lights, and the Mindray digital operating room.', href: '{{r}}surgical.html', linkText: 'See surgical equipment' }),
+    solCard({ id: 'minimally-invasive-surgery', img: 'assets/img/products/hypixel-ux5.jpg', imgAlt: 'Mindray HyPixel UX5 endoscope camera system', title: 'Minimally invasive surgery', text: 'The HyPixel UX7, UX5, UX3 and UX1 endoscope camera systems, with 4K, fluorescence and 3D imaging, the HS-50F insufflator, and the UP700 and EP300 energy platforms.', href: '{{r}}minimally-invasive-surgery.html', linkText: 'See minimally invasive surgery' }),
+    solCard({ id: 'pendants', img: 'assets/img/products/hyport-p30-60b.jpg', imgAlt: 'Mindray HyPort P30 and P60 surgical pendants', title: 'Pendants', text: 'HyPort P30/P60 surgical pendants for the operating theatre, and the HyPort R80 supply unit for the ICU.', href: '{{r}}pendants.html', linkText: 'See pendants' }),
+    solCard({ id: 'radiology', img: 'assets/img/products/digieye-350.jpg', imgAlt: 'The Mindray DigiEye 350 digital radiography system', title: 'Radiology', text: 'DigiEye 350 and DigiEye 330 digital radiography systems, and the MobiEye 700 mobile radiography system.', href: '{{r}}radiology.html', linkText: 'See radiology' }),
     solCard({ id: 'vocera', accent: 'green', badge: 'Vocera', badgeCls: 'green', img: 'assets/img/vocera-smart-badge.jpg', imgCls: 'dark cover', imgAlt: 'A clinician wearing a Vocera Smartbadge', title: 'Vocera', text: 'Hands-free clinical communication for hospitals and residential aged care: the Sync Badge and Smartbadge, alarm notifications, clinical communication software and system integration.', href: '{{r}}vocera.html', linkText: 'See Vocera' })
   ].join('\n')}
     </div>
@@ -911,7 +916,7 @@ for (const p of PRODUCTS) {
   write(`monitoring/${p.slug}.html`, {
     sticky: { href: enquiryHref, label: 'Ask about the ' + p.name.replace('BeneVision ', '') },
     schema: { name: p.name, description: p.summary, brand: 'Mindray', image: p.image },
-    title: p.slug === 'benevision-mrv-pod' ? `${p.name}: wireless pod for the V Series` : `${p.name} patient monitor`,
+    title: p.slug === 'benevision-mrv-pod' ? `${p.name}: wireless pod for the V Series` : p.group === 'connected' ? (p.slug === 'mwear' ? 'mWear wearable patient monitor' : p.name) : `${p.name} patient monitor`,
     description: `${p.name}: ${p.summary}`,
     image: p.image,
     section: 'solutions',
@@ -1521,15 +1526,26 @@ productPage({ ...VENTILATION, brand: 'Mindray' }, {
   file: 'ventilation.html',
   crumbs: [['Solutions', 'solutions.html'], ['Ventilation', '']],
   kicker: 'Ventilation',
-  related: [TV80],
+  related: [VENT_MORE[0], TV80, VENT_MORE[1], VENT_MORE[2]],
   relatedDir: 'ventilation',
   relatedTitle: 'Also in ventilation',
 });
+for (const p of VENT_MORE) {
+  productPage({ ...p, brand: 'Mindray' }, {
+    file: `ventilation/${p.slug}.html`,
+    crumbs: [['Solutions', 'solutions.html'], ['Ventilation', 'ventilation.html'], [p.name, '']],
+    kicker: 'Ventilation',
+    related: [{ ...VENTILATION, href: 'ventilation.html', tagline: 'SV900 and SV700 critical care ventilators.' }, ...[VENT_MORE[0], TV80, VENT_MORE[1], VENT_MORE[2]].filter((o) => o.slug !== p.slug)],
+    relatedDir: 'ventilation',
+    relatedTitle: 'Also in ventilation',
+  });
+}
 productPage({ ...TV80, brand: 'Mindray' }, {
   file: 'ventilation/tv80.html',
   crumbs: [['Solutions', 'solutions.html'], ['Ventilation', 'ventilation.html'], ['TV80', '']],
   kicker: 'Ventilation · Transport',
-  related: [{ ...VENTILATION, href: 'ventilation.html', tagline: 'SV900 and SV700 critical care ventilators.' }],
+  related: [{ ...VENTILATION, href: 'ventilation.html', tagline: 'SV900 and SV700 critical care ventilators.' }, ...VENT_MORE],
+  relatedDir: 'ventilation',
   relatedTitle: 'Also in ventilation',
 });
 
@@ -1792,6 +1808,7 @@ const AZ = [
   { name: 'Mindray A9', href: 'anaesthesia/mindray-a9.html', area: 'Anaesthesia' },
   { name: VENTILATION.name, href: 'ventilation.html', area: 'Ventilation' },
   { name: TV80.name, href: 'ventilation/tv80.html', area: 'Ventilation' },
+  ...VENT_MORE.map((p) => ({ name: p.name, href: `ventilation/${p.slug}.html`, area: 'Ventilation' })),
   ...CATEGORIES.flatMap((c) => c.products.map((p) => ({ name: p.name, href: `${c.dir}/${p.slug}.html`, area: c.title }))),
   ...VOCERA.products.map((p) => ({ name: p.name, href: `vocera/${p.slug}.html`, area: 'Vocera' }))
 ].sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }));

@@ -1,0 +1,571 @@
+// Products added 04-Dec-2026 from the CMCHS Websites project product list (CHS Website Links layout.xlsx).
+// Source: the matching pages on mindray.com, read on 04-Dec-2026, with the wording rewritten (not copied). Images are Mindray's own product images.
+// This module adds the products to the existing data when it is imported (build.mjs imports it straight after the catalog), so catalog.mjs and
+// products.mjs stay as they were. Edit here, then run `node tools/build.mjs`.
+//
+// Things to confirm with CHS and Mindray before launch:
+// - HyLED Q Series: the list names Q6, Q2 and Q1. Mindray's Q Series page does not name the models, so none are named on the page.
+// - BeneHeart DX: the list marks it as an Axnar product, but the BeneHeart DX is on Mindray's own site, so it is shown as Mindray.
+// - DigiEye U Series: only a brochure PDF was supplied, so it is not on the site yet.
+// - Which variants of each product CHS supplies in New Zealand (the same question as the TV80).
+import { CATEGORIES, INFUSION } from './catalog.mjs';
+import { GROUPS, PRODUCTS } from './products.mjs';
+
+const P = 'assets/img/products/';
+const M = 'assets/img/monitors/';
+const NOTE = 'Functions and products are available in a country once the required registration is complete. Contact us to confirm what is available in New Zealand.';
+
+/* ---------- Ventilation: the SV300, TV50 and NB350 each get a page under Ventilation ---------- */
+export const VENT_MORE = [
+  {
+    slug: 'sv300',
+    name: 'SV300 ventilator',
+    short: 'Compact ICU ventilator with a built-in turbine',
+    tagline: 'Compact yet powerful.',
+    image: P + 'sv300.jpg',
+    imageAlt: 'The Mindray SV300 ventilator on its trolley',
+    summary: 'The Mindray SV300 is a compact ventilator for neonatal, paediatric and adult patients in ICU and intermediate care. It is simple to set up and use, and it brings functions usually found on intensive care ventilators into a unit light enough to carry.',
+    glance: [
+      ['Patients', 'Neonatal, paediatric and adult'],
+      ['Settings', 'ICU and intermediate care'],
+      ['Weight', 'Under 10 kg'],
+      ['Air supply', 'Built-in turbine, so no central gas supply is needed for air'],
+      ['Infection control', 'HEPA filtration of the turbine’s inspiratory gas; autoclavable valves and flow sensor'],
+      ['Tools', 'Volumetric CO₂ measurement, weaning indicators, O₂ therapy, IntelliCycle, low flow pressure-volume (PV) tool']
+    ],
+    features: [
+      'Portable and easy to install. At under 10 kg it can be carried, and it can support a patient during transport.',
+      'An integrated turbine lets the SV300 run independently of the central gas supply, so respiratory support continues.',
+      'The turbine’s inspiratory gas passes through HEPA filters before it reaches the patient, for a high level of protection against infection.',
+      'Extensive ventilation modes, including APRV, and tools such as the low flow pressure-volume (PV) tool, so it can adapt to patients with severe respiratory conditions.',
+      'ICU-style functions: volumetric CO₂ measurement, weaning indicators, O₂ therapy and IntelliCycle.',
+      'A simple, logical interface, so clinicians do not need to move through a complex menu.',
+      'The valves and the flow sensor can be autoclaved.'
+    ],
+    figures: [
+      [P + 'sv300-touch.jpg', 'A clinician using the touchscreen of the SV300 beside a patient on a ventilator', 'The SV300 touchscreen at the bedside.']
+    ],
+    notes: NOTE
+  },
+  {
+    slug: 'tv50',
+    name: 'TV50 transport ventilator',
+    short: 'Compact turbine-driven transport ventilator',
+    tagline: 'Mini, mighty, more.',
+    image: P + 'tv50.jpg',
+    imageAlt: 'The Mindray TV50 transport ventilator with its carrying handle',
+    summary: 'The Mindray TV50 is a small, light transport ventilator with its own turbine. It is designed to make moving a ventilated patient simpler and more reliable, with a clear interface, battery and oxygen management, and the option to send patient data back to the hospital as the patient travels.',
+    glance: [
+      ['Air supply', 'Built-in turbine, so no compressed air is needed'],
+      ['Peak flow', '210 L/min or more, to support non-invasive ventilation'],
+      ['FiO₂', '21 to 100%'],
+      ['Ventilation modes', 'Includes AMV (Adaptive Minute Ventilation) and the emergency CPRV mode'],
+      ['CO₂ monitoring', 'Mindray mainstream CO₂ with reusable and disposable adapters'],
+      ['Telemedicine', 'Ventilation and monitoring data can be sent to the hospital in real time']
+    ],
+    features: [
+      'A high-performance turbine in a small, light, portable unit, so it is more independent in the field and during transfers.',
+      'Peak flow of 210 L/min or more gives better support for non-invasive ventilation.',
+      'Precise FiO₂ adjustment from 21% to 100%.',
+      'An intuitive interface that is easy to use, with battery and oxygen management built in.',
+      'AMV (Adaptive Minute Ventilation), and an emergency CPRV mode reached with one button.',
+      'Works with Mindray mainstream CO₂ monitoring, with reusable and disposable adapters. EtCO₂ helps confirm the position of an artificial airway and assess the patient’s condition.',
+      'Rich data interfaces send ventilation data and vital signs to the hospital in real time, so staff can follow the patient remotely through the hospital’s central monitoring system or an ePCR system. This needs additional products and licences.',
+      'Shown by Mindray as a 2023 winner of the iF Design Award and the Red Dot Award.'
+    ],
+    figures: [
+      [P + 'tv50-front.jpg', 'The front of the Mindray TV50 showing its screen, controls and the breathing circuit connection', 'The TV50 screen and controls.']
+    ],
+    notes: NOTE
+  },
+  {
+    slug: 'nb350',
+    name: 'NB350 neonatal ventilator',
+    short: 'Neonatal non-invasive ventilator',
+    tagline: 'Gentle care for easy breathing.',
+    image: P + 'nb350.jpg',
+    imageAlt: 'The Mindray NB350 neonatal non-invasive ventilator on its trolley',
+    summary: 'The Mindray NB350 is a non-invasive ventilator designed for newborns. It offers a full set of non-invasive modes, with patented EasySync technology to detect the baby’s own breaths, Intelligent Oxygen Control for the FiO₂ setting, and soft patient interfaces in a range of sizes.',
+    glance: [
+      ['Patients', 'Neonatal'],
+      ['Support', 'Non-invasive modes, including HFNC, NCPAP, NIPPV and SNIPPV'],
+      ['Breath detection', 'EasySync technology, with no additional sensors'],
+      ['Oxygen control', 'IOC (Intelligent Oxygen Control): closed-loop FiO₂ and SpO₂ control'],
+      ['Patient interface', 'Bonnet or headgear, and the Infant Jet pressure generator, in a range of sizes']
+    ],
+    features: [
+      'A full range of non-invasive modes (HFNC, NCPAP, NIPPV and SNIPPV) for the different needs of neonatal respiratory management.',
+      'EasySync technology uses gas flow, pressure and other signals, with no additional sensors, to detect spontaneous breathing and improve synchrony in SNIPPV. Mindray reports synchrony comparable to diaphragm electrical activity (Edi).',
+      'IOC (Intelligent Oxygen Control) adjusts FiO₂ automatically by closing the loop with SpO₂, to keep the baby’s oxygen saturation in range without frequent manual changes by the caregiver.',
+      'Patient interfaces in several sizes, made from soft, skin-friendly material for the comfort of the baby throughout therapy.',
+      'The bonnet or headgear has a seat for the pressure generator, which helps avoid mispositioning and disconnection. The material is breathable, and the hook-and-loop fastener makes adjustment quick.',
+      'The Infant Jet pressure generator has adjustable nasal prongs or a nasal mask, and is designed to use the Coanda effect to reduce respiratory resistance.'
+    ],
+    figures: [
+      [P + 'nb350-modes.jpg', 'Icons for the non-invasive modes HFNC, NCPAP, NIPPV and SNIPPV', 'Non-invasive modes: HFNC, NCPAP, NIPPV and SNIPPV.']
+    ],
+    notes: NOTE
+  }
+];
+
+/* ---------- Infusion ---------- */
+INFUSION.description = 'Mindray BeneFusion infusion equipment: the BeneFusion n Series pumps and the MRI Station, supplied and supported in New Zealand by Connected Healthcare Systems.';
+INFUSION.intro = 'Mindray infusion equipment for the ward, the ICU and the MRI suite, supplied and supported by our New Zealand team.';
+INFUSION.products.unshift({
+  slug: 'benefusion-n-series',
+  name: 'BeneFusion n Series',
+  short: 'Full-touch infusion pumps with a drug library',
+  tagline: 'Smart touch, safe medication.',
+  image: P + 'benefusion-n.jpg',
+  imageAlt: 'A stack of Mindray BeneFusion n Series infusion pumps and syringe pumps with their colour-coded drug names on screen',
+  summary: 'The BeneFusion n Series is a family of infusion pumps and syringe pumps with a large full-touch screen. It docks in flexible configurations from two to 24 slots, builds drug safety into the pump with the SafeDose drug library, and connects to Mindray monitors and anaesthesia systems.',
+  glance: [
+    ['Screen', '7-inch capacitive full-touch screen'],
+    ['Docking', 'Flexible docking from 2 to 24 slots, with a tool-free way to add slots'],
+    ['Transfer', 'BeneFusion tDS transfer docking station'],
+    ['Drug safety', 'SafeDose drug library with DERS, plus SafeDose CQI analysis'],
+    ['Integration', 'InfusionView with BeneVision N Series monitors; AnaeSight for anaesthesia']
+  ],
+  features: [
+    'A large 7-inch capacitive full-touch screen with a clear layout of the key parameters, to make day-to-day use quicker.',
+    'An all-in-one design with flexible docking from two to 24 slots, for wards, transfers, intensive care and the operating theatre. Slots can be added without tools.',
+    'The BeneFusion tDS transfer docking station supports safe, simple transfer of pumps with the patient.',
+    'Colour coding of the drug name helps staff select and identify the right drug.',
+    'SafeDose software sets infusion parameters automatically. Its DERS (dose error reduction) stops users going beyond the hard limits set in the drug library, and asks for confirmation to override a soft limit.',
+    'SafeDose CQI supports quality improvement in medication safety, with compliance rate analysis, an override limit summary and drug usage statistics to help refine the drug library.',
+    'InfusionView brings infusion data together with the physiological parameters from BeneVision N Series monitors, with up to 24 hours of previous treatment to review.',
+    'AnaeSight is an integrated solution for combined intravenous and inhalational anaesthesia that connects anaesthesia machines, patient monitors and pumps.'
+  ],
+  notes: NOTE
+});
+
+/* ---------- Defibrillators ---------- */
+const defib = CATEGORIES.find((c) => c.id === 'defibrillators');
+defib.products.push({
+  slug: 'beneheart-dx',
+  name: 'BeneHeart DX',
+  short: 'Modular defibrillator and monitor for pre-hospital care',
+  tagline: 'A new wave of rescue flexibility.',
+  image: P + 'defib-dx.jpg',
+  imageAlt: 'The Mindray BeneHeart DX defibrillator host with its N1 EMS+ monitoring module, carry bags and cables',
+  summary: 'The BeneHeart DX is a modular defibrillator and monitor for emergency and pre-hospital care. A portable N1 EMS+ monitoring module works on its own or wirelessly with the defibrillator host, and also plugs into BeneVision N Series monitors when the patient reaches hospital.',
+  glance: [
+    ['Host screen', '9-inch touchscreen with gesture control, auto-brightness and Corning tough glass'],
+    ['Monitoring module', 'N1 EMS+, with its own touchscreen. Works alone as a patient monitor or wirelessly with the host'],
+    ['Scoring and warning', 'GCS, EWS, HEART and TBI warnings'],
+    ['Options', 'Ultrasound, infrared ear thermometer, 12-lead ECG analysis'],
+    ['Transport', 'Certified for demanding patient transport, with a range of docking options'],
+    ['Hospital link', 'N1 EMS+ plugs into BeneVision N Series patient monitors']
+  ],
+  features: [
+    'Modular design: the N1 EMS+ module can be left with the patient as a monitor while the host stays with the crew, or the two can work as one system.',
+    'The module and host communicate wirelessly, so data is synchronised on the host’s large screen even when the module is at the bedside.',
+    'A robust build for challenging environments, certified for demanding patient transport and compatible with a range of docking options.',
+    'The first defibrillator to include a monitoring module that works with both defibrillators and patient monitors. When the patient is admitted, the N1 EMS+ plugs into a BeneVision N Series monitor for fast, simple data transfer.',
+    'Supports GCS, EWS and HEART scoring, and TBI warnings for managing patients with traumatic brain injury.',
+    'Add-ons include ultrasound, an infrared ear thermometer and 12-lead ECG analysis.',
+    'The Rescue Triangle solution, shared with the BeneHeart D60 and D30, supports resuscitation quality from the resuscitation itself through to debriefing and training.'
+  ],
+  figures: [
+    [P + 'defib-dx-module.jpg', 'The N1 EMS+ monitoring module docked between its two carry cases', 'The N1 EMS+ module with its carry cases.']
+  ],
+  notes: NOTE
+});
+
+/* ---------- Surgical: lights and operating tables ---------- */
+const surgical = CATEGORIES.find((c) => c.id === 'surgical');
+surgical.products.push(
+  {
+    slug: 'hyled-q',
+    name: 'HyLED Q Series',
+    short: 'LED surgical light with an adjustable light field',
+    tagline: 'Brightness follows your motion.',
+    image: P + 'hyled-q.jpg',
+    imageAlt: 'A Mindray HyLED Q Series twin-head LED surgical light on a ceiling mount',
+    summary: 'The Mindray HyLED Q Series is a range of LED surgical lights that give a bright, natural-colour, cool light for the surgical team. The light field can be adjusted to suit the incision, and the lights are designed to the latest irradiance limit in the IEC 60601-2-41 standard.',
+    glance: [
+      ['Light field', 'Adjustable from 17 to 25 cm'],
+      ['Colour rendering', 'Up to 99 CRI'],
+      ['Brightness', 'Smooth illuminance pattern that follows the sensitivity of the human eye (Weber’s Law)'],
+      ['Irradiance', 'Designed to the IEC 60601-2-41 limit of 700 W/m²']
+    ],
+    features: [
+      'High illumination with a natural-colour, cool light for the surgical team.',
+      'The light field can be adjusted from 17 cm to 25 cm to suit surgical incisions.',
+      'Smooth brightness: the lights follow the sensitivity of the human eye (Weber’s Law) when they are switched on.',
+      'True colours, with a colour rendering index of up to 99.',
+      'Cool and safe light, designed to meet the lower irradiance limit of 700 W/m² in the IEC 60601-2-41 standard.'
+    ],
+    notes: 'Contact us for the models and mounting options available in New Zealand.'
+  },
+  {
+    slug: 'hybase-v5-v3',
+    name: 'HyBase V5 Pro, V5 and V3',
+    short: 'Operating tables for every discipline',
+    tagline: 'Versatility for all disciplines.',
+    image: P + 'hybase-v5.jpg',
+    imageAlt: 'A Mindray HyBase V5 operating table with a black padded top on a grey base',
+    summary: 'The HyBase V5 Pro, V5 and V3 are Mindray operating tables for a wide range of surgical disciplines. The V5 Pro has a much lower table height for neurosurgery and minimally invasive surgery, and the V3 is an economical choice that still makes patient positioning quick.',
+    glance: [
+      ['Models', 'HyBase V5 Pro, V5 and V3'],
+      ['V5 Pro table height', '495 mm, for neurosurgery and minimally invasive surgery'],
+      ['Remote control', 'Optional wireless Bluetooth remote control'],
+      ['Controls', 'Smart backlit keypad, and a Flex/Reflex function']
+    ],
+    features: [
+      'HyBase V5 Pro: a much lower table height of 495 mm, designed for neurosurgery and minimally invasive surgery, with a more user-friendly base cover and a more convenient wireless remote control.',
+      'HyBase V5: designed for a better clinical scenario, with a user-friendly base cover and a convenient wireless remote control.',
+      'HyBase V3: designed for increasingly complex surgical settings, it takes little effort and time to position the patient safely and comfortably, at an economical price.',
+      'An optional wireless Bluetooth remote control with clear icons controls functions from away from the sterile area.',
+      'A Flex/Reflex function, and a smart backlit keypad that makes the table easy to operate.'
+    ],
+    notes: 'Contact us for the models and accessories available in New Zealand.'
+  }
+);
+
+/* ---------- Pendants ---------- */
+const pendants = CATEGORIES.find((c) => c.id === 'pendants');
+pendants.products.push({
+  slug: 'hyport-r80',
+  name: 'HyPort R80',
+  short: 'Medical supply unit for the ICU',
+  tagline: 'Care for health, with an optimal workflow.',
+  image: P + 'hyport-r80.jpg',
+  imageAlt: 'A nurse beside a Mindray HyPort R80 ceiling-mounted medical supply unit with a monitor and equipment shelves',
+  summary: 'The HyPort R80 is a ceiling-mounted medical supply unit for the ICU. It brings oxygen monitoring, tidy cable management and a near-natural lighting system into one unit, to support patient safety and recovery.',
+  glance: [
+    ['Oxygen safety', 'Built-in 24-hour oxygen concentration monitoring with an alert system'],
+    ['Cable management', 'Hook-design leadwire manager, pump cable clamps and a bedside device cable manager'],
+    ['Lighting', 'Circadian, examination and reading lights'],
+    ['Examination light', 'Up to 10,000 lux, with 5 adjustable levels']
+  ],
+  features: [
+    'Safety: a built-in oxygen concentration monitoring system watches the oxygen level around the clock and raises an alert, and the exhaust system is designed to keep the air safe.',
+    'Cable management for a streamlined ICU: a hook-design leadwire manager, pump cable clamps and a bedside device cable manager.',
+    'Recovery: the lighting aims to give a comfortable, near-natural light environment to support patient recovery.',
+    'Circadian light simulates the change of natural daylight over 24 hours, to follow the body’s rhythm.',
+    'Examination light of up to 10,000 lux, adjustable in five levels for head and abdominal examination.',
+    'A reading light designed to avoid glare.'
+  ],
+  notes: 'Contact us for the configurations available in New Zealand.'
+});
+
+/* ---------- Minimally invasive surgery ---------- */
+const mis = CATEGORIES.find((c) => c.id === 'minimally-invasive-surgery');
+// Put the camera systems together, then the energy and other items already listed.
+const hs = mis.products.findIndex((p) => p.slug === 'hs-50f');
+mis.products.splice(hs, 0,
+  {
+    slug: 'hypixel-ux7',
+    name: 'HyPixel UX7',
+    short: 'Endoscope camera system with 4K, NIR and 3D',
+    tagline: 'Vision beyond imagination.',
+    image: P + 'ux7.jpg',
+    imageAlt: 'The Mindray HyPixel UX7 endoscope camera system on its trolley, with a 4K fluorescence image on the monitor',
+    summary: 'The HyPixel UX7 is the most capable system in Mindray’s UX Series of endoscope cameras. It combines 4K imaging with near-infrared (NIR) fluorescence and 3D, as an all-in-one imaging platform for the operating room, with configurations for different departments.',
+    glance: [
+      ['Imaging', '4K, NIR fluorescence and 3D'],
+      ['System', 'Light source, rigid endoscope, sensor, image algorithm and monitor on one platform'],
+      ['Departments', 'Configurations for multiple surgical departments']
+    ],
+    features: [
+      'Built on Mindray’s own research and development across the whole chain, from light source and optics to sensor and image algorithm.',
+      'Brings 4K, fluorescence and 3D technologies together to improve imaging performance and the operating experience in complex procedures.',
+      'Supports real-time navigation and accurate display of the structure inside the cavity.',
+      'Different configurations suit different departments, as one imaging platform for the operating room.'
+    ],
+    notes: 'Contact us for the configurations, the brochure and the full specification.'
+  },
+  {
+    slug: 'hypixel-ux3',
+    name: 'HyPixel UX3',
+    short: 'Endoscope camera system with 4K',
+    tagline: 'Vision beyond imagination.',
+    image: P + 'ux3.jpg',
+    imageAlt: 'The Mindray HyPixel UX3 endoscope camera system on its trolley, with a surgical image on the monitor',
+    summary: 'The HyPixel UX3 is a 4K endoscope camera system in Mindray’s UX Series. Autofocus, automatic scene recognition and the image algorithm work together for a high-quality image, and fluorescence imaging helps show lesions and stained boundaries.',
+    glance: [
+      ['Imaging', '4K, with fluorescence imaging'],
+      ['System', 'Light source, rigid endoscope, camera head, image algorithm, customised monitor and 4K recording'],
+      ['Image tools', 'AutoFocus, automatic scene recognition and an intelligent image algorithm']
+    ],
+    features: [
+      'A new hardware platform with new software algorithms for a clear step up in image quality.',
+      'AutoFocus, automatic scene recognition and the intelligent image algorithm work together to give a high-quality image.',
+      'Fluorescence imaging helps make hidden lesions and stained boundaries visible, for more accurate surgical navigation.',
+      'Part of the UX Series, a platform designed to keep developing over time.'
+    ],
+    notes: 'Contact us for the configurations, the brochure and the full specification.'
+  },
+  {
+    slug: 'hypixel-ux1',
+    name: 'HyPixel UX1',
+    short: 'Endoscope camera system with autofocus',
+    tagline: 'Vision beyond imagination.',
+    image: P + 'ux1.jpg',
+    imageAlt: 'The Mindray HyPixel UX1 endoscope camera system on its trolley, with a surgical image on the monitor',
+    summary: 'The HyPixel UX1 is the entry system in Mindray’s UX Series of endoscope cameras. It focuses automatically with one touch, recognises the scene, and adjusts exposure and brightness for you, so the surgeon can concentrate on the operation.',
+    glance: [
+      ['Focus', 'AutoFocus with one touch'],
+      ['Scene recognition', 'Automatic, including small-diameter scopes such as a hysteroscope and laparoscope scenes'],
+      ['Brightness', 'Smart exposure and automatic dimming of the light source']
+    ],
+    features: [
+      'AutoFocus: the optical design, mechanical structure and the image chip’s computing power give precise, quick focusing, so there is less manual adjustment.',
+      'Automatic scene recognition with smart exposure: the system identifies the scene, such as a small-diameter scope or a laparoscope, and matches the exposure without switching modes by hand.',
+      'Automatic dimming adjusts the light source in real time to suit the exposure the image needs.'
+    ],
+    notes: 'Contact us for the configurations, the brochure and the full specification.'
+  },
+  {
+    slug: 'ep300',
+    name: 'EP300',
+    short: 'Electrosurgical platform',
+    tagline: 'Empower your experience with smarter algorithms.',
+    image: P + 'ep300.jpg',
+    imageAlt: 'The Mindray EP300 electrosurgical platform on a trolley',
+    summary: 'The EP300 is a Mindray electrosurgical platform. Its algorithms regulate energy in real time to match the tissue, and compensate for losses in the instrument and cable, so the energy delivered stays as set.',
+    glance: [
+      ['Energy control', 'Real-time regulation based on tissue characteristics'],
+      ['Compensation', 'Compensates for transmission loss and ageing attenuation'],
+      ['Sockets', 'Monopolar and bipolar sockets for a range of plug types']
+    ],
+    features: [
+      'Precise energy control: energy is regulated in real time to the characteristics of the tissue, for smooth cutting of different tissues with an HF instrument.',
+      'Energy compensation: the algorithm compensates for transmission loss and is not affected by ageing of the instrument, so the output stays at the value that was set.',
+      'Compatible with a range of monopolar and bipolar plugs, including banana and coaxial types.'
+    ],
+    notes: 'Contact us for the brochure and the full specification.'
+  }
+);
+
+/* ---------- Radiology: a new area ---------- */
+export const RADIOLOGY = {
+  id: 'radiology',
+  dir: 'radiology',
+  hubFile: 'radiology.html',
+  title: 'Radiology',
+  brand: 'Mindray',
+  description: 'Mindray digital radiography and mobile radiography systems: the DigiEye 350, DigiEye 330 and MobiEye 700, from Connected Healthcare Systems.',
+  intro: 'Mindray X-ray systems, from room-based digital radiography to a mobile unit for the bedside, supplied and supported by our New Zealand team.',
+  products: [
+    {
+      slug: 'digieye-350',
+      name: 'DigiEye 350',
+      short: 'Digital radiography system',
+      tagline: 'Designed for ease of use.',
+      image: P + 'digieye-350.jpg',
+      imageAlt: 'The Mindray DigiEye 350 digital radiography system, with a wall stand, an X-ray tube column and a floating table',
+      summary: 'The DigiEye 350 is a digital radiography system built for simple operation and an efficient workflow. The tube and detector can be moved by RF remote control, and a 12.3-inch touchscreen and a workstation console keep the examination moving.',
+      glance: [
+        ['Positioning', 'RF remote control that works even from the console room; tube and detector synchronise in both directions'],
+        ['Detector', 'Mobile flat panel detector'],
+        ['Stitching', 'iStitch automatic stitching function (optional)'],
+        ['Table', 'One-piece floating table, with a floor track that carries more than 170 kg'],
+        ['Touchscreen', '12.3-inch multi-touch screen'],
+        ['Workstation', 'Console workstation, with an optional dedicated diagnostic monitor']
+      ],
+      features: [
+        'A streamlined design for better efficiency.',
+        'Movement is controlled by an RF remote, even from the console room, and the tube and detector follow each other in both directions.',
+        'A mobile flat panel detector for greater versatility, with an optional iStitch automatic stitching function.',
+        'A one-piece moulded floating table that makes positioning easier, on a floor track that carries more than 170 kg.',
+        'A 12.3-inch multi-touch screen with an adaptive interface. Operation stays in step with the workstation, and images can be reviewed and adjusted after exposure.',
+        'A workstation console with an easy workflow, and an optional dedicated diagnostic monitor for easier diagnosis.'
+      ],
+      figures: [
+        [P + 'digieye-350-console.jpg', 'A radiographer at the DigiEye 350 workstation reviewing a chest X-ray, with the exposure switch in front', 'The workstation console.']
+      ],
+      notes: NOTE
+    },
+    {
+      slug: 'digieye-330',
+      name: 'DigiEye 330',
+      short: 'Digital radiography system',
+      tagline: 'A streamlined design for improved efficiency.',
+      image: P + 'digieye-330.jpg',
+      imageAlt: 'The Mindray DigiEye 330 digital radiography system, with a wall stand and a floor-mounted tube column over a table',
+      summary: 'The DigiEye 330 is a digital radiography system with a streamlined design, suited to a range of clinical settings. A console workstation gives a simple workflow, with an optional dedicated diagnostic monitor.',
+      glance: [
+        ['Design', 'Streamlined, for diverse clinical settings'],
+        ['Workstation', 'Console workstation, with an optional dedicated diagnostic monitor']
+      ],
+      features: [
+        'A streamlined design that improves efficiency.',
+        'Suitable for diverse clinical settings.',
+        'A workstation console with a user-friendly workflow, and an optional dedicated diagnostic monitor for easier diagnosis.'
+      ],
+      notes: NOTE + ' The DigiEye 350 is the system with the fuller feature set.'
+    },
+    {
+      slug: 'mobieye-700',
+      name: 'MobiEye 700',
+      short: 'Mobile radiography system',
+      tagline: 'Insight with power and mobility.',
+      image: P + 'mobieye-700.jpg',
+      imageAlt: 'The Mindray MobiEye 700 mobile radiography system, a trolley with a bionic arm and tube head',
+      summary: 'The MobiEye 700 is a mobile radiography system for the bedside, the emergency department and theatre. A bionic manipulator and intelligent speed regulation make it easy to move, and Mindray’s own wireless detector can be shared with the DigiEye range.',
+      glance: [
+        ['Movement', 'Bionic manipulator with intelligent speed regulation and a choice of control modes'],
+        ['Power', 'Dual-mode power management and rapid charging'],
+        ['Safety', 'Anti-collision design, detector security technology and an exposure status LED indicator'],
+        ['Detector', 'Mindray-designed 5G wireless detector: liquid and dust resistant, lighter and slimmer'],
+        ['Applications', 'Includes paediatric and orthopaedic examinations'],
+        ['DR family', 'Detector can be shared within the Mindray DR family']
+      ],
+      features: [
+        'A bionic manipulator with intelligent speed regulation and multiple control modes, for the widest examination coverage.',
+        'Strong battery capacity, dual-mode power management and rapid charging, with patented power transmission technology to extend the life of the power system.',
+        'Safety design: anti-collision protection, detector security technology and an LED that shows the exposure state, with automatic or manual motion modes.',
+        'Mindray’s own detector: proven image quality, resistant to liquid and dust, and lighter and slimmer, for paediatric and orthopaedic use.',
+        'A 5G wireless detector that can be shared with other systems in the DigiEye family.'
+      ],
+      notes: NOTE
+    }
+  ]
+};
+CATEGORIES.push(RADIOLOGY);
+
+/* ---------- Patient monitoring: central monitoring, wearables and apps ---------- */
+const connectedAt = GROUPS.findIndex((g) => g.id === 'mri');
+GROUPS.splice(connectedAt, 0, {
+  id: 'connected',
+  title: 'Central monitoring, wearables and apps',
+  blurb: 'Central stations, a wearable monitor, integration software and mobile apps that bring patient data together.'
+});
+PRODUCTS.push(
+  {
+    slug: 'mwear',
+    group: 'connected',
+    name: 'mWear',
+    short: 'Wearable patient monitor',
+    tagline: 'Infinite care in every step forward.',
+    image: M + 'mwear.jpg',
+    imageAlt: 'The Mindray mWear wearable patient monitor kit: a wrist device, ring SpO2 sensor, ECG leadwires, a blood pressure cuff and a charging base, with a central station display behind',
+    summary: 'The Mindray mWear is a wearable patient monitor for wards and recovery, so patients can be monitored comfortably while they move around. It measures several vital signs, uses a ring sensor for SpO₂, and sends data wirelessly to the central monitoring system.',
+    glance: [
+      ['Wear', 'Wearable device with complete wireless interconnection'],
+      ['SpO₂', 'Ring sensor, so normal hand movement is comfortable'],
+      ['Parameters', 'Multi-parameter monitoring, plus exercise and sleep time'],
+      ['Patient states', 'Recognises falling, exercise, sleep and rest'],
+      ['Motion', 'Patented anti-motion algorithm to reduce motion artefact'],
+      ['Durability', 'IP22 water resistance; resists 48 kinds of disinfectant']
+    ],
+    features: [
+      'Comfortable to wear and fully wireless, so patients can move freely while they are monitored.',
+      'A ring SpO₂ sensor that allows normal hand movement with greater comfort.',
+      'Multi-parameter monitoring with a patented anti-motion algorithm, which Mindray developed to improve accuracy when the patient moves.',
+      'Health parameters based on clinical evidence: exercise and sleep time, and recognition of four patient states (fall, exercise, sleep and rest).',
+      'Built for clinical use: IP22 water resistance, and resistance to 48 kinds of disinfectant.',
+      'A smoother workflow in three areas: getting the patient ready for monitoring, monitoring the patient, and charging and managing the devices.'
+    ],
+    figures: [
+      [M + 'mwear-kit.jpg', 'The mWear wrist device, ring SpO2 sensor and ECG leadwires laid out with the charging base and blood pressure cuff', 'The mWear kit.']
+    ],
+    notes: NOTE
+  },
+  {
+    slug: 'benevision-cms',
+    group: 'connected',
+    noWarranty: true,
+    name: 'BeneVision CMS',
+    short: 'Central monitoring system',
+    tagline: 'A better vision of care.',
+    image: M + 'benevision-cms.jpg',
+    imageAlt: 'A Mindray BeneVision central monitoring workstation with two screens showing the vital signs of many patients',
+    summary: 'The BeneVision Central Monitoring System (CMS) is a scalable system that stores patient data from networked medical devices and records, and shows it on workstations, viewers and smartphones, for continuous clinical surveillance.',
+    glance: [
+      ['Server', 'Physical or virtual, from one department to a whole hospital'],
+      ['Capacity', 'One server supports up to 32 workstations, 128 monitoring devices and 2000 VS9 vital signs monitors'],
+      ['Data kept', '240 hours of full-disclosure waveforms and trends; 48-hour backfilling'],
+      ['Viewing', 'Workstations, ViewStations, CMS Viewer on a PC, and the CMS Mobile app on iOS or Android'],
+      ['Third-party devices', 'Through the BeneLink module'],
+      ['Integration', 'Two-way ADT and EPR links with the eGateway']
+    ],
+    features: [
+      'Continuous, real-time access to patient monitoring data, across wireless transport solutions, patient monitors, telemetry transmitters and third-party devices connected through BeneLink.',
+      'A server that can be installed locally in one department or virtually on existing hospital servers, and scaled across the hospital.',
+      'Safe, secure central storage, with encryption to protect against cybersecurity threats.',
+      'High-availability server clustering for resilience, and a 48-hour backfilling mechanism so patient data is not lost.',
+      'One server supports up to 32 workstations, 128 monitoring devices and 2000 VS9 vital signs monitors, and keeps 240 hours of full-disclosure waveforms and trend data.',
+      'Workstations let users view, edit and interact with networked monitors. The CMS Viewer gives remote access from a PC or laptop, and the CMS Mobile app shows real-time data on a smartphone.',
+      'Clinical assistive applications help caregivers make quick, confident decisions.',
+      'With the eGateway, two-way communication with ADT and third-party electronic patient record systems.'
+    ],
+    notes: NOTE
+  },
+  {
+    slug: 'egateway',
+    group: 'connected',
+    noWarranty: true,
+    name: 'eGateway',
+    short: 'Integration with the electronic health record',
+    tagline: 'Meaningful interoperability between Mindray systems and the health record.',
+    image: M + 'egateway.jpg',
+    imageAlt: 'A clinician reviewing patient information on a laptop',
+    summary: 'The Mindray eGateway is the integration engine that links Mindray monitoring, vital signs, telemetry and anaesthesia systems with hospital ADT, clinical information, electronic medical record and alarm management systems, using standard HL7 and IHE profiles.',
+    glance: [
+      ['Standards', 'HL7 versions 2.1 to 2.6, including the IHE PCD profile'],
+      ['Scale', 'Three configurations, from a single department to a multi-hospital enterprise'],
+      ['Backfill', 'Accepts up to 48 hours of backfill data and passes it to the record'],
+      ['Data', 'Admissions, discharges and transfers, parameter results, alarms, electronic documents and waveforms'],
+      ['Connects', 'Patient monitors, vital signs monitors, telemetry and anaesthesia']
+    ],
+    features: [
+      'A single route for data between Mindray solutions and hospital information systems.',
+      'Supports HL7 versions 2.1 to 2.6 including the IHE PCD profile, and several Mindray monitoring types: patient monitors, vital signs, telemetry and anaesthesia.',
+      'Accepts up to 48 hours of backfill data from Mindray devices and passes it to the electronic record, so the patient record is complete.',
+      'Takes its time from the hospital network, and applies it across the Mindray solution.',
+      'A standard ADT interface for simpler admission and more accurate, positive patient identification.',
+      'A results interface for periodic vitals, a document interface that removes the need to print (real-time and historical reports go to the record electronically), and a spot-check interface for vital signs monitors.',
+      'Optional interfaces for alarm alerts with vitals and a waveform snippet, and for real-time high-resolution distribution of vitals, waveforms and alarms.'
+    ],
+    notes: NOTE
+  },
+  {
+    slug: 'mobile-viewer',
+    group: 'connected',
+    noWarranty: true,
+    name: 'Mobile Viewer',
+    short: 'Patient data on a smartphone',
+    tagline: 'A convenient assistant for monitoring patients in your department.',
+    image: M + 'mobile-viewer.jpg',
+    imageAlt: 'A clinician holding a smartphone that shows patient vital signs, with a central monitor behind',
+    summary: 'Mobile Viewer is a mobile app for Android and iOS that shows information from Mindray bedside monitors, infusion systems and ventilators, so clinical staff can keep an eye on the patients in their department in real time.',
+    glance: [
+      ['Platforms', 'Android and iOS'],
+      ['Shows', 'Vital signs, ventilator waveforms, medication information, 12-lead reports, alarm events and history'],
+      ['Devices', 'Mindray bedside monitors, infusion systems and ventilators']
+    ],
+    features: [
+      'Works on Android and iOS phones.',
+      'Shows information from Mindray bedside monitors, infusion systems and ventilators in one app.',
+      'Staff can view vital signs, ventilator waveforms, medication information, 12-lead reports, alarm events and historical data.'
+    ],
+    notes: NOTE
+  },
+  {
+    slug: 'alarmguard',
+    group: 'connected',
+    noWarranty: true,
+    name: 'AlarmGUARD',
+    short: 'Alarm management app',
+    tagline: 'Alarms to the right person, on the phone in their hand.',
+    image: M + 'alarmguard.jpg',
+    imageAlt: 'A clinician holding a handheld Android device that shows a list of patient alarms',
+    summary: 'AlarmGUARD is an alarm management app for Android. It shows real-time device data from the Mindray Central Monitoring System and receives and forwards alarms, to help reduce alarm fatigue and make alarm handling quicker.',
+    glance: [
+      ['Platform', 'Android'],
+      ['Source', 'Mindray Central Monitoring System'],
+      ['Functions', 'Receive, forward and view alarms'],
+      ['Set-up', 'Customised through configuration of the back-end service']
+    ],
+    features: [
+      'Shows real-time device data from the Mindray Central Monitoring System on an Android device.',
+      'Receives and forwards alarms, so they reach the right clinician.',
+      'The back-end service can be configured for your clinical alarm management, so staff can receive, forward and view alarms.',
+      'Aims to reduce alarm fatigue, speed up alarm handling and support patient safety.'
+    ],
+    notes: NOTE
+  }
+);
