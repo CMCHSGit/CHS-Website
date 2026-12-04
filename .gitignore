@@ -1,5 +1,6 @@
 .claude/
 INTERNAL-TODO.md
+AUDIT-*.md
 Thumbs.db
 .DS_Store
 
