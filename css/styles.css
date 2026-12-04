@@ -726,3 +726,4 @@ html{scroll-padding-top:calc(var(--hdr-total) + 60px)}
 html:not(.no-js) .feat-list.is-capped:not(.open) .feat-more{display:none}
 .no-js .feat-toggle{display:none}
 .feat-toggle{margin-top:20px}
+.stat-card .n .since{font-size:.5em;font-weight:500;margin-right:2px}
