@@ -751,8 +751,8 @@ export const CATEGORIES = [
 ];
 
 // Added 04-Dec-2026 from "CHS Website content - TV80 and MRI.md". Figures come from Mindray's brochure and a machine-translated datasheet.
-// Left out on purpose until checked against the original Mindray datasheet: the full TV80 mode list, TV80 operating temperature (the sources disagree),
-// PEEP and inspiratory time ranges. No photos yet: the page shows the product name. Which variant (TV80, TV80S, TV85) CHS supplies is unconfirmed.
+// Left out on purpose until checked against the original Mindray datasheet: the full TV80 mode list, PEEP and inspiratory time ranges.
+// Operating temperature (-20 to 50 °C) is as shown on Mindray's own TV80 page, 04-Dec-2026 (the machine-translated datasheet also showed 0 to 50 °C). No photos yet: the page shows the product name. Which variant (TV80, TV80S, TV85) CHS supplies is unconfirmed.
 export const TV80 = {
   slug: 'tv80',
   name: 'TV80 transport ventilator',
@@ -772,8 +772,10 @@ export const TV80 = {
     ['Battery', 'Hot-swappable lithium-ion, 14.4 V, 6600 mAh: 330 minutes with one battery, 660 minutes with two'],
     ['Charging', 'About 3 hours (one battery) or 6 hours (two batteries)'],
     ['Oxygen supply', 'High pressure 0.28 to 0.65 MPa, or low pressure'],
+    ['Operating temperature', '-20 to 50 °C'],
     ['Altitude', 'Compensation up to 7600 m'],
     ['Protection', 'IP34'],
+    ['Durability', 'Drop protection from 75 cm on all six sides; 20G force resistance'],
     ['Standards', 'ISO 80601-2-84 (EN 794-3), EN 1789, EN 13718-1, RTCA/DO-160G'],
     ['Connectivity', 'USB, Ethernet, VGA, RS-232; optional 5G, Wi-Fi and Bluetooth'],
     ['Monitoring', 'Waveforms and loops, EtCO₂ (sidestream and mainstream), SpO₂, ECG, temperature and IBP, through the N1 module'],
@@ -787,7 +789,39 @@ export const TV80 = {
     'Integrated monitoring: the plug-and-play Mindray N1 monitor module adds ECG, SpO₂ and blood pressure, and can bring the bedside ventilator settings across automatically. Data fusion needs the Mindray central monitoring system and an N1.',
     'Battery and oxygen management: hot-swappable batteries (11 hours or more with two batteries), battery level shown even when the unit is off, a non-consuming O₂ sensor that needs no maintenance, and real-time O₂ consumption monitoring.',
     'Built for transport: outdoor display mode for bright light, IP34, 20G force resistance, and drop protection from 75 cm on all six sides.',
+    'All-in-one transport: Mindray describes the TV80 as bringing together the ventilator, patient monitor, infusion pump and high-pressure oxygen cylinder, so clinicians carry fewer devices and switch fewer cables during a transfer.',
+    'Ventilation for every patient: from newborns to adults, for lung protection or weaning, from invasive and non-invasive ventilation through to oxygen therapy.',
+    'Precise FiO₂ adjustment from 21% to 100%, and AMV adjusts ventilation parameters automatically as the patient’s status changes.',
+    'Outdoor mode: one touch improves how the screen reads in sunlight or bright ambient light.',
+    'Lightweight and portable: about 6.5 kg, with the turbine built in so no air source is needed.',
     'Optional telemedicine: 5G, Wi-Fi or Bluetooth sends ventilation and vital signs to the hospital in real time, with remote viewing through the central monitoring system or an ePCR system. Needs additional products and licences.'
+  ],
+  sections: [
+    {
+      id: 'transport',
+      kicker: 'Intra-hospital transport',
+      title: 'From bedside to destination, without starting again',
+      intro: 'Mindray designed the TV80 around the three stages of a transfer, so the patient keeps the same ventilation and monitoring from the ward to the scanner, theatre or ICU.',
+      items: [
+        ['Prepare in one step', 'The ventilator and the N1 monitor module plug in together. The settings of the bedside ventilator come across automatically, so nothing is set by hand.'],
+        ['Monitored on the move', 'The monitor module keeps watching the patient without reconnecting cables, and records ECG, SpO₂ and blood pressure throughout. Data can reach the central monitoring system wirelessly in real time.'],
+        ['Hand over without gaps', 'At the destination the monitor plugs straight into the next bedside with no cable changes, and the ventilation and monitoring data from the journey upload to the bedside monitor automatically.']
+      ]
+    },
+    {
+      id: 'environment',
+      kicker: 'Built for the field',
+      title: 'Adapting to the most demanding environment',
+      intro: 'Mindray says the TV80 is built to keep working in severe cold, heat, heavy rain and rough terrain, and that it meets transport vehicle standards and supports different types of transport.',
+      items: [
+        ['-20 to 50 °C', 'Working temperature range.'],
+        ['7600 m', 'Automatic altitude compensation.'],
+        ['IP34', 'Ingress protection rating for dust and water.'],
+        ['75 cm on six sides', 'Drop protection on every side of the unit.'],
+        ['20G', 'Force resistance.'],
+        ['Transport standards', 'RTCA/DO-160G, EN 13718-1 and EN 1789, and ISO 80601-2-84 (EN 794-3) for the ventilator itself.']
+      ]
+    }
   ],
   notes: 'Functions and products are available in a country once the required registration is complete. Contact us to confirm what is available in New Zealand, including which TV80 variant we supply.'
 };
