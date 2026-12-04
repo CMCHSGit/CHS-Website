@@ -827,7 +827,8 @@ const PLATFORM = [
   ['360° visible alarm lights', 'When a critical alarm is triggered, the alarm light can be seen from any angle.'],
   ['Intuitive interaction', 'Change the waveform layout, move the quick keys and adjust waveform amplitude directly on screen.'],
   ['Smart voice control', 'Frequent monitoring tasks can be completed hands-free with simple voice commands.'],
-  ['Bedside wireless ecosystem', 'Bluetooth, NFC and Wi-Fi 6, plus a wireless extended display.'],
+  ['Bedside wireless ecosystem', 'Bluetooth, NFC and Wi-Fi 6 for flexible, reliable connectivity, including real-time transmission of high-definition echo images.'],
+  ['Wireless secondary screen', 'The V Series is compatible with a wireless extended display, a secondary screen that frees up the field of vision and suits the different ways clinical roles observe the patient.'],
   ['Ultrasound integration', 'Cast TE Air (i3P) handheld ultrasound images to the monitor, review them later through U-View on the central station, and see ultrasound haemodynamic parameters aligned with vital signs in HemoSight.'],
   ['Configuration profiles', 'Save default values, screen layout and system configuration for different clinical scenarios, and load them with a tap.']
 ];
