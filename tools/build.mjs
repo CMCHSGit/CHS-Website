@@ -1456,7 +1456,7 @@ write('contact.html', {
         <div class="field">
           <label for="f-files">Attachments (optional)</label>
           <input id="f-files" name="attachments" type="file" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.txt,.png,.jpg,.jpeg" aria-describedby="f-files-hint">
-          <span class="hint" id="f-files-hint">Up to 5 files, 10 MB in total. PDF, Word, Excel, text or image files. Please do not attach patient information.</span>
+          <span class="hint" id="f-files-hint">Up to 5 files, 5 MB each and 10 MB in total. PDF, Word, Excel, text or image files. Please do not attach patient information.</span>
           <ul class="file-list" id="file-list" aria-live="polite"></ul>
         </div>
       </details>
@@ -1889,7 +1889,7 @@ write('privacy.html', {
     <h1 class="display-2">Privacy statement</h1>
     <p class="lead">This explains what Connected Healthcare Systems does with information collected through this website. We follow the Privacy Act 2020.</p>
     <h2 style="font:var(--type-h2);margin:40px 0 12px">Enquiries</h2>
-    <p>If you use the contact form we collect your name, organisation, email address, phone number, your message and any files you attach. We use them to reply to you, and to arrange quotes, demonstrations, education or service. The form sends them by email to our team, and they are held in our company email.</p>
+    <p>If you use the contact form we collect your name, organisation, email address, phone number, your message and any files you attach. We use them to reply to you, and to arrange quotes, demonstrations, education or service. The form sends them straight to our internal staff system, where our sales and management teams read them.</p>
     <p>Please do not send patient information in a message or attachment. We do not need it to answer an enquiry.</p>
     <h2 style="font:var(--type-h2);margin:40px 0 12px">Website statistics</h2>
     <p>${statsText}</p>
@@ -2039,7 +2039,7 @@ const FAQ = [
   ['What warranty applies?', 'Five years on the BeneHeart R700, D1 Pro, D30, D60 and C Series, and two years on the other Mindray hardware shown on this website. Software and Vocera products are covered separately, so ask us for the terms. See <a href="{{r}}support.html#warranty">service and support</a>.'],
   ['Do you offer service agreements?', 'Yes. We offer planned maintenance and calibration, with agreements of up to ten years.'],
   ['How quickly will you reply?', 'We reply to enquiries within one working day. For an urgent fault, please call ' + PHONE + '.'],
-  ['Can I send you a photo or log file of a fault?', 'Yes. The enquiry form accepts up to five files (PDF, Word, Excel, text or image files, 10 MB in total). Please remove patient information first, because screens and log files can show names, NHI numbers or dates of birth.'],
+  ['Can I send you a photo or log file of a fault?', 'Yes. The enquiry form accepts up to five files (PDF, Word, Excel, text or image files, 5 MB each and 10 MB in total). Please remove patient information first, because screens and log files can show names, NHI numbers or dates of birth.'],
   ['What is the regulatory status of a product?', 'Specifications and availability vary by model, region and software version. Talk to us for the configuration supplied in New Zealand and its regulatory status.'],
   ['Where are you based?', '6C Jack Conway Avenue, Manukau, Auckland 2104. All 36 of our people live and work in New Zealand. <a href="https://www.google.com/maps/search/?api=1&amp;query=6C+Jack+Conway+Avenue+Manukau+Auckland" target="_blank" rel="noopener">View on a map (opens in a new tab)</a>.']
 ];
