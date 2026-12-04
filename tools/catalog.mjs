@@ -758,6 +758,8 @@ export const TV80 = {
   name: 'TV80 transport ventilator',
   short: 'ICU-level transport ventilation',
   tagline: 'Unlimited Adaptability, Uninterrupted Care',
+  image: P + 'tv80.jpg',
+  imageAlt: 'The Mindray TV80 transport ventilator with an N1 monitor module being plugged in, beside the TV80 on its trolley with an oxygen cylinder, infusion pump and IV pole',
   summary: 'The Mindray TV80 combines a transport ventilator, a plug-in N1 patient monitor and a high-pressure oxygen cylinder in one unit. It gives ICU-level ventilation for adult, paediatric and neonatal patients while they move between departments or to the ambulance, so the patient stays on the same ventilation support from bedside to destination.',
   glance: [
     ['Patient types', 'Adult, paediatric and neonatal'],
@@ -806,6 +808,11 @@ export const TV80 = {
         ['Prepare in one step', 'The ventilator and the N1 monitor module plug in together. The settings of the bedside ventilator come across automatically, so nothing is set by hand.'],
         ['Monitored on the move', 'The monitor module keeps watching the patient without reconnecting cables, and records ECG, SpO₂ and blood pressure throughout. Data can reach the central monitoring system wirelessly in real time.'],
         ['Hand over without gaps', 'At the destination the monitor plugs straight into the next bedside with no cable changes, and the ventilation and monitoring data from the journey upload to the bedside monitor automatically.']
+      ],
+      figures: [
+        [P + 'tv80-prepare.jpg', 'A clinician slotting the N1 monitor module into the back of the TV80, next to the oxygen connection', 'Prepare: the monitor module plugs in at the back of the ventilator.'],
+        [P + 'tv80-monitor-module.jpg', 'The TV80 on a bed rail with the N1 monitor module docked and patient cables attached', 'Transport: ventilation and vital signs travel together on the bed rail or trolley.'],
+        [P + 'tv80-handover.jpg', 'A gloved hand sliding a BeneVision N1 monitor module into a bedside monitor', 'Handover: the monitor module plugs straight into the bedside monitor.']
       ]
     },
     {
@@ -820,6 +827,9 @@ export const TV80 = {
         ['75 cm on six sides', 'Drop protection on every side of the unit.'],
         ['20G', 'Force resistance.'],
         ['Transport standards', 'RTCA/DO-160G, EN 13718-1 and EN 1789, and ISO 80601-2-84 (EN 794-3) for the ventilator itself.']
+      ],
+      figures: [
+        [P + 'tv80-air-transport.jpg', 'Paramedics loading a patient into a helicopter with the TV80 mounted on the stretcher', 'The TV80 mounted on a stretcher for air transport.', true]
       ]
     }
   ],
