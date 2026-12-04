@@ -378,6 +378,7 @@ html.hdr-small .logo-link img{width:116px}
 .social{display:flex;gap:16px;flex-wrap:wrap}
 .social a{display:inline-block;padding:6px 0;font:var(--type-body-sm);color:rgba(255,255,255,.88)}
 .ft-base .ft-link{display:inline-block;padding:6px 0;color:inherit;text-decoration:underline}
+.ft-base .ft-link+.ft-link{margin-left:16px}
 
 /* ---------- Whole-card links ---------- */
 .card{position:relative;transition:box-shadow var(--duration-base) var(--ease-standard)}
