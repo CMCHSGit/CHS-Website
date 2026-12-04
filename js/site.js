@@ -630,3 +630,249 @@
     if (!open) list.scrollIntoView({ block: 'nearest' });
   });
 })();
+
+/* Image viewer: click (or press Enter on) a product picture to enlarge it, then zoom and pan to see close-up detail.
+   Without JavaScript the pictures simply stay as they are. */
+(function () {
+  'use strict';
+  var all = Array.prototype.filter.call(
+    document.querySelectorAll('.fig-row figure img, .prod-photo img, img.fig'),
+    function (i) { return !i.closest('a, button'); }
+  );
+  if (!all.length) return;
+  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var box, stage, pic, cap, count, btnIn, btnOut, btnClose, btnPrev, btnNext;
+  var cur = 0, opener = null;
+  var s = 1, tx = 0, ty = 0, fit = 1, maxS = 4, W = 0, H = 0, dw = 0, dh = 0;
+  var ptrs = {}, pinch = null, drag = null, lastTap = null, hintTimer = 0;
+
+  var srcOf = function (img) { return img.currentSrc || img.src; };
+  var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
+
+  var build = function () {
+    box = document.createElement('div');
+    box.className = 'lb';
+    box.hidden = true;
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-modal', 'true');
+    box.setAttribute('aria-label', 'Enlarged picture');
+    box.innerHTML =
+      '<div class="lb-stage"><img class="lb-img" alt="" draggable="false"></div>' +
+      '<div class="lb-top"><p class="lb-count" aria-live="polite"></p>' +
+      '<div class="lb-tools">' +
+      '<button type="button" class="lb-btn" data-a="out" aria-label="Zoom out">&minus;</button>' +
+      '<button type="button" class="lb-btn" data-a="in" aria-label="Zoom in">+</button>' +
+      '<button type="button" class="lb-btn lb-wide" data-a="fit" aria-label="Fit picture to screen">Fit</button>' +
+      '<button type="button" class="lb-btn lb-wide" data-a="close" aria-label="Close enlarged picture">Close</button>' +
+      '</div></div>' +
+      '<button type="button" class="lb-nav lb-prev" data-a="prev" aria-label="Previous picture">&lsaquo;</button>' +
+      '<button type="button" class="lb-nav lb-next" data-a="next" aria-label="Next picture">&rsaquo;</button>' +
+      '<div class="lb-foot"><p class="lb-cap"></p><p class="lb-hint">Scroll or pinch to zoom, drag to move</p></div>';
+    document.body.appendChild(box);
+    stage = box.querySelector('.lb-stage');
+    pic = box.querySelector('.lb-img');
+    cap = box.querySelector('.lb-cap');
+    count = box.querySelector('.lb-count');
+    btnIn = box.querySelector('[data-a="in"]');
+    btnOut = box.querySelector('[data-a="out"]');
+    btnClose = box.querySelector('[data-a="close"]');
+    btnPrev = box.querySelector('[data-a="prev"]');
+    btnNext = box.querySelector('[data-a="next"]');
+    if (all.length < 2) { btnPrev.hidden = true; btnNext.hidden = true; }
+
+    box.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-a]');
+      if (!b) return;
+      var a = b.getAttribute('data-a');
+      if (a === 'in') zoomBy(1.6, true);
+      else if (a === 'out') zoomBy(1 / 1.6, true);
+      else if (a === 'fit') setView(1, 0, 0, true);
+      else if (a === 'close') close();
+      else if (a === 'prev') show(cur - 1);
+      else if (a === 'next') show(cur + 1);
+    });
+    stage.addEventListener('wheel', function (e) {
+      e.preventDefault();
+      var k = e.ctrlKey ? 0.01 : 0.0018; // a trackpad pinch arrives as ctrl + wheel
+      var dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
+      zoomAt(s * Math.exp(-dy * k), e.clientX, e.clientY, false);
+    }, { passive: false });
+    stage.addEventListener('pointerdown', down);
+    stage.addEventListener('pointermove', move);
+    stage.addEventListener('pointerup', up);
+    stage.addEventListener('pointercancel', up);
+    pic.addEventListener('load', function () { layout(true); pic.style.opacity = '1'; });
+    window.addEventListener('resize', function () { if (!box.hidden) layout(false); });
+    document.addEventListener('keydown', key);
+  };
+
+  var apply = function (animate) {
+    pic.style.transition = animate && !reduce ? 'transform .18s ease' : 'none';
+    pic.style.transform = 'translate(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px) scale(' + s.toFixed(4) + ')';
+    box.classList.toggle('is-zoomed', s > 1.01);
+    btnIn.disabled = s >= maxS - 0.01;
+    btnOut.disabled = s <= 1.01;
+  };
+  // Keep the picture covering the screen once it is larger than it; centre it while smaller.
+  var bound = function () {
+    var lx = Math.max(0, (dw * s - W) / 2), ly = Math.max(0, (dh * s - H) / 2);
+    tx = clamp(tx, -lx, lx);
+    ty = clamp(ty, -ly, ly);
+  };
+  var setView = function (ns, nx, ny, animate) {
+    s = clamp(ns, 1, maxS);
+    tx = nx; ty = ny;
+    bound();
+    apply(animate);
+  };
+  // Zoom so the point under (cx, cy) stays where it is.
+  var zoomAt = function (ns, cx, cy, animate) {
+    ns = clamp(ns, 1, maxS);
+    var r = stage.getBoundingClientRect();
+    var px = cx - (r.left + r.width / 2), py = cy - (r.top + r.height / 2);
+    var f = ns / s;
+    setView(ns, px - (px - tx) * f, py - (py - ty) * f, animate);
+  };
+  var zoomBy = function (f, animate) {
+    var r = stage.getBoundingClientRect();
+    zoomAt(s * f, r.left + r.width / 2, r.top + r.height / 2, animate);
+  };
+  var layout = function (fresh) {
+    W = stage.clientWidth; H = stage.clientHeight;
+    var nw = pic.naturalWidth || 1, nh = pic.naturalHeight || 1;
+    fit = Math.min((W * 0.94) / nw, (H * 0.94) / nh, 2);
+    dw = nw * fit; dh = nh * fit;
+    pic.style.width = dw + 'px';
+    pic.style.height = dh + 'px';
+    // Up to twice the picture's own pixel size, and never less than 2.5 times the fitted view.
+    maxS = clamp(2 / fit, 2.5, 6);
+    if (fresh) { s = 1; tx = 0; ty = 0; }
+    s = clamp(s, 1, maxS);
+    bound();
+    apply(false);
+  };
+
+  var show = function (n) {
+    cur = (n + all.length) % all.length;
+    var img = all[cur];
+    pic.style.opacity = '0';
+    pic.alt = img.alt || '';
+    pic.src = srcOf(img);
+    var fig = img.closest('figure');
+    var fc = fig && fig.querySelector('figcaption');
+    cap.textContent = fc ? fc.textContent : (img.alt || '');
+    count.textContent = all.length > 1 ? (cur + 1) + ' of ' + all.length : '';
+    box.setAttribute('aria-label', 'Enlarged picture: ' + (img.alt || 'product'));
+    if (pic.complete && pic.naturalWidth) { layout(true); pic.style.opacity = '1'; }
+    [cur - 1, cur + 1].forEach(function (k) { new Image().src = srcOf(all[(k + all.length) % all.length]); });
+  };
+
+  var open = function (n, from) {
+    if (!box) build();
+    opener = from || null;
+    document.documentElement.classList.add('lb-open');
+    box.hidden = false;
+    box.classList.remove('hint-off');
+    clearTimeout(hintTimer);
+    hintTimer = setTimeout(function () { box.classList.add('hint-off'); }, 3500);
+    show(n);
+    btnClose.focus();
+  };
+  var close = function () {
+    box.hidden = true;
+    document.documentElement.classList.remove('lb-open');
+    ptrs = {}; pinch = null; drag = null;
+    if (opener && document.contains(opener)) opener.focus();
+  };
+
+  /* Mouse, touch and pen: drag to move, pinch to zoom, double-tap to zoom in or back out. */
+  var dist = function () {
+    var k = Object.keys(ptrs);
+    return Math.hypot(ptrs[k[0]].x - ptrs[k[1]].x, ptrs[k[0]].y - ptrs[k[1]].y);
+  };
+  var mid = function () {
+    var k = Object.keys(ptrs);
+    return { x: (ptrs[k[0]].x + ptrs[k[1]].x) / 2, y: (ptrs[k[0]].y + ptrs[k[1]].y) / 2 };
+  };
+  var down = function (e) {
+    if (e.target.closest('button')) return;
+    stage.setPointerCapture(e.pointerId);
+    ptrs[e.pointerId] = { x: e.clientX, y: e.clientY };
+    var n = Object.keys(ptrs).length;
+    if (n === 2) { pinch = { d: dist() || 1, s: s }; drag = null; }
+    else if (n === 1) { drag = { x: e.clientX, y: e.clientY, tx: tx, ty: ty, moved: false, onPic: e.target === pic }; }
+    box.classList.add('is-dragging');
+  };
+  var move = function (e) {
+    if (!ptrs[e.pointerId]) return;
+    ptrs[e.pointerId].x = e.clientX; ptrs[e.pointerId].y = e.clientY;
+    if (pinch && Object.keys(ptrs).length === 2) {
+      var m = mid();
+      zoomAt(pinch.s * dist() / pinch.d, m.x, m.y, false);
+    } else if (drag) {
+      var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (Math.abs(dx) + Math.abs(dy) > 6) drag.moved = true;
+      if (drag.moved) { tx = drag.tx + dx; ty = drag.ty + dy; bound(); apply(false); }
+    }
+  };
+  var up = function (e) {
+    if (!ptrs[e.pointerId]) return;
+    delete ptrs[e.pointerId];
+    var left = Object.keys(ptrs).length;
+    if (left === 0) box.classList.remove('is-dragging');
+    if (pinch && left < 2) {
+      pinch = null;
+      // The finger left over carries on as a drag from where it is.
+      var k = Object.keys(ptrs)[0];
+      drag = k ? { x: ptrs[k].x, y: ptrs[k].y, tx: tx, ty: ty, moved: true, onPic: true } : null;
+      return;
+    }
+    if (drag && !drag.moved && e.type === 'pointerup') {
+      var now = Date.now();
+      if (!drag.onPic) { drag = null; close(); return; } // a tap on the dark area closes the viewer
+      if (lastTap && now - lastTap.t < 350 && Math.abs(e.clientX - lastTap.x) < 30 && Math.abs(e.clientY - lastTap.y) < 30) {
+        lastTap = null;
+        if (s > 1.05) setView(1, 0, 0, true); else zoomAt(clamp(1.4 / fit, 2.5, maxS), e.clientX, e.clientY, true);
+      } else {
+        lastTap = { t: now, x: e.clientX, y: e.clientY };
+      }
+    }
+    drag = null;
+  };
+
+  var key = function (e) {
+    if (!box || box.hidden) return;
+    var k = e.key;
+    if (k === 'Escape') { e.preventDefault(); close(); }
+    else if (k === '+' || k === '=') { e.preventDefault(); zoomBy(1.6, true); }
+    else if (k === '-' || k === '_') { e.preventDefault(); zoomBy(1 / 1.6, true); }
+    else if (k === '0') { e.preventDefault(); setView(1, 0, 0, true); }
+    else if (k === 'ArrowLeft' || k === 'ArrowRight' || k === 'ArrowUp' || k === 'ArrowDown') {
+      e.preventDefault();
+      if (s > 1.01) {
+        var step = 80;
+        setView(s, tx + (k === 'ArrowLeft' ? step : k === 'ArrowRight' ? -step : 0), ty + (k === 'ArrowUp' ? step : k === 'ArrowDown' ? -step : 0), true);
+      } else if (k === 'ArrowLeft') show(cur - 1);
+      else if (k === 'ArrowRight') show(cur + 1);
+    } else if (k === 'Tab') {
+      // Keep keyboard focus inside the viewer.
+      var f = Array.prototype.filter.call(box.querySelectorAll('button'), function (b) { return !b.hidden && !b.disabled; });
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      else if (!box.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+    }
+  };
+
+  all.forEach(function (img, n) {
+    img.parentNode.classList.add('zm');
+    img.setAttribute('role', 'button');
+    img.setAttribute('tabindex', '0');
+    img.setAttribute('aria-label', 'Enlarge picture' + (img.alt ? ': ' + img.alt : ''));
+    img.addEventListener('click', function () { open(n, img); });
+    img.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(n, img); }
+    });
+  });
+})();
