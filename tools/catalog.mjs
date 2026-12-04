@@ -275,20 +275,129 @@ export const CATEGORIES = [
         slug: 'hybase-v',
         name: 'HyBase V9/V8',
         short: 'Operating tables with a modular tabletop',
-        tagline: 'Operating tables with 12 to 20 electric movements and a modular tabletop for different surgical disciplines.',
+        tagline: 'Operating tables for complex surgery: 20 electric movements, a load capacity of up to 570 kg and a modular tabletop for different surgical disciplines.',
         image: 'assets/img/hybase-table.jpg',
-        imageAlt: 'Mindray HyBase operating table',
-        summary: 'The HyBase V Series operating tables support 12 to 20 electric movements and a modular tabletop that adapts to different surgical disciplines.',
+        imageAlt: 'Mindray HyBase V9 operating table in a seated position, with the leg plates lowered and apart',
+        summary: 'The HyBase V Series operating tables adapt to the surgery in front of them. The V9 has 20 electric movements, takes up to 570 kg, and leaves the C-arm free to rotate through 360 degrees around a carbon fibre tabletop and an ultra-thin base. Its tabletop is modular, so a hospital adds a module for a new surgical discipline instead of buying a new table.',
         glance: [
-          ['Electric movements', '12 to 20 across the V series'],
-          ['Includes', 'Powered body elevator, individually adjustable electric leg plates, E-drive function'],
-          ['Tabletop', 'Modular, so a hospital buys only the module it needs']
+          ['Electric movements', '20 on the V9, including a powered body elevator and individually adjustable electric leg plates'],
+          ['Load capacity', 'Up to 570 kg, with every position permitted up to an overall load of 275 kg'],
+          ['Table height', '595 mm lowest (neurosurgery) to 1,095 mm highest (orthopaedics), without padding'],
+          ['Longitudinal slide', '480 mm in total: 320 mm toward the head end and 160 mm toward the foot end'],
+          ['Imaging access', '1,190 mm head-end and 920 mm leg-end imaging area, with 360° C-arm rotation'],
+          ['Tilt', 'Trendelenburg and reverse Trendelenburg to 36°, lateral tilt to 26° each side'],
+          ['Back plate', 'Up 90°, down 45°'],
+          ['Leg plates', 'Up 80°, down 90°, adjustable individually or together'],
+          ['Head plate', 'Up 45°, down 90°'],
+          ['Body elevator', 'Powered, up to 120 mm'],
+          ['Tabletop and base', 'Tabletop 2,070 mm long. Base 1,100 mm long and 120 mm thick'],
+          ['Control', 'Bluetooth hand control, with the table’s own controls on the column'],
+          ['Movement', 'Four double-swivel castors (75 mm), and an optional E-drive fifth electric castor'],
+          ['Water protection', 'IPX5, with a bellows-free design and a flat stainless-steel base cover'],
+          ['Patient pad', 'Triple-layer decompression pad, for patients with a BMI of 17 to 35']
         ],
         features: [
-          'Supports 12 to 20 electric movements across the V series, including a powered body elevator, individually adjustable electric leg plates and an E-drive function.',
-          'Modular tabletop for different surgical disciplines: the hospital buys only the module, not a new table.',
-          'Designed around flexibility, enhanced safety features and wide imaging access.',
-          'Designed to be easy to move, clean, use and control.'
+          'An extreme load capacity of up to 570 kg, with all positions permitted up to an overall load of 275 kg.',
+          '20 electric movements on the V9, including a powered body elevator, electric leg plates that adjust individually, and the optional E-drive function.',
+          'A longitudinal shift of up to 480 mm gives free access for the C-arm, and the ultra-thin base lets the C-arm descend to its lowest position and rotate over 360° without touching the base or frame.',
+          'A 595 mm lowest table position for neurosurgery and a 1,095 mm highest position for orthopaedics.',
+          'A modular tabletop tailored to different surgical disciplines: the hospital buys the specific module, not a new table.',
+          'Intelligent collision protection (ICPS) and colour-coded angle indication on the screen for safety in extreme positions.',
+          'Bluetooth hand control, so nothing trails across the operating room.',
+          'A triple-layer decompression pad that redistributes the patient’s weight.'
+        ],
+        notes: 'Specifications on this page are for the HyBase V9, from Mindray’s brochure and datasheet. The E-drive function, carbon fibre tabletop and HyExtent V orthopaedic traction frame are optional. Contact us to discuss the V9 or V8 in your theatre and to receive the full specification.',
+        sections: [
+          {
+            id: 'disciplines',
+            kicker: 'Flexibility',
+            title: 'A tabletop built for each discipline',
+            intro: 'Today’s theatres run increasingly complex procedures, and the table has to adapt to them instantly. The V9 does it with a modular tabletop and a wide range of electric movements.',
+            items: [
+              ['Modular design', 'The tabletop is tailored to the needs of each surgical discipline. A hospital that adds a surgical type buys the specific module, not another table, which also lowers cost.'],
+              ['Lower-limb traction', 'Together with the HyExtent V series orthopaedic traction frame, the V9 gives an efficient and accurate solution for lower-limb traction, with 360° unobstructed C-arm perspective. The cantilever goes on and comes off quickly, and a dedicated Orthopaedic Extension Device mode supports the frame.'],
+              ['Carbon fibre tabletop (optional)', 'A radiolucent carbon fibre operating plate gives extreme imaging space and good radiolucent imaging. With its wide imaging access, the V9 suits cardiovascular surgery well.'],
+              ['One table, many positions', 'Beach-chair, flex and reflex positions, a powered body elevator, and independently adjustable leg plates adapt the table to the surgery without stopping to re-set it.']
+            ],
+            figures: [
+              ['assets/img/products/hybase-nurse-slide.jpg', 'A theatre nurse holding the end of the HyBase V9 tabletop, with surgical lights and a patient monitor behind', 'Head and leg plates are removed and fitted at the table side.', true]
+            ]
+          },
+          {
+            id: 'imaging',
+            kicker: 'Imaging',
+            title: 'Space for the C-arm, and a clearer image',
+            intro: 'Minimally invasive, cardiothoracic, orthopaedic and neurosurgical procedures all depend on good images. The V9 is designed so the imaging equipment can reach the patient, and see them clearly.',
+            items: [
+              ['480 mm longitudinal shift', 'The tabletop shifts up to 480 mm along its length: 320 mm toward the head end and 160 mm toward the foot end. This gives free access for the C-arm.'],
+              ['Clear of the base', 'The ultra-thin base lets the C-arm descend to its lowest position and rotate through more than 360° without interfering with the base or frame.'],
+              ['Large imaging areas', 'A 1,190 mm head-end imaging area and a 920 mm leg-end imaging area, with a radiolucent carbon fibre tabletop for clear images.'],
+              ['Light indication', 'Two lights on the base mark the width of the column. Under a sterile sheet the column cannot be seen, and the lights show its position so the patient and the C-arm can be placed faster.']
+            ],
+            figures: [
+              ['assets/img/products/hybase-shift-a.jpg', 'The HyBase V9 tabletop shifted along its length to one end', 'Tabletop shifted to one end, clear of the column.'],
+              ['assets/img/products/hybase-shift-b.jpg', 'The HyBase V9 tabletop shifted along its length to the other end', 'And to the other end, up to 480 mm in total.'],
+              ['assets/img/products/hybase-base-light.jpg', 'The HyBase V9 base with an orange light indicating the width of the column', 'Light indication on the base marks the column width.']
+            ]
+          },
+          {
+            id: 'positions',
+            kicker: 'Range of movement',
+            title: 'Every position the procedure needs',
+            intro: 'The V9 moves through a wide range of angles, with several joints moving at the same time so positioning is quicker and the patient slides less.',
+            items: [
+              ['Tilt', 'Trendelenburg and reverse Trendelenburg to 36°, and lateral tilt to 26° to the left or right.'],
+              ['Back plate', 'Up to 90°, or down to 45°.'],
+              ['Leg plates', 'Up to 80° or down to 90°, adjustable individually or together by the electric drive.'],
+              ['Head plate', 'Up to 45° or down to 90°.'],
+              ['Powered body elevator', 'Raises the patient’s body by up to 120 mm.'],
+              ['Table height', 'From 595 mm for neurosurgery to 1,095 mm for orthopaedics, without padding.'],
+              ['Beach-chair position', 'Back plate up 80°, leg plate down 70°, with a 25° Trendelenburg tilt.'],
+              ['Flex and reflex positions', 'Flex: 220° with the back plate down 40° and a 20° reverse Trendelenburg tilt. Reflex: 110° with the back plate up 70° and a 30° Trendelenburg tilt.']
+            ],
+            figures: [
+              ['assets/img/products/hybase-movements.jpg', 'A HyBase V9 table with arrows showing the back plate, leg plate and tilt movements', 'The back, leg and head plates move together.'],
+              ['assets/img/products/hybase-chair.jpg', 'A HyBase V9 table in a seated position with the leg plates apart', 'Seated, with the leg plates raised and apart.'],
+              ['assets/img/products/hybase-leg-down.jpg', 'A HyBase V9 table with a leg plate lowered to hang beside the column', 'A leg plate lowered to hang beside the column.']
+            ]
+          },
+          {
+            id: 'safety',
+            kicker: 'Safety',
+            title: 'Protection for the patient in every position',
+            intro: 'More movement means more to go wrong. The V9 watches the table’s own positions and supports the patient’s weight.',
+            items: [
+              ['Intelligent collision protection (ICPS)', 'A collision-protection algorithm, built on the module recognition system, monitors each movement to prevent the table colliding with the floor or with itself.'],
+              ['Module recognition', 'The lower back plate and the small leg plate recognise the modules fitted to them.'],
+              ['Colour-coded angle indication', 'When the table is tilted or sloped, a colour-coded indicator on the screen shows the angle and gives a timely warning at large Trendelenburg and reverse Trendelenburg angles.'],
+              ['Triple-layer decompression pad', 'A multi-layer composite mattress with a decompression layer, a buffer layer and a support layer, for patients with a BMI of 17 to 35. For heavier patients the buffer layer greatly reduces contact between the body and the support layer, improving support and balancing pressure.'],
+              ['Stable by design', 'An electric base brake holds the table steady, and the table is rated IPX5 against water jets from any direction.']
+            ],
+            figures: [
+              ['assets/img/products/hybase-column.jpg', 'The column of a HyBase V9 with its control panel, below the Megaslide housing', 'The table’s own control panel on the column.'],
+              ['assets/img/products/hybase-tilt.jpg', 'A HyBase V9 with its tabletop tilted, on its base', 'Tabletop tilted on the base.']
+            ]
+          },
+          {
+            id: 'efficiency',
+            kicker: 'Efficiency',
+            title: 'Easy to use, move and clean',
+            intro: 'The V9 is designed around the people using it, from the first position change to the clean-down at the end of the list.',
+            items: [
+              ['Bluetooth hand control', 'A Bluetooth hand control gives unobstructed control in the operating room, with no cable across the floor.'],
+              ['Simultaneous movements', 'Several joints work at once, to increase positioning efficiency and reduce patient sliding.'],
+              ['Bidirectional longitudinal shift', 'A 320 mm head-end shift and a 160 mm foot-end shift on the same table.'],
+              ['Electric leg plates', 'Adjusted individually or synchronously.'],
+              ['One-button plate release', 'A one-button design makes it easy to remove or fit the head and leg plates, and colour instruction marks the part you hold.'],
+              ['Easy to move', 'Four double-swivel castors move the table in any direction. The optional E-drive function adds a fifth electric castor for moving the patient into and out of the operating room.'],
+              ['Easy to clean', 'A bellows-free design and a flat stainless-steel base cover make cleaning simple and give good infection control.']
+            ],
+            figures: [
+              ['assets/img/products/hybase-nurse-hand.jpg', 'A theatre nurse using a Bluetooth hand control beside a HyBase V9 table', 'Bluetooth hand control, with nothing trailing across the room.', true],
+              ['assets/img/products/hybase-megaslide.jpg', 'A close view of the Megaslide housing under the HyBase V9 tabletop', 'The Megaslide housing under the tabletop.'],
+              ['assets/img/products/hybase-dark.jpg', 'A HyBase V9 table seated on a dark background with a light on its base', 'Light indication on the base, in the dark.']
+            ]
+          }
         ]
       },
       {
