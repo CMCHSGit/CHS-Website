@@ -5,8 +5,7 @@
 export const GROUPS = [
   { id: 'high', title: 'High acuity range', blurb: 'Bedside and transport monitoring for emergency departments, theatres, ICU and high-dependency care.' },
   { id: 'mid', title: 'Mid-acuity range', blurb: 'Telemetry and compact monitors for general wards and step-down areas.' },
-  { id: 'vitals', title: 'Vital sign range', blurb: 'Spot-check and continuous vital signs for wards, clinics and aged care.' },
-  { id: 'mri', title: 'MRI monitoring', blurb: 'Patient monitoring for the MRI suite, with wireless modules and magnetic field sensing.' }
+  { id: 'vitals', title: 'Vital sign range', blurb: 'Spot-check and continuous vital signs for wards, clinics and aged care.' }
 ];
 
 export const PRODUCTS = [
@@ -209,6 +208,44 @@ export const PRODUCTS = [
       ['assets/img/monitors/vmax-n1-mrv.jpg', 'Mindray BeneVision VMAX with an N1 transport monitor and an MRV Pod', 'With the VMAX and the N1 transport monitor.']
     ]
   },
+  // Added 04-Dec-2026 from the Mindray brochure (14-Aug-2025), the operator manual (CE, v3.0) and the service manual. The datasheet PDF has no readable text.
+  // The brochure says the pods are drop-tested to 1.5 m, the operator manual says 0.75 m: neither is shown.
+  {
+    slug: 'benevision-mri',
+    group: 'high',
+    name: 'BeneVision MRI',
+    short: 'MRI-compatible patient monitor',
+    tagline: 'Seamless monitoring, every scan assured.',
+    image: 'assets/img/monitors/benevision-mri.jpg',
+    imageAlt: 'The Mindray BeneVision MRI patient monitor: a 15.6-inch touchscreen on a mobile trolley with a push handle, MR symbol and accessory basket',
+    figures: [
+      ['assets/img/monitors/benevision-mri-modules.jpg', 'The BeneVision MRI wireless ECG pod and SpO2 pod, each marked with the MR symbol, with their leadwire and sensor cable', 'The wireless ECG and SpO₂ modules.']
+    ],
+    summary: 'A wireless patient monitor built for the MRI suite: ECG, SpO₂, blood pressure, temperature, invasive pressure and anaesthetic gas monitoring through the scan, with real-time magnetic field sensing and remote monitoring from the central station.',
+    glance: [
+      ['Display', '15.6-inch HD capacitive touchscreen, 1920 × 1080'],
+      ['Weight', 'Main unit up to 40 kg; wireless modules about 200 g each'],
+      ['Battery', 'Main unit at least 8 hours on two batteries; wireless modules at least 12 hours'],
+      ['Wireless', 'ECG and SpO₂ modules are wireless; monitor and control from the central station'],
+      ['Patients', 'Adult, paediatric and neonatal'],
+      ['Parameters', 'ECG, SpO₂, PR, PI, NIBP, 2 temperature, 2 IBP and anaesthetic gas (AG)'],
+      ['MRI use', 'Wireless ECG and SpO₂ modules for 1.5T and 3.0T scanners; main unit operates in fields up to 20 mT'],
+      ['Magnetic field indicator', 'Green up to 20 mT; yellow from 20 to 40 mT with an alarm; red above 40 mT with an alarm'],
+      ['Size', 'Main unit 60 × 140 × 60 cm (W × H × D)'],
+      ['Power supply', '100 to 240 VAC, 50/60 Hz']
+    ],
+    features: [
+      'Made for vital sign monitoring during MRI examinations, including intraoperative MRI, for adult, paediatric and neonatal patients.',
+      'Wireless MRI ECG and SpO₂ modules for 1.5T and 3.0T scanners, with a 4-lead sync ECG algorithm and a fibre-optic SpO₂ sensor with silicone adapters for every age group.',
+      'Modules run for at least 12 hours, charge on the main unit, and can be swapped in seconds.',
+      'MagSense smart field-sense technology measures the magnetic field continuously and gives audio-visual alerts that guide staff to the safe zone. Its built-in rechargeable battery lasts more than 30 days.',
+      'Auto-brake handle: the wheels lock automatically when the handle is released, and can be held unlocked when needed.',
+      'Auto magnetic-filter switch: on entering the magnetic field the monitor switches to magnetic mode, which removes field-induced false alarms and avoids unnecessary interruptions to the scan.',
+      'Central station integration: vital signs and infusion data in one view, with remote monitoring and control of the MRI monitor and infusion pumps without interrupting the scan.',
+      'Enterprise-grade encryption protects data on the medical network.',
+      'A 15.6-inch HD capacitive touchscreen on a mobile trolley.'
+    ]
+  },
   {
     slug: 'benevision-n1',
     group: 'high',
@@ -376,44 +413,6 @@ export const PRODUCTS = [
       'Spot-check mode stores 4,000 sets of data for a maximum of 99 patient IDs.',
       'Data can be exported to a PC or laptop.',
       'Runs on lithium-ion or AA alkaline batteries, with automatic standby and auto-shutdown modes.'
-    ]
-  },
-  // Added 04-Dec-2026 from the Mindray brochure (14-Aug-2025), the operator manual (CE, v3.0) and the service manual. The datasheet PDF has no readable text.
-  // The brochure says the pods are drop-tested to 1.5 m, the operator manual says 0.75 m: neither is shown.
-  {
-    slug: 'benevision-mri',
-    group: 'mri',
-    name: 'BeneVision MRI',
-    short: 'MRI-compatible patient monitor',
-    tagline: 'Seamless monitoring, every scan assured.',
-    image: 'assets/img/monitors/benevision-mri.jpg',
-    imageAlt: 'The Mindray BeneVision MRI patient monitor: a 15.6-inch touchscreen on a mobile trolley with a push handle, MR symbol and accessory basket',
-    figures: [
-      ['assets/img/monitors/benevision-mri-modules.jpg', 'The BeneVision MRI wireless ECG pod and SpO2 pod, each marked with the MR symbol, with their leadwire and sensor cable', 'The wireless ECG and SpO₂ modules.']
-    ],
-    summary: 'A wireless patient monitor built for the MRI suite: ECG, SpO₂, blood pressure, temperature, invasive pressure and anaesthetic gas monitoring through the scan, with real-time magnetic field sensing and remote monitoring from the central station.',
-    glance: [
-      ['Display', '15.6-inch HD capacitive touchscreen, 1920 × 1080'],
-      ['Weight', 'Main unit up to 40 kg; wireless modules about 200 g each'],
-      ['Battery', 'Main unit at least 8 hours on two batteries; wireless modules at least 12 hours'],
-      ['Wireless', 'ECG and SpO₂ modules are wireless; monitor and control from the central station'],
-      ['Patients', 'Adult, paediatric and neonatal'],
-      ['Parameters', 'ECG, SpO₂, PR, PI, NIBP, 2 temperature, 2 IBP and anaesthetic gas (AG)'],
-      ['MRI use', 'Wireless ECG and SpO₂ modules for 1.5T and 3.0T scanners; main unit operates in fields up to 20 mT'],
-      ['Magnetic field indicator', 'Green up to 20 mT; yellow from 20 to 40 mT with an alarm; red above 40 mT with an alarm'],
-      ['Size', 'Main unit 60 × 140 × 60 cm (W × H × D)'],
-      ['Power supply', '100 to 240 VAC, 50/60 Hz']
-    ],
-    features: [
-      'Made for vital sign monitoring during MRI examinations, including intraoperative MRI, for adult, paediatric and neonatal patients.',
-      'Wireless MRI ECG and SpO₂ modules for 1.5T and 3.0T scanners, with a 4-lead sync ECG algorithm and a fibre-optic SpO₂ sensor with silicone adapters for every age group.',
-      'Modules run for at least 12 hours, charge on the main unit, and can be swapped in seconds.',
-      'MagSense smart field-sense technology measures the magnetic field continuously and gives audio-visual alerts that guide staff to the safe zone. Its built-in rechargeable battery lasts more than 30 days.',
-      'Auto-brake handle: the wheels lock automatically when the handle is released, and can be held unlocked when needed.',
-      'Auto magnetic-filter switch: on entering the magnetic field the monitor switches to magnetic mode, which removes field-induced false alarms and avoids unnecessary interruptions to the scan.',
-      'Central station integration: vital signs and infusion data in one view, with remote monitoring and control of the MRI monitor and infusion pumps without interrupting the scan.',
-      'Enterprise-grade encryption protects data on the medical network.',
-      'A 15.6-inch HD capacitive touchscreen on a mobile trolley.'
     ]
   }
 ];
