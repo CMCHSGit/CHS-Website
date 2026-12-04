@@ -750,6 +750,100 @@ export const CATEGORIES = [
   }
 ];
 
+// Added 04-Dec-2026 from "CHS Website content - TV80 and MRI.md". Figures come from Mindray's brochure and a machine-translated datasheet.
+// Left out on purpose until checked against the original Mindray datasheet: the full TV80 mode list, TV80 operating temperature (the sources disagree),
+// PEEP and inspiratory time ranges. No photos yet: the page shows the product name. Which variant (TV80, TV80S, TV85) CHS supplies is unconfirmed.
+export const TV80 = {
+  slug: 'tv80',
+  name: 'TV80 transport ventilator',
+  short: 'ICU-level transport ventilation',
+  tagline: 'Unlimited Adaptability, Uninterrupted Care',
+  summary: 'The Mindray TV80 combines a transport ventilator, a plug-in N1 patient monitor and a high-pressure oxygen cylinder in one unit. It gives ICU-level ventilation for adult, paediatric and neonatal patients while they move between departments or to the ambulance, so the patient stays on the same ventilation support from bedside to destination.',
+  glance: [
+    ['Patient types', 'Adult, paediatric and neonatal'],
+    ['Ventilation', 'Invasive, non-invasive (NIV, CPAP, nCPAP) and oxygen therapy'],
+    ['Tidal volume', 'Adult 100 to 4000 mL, paediatric 20 to 300 mL, neonatal 2 to 100 mL'],
+    ['FiO₂', '21 to 100%'],
+    ['Peak flow', '260 L/min or more'],
+    ['Oxygen therapy flow', '2 to 80 L/min (adult and paediatric), 2 to 20 L/min (neonatal)'],
+    ['Display', '10.1-inch capacitive touchscreen, 1280 × 800'],
+    ['Weight', 'About 6.5 kg, without trolley'],
+    ['Dimensions', '293 × 296 × 254 mm (L × H × W), without trolley'],
+    ['Battery', 'Hot-swappable lithium-ion, 14.4 V, 6600 mAh: 330 minutes with one battery, 660 minutes with two'],
+    ['Charging', 'About 3 hours (one battery) or 6 hours (two batteries)'],
+    ['Oxygen supply', 'High pressure 0.28 to 0.65 MPa, or low pressure'],
+    ['Altitude', 'Compensation up to 7600 m'],
+    ['Protection', 'IP34'],
+    ['Standards', 'ISO 80601-2-84 (EN 794-3), EN 1789, EN 13718-1, RTCA/DO-160G'],
+    ['Connectivity', 'USB, Ethernet, VGA, RS-232; optional 5G, Wi-Fi and Bluetooth'],
+    ['Monitoring', 'Waveforms and loops, EtCO₂ (sidestream and mainstream), SpO₂, ECG, temperature and IBP, through the N1 module'],
+    ['Mounting', 'Handle, fixing base or trolley']
+  ],
+  features: [
+    'Built-in turbine: Mindray describes the unit as more independent and portable because of it. Peak flow of 260 L/min or more supports non-invasive ventilation.',
+    'ICU-level ventilation: invasive and non-invasive ventilation and oxygen therapy for adult, paediatric and neonatal patients, with the same ventilation modes as the Mindray bedside ventilator.',
+    'Intelligent ventilation: AMV (Adaptive Minute Ventilation) with IntelliCycle needs only three parameters set.',
+    'Emergency ventilation: CPRV mode with one-button access, plus a CQI (compression quality index) display.',
+    'Integrated monitoring: the plug-and-play Mindray N1 monitor module adds ECG, SpO₂ and blood pressure, and can bring the bedside ventilator settings across automatically. Data fusion needs the Mindray central monitoring system and an N1.',
+    'Battery and oxygen management: hot-swappable batteries (11 hours or more with two batteries), battery level shown even when the unit is off, a non-consuming O₂ sensor that needs no maintenance, and real-time O₂ consumption monitoring.',
+    'Built for transport: outdoor display mode for bright light, IP34, 20G force resistance, and drop protection from 75 cm on all six sides.',
+    'Optional telemedicine: 5G, Wi-Fi or Bluetooth sends ventilation and vital signs to the hospital in real time, with remote viewing through the central monitoring system or an ePCR system. Needs additional products and licences.'
+  ],
+  notes: 'Functions and products are available in a country once the required registration is complete. Contact us to confirm what is available in New Zealand, including which TV80 variant we supply.'
+};
+
+// BeneFusion MRI Station: a new Infusion area. Mindray calls it "MRI-compatible infusion" with a 20 mT limit and gives no formal "MR Conditional"
+// statement, so do not use that term on the site unless Mindray confirms it.
+export const INFUSION = {
+  id: 'infusion',
+  dir: 'infusion',
+  hubFile: 'infusion.html',
+  title: 'Infusion',
+  brand: 'Mindray',
+  description: 'Mindray BeneFusion MRI Station: MRI-compatible infusion, supplied and supported in New Zealand by Connected Healthcare Systems.',
+  intro: 'Mindray infusion equipment for the MRI suite, supplied and supported by our New Zealand team.',
+  products: [
+    {
+      slug: 'benefusion-mri-station',
+      name: 'BeneFusion MRI Station',
+      short: 'MRI-compatible infusion station',
+      tagline: 'Secure the care, free the flow',
+      summary: 'A mobile, shielded station that holds up to four dedicated BeneFusion pumps inside the MRI room, so infusions continue during a scan without long extension lines running out to pumps in the corridor. Works with 1.5T and 3.0T scanners.',
+      glance: [
+        ['MRI compatibility', '1.5T and 3.0T scanners'],
+        ['Maximum field at the station', '20 mT or less (green zone)'],
+        ['Minimum distance to bore opening', '1.5 m or more'],
+        ['MagSense alarms', '20 to 40 mT: yellow, medium-priority sound. Over 40 mT: red, high-priority sound'],
+        ['Field detection accuracy', 'Within ±10%'],
+        ['Pumps', 'Up to 4 dedicated MRI-compatible pumps (nVP, nSP, eVP, eSP)'],
+        ['Not supported in MRI', 'PCA mode, drop sensor, PCA controller'],
+        ['Dimensions', '560 × 540 × 1540 mm or smaller (L × W × H), trolley without IV pole'],
+        ['Maximum weight', '50 kg or less, trolley and IV pole'],
+        ['Loads', 'IV pole 4 kg or less, table 10 kg or less'],
+        ['Dock battery', 'Lithium-ion, 10.8 V, 2900 mAh: 10 hours or more'],
+        ['Magnet Indicator battery', '720 hours or more (about 30 days)'],
+        ['Display', 'OLED, 3 inch or larger'],
+        ['Wireless', 'IEEE 802.11a/b/g/n/ac'],
+        ['Ingress protection', 'IP33'],
+        ['Operating environment', '5 to 40 °C, 15 to 95% RH non-condensing'],
+        ['Service life', '10 years']
+      ],
+      features: [
+        'MagSense field monitoring: continuous, real-time magnetic field monitoring with LED and audible alarms, so the station is not moved to where the field is too strong.',
+        'Shielding: protects the pumps from the scanner’s magnetic field and isolates electromagnetic interference from the pumps to protect image quality.',
+        'Wireless remote control: start or stop infusions, change rate and manage alarms from outside the room, or from a central monitoring station, without interrupting the scan.',
+        'Four-channel flexible combination of pumps, with an integrated IV pole, IV set management slots and a storage table.',
+        'Transport and safety: an automatic handle brake (the wheels lock when the handle is released), front and back handles, an observation window and a 270° alarm light.',
+        'A safety tether, and a Magnet Indicator unit that runs for about 30 days on one charge.',
+        'Network security: enterprise-grade encryption for the medical network.',
+        'Monitor integration: connects to BeneVision N Series monitors (not the N1) through a BeneLink module, and to the BeneVision central monitoring system within 50 m.'
+      ],
+      notes: 'For MRI-compatible infusion only with the dedicated pumps, which must carry the “MRI station compatible” label. Standard pumps cannot be upgraded. Use it only as described in Mindray’s instructions for use, and talk to us about your scanner and MRI safety process.'
+    }
+  ]
+};
+CATEGORIES.push(INFUSION);
+
 export const VENTILATION = {
   slug: 'ventilation',
   name: 'SV900 and SV700 ventilators',

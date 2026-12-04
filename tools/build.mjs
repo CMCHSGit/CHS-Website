@@ -5,12 +5,12 @@ import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { GROUPS, PRODUCTS } from './products.mjs';
-import { CATEGORIES, VENTILATION, VOCERA, EDUCATION } from './catalog.mjs';
+import { CATEGORIES, VENTILATION, TV80, VOCERA, EDUCATION } from './catalog.mjs';
 
 /* Warranty periods, set by CHS: five years on the BeneHeart R700, D1 Pro, D30, D60 and C Series (C1A, C2); two years on everything else.
    Vocera is not covered by this rule, so it is left out. Each product's own Warranty line in the data is replaced so there is one figure per product. */
 const FIVE_YEAR = ['BeneHeart R700', 'BeneHeart D1 Pro', 'BeneHeart D30', 'BeneHeart D60', 'BeneHeart C Series'];
-for (const p of [...PRODUCTS, ...CATEGORIES.flatMap((c) => c.products), VENTILATION]) {
+for (const p of [...PRODUCTS, ...CATEGORIES.flatMap((c) => c.products), VENTILATION, TV80]) {
   p.glance = [...(p.glance || []).filter(([k]) => k !== 'Warranty'), ['Warranty', FIVE_YEAR.includes(p.name) ? '5 years' : '2 years']];
 }
 
@@ -97,11 +97,12 @@ const SOCIAL = [
 
 const VISIBLE = PRODUCTS.filter((p) => !p.hidden);
 
-// The ten product areas: used by the Solutions menu and the footer.
+// The eleven product areas: used by the Solutions menu and the footer.
 const AREAS = [
   ['monitoring.html', 'Patient monitoring'],
   ['anaesthesia.html', 'Anaesthesia'],
   ['ventilation.html', 'Ventilation'],
+  ['infusion.html', 'Infusion'],
   ['defibrillators.html', 'Defibrillators and AEDs'],
   ['electrocardiography.html', 'Electrocardiography'],
   ['surgical.html', 'Surgical'],
@@ -455,7 +456,7 @@ function productCard(p, r = '', dir = 'monitoring') {
     <div><span class="badge ${p.brand === 'Vocera' ? 'green' : 'purple'}">${p.brand || 'Mindray'}</span></div>
     <h3>${esc(p.name)}</h3>
     <p>${esc(line)}</p>
-    ${arrowLink(`${r}${dir}/${p.slug}.html`, 'View ' + esc(p.name))}
+    ${arrowLink(`${r}${p.href || `${dir}/${p.slug}.html`}`, 'View ' + esc(p.name))}
   </div>
 </article>`;
 }
@@ -723,7 +724,8 @@ write('solutions.html', {
 ${[
     solCard({ id: 'monitoring', img: 'assets/img/monitors/v-series-range.jpg', imgAlt: 'The Mindray BeneVision V Series range of patient monitors, including the portrait VMAX', title: 'Patient monitoring', text: 'High acuity: BeneVision V Series (VMAX, V700, V500 and V200, with the wireless MRV Pod) and the N1 transport monitor. Mid acuity: TM80 telemetry and ePM. Vital signs: VS 9, VS-600 and PM-60.', extra: '<p style="font:var(--type-body-sm)">The V Series is the bedside range. The VS 9 and VS-600 belong to the separate Vital Sign range.</p>', href: '{{r}}monitoring.html', linkText: 'See all monitors' }),
     solCard({ id: 'anaesthesia', img: 'assets/img/a9-anaesthesia.jpg', imgAlt: 'Mindray A9 anaesthesia system', title: 'Anaesthesia', text: 'A9, A7, A5 and A3 anaesthesia systems. The A9 adds Automatic Controlled Anaesthesia, which works towards a target end-tidal agent concentration and FiO₂.', href: '{{r}}anaesthesia.html', linkText: 'See anaesthesia systems' }),
-    solCard({ id: 'ventilation', img: 'assets/img/solution-ventilation.jpg', imgAlt: 'The Mindray SV900 and SV700 ventilators', title: 'Ventilation', text: 'SV900 and SV700 ventilators with sequential support from invasive and non-invasive ventilation to high-flow oxygen, and tools for asynchrony analysis, weaning and respiratory muscle pressure monitoring.', href: '{{r}}ventilation.html', linkText: 'See ventilators' }),
+    solCard({ id: 'ventilation', img: 'assets/img/solution-ventilation.jpg', imgAlt: 'The Mindray SV900 and SV700 ventilators', title: 'Ventilation', text: 'SV900 and SV700 ventilators with sequential support from invasive and non-invasive ventilation to high-flow oxygen, and tools for asynchrony analysis, weaning and respiratory muscle pressure monitoring. Also the TV80 transport ventilator.', href: '{{r}}ventilation.html', linkText: 'See ventilators' }),
+    solCard({ id: 'infusion', img: '', imgAlt: '', title: 'Infusion', text: 'The BeneFusion MRI Station holds up to four dedicated pumps inside the MRI room, with magnetic field monitoring and wireless remote control.', href: '{{r}}infusion.html', linkText: 'See infusion' }),
     solCard({ id: 'defibrillation', img: 'assets/img/products/defib-d1.jpg', imgAlt: 'Mindray BeneHeart D1 Pro AED showing animated guidance on its screen', title: 'Defibrillators and AEDs', text: 'BeneHeart C series and D1 Pro AEDs, and the BeneHeart D30 and D60 defibrillators.', href: '{{r}}defibrillators.html', linkText: 'See defibrillators and AEDs' }),
     solCard({ id: 'ecg', img: 'assets/img/solution-ecg.jpg', imgAlt: 'Mindray BeneHeart R700 electrocardiograph', title: 'Electrocardiography', text: 'BeneHeart R300 and R700 from the R Series electrocardiograph range.', href: '{{r}}electrocardiography.html', linkText: 'See electrocardiographs' }),
     solCard({ id: 'surgical', img: 'assets/img/hybase-table.jpg', imgAlt: 'Mindray HyBase operating table', title: 'Surgical', text: 'HyBase operating tables, HyLED C, HyLED X and HyLED 600 surgical lights, and the Mindray digital operating room.', href: '{{r}}surgical.html', linkText: 'See surgical equipment' }),
@@ -1454,7 +1456,16 @@ productPage({ ...VENTILATION, brand: 'Mindray' }, {
   file: 'ventilation.html',
   crumbs: [['Solutions', 'solutions.html'], ['Ventilation', '']],
   kicker: 'Ventilation',
-  related: [],
+  related: [TV80],
+  relatedDir: 'ventilation',
+  relatedTitle: 'Also in ventilation',
+});
+productPage({ ...TV80, brand: 'Mindray' }, {
+  file: 'ventilation/tv80.html',
+  crumbs: [['Solutions', 'solutions.html'], ['Ventilation', 'ventilation.html'], ['TV80', '']],
+  kicker: 'Ventilation · Transport',
+  related: [{ ...VENTILATION, href: 'ventilation.html', tagline: 'SV900 and SV700 critical care ventilators.' }],
+  relatedTitle: 'Also in ventilation',
 });
 
 /* ---------- Vocera ---------- */
@@ -1680,6 +1691,7 @@ const AZ = [
   ...VISIBLE.map((p) => ({ name: p.name, href: `monitoring/${p.slug}.html`, area: 'Patient monitoring' })),
   { name: 'Mindray A9', href: 'anaesthesia/mindray-a9.html', area: 'Anaesthesia' },
   { name: VENTILATION.name, href: 'ventilation.html', area: 'Ventilation' },
+  { name: TV80.name, href: 'ventilation/tv80.html', area: 'Ventilation' },
   ...CATEGORIES.flatMap((c) => c.products.map((p) => ({ name: p.name, href: `${c.dir}/${p.slug}.html`, area: c.title }))),
   ...VOCERA.products.map((p) => ({ name: p.name, href: `vocera/${p.slug}.html`, area: 'Vocera' }))
 ].sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }));
