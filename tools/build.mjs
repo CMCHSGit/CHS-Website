@@ -6,6 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { GROUPS, PRODUCTS } from './products.mjs';
 import { CATEGORIES, VENTILATION, TV80, VOCERA, EDUCATION } from './catalog.mjs';
+import { applySpecEntries } from './spec-entries.mjs';
 
 /* Warranty periods, set by CHS: five years on the BeneHeart R700, D1 Pro, D30, D60 and C Series (C1A, C2); two years on everything else.
    Vocera is not covered by this rule, so it is left out. Each product's own Warranty line in the data is replaced so there is one figure per product. */
@@ -15,6 +16,8 @@ for (const p of [...PRODUCTS, ...CATEGORIES.flatMap((c) => c.products), VENTILAT
 }
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+// Figures typed into tools/spec-entries.txt (plain text, safe to edit on a phone) are merged into the product data here.
+applySpecEntries([...PRODUCTS, ...CATEGORIES.flatMap((c) => c.products), VENTILATION, TV80, ...VOCERA.products], path.join(ROOT, 'tools/spec-entries.txt'));
 const SITE = 'Connected Healthcare Systems';
 const PHONE = '0800 424 797';
 // Public address of the site, with no trailing slash. Used for the canonical link, og:url, og:image and organisation data, which must be absolute.

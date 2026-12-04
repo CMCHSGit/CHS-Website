@@ -1,0 +1,101 @@
+# Specs and features to add to the website. Type the value after the last "|" and save: the site rebuilds by itself.
+#   slug | Row name | value        -> adds or replaces a row in the Specifications (monitors) or At a glance box
+#   slug | feature | text          -> adds a line at the end of Key features
+#   slug | feature-top | text      -> adds a line at the top of Key features
+# Lines with nothing after the last "|" are ignored. Use the exact slugs below. Figures must be confirmed (units included).
+# Do not put patient information in this file. To remove a figure, delete its line (or ask Claude to change the source).
+
+# ---- Monitors (Specifications table: Display, Waveforms, Screen angle, Weight, Battery, Wireless, Alarm lights) ----
+benevision-v200 | Display |
+benevision-v200 | Waveforms |
+benevision-v200 | Screen angle |
+benevision-v200 | Weight |
+benevision-v200 | Battery |
+benevision-v200 | feature |
+benevision-v200 | feature |
+benevision-v500 | Display |
+benevision-v500 | Waveforms |
+benevision-v500 | Weight |
+benevision-v500 | Battery |
+benevision-v500 | feature |
+benevision-v500 | feature |
+benevision-vmax | Waveforms |
+benevision-vmax | Screen angle |
+benevision-vmax | Weight |
+benevision-vmax | Battery |
+benevision-vmax | feature |
+benevision-v700 | Weight |
+benevision-v700 | Battery |
+epm | Weight |
+epm | Battery |
+vs9 | Display |
+vs9 | Weight |
+vs600 | Display |
+pm60 | Weight |
+
+# ---- Group 1: very light ----
+hylux-hb500 | Light source output |
+hylux-hb500 | LED life |
+hylux-hb500 | Connectors |
+hylux-hb500 | feature |
+up700 | Power output |
+up700 | Modes |
+up700 | Instruments |
+up700 | feature |
+mindray-dor | Included |
+mindray-dor | Video routing |
+mindray-dor | Recording |
+mindray-dor | feature |
+beneheart-d1-pro | Display |
+beneheart-d1-pro | Weight |
+beneheart-d1-pro | Battery life |
+beneheart-d1-pro | Shocks per battery |
+beneheart-d1-pro | Protection rating |
+beneheart-d1-pro | Drop test |
+mindray-a3 | Ventilation modes |
+mindray-a3 | Flow control |
+mindray-a3 | Vaporisers |
+mindray-a3 | Breathing system |
+hybase-v | Load rating |
+hybase-v | Tilt range |
+hybase-v | Slide range |
+hybase-v | Battery |
+hyled-c | Illuminance |
+hyled-c | Colour rendering |
+hyled-c | LED life |
+hyled-c | Arm configurations |
+
+# ---- Group 2: key basics missing ----
+beneheart-d60 | Display |
+beneheart-d60 | Weight |
+beneheart-d60 | Battery |
+beneheart-d60 | Energy range |
+beneheart-d30 | Weight |
+beneheart-d30 | Battery |
+beneheart-d30 | Energy range |
+beneheart-r700 | Weight |
+beneheart-r700 | Battery |
+beneheart-r700 | Channels |
+beneheart-r700 | Sampling rate |
+hyled-x | Illuminance |
+hyled-x | Colour rendering |
+hyled-x | Colour temperature |
+hyled-x | LED life |
+hs-50f | Pressure range |
+hs-50f | Maximum flow |
+hs-50f | Dimensions |
+tex20-series | Screen sizes |
+tex20-series | Battery |
+tex20-series | Transducer connectors |
+tex20-series | Modes |
+te-air-e5m | Battery life |
+te-air-e5m | Transducer frequency |
+te-air-e5m | Image modes |
+te-air-e5m | Weight |
+mx5 | Screen size |
+mx5 | Weight |
+mx5 | Battery |
+mx5 | Transducer connectors |
+mx7 | Screen size |
+mx7 | Weight |
+mx7 | Transducer connectors |

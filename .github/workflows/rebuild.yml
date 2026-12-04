@@ -1,0 +1,45 @@
+# Rebuilds the site whenever the source (tools/, css/, js/, assets/) changes on main, so edits made on a phone
+# in tools/spec-entries.txt (or any source file) update the pages by themselves. If the build or the link check fails,
+# nothing is committed and the run shows a red cross with the reason.
+name: Rebuild site
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/**'
+      - 'css/**'
+      - 'js/**'
+      - 'assets/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rebuild-site
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build the pages
+        run: node tools/build.mjs
+      - name: Check every link and image
+        run: node tools/check.mjs
+      - name: Commit the regenerated pages
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -m "Rebuild site from source"
+            git push
+          else
+            echo "Pages already up to date."
+          fi
