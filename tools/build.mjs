@@ -546,11 +546,11 @@ ${[
     tile({ href: '{{r}}anaesthesia.html', img: 'assets/img/a9-anaesthesia.jpg', alt: 'Mindray A9 anaesthesia workstation', badge: 'Mindray', title: 'Anaesthesia', text: 'A9, A7, A5 and A3 anaesthesia systems' }),
     tile({ href: '{{r}}ventilation.html', img: 'assets/img/solution-ventilation.jpg', alt: 'The Mindray SV900 and SV700 ventilators', badge: 'Mindray', title: 'Ventilation', text: 'SV900 and SV700 critical care ventilators' }),
     tile({ href: '{{r}}defibrillators.html', img: 'assets/img/products/defib-d1.jpg', alt: 'Mindray BeneHeart D1 Pro AED showing animated guidance on its screen', badge: 'Mindray', title: 'Defibrillators and AEDs', text: 'C series and D1 Pro AEDs, D30 and D60 defibrillators' }),
-    tile({ href: '{{r}}vocera.html', img: 'assets/img/vocera-smart-badge.jpg', alt: 'Clinician wearing a Vocera Smartbadge', cls: 'cover', badge: 'Vocera', title: 'Voice communication', text: 'Sync Badge, Smartbadge and alarm notifications' }),
+    tile({ href: '{{r}}vocera.html', img: 'assets/img/products/vocera-platform.png', alt: 'The Vocera platform connecting clinicians, nurse call, monitors and clinical systems', badge: 'Vocera', title: 'Voice communication', text: 'Sync Badge, Smartbadge and alarm notifications' }),
     tile({ href: '{{r}}electrocardiography.html', img: 'assets/img/solution-ecg.jpg', alt: 'Mindray BeneHeart R700 electrocardiograph', badge: 'Mindray', title: 'Electrocardiography', text: 'BeneHeart R300 and R700 ECG systems' }),
     tile({ href: '{{r}}surgical.html', img: 'assets/img/hybase-table.jpg', alt: 'Mindray HyBase operating table', badge: 'Mindray', title: 'Surgical', text: 'HyBase operating tables and HyLED surgical lights' }),
     tile({ href: '{{r}}minimally-invasive-surgery.html', img: 'assets/img/products/hypixel-ux5.jpg', alt: 'Mindray HyPixel UX5 endoscope camera system', badge: 'Mindray', title: 'Minimally invasive surgery', text: 'HyPixel UX5 camera system, light source, insufflator and energy platform' }),
-    tile({ href: '{{r}}ultrasound.html', img: 'assets/img/solution-ultrasound.jpg', alt: 'A clinician reviewing a scan on a Mindray ultrasound system', cls: 'cover', badge: 'Mindray', title: 'Ultrasound', text: 'TEX20, TE9, TE5, TE Air, MX7 and MX5' }),
+    tile({ href: '{{r}}ultrasound.html', img: 'assets/img/products/ultrasound-te5.jpg', alt: 'The Mindray TE5 ultrasound system on its trolley', badge: 'Mindray', title: 'Ultrasound', text: 'TEX20, TE9, TE5, TE Air, MX7 and MX5' }),
     tile({ href: '{{r}}pendants.html', img: 'assets/img/products/hyport-p30-60b.jpg', alt: 'Mindray HyPort P30 and P60 surgical pendants', badge: 'Mindray', title: 'Pendants', text: 'HyPort P30/P60 surgical pendants' })
   ].join('\n')}
     </div>
