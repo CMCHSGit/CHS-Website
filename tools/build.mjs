@@ -823,11 +823,11 @@ ${alarmsSection({ band: true })}
 /* ---------- Monitor pages ---------- */
 const PLATFORM = [
   ['Ultra-HD display', 'VMAX has a 4K UHD capacitive screen (3840 × 2400) with a maximised screen-to-body ratio and only 12 mm bezels.'],
-  ['Adjustable tilt angle', 'V700 and V500 offer 10° of screen angle adjustment.'],
+  ['Adjustable tilt angle', 'V700 and V500 offer 10° of screen angle adjustment, for the best view and comfort at the bedside.'],
   ['360° visible alarm lights', 'When a critical alarm is triggered, the alarm light can be seen from any angle.'],
   ['Intuitive interaction', 'Change the waveform layout, move the quick keys and adjust waveform amplitude directly on screen.'],
   ['Smart voice control', 'Frequent monitoring tasks can be completed hands-free with simple voice commands.'],
-  ['Bedside wireless ecosystem', 'Bluetooth, NFC and Wi-Fi 6 for flexible, reliable connectivity, including real-time transmission of high-definition echo images.'],
+  ['Bedside wireless ecosystem', 'Bluetooth 5.0, NFC and Wi-Fi 6 for flexible, reliable connectivity, including real-time transmission of high-definition echo images.'],
   ['Wireless secondary screen', 'The V Series is compatible with a wireless extended display, a secondary screen that frees up the field of vision and suits the different ways clinical roles observe the patient.'],
   ['Ultrasound integration', 'Cast TE Air (i3P) handheld ultrasound images to the monitor, review them later through U-View on the central station, and see ultrasound haemodynamic parameters aligned with vital signs in HemoSight.'],
   ['Configuration profiles', 'Save default values, screen layout and system configuration for different clinical scenarios, and load them with a tap.']
@@ -835,13 +835,34 @@ const PLATFORM = [
 const MRV = [
   ['3/5/12-lead ECG, RESP', 'Full-parameter monitoring in a wireless pod.'],
   ['SpO₂, NIBP, 2-ch IBP, 2-ch Temp', 'Mindray, Nellcor or Masimo SpO₂.'],
-  ['1.5 m drop test', 'Built for use on the ward and in transport.']
+  ['40% less bedside cable', 'Bedside cable length is cut by 40%, and cable management time by up to 30%.'],
+  ['295 g, 4-hour battery', 'A small pod (147 × 70 × 28.5 mm) with a 1900 mAh battery, charged to 90% in 6 hours.'],
+  ['1.5 m drop test', 'Built for use on the ward and in transport: no damage from a drop from 1.5 m onto six faces.']
+];
+/* Shared V Series detail, from the BeneVision V Series brochure and the VMAX and V700/V500/V200 datasheets (April–May 2025). */
+const PARAMS = [
+  ['Circulatory system', 'ECG with arrhythmia, ST and QT analysis (3/5/6/12-lead, with automatic lead recognition), SpO₂ (Mindray, Masimo or Nellcor), NIBP, up to 8 IBP channels, up to 8 temperature channels, cardiac output (C.O.), PiCCO, FloTrac, ICG, ICP, rSO₂ and CPR quality (CQI).'],
+  ['Respiratory system', 'Respiratory rate, CO₂ (Microstream, mainstream and sidestream), anaesthetic gases (AG), respiratory mechanics (RM) with VCO₂, and energy expenditure (EE) with respiratory quotient (RQ).'],
+  ['Nervous system', 'EEG and aEEG, BIS and BISx4, neuromuscular transmission (NMT) and the Analgesia Nociception Index (ANI).']
+];
+const CAAS = [
+  ['SepsisSight', 'Brings together the signs of sepsis for earlier recognition.'],
+  ['HemoSight', 'Aligns ultrasound haemodynamic parameters with the monitor’s vital signs for display, review and storage.'],
+  ['NeuroSight', 'Neurological monitoring information in one view.'],
+  ['BoA Dashboard', 'A dashboard of the balance of anaesthesia.'],
+  ['And more', 'ST Graphic, EWS, GCS, ECG 24h summary, Pace View, InfusionView, AF summary, and a CPR dashboard in Resus mode.']
+];
+const STORAGE = [
+  ['Trends', '168 hours at 1-minute resolution'],
+  ['Full disclosure', '72 hours, including 12-channel ECG, 8-channel IBP, 1-channel CO₂ and 2-channel RM waveforms'],
+  ['Events', '6,000 events including alarms, 3,000 arrhythmia events and 1,000 NIBP sets'],
+  ['Review', 'ST review for 120 hours, EEG waveforms for 48 hours, and OxyCRG for 24 hours']
 ];
 
 /* One spec table on every monitor. Figures come only from the product data, and a row appears only when there is a figure. */
-const SPEC_ROWS = ['Display', 'Waveforms', 'Screen angle', 'Weight', 'Battery', 'Wireless', 'Alarm lights'];
+const SPEC_ROWS = ['Display', 'Waveforms', 'Size', 'Weight', 'Screen angle', 'Battery', 'Wireless', 'Alarm lights'];
 const ALIASES = { Battery: ['Battery', 'Power'] };
-const FAMILY_DEFAULTS = { Wireless: 'Bluetooth, NFC and Wi-Fi 6', 'Alarm lights': '360° visible' }; // stated for the whole V Series
+const FAMILY_DEFAULTS = { Wireless: 'Bluetooth 5.0, NFC and Wi-Fi 6', 'Alarm lights': '360° visible' }; // stated for the whole V Series
 const specValue = (p, key) => {
   const names = ALIASES[key] || [key];
   const hit = p.glance.find(([k]) => names.includes(k));
@@ -965,9 +986,53 @@ ${p.platform ? `<section class="band" style="padding:72px 0">
     <div class="mini-grid">
 ${PLATFORM.map(([t, d]) => `      <div class="mini"><h3>${t}</h3><p>${d}</p></div>`).join('\n')}
     </div>
+    <div class="fig-row" style="margin-top:32px;grid-template-columns:1fr">
+      <figure><img src="{{r}}assets/img/monitors/v-series-ecosystem.jpg" alt="The BeneVision V Series monitors in a row, with their parameter modules, the MRV Pod and the N1 transport monitor" loading="lazy" sizes="(max-width: 700px) 92vw, 1100px"><figcaption>A scalable wireless ecosystem for critical care: the V Series monitors with their modules, the MRV Pod and the N1 transport monitor.</figcaption></figure>
+    </div>
   </div>
 </section>
-<section class="sec">
+<section class="sec" style="padding:64px 0 72px">
+  <div class="wrap">
+    <div class="chs-overline" style="margin-bottom:12px">Parameters</div>
+    <h2 class="h-lg">Comprehensive parameter monitoring</h2>
+    <p class="lead">Parameter monitoring across the major physiological systems. The modules and accessories are fully compatible with BeneVision N Series monitors.</p>
+    <div class="mini-grid">
+${PARAMS.map(([t, d]) => `      <div class="mini"><h3>${t}</h3><p>${d}</p></div>`).join('\n')}
+    </div>
+  </div>
+</section>
+<section class="band" style="padding:64px 0 72px">
+  <div class="wrap split" style="align-items:start">
+    <div>
+      <div class="chs-overline" style="margin-bottom:12px">iAlarm</div>
+      <h2 class="h-lg">Act ahead of the curve</h2>
+      <p class="lead" style="max-width:none">Guided by expert consensus, clinical guidelines and quality control standards, the iAlarm system uses distinctive alerts to highlight potential patient deterioration, so clinicians can act early.</p>
+      <ul class="feat-list">
+        <li>System-specific insights into abnormal conditions.</li>
+        <li>Pre-configured with 14 combined alarms across the circulatory, respiratory, ECG, neurological and infectious domains.</li>
+        <li>Customisable alarm settings for clinical flexibility, with alarm limit recommendations and the AlarmSight infographic alarm indicator.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="chs-overline" style="margin-bottom:12px">Clinical assistive applications</div>
+      <p style="margin:0 0 16px">Combining extensive vital signs data with clinical expertise and Mindray’s analytics, each application targets a workflow challenge in a particular department.</p>
+      <div class="mini-grid" style="grid-template-columns:1fr">
+${CAAS.map(([t, d]) => `        <div class="mini"><h3>${t}</h3><p>${d}</p></div>`).join('\n')}
+      </div>
+    </div>
+  </div>
+</section>
+<section class="sec" style="padding:64px 0 72px">
+  <div class="wrap">
+    <div class="chs-overline" style="margin-bottom:12px">Data and records</div>
+    <h2 class="h-lg">Review the patient’s story at the bedside</h2>
+    <p class="lead">Each monitor stores trends, events and full disclosure waveforms for review at the bedside. There is also support for barcode scanners (1D and 2D), keyboard and mouse, a remote control and network printers.</p>
+    <div class="mini-grid">
+${STORAGE.map(([t, d]) => `      <div class="mini"><h3>${t}</h3><p>${d}</p></div>`).join('\n')}
+    </div>
+  </div>
+</section>
+<section class="band" style="padding:72px 0">
   <div class="wrap split" style="align-items:start">
     <div>
       <div class="chs-overline" style="margin-bottom:12px">MRV Pod</div>
@@ -979,12 +1044,15 @@ ${PLATFORM.map(([t, d]) => `      <div class="mini"><h3>${t}</h3><p>${d}</p></di
         <li>During CT exams, wireless communication with the N1 lets clinicians watch vital signs from outside the room and start an NIBP measurement if needed.</li>
       </ul>
     </div>
-    <div class="mini-grid" style="grid-template-columns:1fr">
+    <div>
+      <figure class="fig-single"><img src="{{r}}assets/img/monitors/v-series-mrv-n1.jpg" alt="The MRV Pod and an N1 transport monitor working together" loading="lazy" style="width:100%;height:auto;border-radius:12px;background:#fff;box-shadow:var(--shadow-1, 0 1px 3px rgba(0,0,0,.12))"><figcaption style="font:var(--type-body-sm);margin-top:8px">The MRV Pod and N1 transport monitor give one smooth transport solution.</figcaption></figure>
+      <div class="mini-grid" style="grid-template-columns:1fr;margin-top:20px">
 ${MRV.map(([t, d]) => `      <div class="mini"><h3>${t}</h3><p>${d}</p></div>`).join('\n')}
+      </div>
     </div>
   </div>
 </section>
-<section class="band" style="padding:64px 0 72px">
+<section class="sec" style="padding:64px 0 72px">
   <div class="wrap split" style="align-items:start">
     <div>
       <div class="chs-overline" style="margin-bottom:12px">Integration</div>

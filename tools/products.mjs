@@ -21,13 +21,17 @@ export const PRODUCTS = [
     summary: 'The Mindray bedside monitoring range for high-acuity areas: VMAX, V700, V500 and V200, with the wireless MRV Pod and the N1 transport monitor.',
     glance: [
       ['Models', 'VMAX, V700, V500 and V200'],
-      ['Wireless', 'Bluetooth, NFC and Wi-Fi 6'],
+      ['Screens', '25-inch 4K UHD (VMAX), 22-, 18- and 15-inch full HD'],
+      ['Wireless', 'Bluetooth 5.0, NFC and Wi-Fi 6'],
       ['Secondary screen', 'Wireless extended display'],
       ['Alarm lights', '360° visible'],
       ['Network', 'BeneVision central station, up to 3,000 beds'],
       ['Wireless pod', 'MRV Pod']
     ],
     features: [],
+    figures: [
+      ['assets/img/monitors/v-series-side.jpg', 'Side view of a BeneVision V Series monitor showing the screen angle and the built-in recorder', 'Side view: the adjustable screen angle and the optional recorder.']
+    ],
     platform: true
   },
   {
@@ -35,24 +39,37 @@ export const PRODUCTS = [
     group: 'high',
     name: 'BeneVision VMAX',
     short: 'Portrait 4K UHD touchscreen',
-    tagline: 'The flagship of the V Series, with a portrait 4K UHD capacitive screen and very slim bezels.',
+    tagline: 'The flagship of the V Series, with a 25-inch portrait or landscape 4K UHD capacitive screen and very slim bezels.',
     image: 'assets/img/monitors/vmax.jpg',
     imageAlt: 'Mindray BeneVision VMAX patient monitor with a portrait screen on a stand',
-    summary: 'The flagship of the BeneVision V Series: a portrait 4K UHD capacitive screen with only 12 mm bezels.',
+    summary: 'The flagship of the BeneVision V Series: a 25-inch 4K UHD capacitive screen with only 12 mm bezels, which rotates between portrait and landscape and shows up to 16 waveforms.',
     replaces: 'N22/N19',
     glance: [
-      ['Display', '4K UHD capacitive screen, 3840 × 2400'],
+      ['Display', '25-inch 4K UHD capacitive touchscreen, 3840 × 2400'],
+      ['Orientation', 'Rotatable: portrait or landscape'],
+      ['Waveforms', 'Up to 16 (portrait) or 13 (landscape)'],
+      ['Size', '555 × 356 × 58 mm (main unit, excluding handle)'],
+      ['Weight', '9.5 kg (with battery, without recorder or iView)'],
+      ['Battery', '5600 mAh lithium-ion, 5 hours to 90% charge'],
       ['Bezels', '12 mm'],
-      ['Orientation', 'Portrait'],
-      ['Alarm lights', '360° visible'],
-      ['iView', 'Compatible: PACS, LIS and EMR information on screen at the point of care'],
-      ['Secondary screen', 'Compatible with the V Series wireless extended display']
+      ['iView', 'Modular iView available: PACS, LIS and EMR information on screen at the point of care'],
+      ['Secondary screen', 'HDMI output, and compatible with the V Series wireless extended display'],
+      ['Connections', 'Gigabit network, 2 × USB 2.0, 2 × USB 3.0, 2 module rack connectors for SMR or N1 dock']
     ],
     features: [
-      '4K UHD capacitive screen (3840 × 2400) with a maximised screen-to-body ratio and only 12 mm bezels.',
+      'A 25-inch 4K UHD capacitive screen (3840 × 2400) with a maximised screen-to-body ratio and only 12 mm bezels. 178° viewing angle.',
+      'The screen rotates between portrait and landscape. In portrait it shows up to 16 waveforms, in landscape up to 13.',
+      'Pinch to zoom on waveforms, drag to rearrange the waveform and numeric areas, and move the quick keys with one finger.',
       '360° visible alarm lights, so a critical alarm can be seen from any angle.',
-      'iView compatible. iView is Mindray’s tool for bringing information from systems such as PACS, LIS and EMR onto the screen at the point of care, for a one-stop view of the patient.',
-      'Compatible with the V Series wireless extended display, a wireless secondary screen that widens the field of view for different clinical roles.'
+      'Modular iView brings information from systems such as PACS, LIS and EMR onto the screen at the point of care, for a one-stop view of the patient.',
+      'HDMI output for a secondary display, and compatible with the V Series wireless extended display.',
+      'Works with the wireless MRV Pod, and with the N1 transport monitor for seamless transport.',
+      '3/5/6/12-lead ECG with automatic lead recognition, and the full range of V Series parameter modules.'
+    ],
+    figures: [
+      ['assets/img/monitors/vmax-landscape.jpg', 'Mindray BeneVision VMAX patient monitor with the screen in landscape orientation', 'Landscape orientation: up to 13 waveforms.'],
+      ['assets/img/monitors/vmax-angle.jpg', 'Mindray BeneVision VMAX patient monitor seen at an angle, showing its handle and slim bezels', 'Slim 12 mm bezels and a 25-inch 4K UHD screen.'],
+      ['assets/img/monitors/vmax-n1-mrv.jpg', 'Mindray BeneVision VMAX with an N1 transport monitor and an MRV Pod', 'With the N1 transport monitor and the wireless MRV Pod.']
     ],
     platform: true
   },
@@ -68,17 +85,29 @@ export const PRODUCTS = [
     replaces: 'N17',
     journey: true,
     glance: [
-      ['Display', '22-inch full-HD touchscreen'],
+      ['Display', '22-inch full-HD capacitive touchscreen, 1920 × 1080'],
       ['Waveforms', 'Up to 13'],
+      ['Size', '505 × 375 × 220 mm (main unit)'],
+      ['Weight', '9.0 kg (with battery, without recorder or iView)'],
       ['Screen angle', '10° adjustment'],
-      ['Wireless', 'Works with the wireless MRV Pod'],
-      ['Alarm lights', '360° visible']
+      ['Battery', '4 hours, 5600 mAh lithium-ion, 3 hours to 90% charge'],
+      ['iView', 'Modular iView available'],
+      ['Connections', 'Gigabit network, 2 × USB 2.0, 2 × USB 3.0, HDMI for a secondary display, BNC, MRV Pod connector, SMR or N1 dock connector']
     ],
     features: [
-      '22-inch full-HD touchscreen with up to 13 waveforms.',
+      '22-inch full-HD capacitive touchscreen (1920 × 1080) with a 178° viewing angle and up to 13 waveforms.',
       '10° screen angle adjustment, for the best view from the bedside.',
+      'Pinch to zoom on waveforms, drag to rearrange the layout, and overlap IBP waveforms by dragging one onto another.',
       '360° visible alarm lights.',
-      'Works with the wireless MRV Pod for cable-lite monitoring at the bedside.'
+      'Modular iView brings PACS, LIS and EMR information onto the screen at the point of care.',
+      'HDMI output for a secondary display, and compatible with the V Series wireless extended display.',
+      'Works with the wireless MRV Pod for cable-lite monitoring, and supports the N1 dock station.',
+      '3/5/6/12-lead ECG with automatic lead recognition, up to 8 IBP channels and up to 8 temperature channels.'
+    ],
+    figures: [
+      ['assets/img/monitors/v700-angle.jpg', 'Mindray BeneVision V700 patient monitor seen at an angle, with the recorder on its right side', 'The 22-inch full-HD screen, with the optional recorder fitted.'],
+      ['assets/img/monitors/v700-modules.jpg', 'Mindray BeneVision V700 patient monitor with parameter modules fitted', 'Parameter modules fitted alongside the monitor.'],
+      ['assets/img/monitors/v700-mrv-pod.jpg', 'Mindray BeneVision V700 patient monitor with an MRV Pod', 'With the wireless MRV Pod for cable-lite monitoring.']
     ],
     platform: true
   },
@@ -86,20 +115,32 @@ export const PRODUCTS = [
     slug: 'benevision-v500',
     group: 'high',
     name: 'BeneVision V500',
-    short: 'Mid-size bedside monitor',
-    tagline: 'The mid-size model of the V Series, for general high-acuity bedspaces.',
+    short: '18-inch full-HD touchscreen',
+    tagline: 'The mid-size model of the V Series, with an 18-inch full-HD touchscreen for general high-acuity bedspaces.',
     image: 'assets/img/monitors/v500.jpg',
     imageAlt: 'Mindray BeneVision V500 patient monitor on its stand',
-    summary: 'The mid-size bedside monitor in the BeneVision V Series, with the same interface, wireless connectivity and alarm lights as the rest of the range.',
+    summary: 'The mid-size bedside monitor in the BeneVision V Series, with an 18-inch full-HD touchscreen and the same interface, wireless connectivity and alarm lights as the rest of the range.',
     replaces: 'N15',
     glance: [
+      ['Display', '18-inch full-HD capacitive touchscreen, 1920 × 1080'],
+      ['Waveforms', 'Up to 10'],
+      ['Size', '415 × 320 × 215 mm (main unit)'],
+      ['Weight', '7.5 kg (with battery, without recorder)'],
       ['Screen angle', '10° adjustment'],
-      ['Wireless', 'Bluetooth, NFC and Wi-Fi 6'],
-      ['Alarm lights', '360° visible']
+      ['Battery', '4 hours, 5600 mAh lithium-ion, 3 hours to 90% charge'],
+      ['Connections', 'Gigabit network, 2 × USB 2.0, 2 × USB 3.0, HDMI for a secondary display, BNC, MRV Pod connector, SMR or N1 dock connector']
     ],
     features: [
+      '18-inch full-HD capacitive touchscreen (1920 × 1080) with a 178° viewing angle and up to 10 waveforms.',
       '10° screen angle adjustment.',
-      '360° visible alarm lights.'
+      'The same touch interface as the rest of the range: pinch to zoom, drag to rearrange, one-finger layout changes.',
+      '360° visible alarm lights.',
+      'HDMI output for a secondary display, and compatible with the V Series wireless extended display.',
+      'Works with the wireless MRV Pod, and supports the N1 dock station.',
+      'The same parameter modules as the rest of the V Series, which are fully compatible with the N Series.'
+    ],
+    figures: [
+      ['assets/img/monitors/v500-modules.jpg', 'Mindray BeneVision V500 patient monitor with parameter modules fitted', 'Parameter modules fitted alongside the monitor.']
     ],
     platform: true
   },
@@ -107,20 +148,31 @@ export const PRODUCTS = [
     slug: 'benevision-v200',
     group: 'high',
     name: 'BeneVision V200',
-    short: 'Compact bedside monitor',
-    tagline: 'The most compact bedside monitor in the V Series, with the same interface as the larger models.',
+    short: '15-inch full-HD touchscreen',
+    tagline: 'The most compact bedside monitor in the V Series, with a 15-inch full-HD touchscreen and the same interface as the larger models.',
     image: 'assets/img/monitors/v200.jpg',
     imageAlt: 'Mindray BeneVision V200 patient monitor on its stand',
-    summary: 'The most compact bedside monitor in the BeneVision V Series, with the same interface and connectivity as the larger models.',
+    summary: 'The most compact bedside monitor in the BeneVision V Series, with a 15-inch full-HD touchscreen and the same interface and connectivity as the larger models.',
     replaces: 'N12',
     glance: [
-      ['Wireless', 'Bluetooth, NFC and Wi-Fi 6'],
-      ['Alarm lights', '360° visible'],
-      ['Interface', 'Same as the rest of the V Series']
+      ['Display', '15-inch full-HD capacitive touchscreen, 1920 × 1080'],
+      ['Waveforms', 'Up to 8'],
+      ['Size', '340 × 290 × 170 mm (main unit)'],
+      ['Weight', '5.0 kg (with battery, without recorder)'],
+      ['Battery', '4 hours, 5600 mAh lithium-ion, 3 hours to 90% charge'],
+      ['Connections', 'Gigabit network, 2 × USB 2.0, 2 × USB 3.0, HDMI for a secondary display, BNC, MRV Pod connector, SMR or N1 dock connector']
     ],
     features: [
+      '15-inch full-HD capacitive touchscreen (1920 × 1080) with a 178° viewing angle and up to 8 waveforms.',
+      'Compact at 5.0 kg, for tight bedspaces.',
+      'The same touch interface and configuration profiles as the rest of the V Series.',
       '360° visible alarm lights.',
-      'The same interface and configuration profiles as the rest of the V Series.'
+      'HDMI output for a secondary display, and compatible with the V Series wireless extended display.',
+      'Works with the wireless MRV Pod, and supports the N1 dock station.'
+    ],
+    figures: [
+      ['assets/img/monitors/v200-modules.jpg', 'Mindray BeneVision V200 patient monitor with parameter modules fitted', 'Parameter modules fitted alongside the monitor.'],
+      ['assets/img/monitors/v200-trolley.jpg', 'Mindray BeneVision V200 patient monitor on a trolley', 'On a trolley, for use where there is no wall or pole mount.']
     ],
     platform: true
   },
