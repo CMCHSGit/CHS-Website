@@ -784,14 +784,14 @@ export const TV80 = {
     ['Mounting', 'Handle, fixing base or trolley']
   ],
   features: [
-    'Built-in turbine: Mindray describes the unit as more independent and portable because of it. Peak flow of 260 L/min or more supports non-invasive ventilation.',
+    'Built-in turbine: makes the unit more independent and portable. Peak flow of 260 L/min or more supports non-invasive ventilation.',
     'ICU-level ventilation: invasive and non-invasive ventilation and oxygen therapy for adult, paediatric and neonatal patients, with the same ventilation modes as the Mindray bedside ventilator.',
     'Intelligent ventilation: AMV (Adaptive Minute Ventilation) with IntelliCycle needs only three parameters set.',
     'Emergency ventilation: CPRV mode with one-button access, plus a CQI (compression quality index) display.',
     'Integrated monitoring: the plug-and-play Mindray N1 monitor module adds ECG, SpO₂ and blood pressure, and can bring the bedside ventilator settings across automatically. Data fusion needs the Mindray central monitoring system and an N1.',
     'Battery and oxygen management: hot-swappable batteries (11 hours or more with two batteries), battery level shown even when the unit is off, a non-consuming O₂ sensor that needs no maintenance, and real-time O₂ consumption monitoring.',
     'Built for transport: outdoor display mode for bright light, IP34, 20G force resistance, and drop protection from 75 cm on all six sides.',
-    'All-in-one transport: Mindray describes the TV80 as bringing together the ventilator, patient monitor, infusion pump and high-pressure oxygen cylinder, so clinicians carry fewer devices and switch fewer cables during a transfer.',
+    'All-in-one transport: the TV80 brings together the ventilator, patient monitor, infusion pump and high-pressure oxygen cylinder, so clinicians carry fewer devices and switch fewer cables during a transfer.',
     'Ventilation for every patient: from newborns to adults, for lung protection or weaning, from invasive and non-invasive ventilation through to oxygen therapy.',
     'Precise FiO₂ adjustment from 21% to 100%, and AMV adjusts ventilation parameters automatically as the patient’s status changes.',
     'Outdoor mode: one touch improves how the screen reads in sunlight or bright ambient light.',
@@ -803,7 +803,7 @@ export const TV80 = {
       id: 'transport',
       kicker: 'Intra-hospital transport',
       title: 'From bedside to destination, without starting again',
-      intro: 'Mindray designed the TV80 around the three stages of a transfer, so the patient keeps the same ventilation and monitoring from the ward to the scanner, theatre or ICU.',
+      intro: 'The TV80 is designed around the three stages of a transfer, so the patient keeps the same ventilation and monitoring from the ward to the scanner, theatre or ICU.',
       items: [
         ['Prepare in one step', 'The ventilator and the N1 monitor module plug in together. The settings of the bedside ventilator come across automatically, so nothing is set by hand.'],
         ['Monitored on the move', 'The monitor module keeps watching the patient without reconnecting cables, and records ECG, SpO₂ and blood pressure throughout. Data can reach the central monitoring system wirelessly in real time.'],
@@ -819,7 +819,7 @@ export const TV80 = {
       id: 'environment',
       kicker: 'Built for the field',
       title: 'Adapting to the most demanding environment',
-      intro: 'Mindray says the TV80 is built to keep working in severe cold, heat, heavy rain and rough terrain, and that it meets transport vehicle standards and supports different types of transport.',
+      intro: 'The TV80 is built to keep working in severe cold, heat, heavy rain and rough terrain, and is rated to the transport standards listed below.',
       items: [
         ['-20 to 50 °C', 'Working temperature range.'],
         ['7600 m', 'Automatic altitude compensation.'],

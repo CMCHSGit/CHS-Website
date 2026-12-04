@@ -988,7 +988,7 @@ ${MRV.map(([t, d]) => `      <div class="mini"><h3>${t}</h3><p>${d}</p></div>`).
       <p class="lead" style="max-width:none;margin:0">The monitoring network with the BeneVision central station adapts to your existing hospital systems.</p>
     </div>
     <ul class="feat-list">
-      <li>Supports DNS and DHCP, and scales to large networks (Mindray’s V Series brochure cites up to 3,000 beds).</li>
+      <li>Supports DNS and DHCP, and scales to large networks of up to 3,000 beds.</li>
       <li>Integrates with EMR, CIS and HIS through the eGateway or built-in HL7 protocols.</li>
       <li>Multi-layered data security, from access control to encrypted transmission and data integrity.</li>
     </ul>
@@ -1099,7 +1099,7 @@ write('anaesthesia/mindray-a9.html', {
     <div>
       <div class="chs-overline" style="margin-bottom:16px">High flow nasal cannula</div>
       <h2 class="h-lg">Integrated HFNC for induction</h2>
-      <p class="lead" style="max-width:none">Mindray cites up to 30 minutes of safe apnoeic oxygenation with HFNC in published studies, and the A9 has HFNC built in for induction. This makes intubation easier for patients with poor oxygen saturation, such as bariatric, paediatric and critically ill patients, or those with a known difficult airway.</p>
+      <p class="lead" style="max-width:none">Published studies cite up to 30 minutes of safe apnoeic oxygenation with HFNC, and the A9 has HFNC built in for induction. This makes intubation easier for patients with poor oxygen saturation, such as bariatric, paediatric and critically ill patients, or those with a known difficult airway.</p>
       <p class="lead" style="max-width:none;margin:0">It is built into the A9, so no separate device is needed.</p>
     </div>
     <img class="fig" src="{{r}}assets/img/a9-hfnc.jpg" alt="The A9 high flow nasal cannula panel, with total flow and O₂ controls, during induction" loading="lazy">

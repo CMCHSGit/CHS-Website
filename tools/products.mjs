@@ -22,7 +22,7 @@ export const PRODUCTS = [
       ['Models', 'VMAX, V700, V500 and V200'],
       ['Wireless', 'Bluetooth, NFC and Wi-Fi 6'],
       ['Alarm lights', '360° visible'],
-      ['Network', 'BeneVision central station; Mindray cites up to 3,000 beds'],
+      ['Network', 'BeneVision central station, up to 3,000 beds'],
       ['Wireless pod', 'MRV Pod']
     ],
     features: [],
