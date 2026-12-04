@@ -365,21 +365,109 @@ export const CATEGORIES = [
       {
         slug: 'mindray-dor',
         name: 'Digital operating room (DOR)',
-        short: 'Centralised information management for the theatre',
-        tagline: 'Mindray’s digital operating room, for centralised information management across the theatre.',
-        image: P + 'mindray-dor.jpg',
+        short: 'One control surface for the whole theatre',
+        tagline: 'Mindray’s digital operating room routes, records, streams and shares every image in the theatre, and controls the equipment from one screen.',
+        image: P + 'dor-room.jpg',
         imageFit: 'cover',
-        imageAlt: 'A Mindray digital operating room with ceiling pendants, surgical lights, an operating table and monitors',
-        summary: 'Mindray’s digital operating room (DOR) brings information from the equipment in the theatre together for centralised management. The HyPixel UX5 endoscope camera system can be integrated into it.',
+        imageAlt: 'A nurse using a tablet in a Mindray digital operating room, with the wall displays, surgical lights and operating table behind',
+        summary: 'Mindray’s digital operating room (DOR) routes, records and shares every image in the theatre, and can drive the Mindray equipment in the room from one wall terminal, a tablet, or a saved scene. It comes in two configurations: fully integrated with Mindray devices, or open to equipment from any supplier.',
         glance: [
-          ['Purpose', 'Centralised information management for the operating room'],
+          ['Video routing', 'Up to 11 concurrent inputs and 11 concurrent outputs, any-to-any'],
+          ['Resolution', '4K UHD (3840 × 2160) at 60 fps, HDR, 3D input supported'],
+          ['Perceived latency', '32 ms or less end-to-end'],
+          ['Transport', 'SDVoE over 10 gigabit Ethernet, uncompressed'],
+          ['Encoder inputs', 'HDMI 2.0 and 12G-SDI'],
+          ['Recording', 'Up to 4 simultaneous 4K channels with audio, stills capture, server and removable USB storage'],
+          ['Live streaming', 'Up to 32 Mbps'],
+          ['Conferencing', 'Up to 4 participants, encrypted, shared multi-user annotation'],
+          ['Clinical integration', 'PACS, HIS, LIS and EMR, with HL7 patient import'],
+          ['Control terminal', '24-inch in-wall touch terminal on a dedicated control PC'],
+          ['Large displays', 'One or two 65-inch flush in-wall displays, touch optional'],
+          ['Medical displays', '31-inch 4K, 31-inch 4K-3D and 27-inch 4K (all optional)'],
+          ['Mobile control', 'Windows tablet and a dedicated wireless access point'],
           ['Integrates with', 'HyPixel UX5 endoscope camera system']
         ],
         features: [
-          'Centralised information management for the operating room.',
+          'One interface: the wall terminal and the tablet have the same authority over routing, recording, conferencing, scene recall and device control.',
+          'Controls the Mindray surgical lights, operating tables, endoscopy camera systems and light sources, energy platforms, insufflators, irrigation and suction, and fluid management from the same screen (subject to regional regulatory clearance).',
+          'One-touch scene recall: a surgeon’s routing layout, light settings, camera profile and device parameters are saved once and recalled at the start of a case.',
+          'Built into the wall, not on a trolley: a 24-inch touch terminal and one or two 65-inch displays flush behind one continuous glass surface.',
+          'AV over IP on a 10-gigabit Ethernet fabric, so the network is the matrix. Adding a source means adding an endpoint and a port, not replacing a switcher.',
+          'Open to any source with an HDMI 2.0 or 12G-SDI output, including endoscopy towers, ultrasound, C-arms and microscopes from any supplier.',
+          'Records, streams and shares every image, with up to four 4K recording channels, live streaming and encrypted conferencing for teaching.',
           'The HyPixel UX5 endoscope camera system can be integrated into the Mindray digital operating room.'
         ],
-        notes: 'Contact us to discuss your theatre and to receive the full specification.'
+        notes: 'Device control is for Mindray equipment and is subject to regional regulatory clearance. Contact us to discuss your theatre and to receive the full specification.',
+        sections: [
+          {
+            id: 'configurations',
+            kicker: 'Two configurations',
+            title: 'Fully integrated, or open to every supplier',
+            intro: 'DOR is specified around what the hospital owns. Choose the integrated configuration for a Mindray theatre, or the open configuration to bring in equipment from other suppliers on equal terms.',
+            items: [
+              ['Fully integrated', 'DOR is specified alongside Mindray surgical lights, operating tables, endoscopy, energy, insufflation and fluid management. It routes, records and shares every image, and it also drives those devices from the wall terminal, a tablet, or a single saved scene.'],
+              ['Open (vendor neutral)', 'Video is converted to IP at the source, so compatibility is decided by signal format, not by supplier. Orthopaedic and laparoscopic towers, C-arms, ultrasound, microscopes, energy platforms and patient monitors all connect on equal terms, including SDI-only laparoscopes that some competing platforms cannot accept.'],
+              ['Sized for a ten-year life', 'The endoscopy tower a hospital buys in future does not have to be the one it buys today, and it does not have to be Mindray’s. A DOR room is re-sized as the hospital’s plans change, without a rack rebuild or re-cabling.'],
+              ['Patient monitors on the surgeon’s screen', 'Vitals can be shown on the surgeon’s screen without turning the head, alongside prior imaging and patient data pulled from PACS, HIS, LIS and EMR over HL7.']
+            ],
+            figures: [
+              ['assets/img/products/dor-wall.jpg', 'A Mindray DOR wall: a control terminal, a PACS display and a surgical image display behind one continuous glass surface', 'The wall: control terminal, PACS display and surgical image, flush behind one continuous glass surface.', true]
+            ]
+          },
+          {
+            id: 'control',
+            kicker: 'Control',
+            title: 'The whole theatre, in one hand',
+            intro: 'Every controllable device in the room appears on one screen, in an interface that mirrors the physical control panel it replaces, so nobody has to learn a second version of a device they already know.',
+            items: [
+              ['In-wall control terminal', 'A dedicated 24-inch touch control terminal is the operational heart of the theatre: a purpose-built control PC with its own standby, emergency stop and USB ports for media export.'],
+              ['Large and medical displays', 'One or two 65-inch displays sit flush to the wall, and either can be specified as touch for PACS review and image annotation. Add 31-inch 4K and 4K-3D, or 27-inch 4K, medical displays on booms or lights where the surgeon needs them.'],
+              ['Wireless tablet', 'DOR runs from a standard Windows tablet on the hospital wireless network with the same authority as the wall terminal, from wherever the clinician is standing. It is precise, immediate and moves with the person who needs it, and it can carry other clinical software the hospital already runs.'],
+              ['Scene presets', 'A surgeon’s routing layout, light settings, camera profile and device parameters are saved once and recalled with one touch, so the room is ready before the first person scrubs.'],
+              ['No walking around the room', 'Surgical light, operating table, energy platform, insufflator, endoscope camera and light source, and room audio can all be adjusted from the sterile field without anyone leaving position.'],
+              ['How it connects', 'Devices reach DOR through a wireless control layer: a main control box on the room network, sub-boxes at the equipment, and Bluetooth LE or RS485 to the device itself. There are no new cable trays.']
+            ],
+            figures: [
+              ['assets/img/products/dor-wall-angle.jpg', 'A Mindray DOR wall seen at an angle, with the control terminal, two large displays and a keyboard tray', 'The control terminal, two 65-inch displays and a keyboard tray.'],
+              ['assets/img/products/dor-terminal.jpg', 'A clinician using the keyboard tray beside the Mindray DOR wall terminal', 'Working at the wall terminal.'],
+              ['assets/img/products/dor-touch.jpg', 'A clinician touching a DOR display, with a patient anatomy model on the large screen', 'Touch on the large display for PACS review and annotation.']
+            ]
+          },
+          {
+            id: 'network',
+            kicker: 'AV over IP',
+            title: 'The network is the matrix',
+            intro: 'Most operating-room integration runs on a matrix switcher: a fixed box in a rack with a fixed number of inputs and outputs. DOR converts every source to IP where it enters the system and carries it on a 10-gigabit Ethernet fabric (standards-based SDVoE over off-the-shelf switching).',
+            items: [
+              ['Grows a port at a time', 'Up to 11 concurrent inputs and 11 concurrent outputs per room today, with headroom in the fabric. To add a device, plug the encoder into the nearest network port.'],
+              ['Reach another theatre', 'Any source in any operating room can go to any screen in any operating room, over the fibre the hospital already owns.'],
+              ['No drop-outs on switching', 'The decoder holds the display timing constant, so the source behind the picture changes and the display never lets go.'],
+              ['Latency you cannot see', 'Uncompressed transport at sub-millisecond latency, with end-to-end perceived delay of 32 ms or less, against a human visual persistence threshold of 100 to 300 ms.'],
+              ['Built into the signal path', 'Multiview, picture-in-picture and scaling are built into the endpoint, and recording, streaming and conferencing need no extra hardware or consumed outputs.'],
+              ['A failure that stays small', 'One encoder carries one source. If it fails, the theatre keeps running, because no single component takes the whole room with it.'],
+              ['Format-agnostic encoders', 'Each encoder accepts HDMI 2.0 and 12G-SDI and produces two streams at once: uncompressed SDVoE for the theatre displays, and a compressed stream for preview, recording and streaming. It is powered by 12 V DC or PoE.'],
+              ['Simple cabling', 'One network drop per endpoint, copper or fibre, instead of one dedicated run per source and per display back to a rack.']
+            ]
+          },
+          {
+            id: 'teaching',
+            kicker: 'Recording and teaching',
+            title: 'Record, annotate, conference and archive as one object',
+            intro: 'Because the imaging chain and the device chain are the same platform, a case is recorded, annotated, indexed against the patient record and filed as one object, not stitched together afterwards from separate systems.',
+            items: [
+              ['Recording', 'Up to four simultaneous channels, each at 4K with audio, plus stills capture, to the server and to removable USB storage.'],
+              ['Live streaming', 'Streams at up to 32 Mbps, produced at the encoder rather than by a bolt-on box.'],
+              ['Conferencing and teaching', 'Up to four participants in encrypted meetings, with shared multi-user annotation over the live surgical image on the theatre wall and at every invited screen. Independent meetings can run at the same time.'],
+              ['One searchable archive', 'Each recording has the patient record attached, and every case is filed in one searchable case archive.'],
+              ['Clinical integration', 'PACS, HIS, LIS and EMR, with HL7 patient import.'],
+              ['Audio', 'Lavalier wireless microphone, ceiling speakers and a power amplifier, with Bluetooth and local music playback.']
+            ],
+            figures: [
+              ['assets/img/products/dor-conference.jpg', 'A meeting room with a large screen showing a live surgical image', 'Live surgical images shared to a meeting room.'],
+              ['assets/img/products/dor-lecture.jpg', 'A lecture theatre with a large screen showing a live surgical image', 'Or to a lecture theatre, for teaching.']
+            ]
+          }
+        ]
       }
     ]
   },
