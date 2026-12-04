@@ -22,6 +22,7 @@ export const PRODUCTS = [
     glance: [
       ['Models', 'VMAX, V700, V500 and V200'],
       ['Wireless', 'Bluetooth, NFC and Wi-Fi 6'],
+      ['Secondary screen', 'Wireless extended display'],
       ['Alarm lights', '360° visible'],
       ['Network', 'BeneVision central station, up to 3,000 beds'],
       ['Wireless pod', 'MRV Pod']
@@ -43,11 +44,15 @@ export const PRODUCTS = [
       ['Display', '4K UHD capacitive screen, 3840 × 2400'],
       ['Bezels', '12 mm'],
       ['Orientation', 'Portrait'],
-      ['Alarm lights', '360° visible']
+      ['Alarm lights', '360° visible'],
+      ['iView', 'Compatible: PACS, LIS and EMR information on screen at the point of care'],
+      ['Secondary screen', 'Compatible with the V Series wireless extended display']
     ],
     features: [
       '4K UHD capacitive screen (3840 × 2400) with a maximised screen-to-body ratio and only 12 mm bezels.',
-      '360° visible alarm lights, so a critical alarm can be seen from any angle.'
+      '360° visible alarm lights, so a critical alarm can be seen from any angle.',
+      'iView compatible. iView is Mindray’s tool for bringing information from systems such as PACS, LIS and EMR onto the screen at the point of care, for a one-stop view of the patient.',
+      'Compatible with the V Series wireless extended display, a wireless secondary screen that widens the field of view for different clinical roles.'
     ],
     platform: true
   },
