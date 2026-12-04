@@ -1227,8 +1227,8 @@ write('about.html', {
     <div style="display:flex;flex-direction:column;gap:20px">
       <img class="photo" src="{{r}}assets/img/about-team.jpg" alt="The Connected Healthcare Systems team" loading="lazy">
       <div class="stat-card">
-        <div><div class="n">36</div><div class="l">people, all in New Zealand</div></div>
-        <div><div class="n g">1994</div><div class="l">supplying New Zealand hospitals</div></div>
+        <div><div class="n">36</div><div class="l">staff, all based in New Zealand</div></div>
+        <div><div class="n g"><span class="since">Since</span> 1994</div><div class="l">supplying New Zealand hospitals</div></div>
       </div>
     </div>
   </div>
