@@ -107,16 +107,25 @@
   <div class="wrap prod-cols">
     <div>
       <h2 style="font:var(--type-h1);margin:0 0 16px">Key features</h2>
-      <ul class="feat-list">
+      <ul class="feat-list is-capped" id="feat-list">
+        <li>Four components that can be combined in any way to suit the unit: the Central Station at the nurse station (admit and discharge patients, manage alarms, highest management authority), the WorkStation for a care group or supervisor, the ViewStation for a shared view, and the CMS Viewer on a phone, tablet or laptop.</li>
+        <li>A WorkStation lets staff adjust settings such as alarm limits, and the change is synchronised with the bedside monitor and the Central Station.</li>
+        <li>A ViewStation can be placed anywhere a shared view helps, such as a doctors’ lounge or a corridor. It shows synchronised real-time waveforms and alarms, has an optional touchscreen, and can show patients admitted to different Central Stations.</li>
+        <li>Telemetry patients can be located: real-time and historical location information helps find a patient when needed.</li>
+        <li>Review tools help clinicians check the history: ST graphics that show the change from baseline, full disclosure, ABPM analysis reports that can be printed, and 12-lead ECG reports in a standard format that can feed an ECG management system.</li>
+        <li>Information from integrated devices such as ventilators sits alongside the monitor data, so everything for the patient is in one place.</li>
+        <li>Works across Mindray’s monitoring range, from vital signs monitors to the BeneVision N Series and TM80 telemetry, with the same style of interface across them.</li>
+        <li>Built on a standard three-layer network with DNS and DHCP, so it fits into your existing infrastructure. Quality-of-service support protects data transfer when the network is congested.</li>
         <li>Continuous, real-time access to patient monitoring data, across wireless transport solutions, patient monitors, telemetry transmitters and third-party devices connected through BeneLink.</li>
         <li>A server that can be installed locally in one department or virtually on existing hospital servers, and scaled across the hospital.</li>
-        <li>Safe, secure central storage, with encryption to protect against cybersecurity threats.</li>
-        <li>High-availability server clustering for resilience, and a 48-hour backfilling mechanism so patient data is not lost.</li>
-        <li>One server supports up to 32 workstations, 128 monitoring devices and 2000 VS9 vital signs monitors, and keeps 240 hours of full-disclosure waveforms and trend data.</li>
-        <li>Workstations let users view, edit and interact with networked monitors. The CMS Viewer gives remote access from a PC or laptop, and the CMS Mobile app shows real-time data on a smartphone.</li>
-        <li>Clinical assistive applications help caregivers make quick, confident decisions.</li>
-        <li>With the eGateway, two-way communication with ADT and third-party electronic patient record systems.</li>
+        <li class="feat-more">Safe, secure central storage, with encryption to protect against cybersecurity threats.</li>
+        <li class="feat-more">High-availability server clustering for resilience, and a 48-hour backfilling mechanism so patient data is not lost.</li>
+        <li class="feat-more">One server supports up to 32 workstations, 128 monitoring devices and 2000 VS9 vital signs monitors, and keeps 240 hours of full-disclosure waveforms and trend data.</li>
+        <li class="feat-more">Workstations let users view, edit and interact with networked monitors. The CMS Viewer gives remote access from a PC or laptop, and the CMS Mobile app shows real-time data on a smartphone.</li>
+        <li class="feat-more">Clinical assistive applications help caregivers make quick, confident decisions.</li>
+        <li class="feat-more">With the eGateway, two-way communication with ADT and third-party electronic patient record systems.</li>
       </ul>
+      <button type="button" class="btn secondary feat-toggle" aria-expanded="false" aria-controls="feat-list" data-more="Show 6 more features" data-less="Show fewer features">Show 6 more features</button>
       <p style="font:var(--type-body-sm);margin-top:20px">Functions and products are available in a country once the required registration is complete. Contact us to confirm what is available in New Zealand.</p>
       
       
@@ -127,12 +136,16 @@
         <table class="spec-table compact">
           <caption class="sr">BeneVision CMS specifications</caption>
           <tbody>
+            <tr><th scope="row">Display</th><td>Up to 4 waveforms per patient on the main screen, and up to 11 for one patient in detail</td></tr>
             <tr><th scope="row">Server</th><td>Physical or virtual, from one department to a whole hospital</td></tr>
             <tr><th scope="row">Capacity</th><td>One server supports up to 32 workstations, 128 monitoring devices and 2000 VS9 vital signs monitors</td></tr>
             <tr><th scope="row">Data kept</th><td>240 hours of full-disclosure waveforms and trends; 48-hour backfilling</td></tr>
             <tr><th scope="row">Viewing</th><td>Workstations, ViewStations, CMS Viewer on a PC, and the CMS Mobile app on iOS or Android</td></tr>
             <tr><th scope="row">Third-party devices</th><td>Through the BeneLink module</td></tr>
             <tr><th scope="row">Integration</th><td>Two-way ADT and EPR links with the eGateway</td></tr>
+            <tr><th scope="row">Station types</th><td>Central Station, WorkStation (interactive), ViewStation (view only) and CMS Viewer, combined as needed</td></tr>
+            <tr><th scope="row">Review</th><td>ST graphics, full disclosure, ABPM analysis and 12-lead ECG reports, plus historic review of discharged patients</td></tr>
+            <tr><th scope="row">Security</th><td>Enterprise encryption, password policies, application whitelisting and mirrored hard disks</td></tr>
           </tbody>
         </table>
       </div></div>

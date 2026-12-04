@@ -341,9 +341,20 @@ mis.products.splice(hs, 0,
     glance: [
       ['Energy control', 'Real-time regulation based on tissue characteristics'],
       ['Compensation', 'Compensates for transmission loss and ageing attenuation'],
-      ['Sockets', 'Monopolar and bipolar sockets for a range of plug types']
+      ['Sockets', 'Monopolar and bipolar sockets for a range of plug types; two monopolar sockets and one bipolar socket'],
+      ['Screen', '8-inch LCD touch screen, 1024 × 768'],
+      ['Algorithms', 'Signals collected 20 million times a second, with energy regulated 2000 times a second'],
+      ['Neutral electrode', 'Adult or neonatal types, split or non-split'],
+      ['Supplied with', 'Generator, and a single-pedal and a double-pedal footswitch for HF instruments']
     ],
     features: [
+      'An 8-inch LCD touch screen where one tap switches mode or adjusts power.',
+      'Every instrument socket shows whether an instrument is in position and whether it is working.',
+      'A one-key recovery button restores the settings the instruments had before the last shutdown.',
+      'Settings can be preset and saved under names of your choice, so each surgeon’s preferred configuration is quick to select.',
+      'The precise regulation algorithm collects signals 20 million times a second and regulates energy 2000 times a second, so energy follows the tissue as it changes and cuts smoothly through different tissues.',
+      'Supports adult or neonatal neutral electrodes, and split or non-split types.',
+      'A USB port for system upgrades.',
       'Precise energy control: energy is regulated in real time to the characteristics of the tissue, for smooth cutting of different tissues with an HF instrument.',
       'Energy compensation: the algorithm compensates for transmission loss and is not affected by ageing of the instrument, so the output stays at the value that was set.',
       'Compatible with a range of monopolar and bipolar plugs, including banana and coaxial types.'
@@ -376,10 +387,24 @@ export const RADIOLOGY = {
         ['Stitching', 'iStitch automatic stitching function (optional)'],
         ['Table', 'One-piece floating table, with a floor track that carries more than 170 kg'],
         ['Touchscreen', '12.3-inch multi-touch screen'],
-        ['Workstation', 'Console workstation, with an optional dedicated diagnostic monitor']
+        ['Workstation', 'Console workstation, with an optional dedicated diagnostic monitor'],
+        ['Generator', 'High-frequency generator, 40 to 150 kV, with manual, AEC and mAs exposure modes; power options across the series from 30 kW to 65 kW'],
+        ['Anatomical programs', '1000 preset positions (APR) with a body position diagram'],
+        ['Detector sizes', '35 × 43 cm or 43 × 43 cm flat panel, a-Si with a CsI scintillator, 140 µm pixels, 16-bit'],
+        ['Detector use', 'Wireless or wired, IP54, about 850 exposures or 4 hours per charge, automatic charging in the holder'],
+        ['Detector sharing', 'M-Share lets a detector be shared between Mindray X-ray devices'],
+        ['Acquisition computer', 'Windows 10, 23.8-inch screen (dual screen optional), DROC exam software'],
+        ['Connectivity', 'DICOM 3.0 (worklist, storage, print, MPPS, query/retrieve); PACS, HIS and RIS connection'],
+        ['Dose', 'DAP (dose area product) measurement shown in the software']
       ],
       features: [
         'A streamlined design for better efficiency.',
+        'A 1000-position anatomical program (APR) library with a body position diagram, exposure parameters that can be adjusted and saved, and common positions that can be set up by your team.',
+        'Paediatric exam protocols for newborns to six-year-olds, divided by age, with positioning that adapts to the patient’s age.',
+        'The Levels image algorithm offers detail enhancement, noise suppression and tissue equalisation, and the workstation has a full set of review tools (window level, zoom, rotate, measure, annotate, mirror and more).',
+        'DROC exam software with emergency, manual and barcode registration, worklist query, multiple PACS nodes, data backup and user permission levels.',
+        'Remote support: remote upgrade, fault diagnosis and remote desktop assistance. MiCo+ lets staff view DICOM images on a PC or phone, comment and share, and supports remote training.',
+        'A wall stand, a motorised or manual tube support, and a floating table with a table top that carries up to 250 to 275 kg, depending on the table.',
         'Movement is controlled by an RF remote, even from the console room, and the tube and detector follow each other in both directions.',
         'A mobile flat panel detector for greater versatility, with an optional iStitch automatic stitching function.',
         'A one-piece moulded floating table that makes positioning easier, on a floor track that carries more than 170 kg.',
@@ -401,11 +426,20 @@ export const RADIOLOGY = {
       summary: 'The DigiEye 330 is a digital radiography system with a streamlined design, suited to a range of clinical settings. A console workstation gives a simple workflow, with an optional dedicated diagnostic monitor.',
       glance: [
         ['Design', 'Streamlined, for diverse clinical settings'],
-        ['Workstation', 'Console workstation, with an optional dedicated diagnostic monitor']
+        ['Workstation', 'Console workstation, with an optional dedicated diagnostic monitor'],
+        ['Table', 'Separate patient table design, with a stainless steel footrest'],
+        ['Generator', 'High-frequency generator, 40 to 150 kV, with manual, AEC and mAs exposure modes; power options across the series from 30 kW to 65 kW'],
+        ['Anatomical programs', '1000 preset positions (APR) with a body position diagram'],
+        ['Detector', 'Flat panel in 35 × 43 cm or 43 × 43 cm sizes, wireless or wired, IP54, shared between Mindray X-ray devices with M-Share'],
+        ['Connectivity', 'DICOM 3.0; PACS, HIS and RIS connection; remote reporting']
       ],
       features: [
         'A streamlined design that improves efficiency.',
-        'Suitable for diverse clinical settings.',
+        'Suitable for diverse clinical settings, with long and short floor track options.',
+        'Handling details: a half-ring Bucky handle, a CNC aluminium alloy knob and a 360° touch-unlockable handle, with flat, smooth, streamlined edges.',
+        'A patient table that is separate from the stand, with a stainless steel footrest.',
+        'Remote connectivity: real-time streaming consultation, training and education, and one-click image upload and remote reporting.',
+        'The same imaging software as the DigiEye 350: a 1000-position anatomical program library, paediatric protocols for newborns to six-year-olds, the Levels image algorithm and DICOM 3.0 connection.',
         'A workstation console with a user-friendly workflow, and an optional dedicated diagnostic monitor for easier diagnosis.'
       ],
       notes: NOTE + ' The DigiEye 350 is the system with the fuller feature set.'
@@ -492,9 +526,21 @@ PRODUCTS.push(
       ['Data kept', '240 hours of full-disclosure waveforms and trends; 48-hour backfilling'],
       ['Viewing', 'Workstations, ViewStations, CMS Viewer on a PC, and the CMS Mobile app on iOS or Android'],
       ['Third-party devices', 'Through the BeneLink module'],
-      ['Integration', 'Two-way ADT and EPR links with the eGateway']
+      ['Integration', 'Two-way ADT and EPR links with the eGateway'],
+      ['Station types', 'Central Station, WorkStation (interactive), ViewStation (view only) and CMS Viewer, combined as needed'],
+      ['Display', 'Up to 4 waveforms per patient on the main screen, and up to 11 for one patient in detail'],
+      ['Review', 'ST graphics, full disclosure, ABPM analysis and 12-lead ECG reports, plus historic review of discharged patients'],
+      ['Security', 'Enterprise encryption, password policies, application whitelisting and mirrored hard disks']
     ],
     features: [
+      'Four components that can be combined in any way to suit the unit: the Central Station at the nurse station (admit and discharge patients, manage alarms, highest management authority), the WorkStation for a care group or supervisor, the ViewStation for a shared view, and the CMS Viewer on a phone, tablet or laptop.',
+      'A WorkStation lets staff adjust settings such as alarm limits, and the change is synchronised with the bedside monitor and the Central Station.',
+      'A ViewStation can be placed anywhere a shared view helps, such as a doctors’ lounge or a corridor. It shows synchronised real-time waveforms and alarms, has an optional touchscreen, and can show patients admitted to different Central Stations.',
+      'Telemetry patients can be located: real-time and historical location information helps find a patient when needed.',
+      'Review tools help clinicians check the history: ST graphics that show the change from baseline, full disclosure, ABPM analysis reports that can be printed, and 12-lead ECG reports in a standard format that can feed an ECG management system.',
+      'Information from integrated devices such as ventilators sits alongside the monitor data, so everything for the patient is in one place.',
+      'Works across Mindray’s monitoring range, from vital signs monitors to the BeneVision N Series and TM80 telemetry, with the same style of interface across them.',
+      'Built on a standard three-layer network with DNS and DHCP, so it fits into your existing infrastructure. Quality-of-service support protects data transfer when the network is congested.',
       'Continuous, real-time access to patient monitoring data, across wireless transport solutions, patient monitors, telemetry transmitters and third-party devices connected through BeneLink.',
       'A server that can be installed locally in one department or virtually on existing hospital servers, and scaled across the hospital.',
       'Safe, secure central storage, with encryption to protect against cybersecurity threats.',
