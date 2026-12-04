@@ -449,28 +449,101 @@ export const CATEGORIES = [
         name: 'HyLED 600',
         short: 'Surgical light for day and minor surgery',
         tagline: 'High quality illumination for day and minor surgery, with natural colour and better tissue differentiation.',
-        image: '',
-        imageAlt: '',
-        summary: 'A surgical light designed for day and minor surgery. It gives high quality illumination, with better tissue differentiation and natural colour. The HyLED 600M is a mobile version for emergency theatres and minor surgery.',
+        image: P + 'hyled-600.jpg',
+        imageAlt: 'Mindray HyLED 600 surgical light head, with its ring of LEDs and ceiling arm',
+        summary: 'Day surgery, which does not need an overnight hospital stay, is becoming more popular as non-invasive techniques mature. The HyLED 600 is designed for it: 130,000 lux of high quality illumination with natural colour and better tissue differentiation, in a light head that is easy to position and control. The HyLED 600M is a mobile version for emergency theatres and minor surgery.',
         glance: [
-          ['Illuminance', '130,000 lux'],
+          ['Central illuminance', '130,000 lux at 1 m'],
+          ['Light field diameter', '220 mm at 1 m'],
+          ['Depth of illumination', '1,200 mm at 20% and 600 mm at 60%'],
+          ['Colour temperature', '4,350 K'],
           ['Colour rendering', 'Ra and R9 both at 96'],
+          ['Dimming range', '5 to 100%, in 10 steps from the light head'],
+          ['Light head', '540 mm in diameter, with 18 LED bulbs'],
+          ['Bulb life', '60,000 hours or more'],
+          ['Power', '65 W maximum for all light sources'],
           ['Ambient mode', 'Separate control key'],
           ['LED warranty', 'Five years on the LED bulb'],
           ['Mobile version', 'HyLED 600M, with up to 10 hours of battery (normal state)']
         ],
         features: [
-          '130,000 lux illuminance, designed for day and minor surgery.',
-          'Better tissue differentiation, with a colour rendering index (Ra and R9) of 96.',
-          'Ambient mode, from a separate control key.',
+          '130,000 lux of illuminance, designed for day and minor surgery.',
+          'Better tissue differentiation and natural colour, with a colour rendering index (Ra and R9) of 96.',
+          'A 1,200 mm depth of illumination at 20%, and 600 mm at 60%.',
+          'Ambient mode from a separate control key, and on/off, ambient and 10-step brightness control in the light head.',
+          'A dual light head option, supporting chin and brow surgery at the same time.',
+          'Easy light-head positioning for the surgeon, whether sitting or standing.',
+          'A slim, compact design with laminar flow in mind.',
           'Five-year warranty on the LED bulb.',
-          'HyLED 600M mobile light for emergency theatres and minor surgery: an agile mobile base, a four-castor locking system and an ergonomic handle.',
-          'HyLED 600M power module supports up to 10 hours of use in the normal state.',
-          'HyLED 600M controls in the light head: on/off, ambient mode and 10-step brightness control.'
+          'The HyLED 600M mobile version for emergency theatres and minor surgery, with up to 10 hours of battery (normal state).'
+        ],
+        notes: 'Specifications are for the HyLED 600 and 600M, from Mindray’s brochure. Contact us to discuss the right configuration for your theatre or procedure room.',
+        sections: [
+          {
+            id: 'light',
+            kicker: 'The light',
+            title: 'Light that shows tissue as it is',
+            intro: 'Day and minor surgery is short, precise and often superficial. The HyLED 600 puts a bright, even, natural-looking field exactly where it is needed.',
+            items: [
+              ['130,000 lux', 'Central illuminance of 130,000 lux at 1 m, across a 220 mm light field, for clear visibility of the surgical site.'],
+              ['Natural colour', 'A colour rendering index (Ra and R9) of 96, at a 4,350 K colour temperature, for better tissue differentiation.'],
+              ['Depth of illumination', 'A depth of illumination of 1,200 mm at 20% and 600 mm at 60%.'],
+              ['Ambient mode', 'A separate control key gives ambient mode, which suits endoscopic surgery.'],
+              ['Control in the light head', 'On/off, ambient mode and 10-step brightness control are operated from the panel in the light head, from 5 to 100%.'],
+              ['Built to last', '18 LED bulbs with a service life of 60,000 hours or more, and a five-year warranty on the LED bulb. The whole light draws 65 W at most.']
+            ],
+            figures: [
+              ['assets/img/products/hyled600-front.jpg', 'The Mindray HyLED 600 light head seen from the front, showing its two rings of LED bulbs', 'The light head: two rings of 18 LED bulbs in all.'],
+              ['assets/img/products/hyled600-head.jpg', 'A close view of the Mindray HyLED 600 light head and its handle', 'The handle and control panel sit in the centre of the head.']
+            ]
+          },
+          {
+            id: 'uses',
+            kicker: 'In use',
+            title: 'Suited to the procedures it was designed for',
+            intro: 'Mindray designed the HyLED 600 around four everyday surgical settings.',
+            items: [
+              ['Plastic surgery', 'A 22 cm light field for superficial operations, and a dual light head that supports chin and brow surgery at the same time.'],
+              ['General surgery', '130,000 lux of intensity with a 1,200 mm depth of illumination, and a colour rendering index (Ra and R9) of 96 for better tissue differentiation.'],
+              ['Endoscopic surgery', 'Ambient mode through its own control key, and a slim, compact design with laminar flow in mind.'],
+              ['Obstetrics and gynaecology', 'The light head is easy to position for the doctor whether they are sitting or standing, with better shadow dilution for vaginal and NOTES surgery.']
+            ],
+            figures: [
+              ['assets/img/products/hyled600-dual.jpg', 'Two Mindray HyLED 600 light heads on a ceiling mount, side by side', 'A dual light head: two heads on one ceiling mount.', true]
+            ]
+          },
+          {
+            id: 'mounting',
+            kicker: 'Mounting',
+            title: 'Ceiling mounted on jointed arms',
+            intro: 'The HyLED 600 hangs from a ceiling mount on jointed arms, so the light head can be positioned over the surgical site.',
+            items: [
+              ['Jointed ceiling arms', 'The light head hangs from a ceiling mount on jointed arms, so it can be moved into position over the patient.'],
+              ['One head or two', 'A single light head, or a dual light head on one ceiling mount, which supports chin and brow surgery at the same time.'],
+              ['Easy to position', 'Easy light-head positioning for the doctor, whether sitting or standing.']
+            ],
+            figures: [
+              ['assets/img/products/hyled600-dual-angle.jpg', 'Two Mindray HyLED 600 light heads on ceiling arms, seen from below at an angle', 'Two heads on one ceiling mount, seen from below.'],
+              ['assets/img/products/hyled600-ceiling.jpg', 'A Mindray HyLED 600 light head on a jointed ceiling arm', 'A single head on a jointed arm.']
+            ]
+          },
+          {
+            id: 'mobile',
+            kicker: 'HyLED 600M',
+            title: 'A mobile light for emergency theatres and minor surgery',
+            intro: 'The HyLED 600M takes the same light on a mobile base, so it goes where the procedure is.',
+            items: [
+              ['Ultra-agile base', 'Four castors with a locking system and an ergonomic handle, so the light goes where you need it and stays put once it is there.'],
+              ['Reliable battery', 'The power module supports up to 10 hours of use in the normal state.'],
+              ['Controls in the head', 'On/off, ambient mode and 10-step brightness control are all operated from the panel in the light head.'],
+              ['Same light', 'The 600M has the same 130,000 lux, 220 mm light field and colour rendering of 96 as the ceiling-mounted light.']
+            ],
+            figures: [
+              ['assets/img/products/hyled600-mobile.jpg', 'The Mindray HyLED 600M mobile surgical light on its four-castor base with power module', 'HyLED 600M: the same light on a mobile base with its power module.']
+            ]
+          }
         ]
       },
-      // PLACEHOLDER (added 03-Dec-2026): no Mindray public page exists. "DOR" is read as Mindray's digital operating room, which the
-      // HyPixel UX5 page mentions. Confirm the name and replace with real content from Mindray.
       {
         slug: 'mindray-dor',
         name: 'Digital operating room (DOR)',
