@@ -89,6 +89,7 @@ const NAV = [
   ['index.html', 'Home', 'home'],
   ['solutions.html', 'Solutions', 'solutions'],
   ['education.html', 'Education', 'education'],
+  ['support.html', 'Support', 'support'],
   ['about.html', 'About us', 'about'],
   ['contact.html', 'Contact us', 'contact']
 ];
@@ -146,10 +147,44 @@ const ISO_STANDARDS = [
 ];
 const isoMark = (std, r) => std.img ? `<img class="iso-mark iso-img" src="${r}${std.img}" alt="${std.alt}" width="${std.w}" height="${std.h}" loading="lazy">` : `<svg class="iso-mark" viewBox="0 0 64 64" role="img" aria-label="${std.name}"><circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="32" cy="32" r="23" fill="none" stroke="currentColor" stroke-width="1" opacity=".5"/><text x="32" y="28" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" letter-spacing="1">ISO</text><text x="32" y="44" text-anchor="middle" font-size="${std.n.length > 4 ? 12 : 14}" font-weight="700" fill="currentColor">${std.n}</text></svg>`;
 
-function layout({ file, title, description, section, current, body, image, schema, sticky }) {
+/* Descriptions are cut to about 155 characters (search results cut longer ones off), at the end of a sentence where there is one. */
+const trimDesc = (d, max = 155) => {
+  d = String(d).replace(/\s+/g, ' ').trim();
+  if (d.length <= max) return d;
+  const cut = d.slice(0, max);
+  const stop = cut.lastIndexOf('. ');
+  if (stop >= 70) return cut.slice(0, stop + 1);
+  return cut.replace(/[\s,;:–-]+\S*$/, '').replace(/[.,;:]$/, '') + '…';
+};
+const cleanHref = (h) => h.replace(/index\.html$/, '').replace(/\.html$/, '/');
+
+function layout({ file, title, description, section, current, body, image, schema, sticky, rootUrl, noindex, faq }) {
   const depth = file.split('/').length - 1;
-  const r = '../'.repeat(depth);
-  const fullTitle = title === SITE ? SITE : `${title} | ${SITE}`;
+  const r = rootUrl || '../'.repeat(depth);
+  // Titles over 65 characters are cut off in search results: drop the subtitle after a colon, then shorten the site name.
+  let fullTitle = title === SITE ? SITE : `${title} | ${SITE}`;
+  if (fullTitle.length > 65) fullTitle = `${title.replace(/:.*$/, '')} | ${SITE}`;
+  if (fullTitle.length > 65) fullTitle = `${title.replace(/:.*$/, '')} | CHS`;
+  description = trimDesc(description);
+  // Product pages are long, so they get a short jump menu under the first screen (category pages and the A9 page have their own).
+  if (schema && sticky && !body.includes('class="subnav')) {
+    const jumps = [];
+    const addId = (from, id) => {
+      if (!body.includes(from)) return false;
+      body = body.replace(from, from.replace(/^<h2/, `<h2 id="${id}"`));
+      return true;
+    };
+    if (addId('<h2 style="font:var(--type-h1);margin:0 0 16px">Key features</h2>', 'features')) jumps.push(['#features', 'Features']);
+    if (addId('<h2 style="font:var(--type-h3);margin:0">Specifications</h2>', 'specifications')) jumps.push(['#specifications', 'Specifications']);
+    else if (addId('<h2 style="font:var(--type-h3);margin:0">At a glance</h2>', 'glance')) jumps.push(['#glance', 'At a glance']);
+    if (body.includes('id="more-detail"')) jumps.push(['#more-detail', 'Support']);
+    if (jumps.length > 1) {
+      const bar = `<div class="subnav pdp"><div class="wrap" role="navigation" aria-label="On this page">${jumps.map(([h, t]) => `<a href="${h}">${t}</a>`).join('')}<a class="btn sm" href="${sticky.href}">Ask us</a></div></div>`;
+      body = body.replace('</section>', '</section>\n' + bar);
+    }
+  }
+  // Every breadcrumb starts at Home (some pages began at Solutions or Education).
+  body = body.replace(/(<nav class="crumbs"[^>]*>)(?!<a href="[^"]*index\.html">Home)/, '$1<a href="{{r}}index.html">Home</a><span aria-hidden="true">/</span>');
   const navLink = ([href, label, id]) => {
     const attr = current === id ? ' aria-current="page"' : '';
     const cls = section === id && current !== id ? ' is-section' : '';
@@ -175,6 +210,7 @@ function layout({ file, title, description, section, current, body, image, schem
           <ul>
             <li><a href="${r}patient-journey.html">Patient journey</a></li>
             <li><a href="${r}education.html">Education programmes</a></li>
+            <li><a href="${r}support.html">Service and support</a></li>
             <li><a href="${r}search.html">Search products</a></li>
           </ul>
           <p class="mega-all"><a href="${r}solutions.html">All solutions →</a></p>
@@ -188,6 +224,7 @@ function layout({ file, title, description, section, current, body, image, schem
       ${solutionsMenu}
     </div>`,
     navLink(byId.education),
+    navLink(byId.support),
     navLink(byId.about),
     `<a class="navlink navsearch"${current === 'search' ? ' aria-current="page"' : ''} href="${r}search.html"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="srch-t">Search</span></a>`,
     `<a class="btn nav-contact"${current === 'contact' ? ' aria-current="page"' : ''} href="${r}contact.html">Contact us</a>`
@@ -201,7 +238,8 @@ function layout({ file, title, description, section, current, body, image, schem
     `<meta property="og:locale" content="en_NZ">`,
     `<meta property="og:title" content="${esc(fullTitle)}">`,
     `<meta property="og:description" content="${esc(description)}">`,
-    ...(SITE_URL ? [
+    ...(noindex ? [`<meta name="robots" content="noindex">`] : []),
+    ...(SITE_URL && !noindex ? [
       `<link rel="canonical" href="${SITE_URL}/${pagePath}">`,
       `<meta property="og:url" content="${SITE_URL}/${pagePath}">`,
       `<meta property="og:image" content="${SITE_URL}/${shareImage}">`,
@@ -217,6 +255,21 @@ function layout({ file, title, description, section, current, body, image, schem
     telephone: '+64 800 424 797',
     address: { '@type': 'PostalAddress', streetAddress: '6C Jack Conway Avenue', addressLocality: 'Manukau', addressRegion: 'Auckland', postalCode: '2104', addressCountry: 'NZ' },
     sameAs: SOCIAL.map(([, u]) => u)
+  })}</script>` : '';
+  // The trail of pages above this one, for search engines (read from the visible breadcrumb).
+  const crumbNav = SITE_URL && !noindex ? (body.match(/<nav class="crumbs"[^>]*>([\s\S]*?)<\/nav>/) || [])[1] : '';
+  const crumbItems = crumbNav ? [...crumbNav.matchAll(/<a href="([^"]*)">([^<]*)<\/a>|<span aria-current="page">([^<]*)<\/span>/g)].map((m) => m[3]
+    ? { name: m[3].replace(/&amp;/g, '&'), url: `${SITE_URL}/${pagePath}` }
+    : { name: m[2].replace(/&amp;/g, '&'), url: new URL(cleanHref(m[1].replaceAll('{{r}}', r)), `${SITE_URL}/${pagePath}`).href }) : [];
+  const crumbData = crumbItems.length > 1 ? `<script type="application/ld+json">${JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbItems.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: c.url }))
+  })}</script>` : '';
+  const faqData = faq ? `<script type="application/ld+json">${JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a.replace(/<[^>]+>/g, '') } }))
   })}</script>` : '';
   // Product details for search engines (no price or reviews: CHS quotes on request).
   const productData = schema && SITE_URL ? `<script type="application/ld+json">${JSON.stringify({
@@ -241,10 +294,14 @@ function layout({ file, title, description, section, current, body, image, schem
 <title>${esc(fullTitle)}</title>
 <meta name="description" content="${esc(description)}">
 ${meta}
+<link rel="icon" href="${r}favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" href="${r}assets/logo/logo-mark.png">
+<link rel="apple-touch-icon" href="${r}assets/logo/apple-touch-icon.png">
 <link rel="stylesheet" href="${r}css/styles.css?v=${ASSET_V.css}">
 <script>document.documentElement.classList.remove('no-js')</script>
 ${orgData}
+${crumbData}
+${faqData}
 ${productData}
 ${analyticsTag()}
 </head>
@@ -286,6 +343,8 @@ ${section === 'solutions' && schema ? `<section class="notice-band"><div class="
       <div class="chs-overline">Connected Healthcare</div>
       <a href="${r}patient-journey.html">Patient journey</a>
       <a href="${r}education.html">Education</a>
+      <a href="${r}support.html">Service and support</a>
+      <a href="${r}faq.html">Questions we are asked</a>
       <a href="${r}search.html">Search</a>
       <a href="${r}about.html">About us</a>
       <a href="${r}contact.html">Contact us</a>
@@ -302,7 +361,8 @@ ${stickyBar}<script src="${r}js/site.js?v=${ASSET_V.js}" defer></script>
 </html>
 `;
   // Clean URLs: internal links to page.html become page/ (index.html becomes the folder above)
-  return withImageSizes(html, file).replace(/href="((?:\.\.\/)*)([A-Za-z0-9_\/-]+)\.html([#?][^"]*)?"/g, (m, pre, p, tail) => {
+  const absRoot = rootUrl ? rootUrl.replace(/[.*+?^${}()|[\]\\\/]/g, '\\$&') : '';
+  return withImageSizes(html, file).replace(new RegExp(`href="((?:\\.\\.\\/)*${absRoot ? '|' + absRoot : ''})([A-Za-z0-9_\\/-]+)\\.html([#?][^"]*)?"`, 'g'), (m, pre, p, tail) => {
     tail = tail || '';
     if (p === 'index') return `href="${pre || './'}${tail}"`;
     return `href="${pre}${p}/${tail}"`;
@@ -320,6 +380,7 @@ function write(file, opts) {
   }
   fs.mkdirSync(path.dirname(out), { recursive: true });
   fs.writeFileSync(out, layout({ file: outFile, ...opts }));
+  PAGES.push(outFile);
   if (!['search.html', 'privacy.html', 'terms.html', 'index.html'].includes(file)) {
     SEARCH.push({ t: opts.title, u: file.replace(/\.html$/, '/'), d: opts.description, k: opts.keywords || '' });
   }
@@ -327,6 +388,8 @@ function write(file, opts) {
 }
 // Every page, for the on-site search (written to search-index.json at the end of the build).
 const SEARCH = [];
+// Every page written, for sitemap.xml.
+const PAGES = [];
 
 /* ---------- Shared bits ---------- */
 const arrowLink = (href, text) => `<a class="ext" href="${href}">${String(text).replace(/\s*→\s*$/, '')}<span class="arr" aria-hidden="true">→</span></a>`;
@@ -381,7 +444,7 @@ const VIDEOS = {
   'minimally-invasive-surgery/hypixel-ux5.html': VID.ux5,
   'vocera/smart-badge.html': VID.badge
 };
-const videoBand = (v) => `<section class="vid-band" aria-label="Video: ${esc(v.title)}">
+const videoBand = (v) => `<section class="vid-band" id="video" aria-label="Video: ${esc(v.title)}">
   <div class="wrap">
     <figure class="vid" data-yt="${v.id}" data-title="${esc(v.title)}">
       <div class="vid-frame">
@@ -393,7 +456,7 @@ const videoBand = (v) => `<section class="vid-band" aria-label="Video: ${esc(v.t
         <button type="button" data-act="pause" aria-pressed="false">Pause</button>
         <button type="button" data-act="sound" aria-pressed="false">Turn sound on</button>
       </div>
-      <figcaption>${esc(v.title)}. Video by ${esc(v.by)}. <a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">Watch on YouTube</a></figcaption>
+      <figcaption>${esc(v.title)}. Video by ${esc(v.by)}. <a class="tap" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">Watch on YouTube</a></figcaption>
     </figure>
   </div>
 </section>`;
@@ -723,6 +786,7 @@ write('solutions.html', {
     <div class="chs-overline" style="margin-bottom:16px">Solutions</div>
     <h1 class="display-2">Equipment we supply across New Zealand</h1>
     <p class="lead" style="max-width:680px;margin-bottom:48px">We are the New Zealand distributor for Mindray Medical, and the representative for Vocera, now part of Stryker.</p>
+    <h2 class="sr">Product areas</h2>
     <div class="card-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr))">
 ${[
     solCard({ id: 'monitoring', img: 'assets/img/monitors/v-series-range.jpg', imgAlt: 'The Mindray BeneVision V Series range of patient monitors, including the portrait VMAX', title: 'Patient monitoring', text: 'High acuity: BeneVision V Series (VMAX, V700, V500 and V200, with the wireless MRV Pod) and the N1 transport monitor. Mid acuity: TM80 telemetry and ePM. Vital signs: VS 9, VS-600 and PM-60. Also the mWear wearable monitor, the BeneVision central monitoring system, eGateway integration and the Mobile Viewer and AlarmGUARD apps.', extra: '<p style="font:var(--type-body-sm)">The V Series is the bedside range. The VS 9 and VS-600 belong to the separate Vital Sign range.</p>', href: '{{r}}monitoring.html', linkText: 'See all monitors' }),
@@ -760,7 +824,7 @@ write('monitoring.html', {
   </div>
 </section>
 <div class="subnav"><div class="wrap" role="navigation" aria-label="On this page">
-  <a href="#overview">Overview</a><a href="#range">Product range</a><a href="#central">Central monitoring</a><a href="{{r}}education.html">Education</a><a href="{{r}}contact.html">Support</a>
+  <a href="#overview">Overview</a><a href="#range">Product range</a><a href="#central">Central monitoring</a><a href="{{r}}education.html">Education</a><a href="{{r}}support.html">Support</a>
 </div></div>
 <section class="sec" id="overview">
   <div class="wrap split" style="align-items:start">
@@ -885,6 +949,21 @@ ${SPEC_ROWS.map((k) => `        <tr><th scope="row">${k}</th>${list.map((o) => `
 /* Shown on every product page. There are no downloads: visitors ask us, and the enquiry form starts with the product and the question filled in.
    The support points repeat what the About page says. Have CHS confirm they are current. */
 const detailHref = (what) => `{{r}}contact.html?product=${encodeURIComponent(what)}`;
+/* The education programme that covers a product, so a visitor who has just read about it can find the training. */
+const TRAINING = [
+  [/A9/, 'mindray-a9', 'Mindray A9 Anaesthesia System'],
+  [/VS[ -]?9/, 'mindray-vs9', 'Mindray VS9'],
+  [/D30|D60/, 'mindray-d30-d60', 'Mindray D30/D60 Defibrillator'],
+  [/BeneHeart (C|D1|DX)|AED/, 'mindray-aed', 'Mindray AED'],
+  [/SVd|TVd|NBd|ventilator/i, 'mindray-ventilator', 'Mindray Ventilator'],
+  [/R300|R700|ECG/, 'mindray-ecg', 'Mindray ECG'],
+  [/Vocera|Badge/i, 'vocera', 'Vocera'],
+  [/BeneVision|TM80|ePM|PM-60|mWear|eGateway|AlarmGUARD|Mobile Viewer/, 'patient-monitoring', 'Mindray Patient Monitoring']
+];
+const trainingLink = (name) => {
+  const t = TRAINING.find(([re]) => re.test(name));
+  return t ? `<p style="margin:12px 0 0">${arrowLink(`{{r}}education/${t[1]}.html`, 'Training for the ' + esc(name) + ': the ' + t[2] + ' education programme →')}</p>` : '';
+};
 const moreDetail = (name, cls = 'band') => `<section class="${cls}" style="padding:64px 0 72px" id="more-detail">
   <div class="wrap">
     <h2 style="font:var(--type-h1);margin:0 0 24px">Supported in New Zealand</h2>
@@ -894,7 +973,7 @@ const moreDetail = (name, cls = 'band') => `<section class="${cls}" style="paddi
       <div class="mini"><h3>Service agreements</h3><p>Planned maintenance and calibration, with agreements of up to ten years.</p></div>
       <div class="mini"><h3>Certified</h3><p>ISO 9001 and ISO 27001, so quality and information security are audited.</p></div>
     </div>
-    <p style="margin:20px 0 0">${arrowLink(detailHref('service plans for the ' + name), 'Ask about service plans for the ' + esc(name) + ' →')}  <a href="{{r}}about.html" style="margin-left:20px">About our support</a></p>
+    <p style="margin:20px 0 0">${arrowLink(detailHref('service plans for the ' + name), 'Ask about service plans for the ' + esc(name) + ' →')}  <a class="tap" href="{{r}}support.html" style="margin-left:20px">Service and support</a></p>${trainingLink(name)}
   </div>
 </section>`;
 
@@ -1216,6 +1295,7 @@ write('anaesthesia/mindray-a9.html', {
   <div class="wrap" style="max-width:900px">
     <h2 class="h-lg" style="font:var(--type-display-2);margin:0 0 24px">Specifications</h2>
     <table class="spec-table">
+      <caption class="sr">Mindray A9 specifications</caption>
       <tbody>
         <tr><th scope="row">Display</th><td>18.5″ capacitive touchscreen, 360° rotation</td></tr>
         <tr><th scope="row">Ventilation modes</th><td>VCV, PCV, PCV-VG, SIMV, CPAP/PS (APRV optional)</td></tr>
@@ -1261,9 +1341,21 @@ write('education.html', {
     <h1 class="display-2">Education for the equipment we supply</h1>
     <img class="banner-img" src="{{r}}assets/img/education-nurse.jpg" alt="A smiling nurse wearing a Vocera badge">
     <p class="lead" style="margin-bottom:44px">Eight programmes cover the Mindray and Vocera range, from anaesthesia and monitoring to defibrillation and clinical communication. Sessions run on your ward, with super-user programmes and on-demand modules.</p>
+    <h2 class="sr">Programmes</h2>
     <div class="edu-grid">
 ${EDUCATION.map((e) => `      <article class="card green"><div class="card-body"><h3>${e.title}</h3>${arrowLink('{{r}}education/' + e.slug + '.html', 'Open programme')}</div></article>`).join('\n')}
     </div>
+  </div>
+</section>
+<section class="band" style="padding:64px 0 72px" id="booking">
+  <div class="wrap">
+    <h2 style="font:var(--type-h1);margin:0 0 24px">How booking works</h2>
+    <div class="mini-grid">
+      <div class="mini"><h3>1. Tell us what you need</h3><p>Which equipment, which staff and which shifts. Choose “Education booking” when you contact us, or call ${PHONE}.</p></div>
+      <div class="mini"><h3>2. We plan around your roster</h3><p>Our New Zealand clinical educators plan the sessions around your shifts, with on-ward sessions, super-user programmes and on-demand modules to choose from.</p></div>
+      <div class="mini"><h3>3. Training on your ward</h3><p>Sessions run where the equipment is used, delivered by people who have used this technology on a live shift.</p></div>
+    </div>
+    <p style="margin:24px 0 0">${btn('{{r}}contact.html?topic=Education%20booking', 'Book a session')}</p>
   </div>
 </section>`
 });
@@ -1469,7 +1561,22 @@ ${all.length ? prevNext(all, all.findIndex((o) => o.slug === p.slug), (o) => `{{
   });
 }
 
-function categoryHub(cat, extraCards = []) {
+/* Side-by-side table for a category hub. cols: [[name, href]...]; rows: [[label, [value per column]]...]. "Ask us" marks figures we have not confirmed. */
+const hubCompare = ({ title, intro, caption, cols, rows }) => `<section class="band" style="padding:64px 0 72px" id="compare">
+  <div class="wrap">
+    <h2 style="font:var(--type-h1);margin:0 0 8px">${esc(title)}</h2>
+    <p style="max-width:680px;margin:0 0 24px">${esc(intro)}</p>
+    <div class="cmp-wrap"><table class="cmp">
+      <caption class="sr">${esc(caption)}</caption>
+      <thead><tr><th scope="col">Feature</th>${cols.map(([n, h]) => `<th scope="col"><a href="${h}" style="color:#fff;text-decoration:underline">${esc(n)}</a></th>`).join('')}</tr></thead>
+      <tbody>
+${rows.map(([k, vals]) => `        <tr><th scope="row">${esc(k)}</th>${vals.map((v) => v ? `<td>${esc(v)}</td>` : `<td class="ask"><a href="{{r}}contact.html">Ask us</a></td>`).join('')}</tr>`).join('\n')}
+      </tbody>
+    </table></div>
+  </div>
+</section>`;
+
+function categoryHub(cat, extraCards = [], compare = null) {
   write(cat.hubFile, {
     title: cat.title,
     description: cat.description,
@@ -1484,13 +1591,14 @@ function categoryHub(cat, extraCards = []) {
 </section>
 <section class="sec" style="padding:64px 0 88px">
   <div class="wrap">
+    <h2 class="sr">Products in this range</h2>
     <div class="card-grid">
 ${extraCards.join('\n')}
 ${cat.products.map((p) => productCard(p, '{{r}}', cat.dir)).join('\n')}
     </div>
   </div>
 </section>
-<section class="cta-band"><div class="wrap">
+${compare ? hubCompare(compare) : ''}<section class="cta-band"><div class="wrap">
   <div><h2>Talk to our team</h2><p>Tell us about your department and we will recommend the right equipment, and arrange a demonstration.</p></div>
   <div class="btn-row">${btn('{{r}}contact.html', 'Send an enquiry', 'light lg')}<a class="btn ghost lg" href="tel:0800424797">Call ${PHONE}</a></div>
 </div></section>`
@@ -1508,7 +1616,38 @@ for (const cat of CATEGORIES) {
     ${arrowLink('{{r}}anaesthesia/mindray-a9.html', 'View Mindray A9')}
   </div>
 </article>`] : [];
-  categoryHub(cat, a9Card);
+  // Side-by-side tables, using only figures already on the product pages. "Ask us" marks what is not confirmed.
+  const COMPARE = {
+    anaesthesia: {
+      title: 'Compare the anaesthesia systems',
+      intro: 'The A9, A7, A5 and A3 side by side. Where a figure is not shown, ask us and we will confirm it for the configuration supplied in New Zealand.',
+      caption: 'Comparison of the Mindray A9, A7, A5 and A3 anaesthesia systems',
+      cols: [['A9', '{{r}}anaesthesia/mindray-a9.html'], ['A7', '{{r}}anaesthesia/mindray-a7.html'], ['A5', '{{r}}anaesthesia/mindray-a5.html'], ['A3', '{{r}}anaesthesia/mindray-a3.html']],
+      rows: [
+        ['Screen', ['18.5-inch capacitive touchscreen, rotates 360°', '18.5-inch capacitive, 1920 × 1080, rotates 360° and tilts 60°', '15.6-inch capacitive, 1920 × 1080', '12.1-inch capacitive HD touchscreen']],
+        ['Flow control', ['Electronic flowmeter with mechanical knobs', 'Electronic flow control (digital mixer)', 'Mechanical flowmeter with digital display', '']],
+        ['Vaporisers', ['Electronic, classic position', 'Mechanical V60 and V80 (desflurane)', '', '']],
+        ['Tubeless anaesthesia', ['Integrated high flow nasal cannula', 'HFNC (2–100 L/min) and jet ventilation', 'HFNC up to 100 L/min and jet ventilation (HFJV)', '']],
+        ['Gas monitoring', ['', 'CO₂, AG, BIS and NMT modules', '', 'Plug-and-play multi-gas module with automatic detection of five anaesthetic agents']],
+        ['Warranty', ['2 years', '2 years', '2 years', '2 years']]
+      ]
+    },
+    defibrillators: {
+      title: 'Compare the defibrillators and AEDs',
+      intro: 'The BeneHeart range side by side. Where a figure is not shown, ask us and we will confirm it for the configuration supplied in New Zealand.',
+      caption: 'Comparison of the BeneHeart C Series, D1 Pro, D30, D60 and DX',
+      cols: [['C Series', '{{r}}defibrillators/beneheart-c-series.html'], ['D1 Pro', '{{r}}defibrillators/beneheart-d1-pro.html'], ['D30', '{{r}}defibrillators/beneheart-d30.html'], ['D60', '{{r}}defibrillators/beneheart-d60.html'], ['DX', '{{r}}defibrillators/beneheart-dx.html']],
+      rows: [
+        ['Type', ['AED for public access', 'AED with a manual mode, for BLS and ALS teams', 'Defibrillator/monitor', 'High-end defibrillator/monitor', 'Modular defibrillator and monitor for emergency and pre-hospital care']],
+        ['Time to shock', ['First shock in under 8 seconds', '', 'Under 5 seconds from power on', '', '']],
+        ['Screen', ['', '', '8-inch, 1024 × 768, auto-brightness', '', '9-inch touchscreen with gesture control']],
+        ['Patients', ['', 'Adult and paediatric, switched with one button', '', '', '']],
+        ['Durability', ['1.5 m drop tested, IP55', '', '', 'IP55; 1.5 m drop without carry case, 3 m with it', '']],
+        ['Warranty', ['5 years', '5 years', '5 years', '5 years', '2 years']]
+      ]
+    }
+  };
+  categoryHub(cat, a9Card, COMPARE[cat.id] || null);
   for (const p of cat.products) {
     productPage(p, {
       file: `${cat.dir}/${p.slug}.html`,
@@ -1771,7 +1910,7 @@ write('privacy.html', {
 const termsH = (n, t) => `    <h2 style="font:var(--type-h2);margin:40px 0 12px">${n}. ${t}</h2>`;
 write('terms.html', {
   title: 'Terms and conditions',
-  description: 'The terms for using the Connected Healthcare Systems website.',
+  description: 'The terms that apply when you use the Connected Healthcare Systems website, including its product information and enquiry form.',
   body: `<section class="sec">
   <div class="wrap" style="max-width:820px">
     <div class="chs-overline" style="margin-bottom:16px">Terms</div>
@@ -1814,6 +1953,121 @@ const AZ = [
   ...VOCERA.products.map((p) => ({ name: p.name, href: `vocera/${p.slug}.html`, area: 'Vocera' }))
 ].sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }));
 const azLetters = [...new Set(AZ.map((p) => p.name[0].toUpperCase()))];
+/* ---------- Service and support ---------- */
+write('support.html', {
+  title: 'Service and support',
+  description: 'How to get help with Mindray and Vocera equipment in New Zealand: engineers across both islands, parts, loan equipment, planned maintenance and service agreements.',
+  keywords: 'service repair fault breakdown warranty maintenance loan equipment parts calibration engineer biomedical',
+  current: 'support',
+  body: `<section class="band" style="padding:56px 0 72px">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{{r}}index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Service and support</span></nav>
+    <div class="chs-overline" style="margin-bottom:16px">Support</div>
+    <h1 class="display-2">Service and support in New Zealand</h1>
+    <p class="lead" style="max-width:720px">Our own engineers, based in New Zealand, install, maintain and repair the equipment we supply. Service, training, integration and project delivery are carried out by our own staff.</p>
+  </div>
+</section>
+<section class="sec" style="padding:64px 0 24px" id="get-help">
+  <div class="wrap">
+    <h2 style="font:var(--type-h1);margin:0 0 24px">Get help</h2>
+    <div class="card-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr))">
+      <article class="card orange"><div class="card-body">
+        <h3>Urgent fault</h3>
+        <p>If a device is not working and you need help now, call us. Our support includes a 24/7 line to New Zealand-based biomedical engineers.</p>
+        <p style="margin:0"><a class="btn" href="tel:0800424797">Call ${PHONE}</a></p>
+      </div></article>
+      <article class="card"><div class="card-body">
+        <h3>Service request or question</h3>
+        <p>For something that is not urgent, such as a planned service, a part or a question about a device, send a request. We reply within one working day.</p>
+        <p style="margin:0">${btn('{{r}}contact.html?topic=Service%20request', 'Send a service request', 'secondary')}</p>
+      </div></article>
+    </div>
+  </div>
+</section>
+<section class="sec" style="padding:40px 0 64px" id="ready">
+  <div class="wrap" style="max-width:820px">
+    <h2 style="font:var(--type-h2);margin:0 0 12px">What to have ready</h2>
+    <p style="margin:0 0 12px">The more we know, the faster the right engineer can help:</p>
+    <ul class="ticks">
+      <li>The product name and model, and its serial number (usually on the device label).</li>
+      <li>Your hospital and department, and a name and number we can reach you on.</li>
+      <li>What happened, any message on the screen, and whether the device is in clinical use or has been taken out of service.</li>
+      <li>A photo of the label or screen, or a log file, if you have one. You can attach files to the enquiry form.</li>
+    </ul>
+    <p style="margin:16px 0 0"><strong>Please remove patient information first.</strong> Photos, screens and log files can show names, NHI numbers or dates of birth. Do not send patient information to us in a message or attachment.</p>
+  </div>
+</section>
+<section class="band" style="padding:64px 0 72px" id="how-we-support">
+  <div class="wrap">
+    <h2 style="font:var(--type-h1);margin:0 0 24px">How we support you</h2>
+    <div class="mini-grid">
+      <div class="mini"><h3>Local engineers</h3><p>Engineers across both islands, and a 24/7 line to New Zealand-based biomedical engineers.</p></div>
+      <div class="mini"><h3>Parts and loan equipment</h3><p>New Zealand parts stock, with remote diagnostics and loan equipment while yours is being repaired.</p></div>
+      <div class="mini"><h3>Planned maintenance</h3><p>Scheduled maintenance and calibration, so equipment stays in working order and records are kept.</p></div>
+      <div class="mini"><h3>Service agreements</h3><p>Agreements of up to ten years, so the cost of keeping a system running is known in advance.</p></div>
+      <div class="mini"><h3>Training that follows the equipment</h3><p>Our clinical educators run on-ward sessions, super-user programmes and on-demand modules. <a href="{{r}}education.html">See the education programmes</a>.</p></div>
+      <div class="mini"><h3>One step to the top</h3><p>Escalation runs from the engineer on site to the Managing Director in one step.</p></div>
+    </div>
+  </div>
+</section>
+<section class="sec" style="padding:64px 0" id="warranty">
+  <div class="wrap" style="max-width:820px">
+    <h2 style="font:var(--type-h1);margin:0 0 16px">Warranty</h2>
+    <p>Hardware is covered for <strong>five years</strong> on the BeneHeart R700, D1 Pro, D30, D60 and C Series, and for <strong>two years</strong> on the other Mindray hardware shown on this website. The period is also listed on each product page. Software and apps, and Vocera products, are covered separately: ask us for the terms that apply to your purchase.</p>
+    <p>Our <a href="{{r}}terms.html">terms and conditions</a> set out the rest.</p>
+    <h2 style="font:var(--type-h1);margin:40px 0 16px">Quality and security</h2>
+    <p>We are certified to ISO 9001 (quality) and ISO 27001 (information security), so how we work is audited. See <a href="{{r}}about.html">About us</a> for more on how we run support.</p>
+  </div>
+</section>
+<section class="cta-band"><div class="wrap">
+  <div><h2>Need help with a device?</h2><p>Call us for an urgent fault, or send a request and we will reply within one working day.</p></div>
+  <div class="btn-row">${btn('{{r}}contact.html?topic=Service%20request', 'Send a service request', 'light lg')}<a class="btn ghost lg" href="tel:0800424797">Call ${PHONE}</a></div>
+</div></section>`
+});
+
+/* ---------- Questions we are asked ---------- */
+const FAQ = [
+  ['Which brands do you supply?', 'We are the New Zealand distributor for Mindray Medical, and the representative for Vocera, now part of Stryker. See <a href="{{r}}solutions.html">all the equipment we supply</a>.'],
+  ['Do you only sell equipment?', 'No. We supply, install, commission, integrate, maintain and support clinical technology for hospitals. Service, training, integration and project delivery are carried out by our own staff in New Zealand.'],
+  ['Can we see a product working before we decide?', 'Yes. Choose “Demonstration” when you <a href="{{r}}contact.html?topic=Demonstration">contact us</a>, or call ' + PHONE + ', and we will arrange one.'],
+  ['Can I get a brochure or the full specification?', 'Yes. Each product page has a “Request the brochure” link that starts your message for you. We reply with the brochure and the full specification for the configuration supplied in New Zealand.'],
+  ['Will the monitors connect to our EMR and hospital systems?', 'The BeneVision platform connects through eGateway and HL7, and we scope, install and integrate it with your PAS and EMR. Tell us which systems you use and we will confirm what is possible. See <a href="{{r}}monitoring/egateway.html">eGateway</a>.'],
+  ['Can monitor alarms reach staff on phones or badges?', 'Yes. Through Vocera Engage, secondary alarm notifications can reach Vocera badges and smartphones. Ask us how it would be set up for your wards. See <a href="{{r}}vocera.html">Vocera</a>.'],
+  ['What network does Vocera need?', 'Vocera runs over your Wi-Fi network, subject to a network readiness check. Ask us about the check before you plan a rollout.'],
+  ['We have BeneVision N Series monitors. Can we move to the V Series?', 'Ask us about upgrade paths from the N17 to the V Series. We will look at what you have today and what you want to keep. See the <a href="{{r}}monitoring/benevision-v-series.html">V Series</a>.'],
+  ['How do I book education?', 'Choose “Education booking” when you <a href="{{r}}contact.html?topic=Education%20booking">contact us</a>, or call. Tell us which staff and shifts to cover and we will plan sessions around your roster. Programmes include on-ward sessions, super-user programmes and on-demand modules, delivered by our New Zealand clinical educators. See the <a href="{{r}}education.html">programmes</a>.'],
+  ['What warranty applies?', 'Five years on the BeneHeart R700, D1 Pro, D30, D60 and C Series, and two years on the other Mindray hardware shown on this website. Software and Vocera products are covered separately, so ask us for the terms. See <a href="{{r}}support.html#warranty">service and support</a>.'],
+  ['Do you offer service agreements?', 'Yes. We offer planned maintenance and calibration, with agreements of up to ten years.'],
+  ['How quickly will you reply?', 'We reply to enquiries within one working day. For an urgent fault, please call ' + PHONE + '.'],
+  ['Can I send you a photo or log file of a fault?', 'Yes. The enquiry form accepts up to five files (PDF, Word, Excel, text or image files, 10 MB in total). Please remove patient information first, because screens and log files can show names, NHI numbers or dates of birth.'],
+  ['What is the regulatory status of a product?', 'Specifications and availability vary by model, region and software version. Talk to us for the configuration supplied in New Zealand and its regulatory status.'],
+  ['Where are you based?', '6C Jack Conway Avenue, Manukau, Auckland 2104. All 36 of our people live and work in New Zealand. <a href="https://www.google.com/maps/search/?api=1&amp;query=6C+Jack+Conway+Avenue+Manukau+Auckland" target="_blank" rel="noopener">View on a map (opens in a new tab)</a>.']
+];
+write('faq.html', {
+  title: 'Questions we are asked',
+  description: 'Answers to common questions about Mindray and Vocera equipment in New Zealand: demonstrations, brochures, integration, warranty, service agreements and education.',
+  keywords: 'faq frequently asked questions help how do I',
+  faq: FAQ,
+  body: `<section class="band" style="padding:56px 0 64px">
+  <div class="wrap" style="max-width:820px">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{{r}}index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Questions we are asked</span></nav>
+    <div class="chs-overline" style="margin-bottom:16px">Help</div>
+    <h1 class="display-2">Questions we are asked</h1>
+    <p class="lead" style="margin:0">Short answers to what buyers, clinicians and IT teams ask us most. If yours is not here, call <a href="tel:0800424797">${PHONE}</a> or <a href="{{r}}contact.html">send us a message</a>.</p>
+  </div>
+</section>
+<section class="sec" style="padding:48px 0 88px">
+  <div class="wrap" style="max-width:820px">
+    <h2 class="sr">Questions and answers</h2>
+${FAQ.map(([q, a]) => `    <details class="faq"><summary>${esc(q)}</summary><div class="faq-a"><p>${a}</p></div></details>`).join('\n')}
+  </div>
+</section>
+<section class="cta-band"><div class="wrap">
+  <div><h2>Still have a question?</h2><p>Tell us what you need and we will reply within one working day.</p></div>
+  <div class="btn-row">${btn('{{r}}contact.html', 'Send an enquiry', 'light lg')}<a class="btn ghost lg" href="tel:0800424797">Call ${PHONE}</a></div>
+</div></section>`
+});
+
 write('search.html', {
   title: 'Search',
   description: 'Search the Connected Healthcare Systems website, or browse every product from A to Z.',
@@ -1842,9 +2096,68 @@ ${AZ.filter((p) => p.name[0].toUpperCase() === l).map((p) => `      <li><a href=
   </div>
 </section>`
 });
+/* Words people type that the pages do not use (US spellings, clinical terms, device types). Each rule is tested against the page title,
+   summary and keywords; `body` rules are tested against the whole page text. Matches add the words to the page's search keywords. */
+const SYNONYMS = [
+  [/anaesth/i, 'anesthesia anesthetic anesthesiology anaesthetic anaesthesia machine workstation theatre theater'],
+  [/radiolog|digieye|mobieye/i, 'x-ray xray x ray radiography radiograph dicom digital radiography imaging detector'],
+  [/minimally invasive|insufflat|laparosc|hypixel|\bux[0-9]\b|\bhd3\b|\bhs-50/i, 'laparoscopy laparoscopic endoscopy endoscope camera keyhole surgery insufflation'],
+  [/monitor|oximet|\bvs[ -]?[0-9]|\bpm-60|mwear/i, 'spo2 oxygen saturation pulse nibp blood pressure vital signs', 'title'],
+  [/vocera|badge/i, 'nurse call clinical communication smartphone handset hands-free alarm notification', 'title'],
+  [/infusion|benefusion/i, 'syringe pump infusion pump volumetric iv drug delivery'],
+  [/electrocardio|ecg|r300|r700/i, 'ecg ekg electrocardiogram 12-lead 12 lead resting'],
+  [/hyled|surgical light|operating light/i, 'theatre light theater light operating light surgical lamp'],
+  [/ventilat/i, 'ventilator ventilation breathing icu respiratory neonatal'],
+  [/defibrillat|aed|beneheart/i, 'defib defibrillator aed shock cardiac arrest resuscitation'],
+  [/pendant|hyport/i, 'ceiling pendant medical supply unit gas outlets'],
+  [/telemetry|tm80/i, 'wireless wearable ambulatory'],
+  [/^(support|service|faq)/i, 'warranty maintenance repair fault loan equipment service agreement spare parts', 'title'],
+  [/^education/i, 'training course learning super-user on-site education booking', 'title']
+];
+const BODY_SYNONYMS = [[/ultrasound/i, 'ultrasound']];
+const searchKeywords = (e) => {
+  const hay = `${e.t} ${e.d} ${e.k || ''}`;
+  const extra = SYNONYMS.filter(([re, , only]) => re.test(only ? e.t : hay)).map(([, w]) => w);
+  try {
+    const text = fs.readFileSync(path.join(ROOT, e.u === '' ? 'index.html' : path.join(e.u, 'index.html')), 'utf8').replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<[^>]+>/g, ' ');
+    for (const [re, w] of BODY_SYNONYMS) if (re.test(text)) extra.push(w);
+  } catch { /* no page for this entry */ }
+  return [...new Set(`${e.k || ''} ${extra.join(' ')}`.split(/\s+/).filter(Boolean))].join(' ');
+};
 // The index the search page loads. Titles, summaries and keywords only; no personal data.
 fs.writeFileSync(path.join(ROOT, 'search-index.json'), JSON.stringify(
   [...SEARCH, ...AZ.map((p) => ({ t: p.name, u: p.href.replace(/\.html$/, '/'), d: p.area, k: '' }))]
     .filter((e, i, all) => all.findIndex((o) => o.u === e.u) === i)
+    .map((e) => ({ ...e, k: searchKeywords(e) }))
 ));
 console.log('wrote search-index.json');
+
+/* ---------- Files search engines and browsers expect ---------- */
+const urlOf = (f) => `${SITE_URL}/${f === 'index.html' ? '' : f.replace(/index\.html$/, '')}`;
+fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${[...new Set(PAGES)].sort().map((f) => `  <url><loc>${urlOf(f)}</loc></url>`).join('\n')}
+</urlset>
+`);
+fs.writeFileSync(path.join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
+console.log('wrote sitemap.xml and robots.txt');
+
+// 404.html: GitHub Pages and most hosts show it for an address that does not exist. It can appear at any depth, so every link is absolute.
+fs.writeFileSync(path.join(ROOT, '404.html'), layout({
+  file: '404.html', rootUrl: `${SITE_URL}/`, noindex: true,
+  title: 'Page not found',
+  description: 'That page could not be found. Search the site, browse the product areas or call us.',
+  body: `<section class="band" style="padding:72px 0 80px">
+  <div class="wrap" style="max-width:820px">
+    <div class="chs-overline" style="margin-bottom:16px">Page not found</div>
+    <h1 class="display-2">We could not find that page</h1>
+    <p class="lead" style="margin:20px 0 28px">The address may have changed or been typed slightly differently. Try one of these, or call us on <a href="tel:0800424797">${PHONE}</a> and we will point you to the right place.</p>
+    <p style="display:flex;flex-wrap:wrap;gap:12px;margin:0 0 40px">${btn('{{r}}search.html', 'Search the site')}${btn('{{r}}solutions.html', 'Browse solutions', 'secondary')}${btn('{{r}}contact.html', 'Contact us', 'secondary')}</p>
+    <h2 style="font:var(--type-h3);margin:0 0 12px">Product areas</h2>
+    <ul class="az-list">
+${AREAS.map(([h, t]) => `      <li><a href="{{r}}${h}">${t}</a></li>`).join('\n')}
+    </ul>
+  </div>
+</section>`
+}));
+console.log('wrote 404.html');

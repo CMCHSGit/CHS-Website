@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://cmchsgit.github.io/CHS-Website/sitemap.xml

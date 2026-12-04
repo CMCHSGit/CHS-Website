@@ -762,3 +762,29 @@ html:not(.no-js) .feat-list.is-capped:not(.open) .feat-more{display:none}
 .lb.hint-off .lb-hint{opacity:0}
 @media (max-width:700px){.lb-foot{padding:0 56px 14px}.lb-nav{width:40px;height:56px;font-size:34px}.lb-btn.lb-wide{padding:0 14px}}
 @media (prefers-reduced-motion:reduce){.lb-img,.lb-btn,.lb-nav,.zm::after{transition:none}}
+
+/* ---------- Audit follow-ups (05-Dec-2026): click targets, hero legibility ---------- */
+.tap{display:inline-block;padding:6px 0;min-height:24px}
+.cmp td a,.cmp th a{display:inline-block;padding:6px 4px;margin:-6px -4px;min-height:24px}
+.car-pause{font-size:12px}
+.rail .stp{min-width:32px;text-align:center}
+.page-hero.show-all .shade{background:linear-gradient(90deg,rgba(29,29,29,.88) 0%,rgba(29,29,29,.74) 44%,rgba(29,29,29,.12) 100%)}
+.page-hero h1,.page-hero p{text-shadow:0 1px 14px rgba(0,0,0,.45)}
+@media (max-width:900px){.subnav.pdp{position:static}}
+.cmp td.ask a{color:var(--chs-purple)}
+.ticks{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ticks li{position:relative;padding-left:28px}
+.ticks li::before{content:"";position:absolute;left:4px;top:.55em;width:10px;height:6px;border-left:3px solid var(--chs-green);border-bottom:3px solid var(--chs-green);transform:rotate(-45deg)}
+/* Questions page */
+details.faq{border-bottom:1px solid var(--border-subtle)}
+details.faq summary{cursor:pointer;list-style:none;padding:20px 40px 20px 0;font:var(--type-h3);color:var(--text-strong);position:relative;min-height:44px}
+details.faq summary::-webkit-details-marker{display:none}
+details.faq summary::after{content:"+";position:absolute;right:6px;top:50%;transform:translateY(-50%);font-size:26px;line-height:1;color:var(--chs-purple)}
+details.faq[open] summary::after{content:"–"}
+details.faq summary:hover{color:var(--chs-purple)}
+.faq-a{padding:0 0 22px}
+.faq-a p{margin:0;max-width:680px}
+/* Contact form: message beside the field that needs fixing */
+.field-err{margin:6px 0 0;font:var(--type-body-sm);color:#7a0a1d;font-weight:600}
+.field [aria-invalid="true"]{border-color:#b3122f;box-shadow:0 0 0 1px #b3122f}
+.feat-list li>a:only-child{display:inline-block;padding:3px 0;min-height:24px}
