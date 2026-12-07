@@ -1,5 +1,7 @@
 # Enquiry form service
 
+> **Out of step with the website (07-Dec-2026).** Since 05-Dec-2026 the form posts JSON to the CMCHS Hub and expects `{ "success": true }`. This Worker reads multipart form data and replies `{ "ok": true }`, so step 5 below would make every enquiry fail until one side is changed. See `CONTACT.md` at the top of the repository.
+
 A small Cloudflare Worker that receives the website's contact form (including attachments) and emails it to the team from a Microsoft 365 shared mailbox. There is no database: nothing is stored by the Worker.
 
 ```
