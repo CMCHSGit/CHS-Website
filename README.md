@@ -20,6 +20,8 @@ Pages are generated from the files in `tools/`, so edit the source and rebuild:
 - `tools/partials/`: the animated Patient journey scenes.
 - `css/styles.css` and `css/tokens/`: styling, using the CHS design tokens.
 
+`ABOUT-US.md` explains the About us page and lists every company fact the site states, where each appears, and whether it has been signed off. Check it before writing copy about the company.
+
 ```
 node tools/build.mjs
 ```
