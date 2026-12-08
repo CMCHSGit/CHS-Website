@@ -140,10 +140,10 @@ ${items}
 }
 const ASSET_V = { css: assetHash(path.join(ROOT, 'css/styles.css')), js: assetHash(path.join(ROOT, 'js/site.js')) };
 
-// Generic ISO marks (not the certification body's official logo; swap in the certificate marks if CHS has them).
+// Telarc registration marks for the two certifications.
 const ISO_STANDARDS = [
   { n: '9001', name: 'ISO 9001', what: 'Quality management', img: 'assets/img/iso-9001-telarc.png', alt: 'Telarc registered, Quality ISO 9001', w: 483, h: 948 },
-  { n: '27001', name: 'ISO 27001', what: 'Information security' }
+  { n: '27001', name: 'ISO 27001', what: 'Information security', img: 'assets/img/iso-27001-telarc.png', alt: 'Telarc registered, ISMS ISO 27001', w: 483, h: 909 }
 ];
 const isoMark = (std, r) => std.img ? `<img class="iso-mark iso-img" src="${r}${std.img}" alt="${std.alt}" width="${std.w}" height="${std.h}" loading="lazy">` : `<svg class="iso-mark" viewBox="0 0 64 64" role="img" aria-label="${std.name}"><circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="32" cy="32" r="23" fill="none" stroke="currentColor" stroke-width="1" opacity=".5"/><text x="32" y="28" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" letter-spacing="1">ISO</text><text x="32" y="44" text-anchor="middle" font-size="${std.n.length > 4 ? 12 : 14}" font-weight="700" fill="currentColor">${std.n}</text></svg>`;
 
