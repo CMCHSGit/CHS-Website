@@ -1015,6 +1015,24 @@
     nw: firstWeek ? 1 : 0, nm: firstMonth ? 1 : 0
   });
 
+  // Time on the page: the seconds it was actually on screen (not while the tab is hidden), sent when the visitor leaves or hides the page.
+  // A page view counts up to 5 minutes, so a tab left open doesn't skew the average. The first report for a page view says so (f: 1).
+  var shownAt = document.visibilityState === 'hidden' ? 0 : Date.now();
+  var onScreenMs = 0, reportedSec = 0, firstReport = true;
+  function reportTime() {
+    if (shownAt) { onScreenMs += Date.now() - shownAt; shownAt = 0; }
+    var sec = Math.min(Math.round(onScreenMs / 1000), 300 - reportedSec);
+    if (sec >= 1) {
+      send({ k: 'time', s: sec, f: firstReport ? 1 : 0 });
+      reportedSec += sec; firstReport = false; onScreenMs = 0;
+    }
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') reportTime();
+    else if (!shownAt) shownAt = Date.now();
+  });
+  window.addEventListener('pagehide', reportTime);
+
   // A click on something we want to count: the form being sent (called by the form), the phone number, the email address, "Ask about".
   window.CHS_STAT = function (name, label) { send({ k: 'event', e: name, l: label || '' }); };
   document.addEventListener('click', function (ev) {
