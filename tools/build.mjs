@@ -118,7 +118,7 @@ const AREAS = [
   ['vocera.html', 'Vocera']
 ];
 // Monitors listed in the Solutions menu (the V Series family, N1 and the other ranges' lead products).
-const MENU_MONITORS = ['benevision-v-series', 'benevision-v700', 'benevision-v500', 'benevision-v200', 'benevision-vmax', 'benevision-n1', 'tm80', 'epm', 'vs9']
+const MENU_MONITORS = ['benevision-v-series', 'benevision-v700', 'benevision-v500', 'benevision-v200', 'benevision-vmax', 'benevision-n1', 'tm80', 'bp10', 'epm', 'vs9']
   .map((slug) => PRODUCTS.find((p) => p.slug === slug)).filter(Boolean);
 
 const DEFAULT_SHARE_IMAGE = 'assets/img/about-team.jpg';
@@ -404,7 +404,7 @@ const VID = {
   vs: { id: 'sYgVkpVUH6I', title: 'VS Series vital signs monitors: true to life', by: 'Mindray International', poster: 'assets/img/monitors/vs9.jpg' },
   a9: { id: 'XHnWbpG6GKc', title: 'The Mindray A9 anaesthesia system', by: 'Mindray International', poster: 'assets/img/a9-anaesthesia.jpg', fit: 'blend' },
   a7: { id: 'kLpwjLkG2ic', title: 'The Mindray A7 and A5 anaesthesia systems', by: 'Mindray International', poster: 'assets/img/products/a7-new.jpg' },
-  sv: { id: 'gJqTSyeHlrA', title: 'The Mindray SV800 ventilator (a related model in Mindray’s ventilator range)', by: 'Mindray International', poster: 'assets/img/solution-ventilation.jpg', fit: 'blend' },
+  sv: { id: 'uBSCXy5YWJw', start: 78, title: 'The Mindray SV900 and SV700 ventilators', by: 'Mindray North America', poster: 'assets/img/solution-ventilation.jpg', fit: 'blend' },
   aed: { id: 'KkykdQxMnnQ', title: 'Mindray AED: responding to cardiac arrest', by: 'Mindray International', poster: 'assets/img/products/defib-d1.jpg' },
   d60: { id: 'Z5H3slno7gM', title: 'The BeneHeart D30 and D60 defibrillators', by: 'Mindray International', poster: 'assets/img/products/defib-d60b.jpg', fit: 'cover' },
   hybase: { id: 'Ces6jrUUzIQ', title: 'The HyBase V8 operating table', by: 'Mindray International', poster: 'assets/img/hybase-table.jpg' },
@@ -446,7 +446,7 @@ const VIDEOS = {
 };
 const videoBand = (v) => `<section class="vid-band" id="video" aria-label="Video: ${esc(v.title)}">
   <div class="wrap">
-    <figure class="vid" data-yt="${v.id}" data-title="${esc(v.title)}">
+    <figure class="vid" data-yt="${v.id}"${v.start ? ` data-start="${v.start}"` : ''} data-title="${esc(v.title)}">
       <div class="vid-frame">
         <div class="vid-host"></div>
         <img class="vid-poster${v.fit === 'cover' ? ' cover' : ''}" src="{{r}}${v.poster}" alt="" loading="lazy">
@@ -456,7 +456,7 @@ const videoBand = (v) => `<section class="vid-band" id="video" aria-label="Video
         <button type="button" data-act="pause" aria-pressed="false">Pause</button>
         <button type="button" data-act="sound" aria-pressed="false">Turn sound on</button>
       </div>
-      <figcaption>${esc(v.title)}. Video by ${esc(v.by)}. <a class="tap" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">Watch on YouTube</a></figcaption>
+      <figcaption>${esc(v.title)}. Video by ${esc(v.by)}. <a class="tap" href="https://www.youtube.com/watch?v=${v.id}${v.start ? `&t=${v.start}s` : ''}" target="_blank" rel="noopener">Watch on YouTube</a></figcaption>
     </figure>
   </div>
 </section>`;
@@ -477,7 +477,7 @@ const reelSection = () => `<section class="reel" id="reel" aria-label="Product v
         <div class="reel-copy">
           <div class="chs-overline">Scroll to see the range</div>
           <ol class="reel-list">
-${REEL.map((s, i) => `            <li class="reel-item${i === 0 ? ' is-active' : ''}" data-yt="${s.id}">
+${REEL.map((s, i) => `            <li class="reel-item${i === 0 ? ' is-active' : ''}" data-yt="${s.id}"${s.v.start ? ` data-start="${s.v.start}"` : ''}>
               <button class="reel-row" type="button" aria-label="Show ${esc(s.kicker)} video"><span class="reel-k">${esc(s.kicker)}</span><strong>${esc(s.title)}</strong></button>
               <div class="reel-more"><div><p>${esc(s.text)}</p>${arrowLink('{{r}}' + s.href, 'View ' + esc(s.kicker.toLowerCase()) + ' →')}</div></div>
             </li>`).join('\n')}

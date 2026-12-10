@@ -302,7 +302,32 @@ export const PRODUCTS = [
       'Wi-Fi connection to the central station.',
       'Integrated battery pack design. Powered by three AA cells or a lithium-ion battery pack, with run time of up to 40 hours (display off, 5-lead ECG, lithium-ion).',
       '10-space battery charger for TM80 and BP10 batteries.',
-      'The BP10 is a companion NIBP monitor.'
+      'The BP10 is a companion NIBP monitor for spot checks and for pairing with the TM80.'
+    ]
+  },
+  {
+    slug: 'bp10',
+    group: 'mid',
+    name: 'BP10 NIBP',
+    short: 'Pocket-sized NIBP module for spot checks and TM80 telemetry',
+    image: 'assets/img/monitors/tm80.jpg',
+    imageAlt: 'Mindray BP10 NIBP monitor beside the TM80 telemetry monitor',
+    summary: 'A small, lightweight non-invasive blood pressure device with a clear 2.4-inch display. Use it on its own for spot checks, or pair it with the BeneVision TM80 so each measurement goes straight to the patient record.',
+    glance: [
+      ['Display', '2.4-inch high-resolution colour TFT LCD'],
+      ['Size', '122 × 64 × 23 mm'],
+      ['Weight', 'About 200 g'],
+      ['Power', 'Lithium-ion battery pack or two AA batteries'],
+      ['Battery', 'More than 300 measurements per charge (display off between patients)'],
+      ['Charging', 'Lithium-ion pack charges to 90% in 5 hours or less']
+    ],
+    features: [
+      'Portable, standalone NIBP module for fast, convenient spot-check blood pressure measurements.',
+      'Clear 2.4-inch colour display that is easy to read in a dimly lit patient room.',
+      'Pairs wirelessly with the BeneVision TM80 telemetry monitor. Each NIBP measurement is added to the patient record automatically and shown on the BeneVision workstation and across the BeneVision Distributed Monitoring System.',
+      'Pocket-sized and lightweight, so it moves easily between patients.',
+      'Runs on two AA batteries or Mindray’s lithium-ion battery pack, with typically more than 300 measurements per charge when the display is switched off between patients.',
+      'Optional external lithium-ion charger, shared with the rest of Mindray’s telemetry range, charges up to 10 batteries at a time.'
     ]
   },
   {
