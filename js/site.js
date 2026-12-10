@@ -276,11 +276,15 @@
     s.async = true;
     document.head.appendChild(s);
   };
-  var makePlayer = function (host, id, title, onState) {
+  var makePlayer = function (host, id, title, onState, start) {
+    start = parseInt(start, 10) || 0;
+    var vars = { autoplay: 0, controls: 0, mute: 1, playsinline: 1, rel: 0, modestbranding: 1, iv_load_policy: 3, cc_load_policy: 0, fs: 0, disablekb: 1 };
+    if (start) vars.start = start; // a clip that starts part-way in is looped by hand, so it returns to the start point
+    else { vars.loop = 1; vars.playlist = id; }
     return new YT.Player(host, {
       videoId: id,
       host: 'https://www.youtube-nocookie.com',
-      playerVars: { autoplay: 0, controls: 0, mute: 1, loop: 1, playlist: id, playsinline: 1, rel: 0, modestbranding: 1, iv_load_policy: 3, cc_load_policy: 0, fs: 0, disablekb: 1 },
+      playerVars: vars,
       events: { onStateChange: onState }
     });
   };
@@ -320,9 +324,11 @@
       var create = function () {
         if (player) return;
         withYT(function () {
+          var startAt = parseInt(box.getAttribute('data-start'), 10) || 0;
           player = makePlayer(host, box.getAttribute('data-yt'), box.getAttribute('data-title'), function (e) {
             if (e.data === 1) { frame.classList.add('is-playing'); if (ctl) ctl.hidden = false; }
-          });
+            if (e.data === 0 && startAt) { player.seekTo(startAt); player.playVideo(); }
+          }, startAt);
           player.addEventListener('onReady', function () { ready = true; apply(); });
         });
       };
@@ -353,6 +359,7 @@
       var rp = null, rReady = false, current = -1, inView = false, rManual = false, rRaf = 0;
       var posters = reel.querySelectorAll('.reel-poster img');
       var idOf = function (i) { return items[i].getAttribute('data-yt'); };
+      var startOf = function (i) { return parseInt(items[i].getAttribute('data-start'), 10) || 0; };
       var reelShow = function (i) {
         if (i === current) return;
         current = i;
@@ -360,7 +367,7 @@
           items[k].classList.toggle('is-active', k === i);
           if (posters[k]) posters[k].classList.toggle('is-on', k === i);
         }
-        if (rReady) { rp.loadVideoById({ videoId: idOf(i) }); frameEl.classList.remove('is-playing'); if (rManual || !inView) rp.pauseVideo(); }
+        if (rReady) { rp.loadVideoById({ videoId: idOf(i), startSeconds: startOf(i) }); frameEl.classList.remove('is-playing'); if (rManual || !inView) rp.pauseVideo(); }
       };
       var rSync = function () {
         rRaf = 0;
@@ -391,8 +398,8 @@
         withYT(function () {
           rp = makePlayer(reel.querySelector('.vid-host'), idOf(Math.max(0, current)), 'Product video', function (e) {
             if (e.data === 1) frameEl.classList.add('is-playing');
-            if (e.data === 0) { rp.seekTo(0); rp.playVideo(); } // loop
-          });
+            if (e.data === 0) { rp.seekTo(startOf(Math.max(0, current))); rp.playVideo(); } // loop
+          }, startOf(Math.max(0, current)));
           rp.addEventListener('onReady', function () { rReady = true; rApply(); });
         });
       };
