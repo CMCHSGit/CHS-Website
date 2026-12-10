@@ -963,12 +963,24 @@
   function read(store, key) { try { return window[store].getItem(key); } catch (e) { return null; } }
   function write(store, key, value) { try { window[store].setItem(key, value); } catch (e) {} }
 
-  var today = new Date().toLocaleDateString('en-CA');
+  // Staff can leave their own browser out of the counts: open any page of the site with ?chs_ignore=1 once (?chs_ignore=0 turns it back on).
+  var ignoreAsked = /[?&]chs_ignore=([01])/.exec(location.search);
+  if (ignoreAsked) write('localStorage', 'chs_ignore', ignoreAsked[1]);
+  if (read('localStorage', 'chs_ignore') === '1') return;
+
+  var now = new Date();
+  var today = now.toLocaleDateString('en-CA');
+  var monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - ((now.getDay() + 6) % 7)).toLocaleDateString('en-CA');
   var vid = read('localStorage', 'chs_vid');
   var knownBrowser = !!vid;
   if (!vid) { vid = Math.random().toString(16).slice(2) + Date.now().toString(16); write('localStorage', 'chs_vid', vid); }
   var firstToday = read('localStorage', 'chs_day') !== today;
   if (firstToday) write('localStorage', 'chs_day', today);
+  // First view of the week (from Monday) and of the month: adding these up gives unique visitors for the week and the month.
+  var firstWeek = read('localStorage', 'chs_week') !== monday;
+  if (firstWeek) write('localStorage', 'chs_week', monday);
+  var firstMonth = read('localStorage', 'chs_month') !== today.slice(0, 7);
+  if (firstMonth) write('localStorage', 'chs_month', today.slice(0, 7));
   var newSession = read('sessionStorage', 'chs_sid') === null;
   if (newSession) write('sessionStorage', 'chs_sid', '1');
 
@@ -999,7 +1011,8 @@
   if (referrer === location.hostname) referrer = '';
   send({
     k: 'view', d: w < 768 ? 'mobile' : w < 1100 ? 'tablet' : 'desktop', r: newSession ? referrer : '',
-    ns: newSession ? 1 : 0, nv: firstToday ? 1 : 0, rv: firstToday && knownBrowser ? 1 : 0
+    ns: newSession ? 1 : 0, nv: firstToday ? 1 : 0, rv: firstToday && knownBrowser ? 1 : 0,
+    nw: firstWeek ? 1 : 0, nm: firstMonth ? 1 : 0
   });
 
   // A click on something we want to count: the form being sent (called by the form), the phone number, the email address, "Ask about".
