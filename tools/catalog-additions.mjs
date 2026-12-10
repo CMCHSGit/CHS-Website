@@ -223,33 +223,6 @@ surgical.products.push(
   }
 );
 
-/* ---------- Pendants ---------- */
-const pendants = CATEGORIES.find((c) => c.id === 'pendants');
-pendants.products.push({
-  slug: 'hyport-r80',
-  name: 'HyPort R80',
-  short: 'Medical supply unit for the ICU',
-  tagline: 'Care for health, with an optimal workflow.',
-  image: P + 'hyport-r80.jpg',
-  imageAlt: 'A nurse beside a Mindray HyPort R80 ceiling-mounted medical supply unit with a monitor and equipment shelves',
-  summary: 'The HyPort R80 is a ceiling-mounted medical supply unit for the ICU. It brings oxygen monitoring, tidy cable management and a near-natural lighting system into one unit, to support patient safety and recovery.',
-  glance: [
-    ['Oxygen safety', 'Built-in 24-hour oxygen concentration monitoring with an alert system'],
-    ['Cable management', 'Hook-design leadwire manager, pump cable clamps and a bedside device cable manager'],
-    ['Lighting', 'Circadian, examination and reading lights'],
-    ['Examination light', 'Up to 10,000 lux, with 5 adjustable levels']
-  ],
-  features: [
-    'Safety: a built-in oxygen concentration monitoring system watches the oxygen level around the clock and raises an alert, and the exhaust system is designed to keep the air safe.',
-    'Cable management for a streamlined ICU: a hook-design leadwire manager, pump cable clamps and a bedside device cable manager.',
-    'Recovery: the lighting aims to give a comfortable, near-natural light environment to support patient recovery.',
-    'Circadian light simulates the change of natural daylight over 24 hours, to follow the body’s rhythm.',
-    'Examination light of up to 10,000 lux, adjustable in five levels for head and abdominal examination.',
-    'A reading light designed to avoid glare.'
-  ],
-  notes: 'Contact us for the configurations available in New Zealand.'
-});
-
 /* ---------- Minimally invasive surgery ---------- */
 const mis = CATEGORIES.find((c) => c.id === 'minimally-invasive-surgery');
 // Put the camera systems together, then the energy and other items already listed.
