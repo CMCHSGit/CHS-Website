@@ -461,7 +461,6 @@ const videoBand = (v, id = 'video') => `<section class="vid-band" id="${id}" ari
         <button type="button" data-act="pause" aria-pressed="false">Pause</button>
         <button type="button" data-act="sound" aria-pressed="false">Turn sound on</button>
       </div>
-      <figcaption>${esc(v.title)}. Video by ${esc(v.by)}. <a class="tap" href="https://www.youtube.com/watch?v=${v.id}${v.start ? `&t=${v.start}s` : ''}" target="_blank" rel="noopener">Watch on YouTube</a></figcaption>
     </figure>
   </div>
 </section>`;
@@ -1903,7 +1902,7 @@ write('privacy.html', {
     <h2 style="font:var(--type-h2);margin:40px 0 12px">Website statistics</h2>
     <p>${statsText}</p>
     <h2 style="font:var(--type-h2);margin:40px 0 12px">Videos</h2>
-    <p>Some pages show product videos from YouTube. A video is loaded from YouTube’s privacy-enhanced domain (youtube-nocookie.com) only when you scroll to it, and it plays without sound. Once it loads, YouTube receives your IP address and browser details as it would for any embedded video. If you do not want that, block embedded content from youtube-nocookie.com in your browser, and use the “Watch on YouTube” links instead. Visitors who ask their device to reduce motion get a play button and nothing loads until they press it.</p>
+    <p>Some pages show product videos from YouTube. A video is loaded from YouTube’s privacy-enhanced domain (youtube-nocookie.com) only when you scroll to it, and it plays without sound. Once it loads, YouTube receives your IP address and browser details as it would for any embedded video. If you do not want that, block embedded content from youtube-nocookie.com in your browser. Visitors who ask their device to reduce motion get a play button and nothing loads until they press it.</p>
     <h2 style="font:var(--type-h2);margin:40px 0 12px">Who handles your information</h2>
     <p>The contact form sends your enquiry to our internal staff system, which runs on Google’s cloud (Google Firebase and Google Apps Script). Google’s mail service sends a copy to our team and an automatic reply to you to confirm we have your message. These services may process information outside New Zealand.</p>
     <h2 style="font:var(--type-h2);margin:40px 0 12px">Keeping it</h2>
