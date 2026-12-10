@@ -407,6 +407,7 @@ const VID = {
   monitoring: { id: '46lWdi8tESA', title: 'The BeneVision monitoring solution', by: 'Mindray International', poster: 'assets/img/solution-monitoring.jpg', fit: 'cover' },
   vs: { id: 'sYgVkpVUH6I', title: 'VS Series vital signs monitors: true to life', by: 'Mindray International', poster: 'assets/img/monitors/vs9.jpg' },
   a9: { id: 'XHnWbpG6GKc', title: 'The Mindray A9 anaesthesia system', by: 'Mindray International', poster: 'assets/img/a9-anaesthesia.jpg', fit: 'blend' },
+  a9ve: { id: 'G886pvKt1ls', title: 'The volume exchanger of the Mindray A9 anaesthesia system', by: 'Mindray International', poster: 'assets/img/a9-volume-exchanger.jpg', fit: 'cover' },
   a7: { id: 'kLpwjLkG2ic', title: 'The Mindray A7 and A5 anaesthesia systems', by: 'Mindray International', poster: 'assets/img/products/a7-new.jpg' },
   sv: { id: 'uBSCXy5YWJw', start: 78, title: 'The Mindray SV900 and SV700 ventilators', by: 'Mindray North America', poster: 'assets/img/solution-ventilation.jpg', fit: 'blend' },
   aed: { id: 'KkykdQxMnnQ', title: 'Mindray AED: responding to cardiac arrest', by: 'Mindray International', poster: 'assets/img/products/defib-d1.jpg' },
@@ -448,7 +449,7 @@ const VIDEOS = {
   'minimally-invasive-surgery/hypixel-ux5.html': VID.ux5,
   'vocera/smart-badge.html': VID.badge
 };
-const videoBand = (v) => `<section class="vid-band" id="video" aria-label="Video: ${esc(v.title)}">
+const videoBand = (v, id = 'video') => `<section class="vid-band" id="${id}" aria-label="Video: ${esc(v.title)}">
   <div class="wrap">
     <figure class="vid" data-yt="${v.id}"${v.start ? ` data-start="${v.start}"` : ''} data-title="${esc(v.title)}">
       <div class="vid-frame">
@@ -1242,6 +1243,7 @@ write('anaesthesia/mindray-a9.html', {
     </div>
   </div>
 </section>
+${videoBand(VID.a9ve, 'video-volume-exchanger')}
 <section class="sec">
   <div class="wrap split">
     <div>
