@@ -1444,6 +1444,7 @@ write('contact.html', {
         <select id="f-topic" name="topic" required aria-describedby="f-topic-hint">
           <option value="">Choose one</option>
           <option>Sales enquiry</option>
+          <option>Product enquiry</option>
           <option>Demonstration</option>
           <option>Education booking</option>
           <option>Service request</option>
