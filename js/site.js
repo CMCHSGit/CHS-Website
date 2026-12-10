@@ -545,7 +545,7 @@
     // Pre-select the enquiry type from the page the visitor came from; they can change it.
     var topic = form.elements['topic'];
     if (product && topic && !topic.value) {
-      topic.value = /education/i.test(product) ? 'Education booking' : /demonstration|demo\b/i.test(product) ? 'Demonstration' : 'Sales enquiry';
+      topic.value = /education/i.test(product) ? 'Education booking' : /demonstration|demo\b/i.test(product) ? 'Demonstration' : 'Product enquiry';
     }
 
     // ?topic=Service request (for example) pre-selects the enquiry type.
