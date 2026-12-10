@@ -1196,7 +1196,7 @@ write('anaesthesia/mindray-a9.html', {
 </div></section>
 <section class="sec" id="overview">
   <div class="wrap split">
-    <img class="fig" src="{{r}}assets/img/a9-theatre.jpg" alt="A9 workstation in an operating theatre" loading="lazy">
+    <img class="fig" src="{{r}}assets/img/a9-controls.jpg" alt="The A9’s two screens, the anaesthesia control panel and the vaporisers, from the front" loading="lazy">
     <div>
       <div class="chs-overline" style="margin-bottom:16px">Overview</div>
       <h2 class="h-lg">Layout and controls</h2>
