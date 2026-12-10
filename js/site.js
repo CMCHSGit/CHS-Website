@@ -658,6 +658,7 @@
       Promise.all(chosen.map(readFile))
         .then(function (files) {
           var body = { page: window.location.pathname, website: form.elements['website'] ? form.elements['website'].value : '', files: files };
+          if (window.CHS_JOURNEY) body.journey = window.CHS_JOURNEY(); // the pages viewed in this visit, if the tracker is on
           ['name', 'organisation', 'email', 'phone', 'topic', 'message', 'product'].forEach(function (n) { if (form.elements[n]) body[n] = form.elements[n].value; });
           if (!body.product && product) body.product = product;
           return fetch(endpoint, { method: 'POST', body: JSON.stringify(body), headers: { 'Content-Type': 'text/plain;charset=utf-8' } });
@@ -675,6 +676,7 @@
           form.reset();
           chosen = [];
           drawFiles();
+          if (window.CHS_STAT) window.CHS_STAT('form_sent');
           show('Thank you. We will reply within one working day.', false, true);
         })
         .catch(function () {
@@ -943,4 +945,75 @@
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(n, img); }
     });
   });
+})();
+
+/* Visitor statistics: our own small tracker. It counts page views and a few clicks by sending a short message to our enquiries
+   service (the same one the contact form uses); nothing that identifies a visitor is sent. It runs only when the page carries
+   <meta name="chs-stats">, only on our own host names, and never for visitors with Do Not Track on or for bots. The privacy
+   statement describes it. A random code kept in the browser lets us tell a returning visitor from a new one; it is never sent. */
+(function () {
+  var meta = document.querySelector('meta[name="chs-stats"]');
+  var endpoint = meta && meta.getAttribute('content');
+  if (!endpoint) return;
+  var HOSTS = ['chsnz.co.nz', 'www.chsnz.co.nz', 'cmchsgit.github.io'];
+  var dnt = navigator.doNotTrack === '1' || window.doNotTrack === '1' || navigator.msDoNotTrack === '1';
+  var bot = navigator.webdriver || /bot|crawl|spider|slurp|headless|lighthouse|facebookexternalhit|monitor/i.test(navigator.userAgent || '');
+  if (dnt || bot || HOSTS.indexOf(location.hostname) < 0) return;
+
+  function read(store, key) { try { return window[store].getItem(key); } catch (e) { return null; } }
+  function write(store, key, value) { try { window[store].setItem(key, value); } catch (e) {} }
+
+  var today = new Date().toLocaleDateString('en-CA');
+  var vid = read('localStorage', 'chs_vid');
+  var knownBrowser = !!vid;
+  if (!vid) { vid = Math.random().toString(16).slice(2) + Date.now().toString(16); write('localStorage', 'chs_vid', vid); }
+  var firstToday = read('localStorage', 'chs_day') !== today;
+  if (firstToday) write('localStorage', 'chs_day', today);
+  var newSession = read('sessionStorage', 'chs_sid') === null;
+  if (newSession) write('sessionStorage', 'chs_sid', '1');
+
+  // The pages viewed in this visit, kept for the contact form (so an enquiry shows what the person looked at).
+  var journey = [];
+  try { journey = JSON.parse(read('sessionStorage', 'chs_journey') || '[]'); } catch (e) { journey = []; }
+  if (!Array.isArray(journey)) journey = [];
+  var path = location.pathname;
+  if (journey[journey.length - 1] !== path) journey.push(path);
+  journey = journey.slice(-15);
+  write('sessionStorage', 'chs_journey', JSON.stringify(journey));
+  window.CHS_JOURNEY = function () { return journey.slice(); };
+
+  function send(hit) {
+    hit.t = 'hit';
+    hit.h = location.hostname;
+    hit.p = path;
+    var body = JSON.stringify(hit);
+    try {
+      if (navigator.sendBeacon && navigator.sendBeacon(endpoint, new Blob([body], { type: 'text/plain;charset=UTF-8' }))) return;
+    } catch (e) {}
+    try { fetch(endpoint, { method: 'POST', mode: 'no-cors', keepalive: true, body: body, headers: { 'Content-Type': 'text/plain;charset=utf-8' } }); } catch (e) {}
+  }
+
+  var w = window.innerWidth || 1200;
+  var referrer = '';
+  try { referrer = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) {}
+  if (referrer === location.hostname) referrer = '';
+  send({
+    k: 'view', d: w < 768 ? 'mobile' : w < 1100 ? 'tablet' : 'desktop', r: newSession ? referrer : '',
+    ns: newSession ? 1 : 0, nv: firstToday ? 1 : 0, rv: firstToday && knownBrowser ? 1 : 0
+  });
+
+  // A click on something we want to count: the form being sent (called by the form), the phone number, the email address, "Ask about".
+  window.CHS_STAT = function (name, label) { send({ k: 'event', e: name, l: label || '' }); };
+  document.addEventListener('click', function (ev) {
+    var a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    if (/^tel:/i.test(href)) window.CHS_STAT('phone');
+    else if (/^mailto:/i.test(href)) window.CHS_STAT('email');
+    else if (/contact(\/|\.html)?\?product=/.test(href)) {
+      var name = href.split('product=')[1].split('&')[0];
+      try { name = decodeURIComponent(name); } catch (e) {}
+      window.CHS_STAT('ask', name);
+    }
+  }, true);
 })();

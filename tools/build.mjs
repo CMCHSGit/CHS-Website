@@ -26,11 +26,15 @@ const PHONE = '0800 424 797';
 const SITE_URL = 'https://cmchsgit.github.io/CHS-Website'; // current staging address; change to the live address at launch
 // Address of the service that receives enquiries. Leave empty until it is connected: the form then asks people to call.
 const FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzo1b11aq8L6QXrNBrfqMHTQu8O4voLsqwGGMr-E9gewZvcw5ebrzIbK0aG_BRN3AqPFQ/exec';
-// Visitor statistics. provider: 'umami' | 'cloudflare' | 'ga4'. id: the website ID (umami), beacon token (cloudflare) or measurement ID (ga4).
-// Leave provider empty until the account exists: nothing is loaded and no data is collected.
-const ANALYTICS = { provider: '', id: '' };
+// Visitor statistics. provider: 'hub' | 'umami' | 'cloudflare' | 'ga4'.
+//   'hub' is our own small tracker (js/site.js): it counts page views and clicks and sends them to the same enquiries service
+//   as the contact form (FORM_ENDPOINT), which keeps the counts in the CMCHS Hub (Enquiries > Website stats). No third party, no id needed.
+//   id: the website ID (umami), beacon token (cloudflare) or measurement ID (ga4).
+// Leave provider empty and nothing is loaded and no data is collected.
+const ANALYTICS = { provider: 'hub', id: '' };
 const analyticsTag = () => {
   const { provider, id } = ANALYTICS;
+  if (provider === 'hub') return FORM_ENDPOINT ? `<meta name="chs-stats" content="${FORM_ENDPOINT}">` : '';
   if (!provider || !id) return '';
   if (provider === 'umami') return `<script defer src="https://cloud.umami.is/script.js" data-website-id="${id}"></script>`;
   if (provider === 'cloudflare') return `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${id}"}'></script>`;
@@ -1878,7 +1882,9 @@ ${e.covers.map(([name, href]) => `        <li><a href="{{r}}${href}">${esc(name)
 }
 
 /* ---------- Privacy ---------- */
-const statsText = ANALYTICS.provider === 'ga4'
+const statsText = ANALYTICS.provider === 'hub'
+  ? 'We count visits to this site ourselves, on our own systems, with a small script that sends a count to our enquiries service. It records the pages viewed, the site that sent you, whether you are on a phone, tablet or computer, and clicks on our phone number, email address and “Ask about” links. It does not record your name, your email address or your IP address. It keeps a random code in your browser so that we can tell a returning visitor from a new one; that code is not sent to us. If you send us an enquiry, we keep the list of pages you looked at during that visit with it, so that we know what you were interested in. We do not count visitors whose browser asks not to be tracked (Do Not Track). The counts are totals with no personal information, and they are stored in our internal staff system, which runs on Google’s cloud and may be outside New Zealand.'
+  : ANALYTICS.provider === 'ga4'
   ? 'We use Google Analytics to count visits. It records pages viewed, the site that sent you, your country or city, and your device and browser. It uses cookies, and the data is stored by Google, which may be outside New Zealand.'
   : 'We count visits with a privacy-focused analytics service. It records pages viewed, the site that sent you, your country, and your device and browser. It does not use cookies to follow you around the web, and it does not identify you personally.';
 write('privacy.html', {
@@ -1897,12 +1903,12 @@ write('privacy.html', {
     <h2 style="font:var(--type-h2);margin:40px 0 12px">Videos</h2>
     <p>Some pages show product videos from YouTube. A video is loaded from YouTube’s privacy-enhanced domain (youtube-nocookie.com) only when you scroll to it, and it plays without sound. Once it loads, YouTube receives your IP address and browser details as it would for any embedded video. If you do not want that, block embedded content from youtube-nocookie.com in your browser, and use the “Watch on YouTube” links instead. Visitors who ask their device to reduce motion get a play button and nothing loads until they press it.</p>
     <h2 style="font:var(--type-h2);margin:40px 0 12px">Who handles your information</h2>
-    <p>The contact form passes through Cloudflare, which delivers it to our Microsoft 365 email. These services may process information outside New Zealand.</p>
+    <p>The contact form sends your enquiry to our internal staff system, which runs on Google’s cloud (Google Firebase and Google Apps Script). Google’s mail service sends a copy to our team and an automatic reply to you to confirm we have your message. These services may process information outside New Zealand.</p>
     <h2 style="font:var(--type-h2);margin:40px 0 12px">Keeping it</h2>
     <p>We keep enquiries for as long as we need them to deal with your request and for our business records.</p>
     <h2 style="font:var(--type-h2);margin:40px 0 12px">Your rights</h2>
     <p>You can ask to see the information we hold about you, or ask us to correct it. Call us on ${PHONE} or write to 6C Jack Conway Avenue, Manukau, Auckland 2104. If you are not happy with how we have handled your information, you can complain to the Office of the Privacy Commissioner at privacy.org.nz.</p>
-    <p style="color:var(--chs-black-80);font:var(--type-body-sm);margin-top:32px">Last updated 01-Dec-2026.</p>
+    <p style="color:var(--chs-black-80);font:var(--type-body-sm);margin-top:32px">Last updated 10-Dec-2026.</p>
   </div>
 </section>`
 });
