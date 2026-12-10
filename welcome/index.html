@@ -23,11 +23,14 @@
 .intro .overline{font:var(--type-overline);letter-spacing:var(--tracking-overline);text-transform:uppercase;color:var(--text-accent)}
 .intro h1{margin:var(--space-1) 0 0;font:var(--type-display-2);letter-spacing:var(--tracking-display);color:var(--text-strong)}
 .intro p{margin:0;max-width:520px;font:var(--type-body-lg);color:var(--text-body)}
-.stripes{flex:none;display:flex;height:6px;width:100%}
-.stripes span{flex:1}
-.stripes span:nth-child(1){background:var(--stripe-1)}
-.stripes span:nth-child(2){background:var(--stripe-2)}
-.stripes span:nth-child(3){background:var(--stripe-3)}
+/* The stripe sits over the two panes: Cass Medical gets the light green, Connected Healthcare Systems gets the three brand colours. */
+.stripes{flex:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;height:6px;width:100%;background:var(--chs-white)}
+.stripes>span{display:flex}
+.stripes>span>span{flex:1}
+.stripes .s-cass{background:var(--chs-green)}
+.stripes .s-chs>span:nth-child(1){background:var(--stripe-1)}
+.stripes .s-chs>span:nth-child(2){background:var(--stripe-2)}
+.stripes .s-chs>span:nth-child(3){background:var(--stripe-3)}
 
 .split{flex:1;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:2px;background:var(--chs-white)}
 .site{position:relative;display:block;overflow:hidden;min-width:0;min-height:0;background:var(--chs-white);color:var(--text-inverse)}
@@ -76,7 +79,7 @@
   </div>
   <p>One New Zealand company, covering everything from RIS/PACS and medical imaging to anaesthesia and patient monitoring.</p>
 </header>
-<div class="stripes" aria-hidden="true"><span></span><span></span><span></span></div>
+<div class="stripes" aria-hidden="true"><span class="s-cass"></span><span class="s-chs"><span></span><span></span><span></span></span></div>
 <main class="split">
   <a class="site" href="https://cass.co.nz" rel="noopener" aria-label="Visit the Cass Medical website" data-speed="220">
     <div class="view"><img class="shot" src="../assets/img/welcome/cass-home.jpg" width="976" height="1747" alt="" loading="eager"></div>
