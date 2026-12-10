@@ -955,14 +955,14 @@ ${SPEC_ROWS.map((k) => `        <tr><th scope="row">${k}</th>${list.map((o) => `
 const detailHref = (what) => `{{r}}contact.html?product=${encodeURIComponent(what)}`;
 /* The education programme that covers a product, so a visitor who has just read about it can find the training. */
 const TRAINING = [
-  [/A9/, 'mindray-a9', 'Mindray A9 Anaesthesia System'],
-  [/VS[ -]?9/, 'mindray-vs9', 'Mindray VS9'],
-  [/D30|D60/, 'mindray-d30-d60', 'Mindray D30/D60 Defibrillator'],
-  [/BeneHeart (C|D1|DX)|AED/, 'mindray-aed', 'Mindray AED'],
-  [/SVd|TVd|NBd|ventilator/i, 'mindray-ventilator', 'Mindray Ventilator'],
-  [/R300|R700|ECG/, 'mindray-ecg', 'Mindray ECG'],
+  [/\bA9\b/, 'mindray-a9', 'Mindray A9 Anaesthesia System'],
+  [/\bVS[ -]?9\b/, 'mindray-vs9', 'Mindray VS9'],
+  [/\bD30\b|\bD60\b/, 'mindray-d30-d60', 'Mindray D30/D60 Defibrillator'],
+  [/BeneHeart (C|D1|DX)|\bAED\b/, 'mindray-aed', 'Mindray AED'],
+  [/\bSV\d|\bTV\d|\bNB\d|ventilator/i, 'mindray-ventilator', 'Mindray Ventilator'],
+  [/\bR300\b|\bR700\b|ECG/, 'mindray-ecg', 'Mindray ECG'],
   [/Vocera|Badge/i, 'vocera', 'Vocera'],
-  [/BeneVision|TM80|ePM|PM-60|mWear|eGateway|AlarmGUARD|Mobile Viewer/, 'patient-monitoring', 'Mindray Patient Monitoring']
+  [/BeneVision|\bTM80\b|\bePM\b|\bPM-60\b|mWear|eGateway|AlarmGUARD|Mobile Viewer/, 'patient-monitoring', 'Mindray Patient Monitoring']
 ];
 const trainingLink = (name) => {
   const t = TRAINING.find(([re]) => re.test(name));
