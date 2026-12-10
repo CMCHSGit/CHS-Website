@@ -25,7 +25,7 @@ const PHONE = '0800 424 797';
 // Public address of the site, with no trailing slash. Used for the canonical link, og:url, og:image and organisation data, which must be absolute.
 const SITE_URL = 'https://cmchsgit.github.io/CHS-Website'; // current staging address; change to the live address at launch
 // Address of the service that receives enquiries. Leave empty until it is connected: the form then asks people to call.
-const FORM_ENDPOINT = '';
+const FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzo1b11aq8L6QXrNBrfqMHTQu8O4voLsqwGGMr-E9gewZvcw5ebrzIbK0aG_BRN3AqPFQ/exec';
 // Visitor statistics. provider: 'umami' | 'cloudflare' | 'ga4'. id: the website ID (umami), beacon token (cloudflare) or measurement ID (ga4).
 // Leave provider empty until the account exists: nothing is loaded and no data is collected.
 const ANALYTICS = { provider: '', id: '' };
