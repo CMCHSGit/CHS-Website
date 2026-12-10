@@ -623,6 +623,7 @@
       });
     }
 
+    var formOpenedAt = Date.now(); // how long the form was open before it was sent: the hub treats a few seconds as a program, not a person
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (form.elements['website'] && form.elements['website'].value) return; // spam trap
@@ -657,7 +658,7 @@
       };
       Promise.all(chosen.map(readFile))
         .then(function (files) {
-          var body = { page: window.location.pathname, website: form.elements['website'] ? form.elements['website'].value : '', files: files };
+          var body = { page: window.location.pathname, website: form.elements['website'] ? form.elements['website'].value : '', took: Math.round((Date.now() - formOpenedAt) / 1000), files: files };
           if (window.CHS_JOURNEY) body.journey = window.CHS_JOURNEY(); // the pages viewed in this visit, if the tracker is on
           ['name', 'organisation', 'email', 'phone', 'topic', 'message', 'product'].forEach(function (n) { if (form.elements[n]) body[n] = form.elements[n].value; });
           if (!body.product && product) body.product = product;
