@@ -1009,8 +1009,10 @@
   var referrer = '';
   try { referrer = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) {}
   if (referrer === location.hostname) referrer = '';
+  // The page's title, without the company name on the end, so the hub's lists can show it instead of the address.
+  var pageTitle = (document.title || '').replace(/\s*[|\u2013\u2014-]\s*Connected Healthcare Systems\s*$/i, '').slice(0, 100);
   send({
-    k: 'view', d: w < 768 ? 'mobile' : w < 1100 ? 'tablet' : 'desktop', r: newSession ? referrer : '',
+    k: 'view', ti: pageTitle, d: w < 768 ? 'mobile' : w < 1100 ? 'tablet' : 'desktop', r: newSession ? referrer : '',
     ns: newSession ? 1 : 0, nv: firstToday ? 1 : 0, rv: firstToday && knownBrowser ? 1 : 0,
     nw: firstWeek ? 1 : 0, nm: firstMonth ? 1 : 0
   });
