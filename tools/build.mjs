@@ -397,6 +397,8 @@ const PAGES = [];
 
 /* ---------- Shared bits ---------- */
 const arrowLink = (href, text) => `<a class="ext" href="${href}">${String(text).replace(/\s*→\s*$/, '')}<span class="arr" aria-hidden="true">→</span></a>`;
+// The brand shown on cards and tiles is the maker's logo (transparent PNG), not a text pill.
+const brandLogo = (brand = 'Mindray') => { const v = brand === 'Vocera'; return `<img class="brand-logo ${v ? 'brand-vocera' : 'brand-mindray'}" src="{{r}}assets/img/logo-${v ? 'vocera' : 'mindray'}.png" alt="${esc(brand)}">`; };
 const btn = (href, text, cls = '') => `<a class="btn ${cls}" href="${href}">${text}</a>`;
 
 /* ---------- Product videos (YouTube, checked as embeddable) ---------- */
@@ -523,7 +525,7 @@ function productCard(p, r = '', dir = 'monitoring') {
   return `<article class="card ${group}">
   <div class="${imgCls}">${p.image ? `<img src="${r}${p.image}" alt="${esc(p.imageAlt)}" loading="lazy" sizes="(max-width: 700px) 92vw, 380px">` : `<span>${esc(p.name)}</span>`}</div>
   <div class="card-body">
-    <div><span class="badge ${p.brand === 'Vocera' ? 'green' : 'purple'}">${p.brand || 'Mindray'}</span></div>
+    <div>${brandLogo(p.brand)}</div>
     <h3>${esc(p.name)}</h3>
     <p>${esc(line)}</p>
     ${arrowLink(`${r}${p.href || `${dir}/${p.slug}.html`}`, 'View ' + esc(p.name))}
@@ -533,7 +535,7 @@ function productCard(p, r = '', dir = 'monitoring') {
 
 const tile = ({ href, img, alt, cls = '', badge, title, text }) => `<a class="tile" href="${href}">
   <div class="ph ${cls}${img ? '' : ' noimg'}">${img ? `<img src="{{r}}${img}" alt="${esc(alt)}" loading="lazy" sizes="(max-width: 700px) 92vw, 300px">` : `<span>${title}</span>`}</div>
-  <div class="tb">${badge ? `<span class="badge ${badge === 'Vocera' ? 'green' : 'purple'}">${badge}</span>` : ''}<h3>${title}</h3><p>${text}</p></div>
+  <div class="tb">${badge ? brandLogo(badge) : ''}<h3>${title}</h3><p>${text}</p></div>
 </a>`;
 
 /* ---------- Monitor alarms to nurses' badges (shared section) ---------- */
@@ -774,7 +776,7 @@ ${scenes}
 const solCard = ({ id, accent = '', badge = 'Mindray', badgeCls = 'purple', img, imgCls = '', imgAlt, title, text, extra = '', href, linkText }) => `<article class="card ${accent}" id="${id}">
   ${img ? `<div class="card-img ${imgCls}"><img src="{{r}}${img}" alt="${esc(imgAlt)}" loading="lazy" sizes="(max-width: 700px) 92vw, 380px"></div>` : `<div class="card-img noimg"><span>${title}</span></div>`}
   <div class="card-body">
-    <div><span class="badge ${badgeCls}">${badge}</span></div>
+    <div>${brandLogo(badge)}</div>
     <h3>${title}</h3>
     <p>${text}</p>
     ${extra}
@@ -1616,7 +1618,7 @@ for (const cat of CATEGORIES) {
   const a9Card = cat.id === 'anaesthesia' ? [`<article class="card">
   <div class="card-img"><img src="{{r}}assets/img/a9-anaesthesia.jpg" alt="Mindray A9 anaesthesia workstation" loading="lazy"></div>
   <div class="card-body">
-    <div><span class="badge purple">Mindray</span></div>
+    <div>${brandLogo('Mindray')}</div>
     <h3>Mindray A9</h3>
     <p>Automatic Controlled Anaesthesia, ICU-level ventilation and an 18.5-inch rotating touchscreen.</p>
     ${arrowLink('{{r}}anaesthesia/mindray-a9.html', 'View Mindray A9')}

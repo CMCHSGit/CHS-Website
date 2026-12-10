@@ -133,6 +133,9 @@ html.hdr-small .logo-link img{width:116px}
 .badge{display:inline-block;padding:3px 10px;border-radius:var(--radius-pill);font:var(--type-overline);letter-spacing:.04em}
 .badge.purple{background:var(--surface-brand-tint);color:var(--text-link-hover)}
 .badge.green{background:var(--surface-accent-tint);color:#33540a}
+.brand-logo{display:block;width:auto;max-width:none;object-fit:contain;object-position:left center}
+.brand-mindray{height:18px}
+.brand-vocera{height:24px}
 .ext{font:var(--type-body-strong);font-size:14px;margin-top:auto;padding-top:4px}
 .ext:hover{text-decoration:underline}
 
