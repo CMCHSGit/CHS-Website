@@ -1,0 +1,76 @@
+// Old chsnz.co.nz (Wix) addresses and where they go on the new site, so links and Google results from the old site keep working.
+// Left side: the old path without the leading slash. Right side: the new path (must be a real page; the build checks).
+// GitHub Pages cannot send a true 301, so at launch the build writes a small page at each old path that redirects at once
+// and names the new page as canonical. Old paths that already exist on the new site (defibrillators, surgical, vocera,
+// ventilation, electrocardiography, anaesthesia) need nothing and are not listed.
+export const REDIRECTS = {
+  // Anaesthesia
+  'a3': 'anaesthesia/mindray-a3/',
+  'a5': 'anaesthesia/mindray-a5/',
+  'a7': 'anaesthesia/mindray-a7/',
+  'a9': 'anaesthesia/mindray-a9/',
+  'old-a7': 'anaesthesia/mindray-a7/',
+  'olda9': 'anaesthesia/mindray-a9/',
+  'wato-35': 'anaesthesia/',
+  'wato-65': 'anaesthesia/',
+  'anaesthesia1': 'anaesthesia/',
+  'old-anaesthesia': 'anaesthesia/',
+  // Patient monitoring
+  'monitoring1': 'monitoring/',
+  'old-monitoring': 'monitoring/',
+  'benevision-n1': 'monitoring/benevision-n1/',
+  'old-benevision-n1': 'monitoring/benevision-n1/',
+  'benevision-n17': 'monitoring/',
+  'old-benevision-n17': 'monitoring/',
+  'benevision-n22': 'monitoring/',
+  'old-benevision-n22': 'monitoring/',
+  'epm': 'monitoring/epm/',
+  'old-epm': 'monitoring/epm/',
+  'pm-60': 'monitoring/pm60/',
+  'old-pm-60': 'monitoring/pm60/',
+  'tm-80': 'monitoring/tm80/',
+  'old-tm-80': 'monitoring/tm80/',
+  'vs-600': 'monitoring/vs600/',
+  'old-vs-600': 'monitoring/vs600/',
+  'vs-9': 'monitoring/vs9/',
+  'vs-900': 'monitoring/',
+  'old-vs-900': 'monitoring/',
+  'umec': 'monitoring/',
+  'old-umec': 'monitoring/',
+  // Ventilation
+  'mindray-ventilation': 'ventilation/',
+  'copy-of-ventilation': 'ventilation/',
+  // Defibrillators and ECG
+  'defibrillators-and-aeds': 'defibrillators/',
+  'beneheart-d1': 'defibrillators/beneheart-d1-pro/',
+  'beneheart-d30': 'defibrillators/beneheart-d30/',
+  'beneheart-d60': 'defibrillators/beneheart-d60/',
+  'beneheart-c-series': 'defibrillators/beneheart-c-series/',
+  'mindray-c1c2-defibrillator': 'defibrillators/beneheart-c-series/',
+  'beneheart-r300': 'electrocardiography/beneheart-r300/',
+  'beneheart-r700': 'electrocardiography/beneheart-r700/',
+  // Surgical and pendants
+  'hyled-c': 'surgical/hyled-c/',
+  'hyled-x': 'surgical/hyled-x/',
+  'hybase-v': 'surgical/hybase-v/',
+  'hyport-p30-p60': 'pendants/hyport-p30-p60/',
+  'hyport-r80': 'pendants/',
+  // Education
+  'mindray-aed-education': 'education/mindray-aed/',
+  'mindray-d1-defibrillator-education': 'education/',
+  'mindray-c1a-c2-education': 'education/',
+  'mindray-d30-d60-education': 'education/mindray-d30-d60/',
+  'mindray-vs9-education': 'education/mindray-vs9/',
+  'mindrayventilator-education': 'education/mindray-ventilator/',
+  'vocera-education': 'education/vocera/',
+  'ecg-education': 'education/mindray-ecg/',
+  'epm-series-education': 'education/patient-monitoring/',
+  'patientmonitoring-education': 'education/patient-monitoring/',
+  'benevision-n-series-education': 'education/patient-monitoring/',
+  // Company pages and the Mindray overview
+  'about-us': 'about/',
+  'contact-us': 'contact/',
+  'mindray': 'solutions/',
+  'blog': '',
+  'copy-of-home': ''
+};
