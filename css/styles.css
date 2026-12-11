@@ -33,12 +33,12 @@ html.hdr-small .site-header{box-shadow:0 4px 16px rgba(29,29,29,.12)}
 .logo-link{display:block;line-height:0;flex:none}
 .logo-stack{position:relative;display:block;width:160px;aspect-ratio:400/190;transition:width .25s var(--ease-standard)}
 .logo-stack img{display:block;width:100%;height:auto}
-/* The logo "breathes": the three colour sections take turns (purple, green, orange) while the thin grey outline and the wordmark stay put.
+/* The logo "breathes": the three colour sections take turns (purple, green, orange); the sections that are not lit stay coloured at --logo-rest (55%) opacity, not faded to white, while the thin grey outline and the wordmark stay put.
    Each section runs the same stages: 0.4 s faint rest, 1.6 s beat up to full colour, 3 s held at full colour, 1 s fade back, 0.1 s faint rest = 6.1 s.
    The three turns follow one another, so a full loop is 3 x 6.1 = 18.3 s (--logo-cycle). Set --logo-loops to a number to stop after that many loops.
    The keyframe percentages below are those stages as a share of 18.3 s: 0.4 s = 2.19%, 2.0 s = 10.93%, 5.0 s = 27.32%, 6.0 s = 32.79%. */
 .logo-stack .logo-fill,.logo-stack .logo-outline{position:absolute;inset:0;height:100%}
-@keyframes logo-breathe{0%{opacity:.14}2.19%{opacity:.14;animation-timing-function:ease-in-out}10.93%{opacity:1}27.32%{opacity:1;animation-timing-function:ease-in-out}32.79%{opacity:.14}100%{opacity:.14}}
+@keyframes logo-breathe{0%{opacity:var(--logo-rest,.55)}2.19%{opacity:var(--logo-rest,.55);animation-timing-function:ease-in-out}10.93%{opacity:1}27.32%{opacity:1;animation-timing-function:ease-in-out}32.79%{opacity:var(--logo-rest,.55)}100%{opacity:var(--logo-rest,.55)}}
 @media (prefers-reduced-motion:no-preference){.logo-fill{animation:logo-breathe var(--logo-cycle,18.3s) linear var(--logo-loops,infinite) backwards;animation-delay:calc(var(--logo-cycle,18.3s) * var(--k) / 3)}}
 html.hdr-small .logo-stack{width:116px}
 .hdr-nav{display:flex;gap:26px;margin-left:auto;align-items:stretch;align-self:stretch}
