@@ -6,6 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { GROUPS, PRODUCTS } from './products.mjs';
 import { CATEGORIES, VENTILATION, TV80, VOCERA, EDUCATION } from './catalog.mjs';
+import { TRAINING as TRAINING_VIDEOS } from './training-videos.mjs';
 import { VENT_MORE } from './catalog-additions.mjs'; // also adds the products from the 04-Dec-2026 product list to CATEGORIES, GROUPS and PRODUCTS
 import { applySpecEntries } from './spec-entries.mjs';
 
@@ -1857,6 +1858,32 @@ ${VOCERA.use.items.map(([t, d]) => `      <div class="mini"><h3>${esc(t)}</h3><p
 });
 
 /* ---------- Education programmes ---------- */
+// Training videos (tools/training-videos.mjs). Each is a poster and play button served from this site; the Vimeo or YouTube
+// player is only added by js/site.js when the visitor presses play, so the page makes no request to either until then.
+const trainingCard = (it, who) => {
+  const full = `${who}, ${it.title}`; // what a screen reader announces: the product or series, then the part
+  const vimeo = it.host === 'vimeo';
+  const page = vimeo ? `https://vimeo.com/${it.id}${it.hash ? '/' + it.hash : ''}` : `https://www.youtube.com/watch?v=${it.id}`;
+  return `<li class="tv-card">
+          <a class="tv-play" href="${page}" target="_blank" rel="noopener" data-host="${it.host}" data-id="${it.id}"${it.hash ? ` data-h="${it.hash}"` : ''} data-title="${esc(full)}" aria-label="Play video: ${esc(full)}">
+            <img src="{{r}}assets/img/training/${vimeo ? 'v' : 'y'}-${it.id}.jpg" alt="" width="${vimeo ? 640 : 480}" height="360" loading="lazy" decoding="async"${vimeo ? '' : ' class="tv-crop"'}>
+            <span class="tv-btn" aria-hidden="true"></span>
+          </a>
+          <p class="tv-title">${esc(it.title)}</p>
+        </li>`;
+};
+const trainingSection = (e) => !TRAINING_VIDEOS[e.slug] ? '' : `<section class="sec" id="videos" style="padding-bottom:24px">
+  <div class="wrap">
+    <h2 style="font:var(--type-h1);margin:0 0 8px">Training videos</h2>
+    <p class="tv-note">Short on-demand videos for your team. They load when you press play.</p>
+${TRAINING_VIDEOS[e.slug].map((g) => `    <div class="tv-group">
+${g.heading ? `      <h3 class="tv-h">${esc(g.heading)}</h3>\n` : ''}      <ul class="tv-grid">
+        ${g.items.map((it) => trainingCard(it, g.heading || e.title)).join('\n        ')}
+      </ul>
+    </div>`).join('\n')}
+  </div>
+</section>
+`;
 for (const e of EDUCATION) {
   write(`education/${e.slug}.html`, {
     title: `${e.title} education`,
@@ -1871,7 +1898,7 @@ for (const e of EDUCATION) {
     <div class="btn-row">${btn(`{{r}}contact.html?product=${encodeURIComponent('education for the ' + e.title)}`, 'Book a session')}<a class="btn secondary" href="tel:0800424797">Call ${PHONE}</a></div>
   </div>
 </section>
-<section class="sec" style="padding-bottom:56px">
+${trainingSection(e)}<section class="sec" style="padding-bottom:56px">
   <div class="wrap prod-cols">
     <div>
       <h2 style="font:var(--type-h1);margin:0 0 16px">Equipment covered</h2>
@@ -1919,6 +1946,7 @@ write('privacy.html', {
     <p>${statsText}</p>
     <h2 style="font:var(--type-h2);margin:40px 0 12px">Videos</h2>
     <p>Some pages show product videos from YouTube. A video is loaded from YouTube’s privacy-enhanced domain (youtube-nocookie.com) only when you scroll to it, and it plays without sound. Once it loads, YouTube receives your IP address and browser details as it would for any embedded video. If you do not want that, block embedded content from youtube-nocookie.com in your browser. Visitors who ask their device to reduce motion get a play button and nothing loads until they press it.</p>
+    <p>The training videos on our education pages are hosted by Vimeo, and a few by YouTube. Nothing is requested from either until you press play on a video. The picture and play button you see before that are served from this site. When you press play, the video loads from player.vimeo.com (with Vimeo’s do-not-track setting switched on) or from youtube-nocookie.com, and that service receives your IP address and browser details as it would for any embedded video. If you do not want that, do not press play, or block embedded content from those two addresses in your browser.</p>
     <h2 style="font:var(--type-h2);margin:40px 0 12px">Who handles your information</h2>
     <p>The contact form sends your enquiry to our internal staff system, which runs on Google’s cloud (Google Firebase and Google Apps Script). Google’s mail service sends a copy to our team and an automatic reply to you to confirm we have your message. These services may process information outside New Zealand.</p>
     <h2 style="font:var(--type-h2);margin:40px 0 12px">Keeping it</h2>
@@ -1951,7 +1979,7 @@ ${termsH(4, 'Product information')}
 ${termsH(5, 'Limits on our responsibility')}
     <p>As far as the law allows, Connected Healthcare Systems is not liable for any indirect or consequential loss, or any loss of profit or business, that comes from using this site or relying on what it says. Nothing in these terms limits any rights you have under New Zealand law.</p>
 ${termsH(6, 'Links to other websites')}
-    <p>The site links to other websites and shows videos from YouTube. We provide these for your convenience. We do not control those sites, we are not responsible for their content or whether they are available, and a link does not mean we endorse the site.</p>
+    <p>The site links to other websites and shows videos from YouTube and Vimeo. We provide these for your convenience. We do not control those sites, we are not responsible for their content or whether they are available, and a link does not mean we endorse the site.</p>
 ${termsH(7, 'Privacy')}
     <p>How we handle the information you give us through the site is explained in our <a href="{{r}}privacy.html">privacy statement</a>. Please read it alongside these terms.</p>
 ${termsH(8, 'Changes to these terms')}
@@ -2135,7 +2163,7 @@ write('accessibility.html', {
     </ul>
     <h2 style="font:var(--type-h1);margin:40px 0 16px">Known limitations</h2>
     <ul class="ticks">
-      <li>Product videos are made by the manufacturers and played from YouTube. Captions and transcripts depend on the video, and not all of them have them. If you need the content of a video in another form, ask us.</li>
+      <li>Product videos are made by the manufacturers and played from YouTube. Training videos on the education pages are played from Vimeo or YouTube. Captions and transcripts depend on the video, and not all of them have them. If you need the content of a video in another form, ask us.</li>
       <li>Some specification tables and diagrams are dense. If you cannot use one, we can give you the information another way.</li>
     </ul>
   </div>

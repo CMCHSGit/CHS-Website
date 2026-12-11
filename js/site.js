@@ -1297,3 +1297,47 @@ try { (function () {
     if (t && !t.value) t.value = 'Product enquiry';
   }
 })(); } catch (e) { /* the enquiry list is an extra: the pages work without it */ }
+
+/* ---------- Training videos (education pages) ----------
+   Each video is a poster and play button served from this site. Nothing is requested from Vimeo or YouTube until the
+   visitor presses play: then the player replaces the poster and starts. Without JavaScript the button is a normal link to the video. */
+try { (function () {
+  var cards = document.querySelectorAll('.tv-play');
+  if (!cards.length) return;
+  var warmed = {};
+  // Open the connection to the player as soon as someone points at or tabs to a video, so it starts sooner when pressed.
+  var warm = function (host) {
+    var origin = host === 'vimeo' ? 'https://player.vimeo.com' : 'https://www.youtube-nocookie.com';
+    if (warmed[origin]) return;
+    warmed[origin] = 1;
+    var l = document.createElement('link');
+    l.rel = 'preconnect'; l.href = origin;
+    document.head.appendChild(l);
+  };
+  Array.prototype.forEach.call(cards, function (a) {
+    var host = a.getAttribute('data-host');
+    a.addEventListener('pointerenter', function () { warm(host); }, { once: true });
+    a.addEventListener('focus', function () { warm(host); }, { once: true });
+    a.addEventListener('click', function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return; // let "open in a new tab" work as usual
+      e.preventDefault();
+      var id = a.getAttribute('data-id'), h = a.getAttribute('data-h');
+      var src = host === 'vimeo'
+        ? 'https://player.vimeo.com/video/' + id + '?' + (h ? 'h=' + h + '&' : '') + 'autoplay=1&dnt=1'
+        : 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
+      var f = document.createElement('iframe');
+      f.src = src;
+      f.title = a.getAttribute('data-title') || 'Training video';
+      f.allow = 'autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share';
+      f.setAttribute('allowfullscreen', '');
+      f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+      a.classList.add('is-playing');
+      a.removeAttribute('href');
+      a.removeAttribute('aria-label');
+      a.setAttribute('role', 'group');
+      a.innerHTML = '';
+      a.appendChild(f);
+      f.focus();
+    });
+  });
+})(); } catch (e) { /* the links to the videos still work */ }
