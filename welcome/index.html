@@ -19,13 +19,13 @@
 <link rel="stylesheet" href="../css/tokens/base.css">
 <style>
 .page{height:100vh;height:100dvh;min-height:640px;display:flex;flex-direction:column;background:var(--surface-page);font-family:var(--font-body)}
-.intro{flex:none;min-height:15vh;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-3) var(--space-10);padding:var(--space-4) var(--space-10);background:var(--chs-white)}
-.lockup{display:flex;align-items:center;gap:var(--space-5)}
+.intro{--logo-h:clamp(52px,11vh,100px);flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-3);padding:var(--space-4) var(--space-10) var(--space-5);background:var(--chs-white);text-align:center}
+.lockup{display:flex;align-items:center;justify-content:center;gap:calc(var(--logo-h) * .45)}
 .lockup img{display:block}
-.lockup .bar{width:2px;height:60px;background:var(--chs-black-40)}
+.lockup .bar{width:3px;height:var(--logo-h);background:var(--chs-black-40)}
 .logo-cass,.logo-chs{position:relative;flex:none}
-.logo-cass{height:64px;aspect-ratio:480/158}
-.logo-chs{height:60px;aspect-ratio:400/190}
+.logo-cass{height:var(--logo-h);aspect-ratio:480/158}
+.logo-chs{height:calc(var(--logo-h) * .94);aspect-ratio:400/190}
 .logo-cass img,.logo-chs img{width:100%;height:100%}
 .logo-chs img+img,.logo-cass .trace{position:absolute;inset:0}
 
@@ -50,8 +50,8 @@
 @keyframes section{0%,50%{opacity:0}52%,63%{opacity:1}66.5%,100%{opacity:0}}
 @keyframes section-g{0%,66.7%{opacity:0}68.7%,79.7%{opacity:1}83.2%,100%{opacity:0}}
 @keyframes section-o{0%,83.3%{opacity:0}85.3%,96.3%{opacity:1}99.8%,100%{opacity:0}}
-.intro h1{margin:var(--space-3) 0 0;font:var(--type-display-2);letter-spacing:var(--tracking-display);color:var(--text-strong)}
-.intro p{margin:0;max-width:520px;font:var(--type-body-lg);color:var(--text-body)}
+.intro h1{margin:0;font:var(--type-display-2);letter-spacing:var(--tracking-display);color:var(--text-strong)}
+.intro p{margin:0;max-width:640px;font:var(--type-body-lg);color:var(--text-body)}
 
 /* The two panes sit side by side. The one under the pointer grows so its preview is easier to see. */
 .split{flex:1;min-height:0;display:flex;gap:2px;background:var(--chs-white)}
@@ -110,11 +110,10 @@
 <body>
 <div class="page">
 <header class="intro">
-  <div>
     <div class="lockup">
       <span class="logo-cass">
-        <img src="../assets/img/welcome/cass-logo-colour.png" width="480" height="158" alt="Cass Medical">
-        <img class="trace" src="../assets/img/welcome/cass-logo-colour.png" width="480" height="158" alt="" aria-hidden="true">
+        <img src="../assets/img/welcome/cass-logo-colour.png" width="1600" height="525" alt="Cass Medical">
+        <img class="trace" src="../assets/img/welcome/cass-logo-colour.png" width="1600" height="525" alt="" aria-hidden="true">
       </span>
       <span class="bar" aria-hidden="true"></span>
       <span class="logo-chs" role="img" aria-label="Connected Healthcare Systems">
@@ -124,8 +123,7 @@
         <img class="fill fill-orange" src="../assets/img/welcome/chs-logo-fill-orange.png" width="400" height="190" alt="">
       </span>
     </div>
-    <h1>Two businesses in one</h1>
-  </div>
+  <h1>Two businesses in one</h1>
   <p>One New Zealand company, covering everything from RIS/PACS and medical imaging to anaesthesia and patient monitoring.</p>
 </header>
 <main class="split">
