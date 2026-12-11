@@ -321,7 +321,7 @@ ${analyticsTag()}
 <div class="scroll-progress" aria-hidden="true"></div>
 <header class="site-header">
   <div class="hdr-in">
-    <a class="logo-link" href="${r}index.html" aria-label="${SITE}, home"><span class="logo-stack"><img class="logo-base" src="${r}assets/logo/logo-static.png" alt="${SITE}" width="400" height="190"><img class="logo-fill" style="--k:0" src="${r}assets/logo/logo-fill-purple.png" alt="" aria-hidden="true" width="400" height="190"><img class="logo-fill" style="--k:1" src="${r}assets/logo/logo-fill-green.png" alt="" aria-hidden="true" width="400" height="190"><img class="logo-fill" style="--k:2" src="${r}assets/logo/logo-fill-orange.png" alt="" aria-hidden="true" width="400" height="190"></span></a>
+    <a class="logo-link" href="${r}index.html" aria-label="${SITE}, home"><span class="logo-stack"><img class="logo-base" src="${r}assets/logo/logo-static.png" alt="${SITE}" width="400" height="190"><img class="logo-fill" style="--k:0" src="${r}assets/logo/logo-fill-purple.png" alt="" aria-hidden="true" width="400" height="190"><img class="logo-fill" style="--k:1" src="${r}assets/logo/logo-fill-green.png" alt="" aria-hidden="true" width="400" height="190"><img class="logo-fill" style="--k:2" src="${r}assets/logo/logo-fill-orange.png" alt="" aria-hidden="true" width="400" height="190"><img class="logo-outline" src="${r}assets/logo/logo-outline.png" alt="" aria-hidden="true" width="400" height="190"></span></a>
     <a class="btn hdr-cta-m" href="${r}contact.html">Contact us</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span aria-hidden="true"></span></button>
     <nav class="hdr-nav" id="site-nav" aria-label="Main">
