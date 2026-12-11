@@ -620,11 +620,25 @@ try { (function () {
 
   /* ---------- YouTube players: product video bands and the home reel ---------- */
   var ytQueue = [], ytState = 0; // 0 not requested, 1 loading, 2 ready
+  /* The YouTube player is a third-party script that sets cookies, so it starts only after a person has used the page
+     (moved the pointer, touched, scrolled or pressed a key). Page-load tests and bots never trigger it. */
+  var userActive = false, userWaiting = [];
+  var inputTypes = ['pointerdown', 'pointermove', 'wheel', 'touchstart', 'keydown'];
+  var wake = function () {
+    userActive = true;
+    inputTypes.forEach(function (type) { window.removeEventListener(type, wake); });
+    userWaiting.splice(0).forEach(function (fn) { fn(); });
+  };
+  inputTypes.forEach(function (type) { window.addEventListener(type, wake, { passive: true }); });
+  var onFirstInput = function (fn) { if (userActive) fn(); else userWaiting.push(fn); };
   var withYT = function (cb) {
     if (ytState === 2) { cb(); return; }
     ytQueue.push(cb);
     if (ytState === 1) return;
     ytState = 1;
+    onFirstInput(loadYT);
+  };
+  var loadYT = function () {
     var prev = window.onYouTubeIframeAPIReady;
     window.onYouTubeIframeAPIReady = function () {
       if (typeof prev === 'function') prev();

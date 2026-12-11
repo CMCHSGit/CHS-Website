@@ -148,7 +148,19 @@ ${items}
       </ul>
       <button type="button" class="btn secondary feat-toggle" aria-expanded="false" aria-controls="feat-list" data-more="Show ${extra} more feature${extra === 1 ? '' : 's'}" data-less="Show fewer features">Show ${extra} more feature${extra === 1 ? '' : 's'}</button>`;
 }
-const ASSET_V = { css: assetHash(path.join(ROOT, 'css/styles.css')), js: assetHash(path.join(ROOT, 'js/site.js')) };
+// One stylesheet request instead of nine: css/styles.css pulls in the design tokens with @import, which makes the browser fetch them
+// one after another before it can paint. Inline them into css/site.css (the file the pages load) and drop the comments.
+const GOOGLE_FONTS = 'https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap';
+{
+  const cssDir = path.join(ROOT, 'css');
+  const bundled = fs.readFileSync(path.join(cssDir, 'styles.css'), 'utf8')
+    .replace(/@import\s+url\(["']?([^"')]+)["']?\);?[ \t]*\r?\n?/g, (m, file) => fs.readFileSync(path.join(cssDir, file), 'utf8') + '\n')
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/^[ \t]+/gm, '')
+    .replace(/\r?\n{2,}/g, '\n');
+  fs.writeFileSync(path.join(cssDir, 'site.css'), bundled);
+}
+const ASSET_V = { css: assetHash(path.join(ROOT, 'css/site.css')), js: assetHash(path.join(ROOT, 'js/site.js')) };
 
 // Telarc registration marks for the two certifications.
 const ISO_STANDARDS = [
@@ -308,7 +320,11 @@ ${meta}
 ${schema && sticky ? `<meta name="chs-product" content="${esc(schema.name)}">\n` : ''}<link rel="icon" href="${r}favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" href="${r}assets/logo/logo-mark.png">
 <link rel="apple-touch-icon" href="${r}assets/logo/apple-touch-icon.png">
-<link rel="stylesheet" href="${r}css/styles.css?v=${ASSET_V.css}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="${r}css/site.css?v=${ASSET_V.css}">
+<link rel="stylesheet" href="${GOOGLE_FONTS}" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="${GOOGLE_FONTS}"></noscript>
 <script>document.documentElement.classList.remove('no-js')</script>
 ${orgData}
 ${crumbData}
@@ -497,7 +513,7 @@ const reelSection = () => `<section class="reel" id="reel" aria-label="Product v
           <div class="chs-overline">Scroll to see the range</div>
           <ol class="reel-list">
 ${REEL.map((s, i) => `            <li class="reel-item${i === 0 ? ' is-active' : ''}" data-yt="${s.id}"${s.v.start ? ` data-start="${s.v.start}"` : ''}>
-              <button class="reel-row" type="button" aria-label="Show ${esc(s.kicker)} video"><span class="reel-k">${esc(s.kicker)}</span><strong>${esc(s.title)}</strong></button>
+              <button class="reel-row" type="button"><span class="reel-k">${esc(s.kicker)}</span><strong>${esc(s.title)}</strong></button>
               <div class="reel-more"><div><p>${esc(s.text)}</p>${arrowLink('{{r}}' + s.href, 'View ' + esc(s.kicker.toLowerCase()) + ' →')}</div></div>
             </li>`).join('\n')}
           </ol>
@@ -576,8 +592,8 @@ const alarmsSection = ({ band = false, headingTag = 'h2', engage = false } = {})
 
 /* ---------- Home ---------- */
 const SLIDES = [
-  { img: 'assets/img/monitors/v-series-range.jpg', kind: 'cut', alt: 'The Mindray BeneVision V Series range of patient monitors: VMAX, V700, V500 and V200', kicker: 'Patient monitoring', title: 'Monitoring that follows the patient, wherever they are in the hospital', text: 'The Mindray BeneVision V Series monitors the patient at the bedside, and the N1 transport monitor goes with them when they move. We install, integrate and support both in New Zealand.', ctas: [['{{r}}monitoring.html', 'Explore monitoring', 'light'], ['{{r}}contact.html', 'Talk to us', 'ghost']] },
-  { img: 'assets/img/a9-anaesthesia.jpg', kind: 'cut', alt: 'The Mindray A9 anaesthesia workstation, front view', kicker: 'Anaesthesia', title: 'The Mindray A9 anaesthesia system', text: 'Low-flow tools, integrated monitoring and a familiar workstation layout. We commission the A9 on site and provide clinical education.', ctas: [['{{r}}anaesthesia/mindray-a9.html', 'Explore the A9', 'light']] },
+  { img: 'assets/img/monitors/v-series-range.jpg', attrs: 'width="1400" height="741" srcset="{{r}}assets/img/monitors/v-series-range-w480.jpg 480w, {{r}}assets/img/monitors/v-series-range-w800.jpg 800w, {{r}}assets/img/monitors/v-series-range.jpg 1400w" sizes="(max-width:900px) 380px, 58vw"', kind: 'cut', alt: 'The Mindray BeneVision V Series range of patient monitors: VMAX, V700, V500 and V200', kicker: 'Patient monitoring', title: 'Monitoring that follows the patient, wherever they are in the hospital', text: 'The Mindray BeneVision V Series monitors the patient at the bedside, and the N1 transport monitor goes with them when they move. We install, integrate and support both in New Zealand.', ctas: [['{{r}}monitoring.html', 'Explore monitoring', 'light'], ['{{r}}contact.html', 'Talk to us', 'ghost']] },
+  { img: 'assets/img/a9-anaesthesia.jpg', attrs: 'width="1276" height="1600" srcset="{{r}}assets/img/a9-anaesthesia-w480.jpg 480w, {{r}}assets/img/a9-anaesthesia.jpg 1276w" sizes="(max-width:900px) 160px, 400px"', kind: 'cut', alt: 'The Mindray A9 anaesthesia workstation, front view', kicker: 'Anaesthesia', title: 'The Mindray A9 anaesthesia system', text: 'Low-flow tools, integrated monitoring and a familiar workstation layout. We commission the A9 on site and provide clinical education.', ctas: [['{{r}}anaesthesia/mindray-a9.html', 'Explore the A9', 'light']] },
   { img: 'assets/img/journey-ward.webp', pos: 'center 30%', alt: 'Care team communicating with Vocera devices', kicker: 'Vocera', title: 'Vocera clinical communication', text: 'Call a colleague by name, send secondary monitor alarm notifications to the responsible clinician and help reduce unnecessary interruptions. Runs over your Wi-Fi network, subject to a network readiness check.', ctas: [['{{r}}vocera.html', 'Discover Vocera', 'light']] }
 ];
 const carousel = `<section class="hero-car" aria-roledescription="carousel" aria-label="Featured solutions">
@@ -589,7 +605,7 @@ ${SLIDES.map((s, i) => `    <div class="slide${i === 0 ? ' is-active' : ''}" rol
         <p>${s.text}</p>
         <div class="btn-row">${s.ctas.map(([h, t, c]) => btn(h, t, 'lg ' + c)).join('')}</div>
       </div></div>
-      <div class="slide-media${s.kind === 'cut' ? ' cut' : ''}"><img src="{{r}}${s.img}" alt="${esc(s.alt)}"${i === 0 ? '' : ' loading="lazy"'}${s.pos ? ` style="object-position:${s.pos}"` : ''}></div>
+      <div class="slide-media${s.kind === 'cut' ? ' cut' : ''}"><img src="{{r}}${s.img}" alt="${esc(s.alt)}"${s.attrs ? ' ' + s.attrs : ''}${i === 0 ? ' fetchpriority="high" decoding="async"' : ' loading="lazy" fetchpriority="low" decoding="async"'}${s.pos ? ` style="object-position:${s.pos}"` : ''}></div>
     </div>`).join('\n')}
   </div>
   <div class="car-ctl"><div class="wrap">
