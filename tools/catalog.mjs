@@ -1215,14 +1215,14 @@ export const VOCERA = {
   ]
 };
 
-// Education programmes. `video` slots are empty: the source site's player links could not be recovered.
+// Education programmes. Their training videos are in tools/training-videos.mjs.
 export const EDUCATION = [
   { slug: 'mindray-a9', title: 'Mindray A9 Anaesthesia System', covers: [['Mindray A9', 'anaesthesia/mindray-a9.html']], },
   { slug: 'patient-monitoring', title: 'Mindray Patient Monitoring', covers: [['BeneVision V Series', 'monitoring/benevision-v-series.html'], ['BeneVision N1', 'monitoring/benevision-n1.html'], ['ePM', 'monitoring/epm.html']], },
   { slug: 'mindray-aed', title: 'Mindray AED', covers: [['BeneHeart D1 Pro', 'defibrillators/beneheart-d1-pro.html'], ['BeneHeart C Series (C1A and C2)', 'defibrillators/beneheart-c-series.html']], },
-  { slug: 'mindray-ventilator', title: 'Mindray Ventilator', covers: [['SV900 and SV700', 'ventilation.html']], videos: ['SV800 Education'] },
-  { slug: 'mindray-ecg', title: 'Mindray ECG', covers: [['BeneHeart R300', 'electrocardiography/beneheart-r300.html'], ['BeneHeart R700', 'electrocardiography/beneheart-r700.html']], videos: ['Mindray BeneHeart R12 ECG Education', 'Mindray BeneHeart R700 ECG Education'] },
-  { slug: 'mindray-vs9', title: 'Mindray VS9', covers: [['VS 9', 'monitoring/vs9.html']], videos: ['VS9 Education'] },
-  { slug: 'mindray-d30-d60', title: 'Mindray D30/D60 Defibrillator', covers: [['BeneHeart D30', 'defibrillators/beneheart-d30.html'], ['BeneHeart D60', 'defibrillators/beneheart-d60.html']], videos: ['D30/D60 Education'] },
-  { slug: 'vocera', title: 'Vocera', covers: [['Vocera', 'vocera.html'], ['Vocera Sync Badge B7000', 'vocera/sync-badge.html'], ['Vocera Smartbadge V5000', 'vocera/smart-badge.html']], videos: ['Vocera In a Minute', 'Wellington ED Vocera Training'] }
+  { slug: 'mindray-ventilator', title: 'Mindray Ventilator', covers: [['SV900 and SV700', 'ventilation.html']] },
+  { slug: 'mindray-ecg', title: 'Mindray ECG', covers: [['BeneHeart R300', 'electrocardiography/beneheart-r300.html'], ['BeneHeart R700', 'electrocardiography/beneheart-r700.html']] },
+  { slug: 'mindray-vs9', title: 'Mindray VS9', covers: [['VS 9', 'monitoring/vs9.html']] },
+  { slug: 'mindray-d30-d60', title: 'Mindray D30/D60 Defibrillator', covers: [['BeneHeart D30', 'defibrillators/beneheart-d30.html'], ['BeneHeart D60', 'defibrillators/beneheart-d60.html']] },
+  { slug: 'vocera', title: 'Vocera', covers: [['Vocera', 'vocera.html'], ['Vocera Sync Badge B7000', 'vocera/sync-badge.html'], ['Vocera Smartbadge V5000', 'vocera/smart-badge.html']] }
 ];
