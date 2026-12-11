@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://cmchsgit.github.io/CHS-Website/about/</loc></url>
+  <url><loc>https://cmchsgit.github.io/CHS-Website/accessibility/</loc></url>
   <url><loc>https://cmchsgit.github.io/CHS-Website/anaesthesia/</loc></url>
   <url><loc>https://cmchsgit.github.io/CHS-Website/anaesthesia/mindray-a3/</loc></url>
   <url><loc>https://cmchsgit.github.io/CHS-Website/anaesthesia/mindray-a5/</loc></url>
@@ -66,6 +67,7 @@
   <url><loc>https://cmchsgit.github.io/CHS-Website/radiology/digieye-350/</loc></url>
   <url><loc>https://cmchsgit.github.io/CHS-Website/radiology/</loc></url>
   <url><loc>https://cmchsgit.github.io/CHS-Website/radiology/mobieye-700/</loc></url>
+  <url><loc>https://cmchsgit.github.io/CHS-Website/regulatory/</loc></url>
   <url><loc>https://cmchsgit.github.io/CHS-Website/search/</loc></url>
   <url><loc>https://cmchsgit.github.io/CHS-Website/solutions/</loc></url>
   <url><loc>https://cmchsgit.github.io/CHS-Website/support/</loc></url>
