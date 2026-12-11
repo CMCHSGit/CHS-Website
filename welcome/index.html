@@ -21,10 +21,35 @@
 .page{height:100vh;height:100dvh;min-height:640px;display:flex;flex-direction:column;background:var(--surface-page);font-family:var(--font-body)}
 .intro{flex:none;min-height:15vh;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-3) var(--space-10);padding:var(--space-4) var(--space-10);background:var(--chs-white)}
 .lockup{display:flex;align-items:center;gap:var(--space-5)}
-.lockup img{display:block;width:auto}
-.lockup .l-cass{height:64px}
-.lockup .l-chs{height:60px}
+.lockup img{display:block}
 .lockup .bar{width:2px;height:60px;background:var(--chs-black-40)}
+.logo-cass,.logo-chs{position:relative;flex:none}
+.logo-cass{height:64px;aspect-ratio:480/158}
+.logo-chs{height:60px;aspect-ratio:400/190}
+.logo-cass img,.logo-chs img{width:100%;height:100%}
+.logo-chs img+img,.logo-cass .trace{position:absolute;inset:0}
+
+/* Logo animation, one 3 second cycle on a loop: the first 1.5 seconds the Cass Medical heartbeat runs along the waveform,
+   the next 1.5 seconds the three sections of the Connected Healthcare Systems mark light up and switch off in turn (purple, green, orange).
+   Without motion (or with reduced motion) both logos simply show in full colour. */
+.logo-cass .trace{clip-path:inset(0 100% 0 100%);filter:brightness(.42) saturate(1.4)}
+.logo-chs .fill{opacity:1}
+@media (prefers-reduced-motion:no-preference){
+  .logo-cass .trace{animation:beat 3s linear infinite}
+  .logo-chs .fill{opacity:0;animation:section 3s linear infinite}
+  .logo-chs .fill-green{animation-name:section-g}
+  .logo-chs .fill-orange{animation-name:section-o}
+}
+/* The waveform runs from 24.2% to 59.2% of the logo width; a short window sweeps along it and out the far end. */
+@keyframes beat{
+  0%{clip-path:inset(0 75.8% 0 24.2%)}
+  12.25%{clip-path:inset(0 63.8% 0 24.2%)}
+  35.8%{clip-path:inset(0 40.8% 0 47.2%)}
+  48%,100%{clip-path:inset(0 40.8% 0 59.2%)}
+}
+@keyframes section{0%,50%{opacity:0}52%,63%{opacity:1}66.5%,100%{opacity:0}}
+@keyframes section-g{0%,66.7%{opacity:0}68.7%,79.7%{opacity:1}83.2%,100%{opacity:0}}
+@keyframes section-o{0%,83.3%{opacity:0}85.3%,96.3%{opacity:1}99.8%,100%{opacity:0}}
 .intro h1{margin:var(--space-3) 0 0;font:var(--type-display-2);letter-spacing:var(--tracking-display);color:var(--text-strong)}
 .intro p{margin:0;max-width:520px;font:var(--type-body-lg);color:var(--text-body)}
 
@@ -87,9 +112,17 @@
 <header class="intro">
   <div>
     <div class="lockup">
-      <img class="l-cass" src="../assets/img/welcome/cass-logo-colour.png" width="195" height="64" alt="Cass Medical">
+      <span class="logo-cass">
+        <img src="../assets/img/welcome/cass-logo-colour.png" width="480" height="158" alt="Cass Medical">
+        <img class="trace" src="../assets/img/welcome/cass-logo-colour.png" width="480" height="158" alt="" aria-hidden="true">
+      </span>
       <span class="bar" aria-hidden="true"></span>
-      <img class="l-chs" src="../assets/logo/logo-full-colour.png" width="126" height="60" alt="Connected Healthcare Systems">
+      <span class="logo-chs" role="img" aria-label="Connected Healthcare Systems">
+        <img src="../assets/img/welcome/chs-logo-static.png" width="400" height="190" alt="">
+        <img class="fill fill-purple" src="../assets/img/welcome/chs-logo-fill-purple.png" width="400" height="190" alt="">
+        <img class="fill fill-green" src="../assets/img/welcome/chs-logo-fill-green.png" width="400" height="190" alt="">
+        <img class="fill fill-orange" src="../assets/img/welcome/chs-logo-fill-orange.png" width="400" height="190" alt="">
+      </span>
     </div>
     <h1>Two businesses in one</h1>
   </div>
