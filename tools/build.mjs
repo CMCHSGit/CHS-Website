@@ -425,7 +425,10 @@ const VID = {
   hyledx: { id: 'eSn3Mk4O5WA', title: 'The HyLED X series surgical lights', by: 'Mindray International', poster: 'assets/img/products/hyled-x.jpg' },
   ux5: { id: 'QC5F-qWnDSE', title: 'The Mindray UX Series endoscope camera system', by: 'Mindray International', poster: 'assets/img/products/hypixel-ux5.jpg' },
   dor: { id: '9LsbwYsgZqA', title: 'The Mindray endoscopic operating room solution', by: 'Mindray International', poster: 'assets/img/products/mindray-dor.jpg', fit: 'cover' },
-  badge: { id: 'ImBsBTT-SgY', title: 'The Vocera Smartbadge in use', by: 'Stryker', poster: 'assets/img/vocera-smart-badge.jpg', fit: 'cover' }
+  badge: { id: 'ImBsBTT-SgY', title: 'The Vocera Smartbadge in use', by: 'Stryker', poster: 'assets/img/vocera-smart-badge.jpg', fit: 'cover' },
+  a3: { id: 'VX0RnKa9m5g', title: 'The Mindray A-Series anaesthesia machines', by: 'Mindray North America', poster: 'assets/img/products/a3b.jpg' },
+  hyport: { id: 'Vg-Pu8Lt9ag', title: 'The Mindray HyPort P Series surgical pendants', by: 'Mindray India', poster: 'assets/img/products/hyport-p30-60b.jpg' },
+  sync: { id: '0Prtd1fq-U0', title: 'The Vocera Sync Badge', by: 'Stryker', poster: 'assets/img/products/sync-badge.jpg' }
 };
 const VIDEOS = {
   'monitoring/benevision-v-series.html': VID.vseries,
@@ -451,7 +454,10 @@ const VIDEOS = {
   'surgical/hyled-x.html': VID.hyledx,
   'surgical/mindray-dor.html': VID.dor,
   'minimally-invasive-surgery/hypixel-ux5.html': VID.ux5,
-  'vocera/smart-badge.html': VID.badge
+  'vocera/smart-badge.html': VID.badge,
+  'vocera/sync-badge.html': VID.sync,
+  'anaesthesia/mindray-a3.html': VID.a3,
+  'pendants/hyport-p30-p60.html': VID.hyport
 };
 const videoBand = (v, id = 'video') => `<section class="vid-band" id="${id}" aria-label="Video: ${esc(v.title)}">
   <div class="wrap">
