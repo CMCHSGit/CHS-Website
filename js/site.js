@@ -565,7 +565,10 @@ try { (function () {
       if (rect.top < window.innerHeight * 0.9) return; // already on screen at load
       var n = counts.get(el.parentNode) || 0;
       counts.set(el.parentNode, n + 1);
-      el.style.setProperty('--d', Math.min(n, 5) * 70 + 'ms');
+      // In a grid, stagger across each row (left to right); elsewhere stagger the first few siblings
+      var cols = 0, pcs = getComputedStyle(el.parentNode);
+      if (pcs.display === 'grid') cols = pcs.gridTemplateColumns.split(' ').length;
+      el.style.setProperty('--d', (cols > 1 ? (n % cols) * 120 : Math.min(n, 5) * 80) + 'ms');
       el.classList.add('rv');
       revealer.observe(el);
     });
