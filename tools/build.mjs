@@ -150,7 +150,6 @@ ${items}
 }
 // One stylesheet request instead of nine: css/styles.css pulls in the design tokens with @import, which makes the browser fetch them
 // one after another before it can paint. Inline them into css/site.css (the file the pages load) and drop the comments.
-const GOOGLE_FONTS = 'https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600;700&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap';
 {
   const cssDir = path.join(ROOT, 'css');
   const bundled = fs.readFileSync(path.join(cssDir, 'styles.css'), 'utf8')
@@ -320,11 +319,9 @@ ${meta}
 ${schema && sticky ? `<meta name="chs-product" content="${esc(schema.name)}">\n` : ''}<link rel="icon" href="${r}favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" href="${r}assets/logo/logo-mark.png">
 <link rel="apple-touch-icon" href="${r}assets/logo/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" href="${r}assets/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${r}assets/fonts/titillium-web-600-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${r}css/site.css?v=${ASSET_V.css}">
-<link rel="stylesheet" href="${GOOGLE_FONTS}" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="${GOOGLE_FONTS}"></noscript>
 <script>document.documentElement.classList.remove('no-js')</script>
 ${orgData}
 ${crumbData}
