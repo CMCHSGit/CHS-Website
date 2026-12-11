@@ -26,13 +26,22 @@ Switching back to the github.io address removes `CNAME` and the redirect pages a
 
 ## 2. DNS and GitHub (IT, on the day)
 
-1. Repo Settings > Pages: set the custom domain to `www.chsnz.co.nz`, tick Enforce HTTPS once the certificate is issued (can take up to an hour).
-2. At the DNS host for chsnz.co.nz:
-   - `www`: CNAME to `cmchsgit.github.io`.
-   - bare domain `chsnz.co.nz`: four A records, `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`. GitHub then sends `chsnz.co.nz` to `www.chsnz.co.nz`.
-   - Remove the old Wix records for those names (Wix points the domain at its own servers today).
-3. Lower the TTL on the existing records a day before, so the change takes effect quickly and can be undone quickly.
-4. Do not cancel the Wix plan until the new site has been live for a few weeks. If the domain is registered through Wix, check where it is registered before cancelling: the domain must stay registered somewhere.
+The domain is registered with Crazy Domains and its DNS is hosted there too (nameservers `ns1.crazydomains.com` and `ns2.crazydomains.com`, checked 11-Dec-2026). Wix is only the web host, so the Wix plan can be cancelled later without affecting the domain or email. Records as they are today:
+
+| Name | Type | Today | Change to |
+|---|---|---|---|
+| `chsnz.co.nz` | A | `185.230.63.107` (Wix) | four A records: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` |
+| `www` | CNAME | `pointing.wixdns.net` (Wix) | `cmchsgit.github.io` |
+| `chsnz.co.nz` | MX | Microsoft 365 (`chsnz-co-nz.mail.protection.outlook.com`) | **leave alone** |
+| `chsnz.co.nz` | TXT | SPF and verification records | **leave alone** |
+
+Only the A and `www` records change. Leave the MX and TXT records exactly as they are, or company email will stop. Steps:
+
+1. A day before: lower the TTL on the A and `www` records (for example to 300 seconds), so the change takes effect quickly and can be undone quickly.
+2. Repo Settings > Pages: set the custom domain to `www.chsnz.co.nz`, and tick Enforce HTTPS once the certificate is issued (can take up to an hour after DNS points at GitHub).
+3. In Crazy Domains DNS: replace the A record and the `www` CNAME as in the table. GitHub then sends `chsnz.co.nz` to `www.chsnz.co.nz`.
+4. **Internal DNS.** From inside the CMCHS network `chsnz.co.nz` and `www.chsnz.co.nz` currently resolve to internal addresses (10.0.0.x), not to the public Wix site. IT should check what those are for and, if they only serve the website, update or remove them. Otherwise staff in the office will not see the new site, and testing from the office will mislead.
+5. Do not cancel the Wix plan until the new site has been live for a few weeks.
 
 ## 3. The old site's addresses
 
