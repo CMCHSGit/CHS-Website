@@ -834,3 +834,79 @@ details.faq summary:hover{color:var(--chs-purple)}
 .tv-play.is-playing{cursor:auto}
 .tv-title{margin:10px 0 0;font:var(--type-body-strong);color:var(--text-strong)}
 @media (prefers-reduced-motion:reduce){.tv-btn{transition:none}}
+
+/* ---------- More transitions: accordion, hero copy, menus, forms, buttons, search ---------- */
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes rise-sm{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes nav-drop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+
+/* FAQ: the plus turns into a cross, and the answer slides open where the browser supports ::details-content */
+details.faq summary::after{transition:transform .25s var(--ease-out)}
+details.faq[open] summary::after{content:"+";transform:translateY(-50%) rotate(45deg)}
+details.faq summary{transition:color var(--duration-fast) var(--ease-standard)}
+@media (prefers-reduced-motion:no-preference){
+  @supports selector(::details-content){
+    details.faq{interpolate-size:allow-keywords}
+    details.faq::details-content{block-size:0;overflow:hidden;opacity:0;transition:block-size .35s var(--ease-standard),opacity .25s var(--ease-standard),content-visibility .35s allow-discrete}
+    details.faq[open]::details-content{block-size:auto;opacity:1}
+  }
+}
+
+/* Home carousel and the intro block at the top of each page rise in one line at a time */
+@media (prefers-reduced-motion:no-preference){
+  .slide.is-active .slide-copy .in>*{animation:rise .7s var(--ease-out) both;animation-delay:calc(var(--n,0) * 90ms + 120ms)}
+  .slide-copy .in>:nth-child(2){--n:1}
+  .slide-copy .in>:nth-child(3){--n:2}
+  .slide-copy .in>:nth-child(4){--n:3}
+  .slide-copy .in>:nth-child(5){--n:4}
+  .page-hero .wrap>*,main>section.band:first-child>.wrap>*{animation:rise .6s var(--ease-out) both;animation-delay:calc(var(--n,0) * 80ms + 60ms)}
+  :is(.page-hero .wrap,main>section.band:first-child>.wrap)>:nth-child(2){--n:1}
+  :is(.page-hero .wrap,main>section.band:first-child>.wrap)>:nth-child(3){--n:2}
+  :is(.page-hero .wrap,main>section.band:first-child>.wrap)>:nth-child(4){--n:3}
+}
+
+/* Carousel controls */
+.car-dot::after{transition:background-color .2s var(--ease-standard),transform .25s var(--ease-out)}
+.car-dot:hover::after{background:rgba(255,255,255,.8)}
+.car-dot[aria-current="true"]:hover::after{background:var(--chs-orange)}
+.car-dot[aria-current="true"]::after{transform:scaleY(1.5)}
+.car-btn{transition:background-color .2s var(--ease-standard),transform .2s var(--ease-out)}
+.car-btn:hover{transform:scale(1.08)}
+
+/* Buttons lift a little on hover and settle when pressed */
+.btn{transition:var(--transition-control),transform var(--duration-fast) var(--ease-standard)}
+.btn:not(.ghost):hover:not(:active){transform:translateY(-1px);box-shadow:0 4px 12px rgba(29,29,29,.2)}
+.btn.ghost:hover:not(:active){transform:translateY(-1px)}
+
+/* Menus: mobile drawer drops in, links nudge on hover */
+.mega li a{transition:color var(--duration-fast) var(--ease-standard),transform var(--duration-base) var(--ease-out)}
+.mega li a:hover{transform:translateX(3px)}
+@media (max-width:900px) and (prefers-reduced-motion:no-preference){
+  .hdr-nav.is-open{animation:nav-drop .22s var(--ease-out)}
+  .nav-item.is-open .mega{animation:nav-drop .2s var(--ease-out)}
+}
+
+/* Forms: fields ease into focus, messages slide in */
+.field input,.field textarea,.field select,.search-form input{transition:border-color var(--duration-fast) var(--ease-standard),box-shadow var(--duration-fast) var(--ease-standard)}
+@media (prefers-reduced-motion:no-preference){
+  .form-status:not([hidden]){animation:rise-sm .3s var(--ease-out)}
+  .field-err{animation:rise-sm .25s var(--ease-out)}
+}
+
+/* Comparison tables highlight the row under the pointer */
+.cmp tbody tr{transition:background-color var(--duration-fast) var(--ease-standard)}
+@media (hover:hover){.cmp tbody tr:hover{background:var(--surface-brand-tint)}}
+
+/* Search results fade in when they first appear (script adds .anim only when the list was empty) */
+@media (prefers-reduced-motion:no-preference){
+  .results.anim li{animation:rise-sm .3s var(--ease-out) both;animation-delay:calc(var(--i,0) * 35ms)}
+}
+
+/* Key figures keep their width steady while counting up */
+.stats b,.stat-card .n{font-variant-numeric:tabular-nums}
+
+@media (prefers-reduced-motion:reduce){
+  .car-dot::after,.car-btn,.mega li a,details.faq summary::after,.field input,.field textarea,.field select,.search-form input,.cmp tbody tr{transition:none}
+  .car-btn:hover,.mega li a:hover,.btn:hover{transform:none}
+  details.faq[open] summary::after{content:"–";transform:translateY(-50%)}
+}

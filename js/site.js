@@ -541,7 +541,7 @@ try { (function () {
   /* ---------- Reveal on scroll ---------- */
   if (hasIO && !reduceMotion) {
     var targets = document.querySelectorAll(
-      '.sec-head, .tile, .card, .mini, .photo-trio img, .split > *, .prod-hero > *, .three-up > *, .cta-band .wrap, .vid-band .wrap, .feat-list li'
+      '.sec-head, .tile, .card, .mini, .photo-trio img, .split > *, .prod-hero > *, .three-up > *, .cta-band .wrap, .vid-band .wrap, .feat-list li, .flow3 li, .iso-grid > *, .stat-card, .numlist li, .stats .wrap > *, img.photo, details.faq'
     );
     var revealer = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
@@ -568,6 +568,38 @@ try { (function () {
       el.style.setProperty('--d', Math.min(n, 5) * 70 + 'ms');
       el.classList.add('rv');
       revealer.observe(el);
+    });
+  }
+
+  /* ---------- Key figures count up once when they scroll into view (plain numbers only; years and "24/7" stay as written) ---------- */
+  if (hasIO && !reduceMotion) {
+    var counters = [];
+    Array.prototype.forEach.call(document.querySelectorAll('.stats b, .stat-card .n'), function (el) {
+      var m = /^(\d[\d,]*)([+%]?)$/.exec(el.textContent.trim());
+      if (!m || el.children.length) return;
+      var end = parseInt(m[1].replace(/,/g, ''), 10);
+      if (!end || (end >= 1900 && end <= 2100)) return;
+      var comma = m[1].indexOf(',') > -1, suffix = m[2], final = el.textContent;
+      var fmt = function (v) { v = Math.round(v); return (comma ? v.toLocaleString('en-NZ') : String(v)) + suffix; };
+      var counter = new IntersectionObserver(function (en) {
+        if (!en[0].isIntersecting) return;
+        counter.disconnect();
+        var t0 = null;
+        var tick = function (t) {
+          if (t0 === null) t0 = t;
+          var p = Math.min(1, (t - t0) / 1200);
+          el.textContent = p < 1 ? fmt(end * (1 - Math.pow(1 - p, 3))) : final;
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }, { threshold: 0.6 });
+      el.textContent = fmt(0);
+      counter.observe(el);
+      counters.push({ el: el, final: final });
+    });
+    // A printed page should never show a half-finished count
+    window.addEventListener('beforeprint', function () {
+      counters.forEach(function (c) { c.el.textContent = c.final; });
     });
   }
 
@@ -786,7 +818,9 @@ try { (function () {
     var base = sform.getAttribute('data-index').replace('search-index.json', '');
     var run = function () {
       var terms = sq.value.toLowerCase().split(/\s+/).filter(Boolean);
+      var wasEmpty = !sresults.children.length;
       sresults.innerHTML = '';
+      sresults.classList.toggle('anim', wasEmpty);
       if (!terms.length) { sstatus.textContent = ''; return; }
       var hits = [];
       index.forEach(function (e) {
@@ -819,6 +853,7 @@ try { (function () {
         var p = document.createElement('p');
         var d = h.e.d || '';
         p.textContent = d.length > 150 ? d.slice(0, 147).replace(/\s+\S*$/, '') + '…' : d;
+        li.style.setProperty('--i', Math.min(sresults.children.length, 8));
         li.appendChild(a);
         li.appendChild(p);
         sresults.appendChild(li);
