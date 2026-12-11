@@ -19,37 +19,69 @@
 <link rel="stylesheet" href="../css/tokens/base.css">
 <style>
 .page{height:100vh;height:100dvh;min-height:640px;display:flex;flex-direction:column;background:var(--surface-page);font-family:var(--font-body)}
-.intro{--logo-h:clamp(52px,11vh,100px);flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--space-3);padding:var(--space-4) var(--space-10) var(--space-5);background:var(--chs-white);text-align:center}
+.intro{--logo-h:clamp(48px,9vh,92px);flex:none;display:flex;flex-direction:column;align-items:center;gap:var(--space-4);padding:var(--space-4) var(--space-10) var(--space-5);background:var(--chs-white)}
 .lockup{display:flex;align-items:center;justify-content:center;gap:calc(var(--logo-h) * .45)}
-.lockup img{display:block}
 .lockup .bar{width:3px;height:var(--logo-h);background:var(--chs-black-40)}
-.logo-cass,.logo-chs{position:relative;flex:none}
-.logo-cass{height:var(--logo-h);aspect-ratio:480/158}
-.logo-chs{height:calc(var(--logo-h) * .94);aspect-ratio:400/190}
-.logo-cass img,.logo-chs img{width:100%;height:100%}
-.logo-chs img+img,.logo-cass .trace{position:absolute;inset:0}
+.logo-cass,.logo-chs{flex:none}
+.logo-cass{height:var(--logo-h);aspect-ratio:1600/525}
+.logo-chs{position:relative;display:block;height:calc(var(--logo-h) * .94);aspect-ratio:400/190}
+.logo-cass .lg-base,.logo-chs img{display:block;width:100%;height:100%}
+.logo-chs .logo-fill{position:absolute;inset:0}
 
-/* Logo animation, one 3 second cycle on a loop: the first 1.5 seconds the Cass Medical heartbeat runs along the waveform,
-   the next 1.5 seconds the three sections of the Connected Healthcare Systems mark light up and switch off in turn (purple, green, orange).
-   Without motion (or with reduced motion) both logos simply show in full colour. */
-.logo-cass .trace{clip-path:inset(0 100% 0 100%);filter:brightness(.42) saturate(1.4)}
-.logo-chs .fill{opacity:1}
-@media (prefers-reduced-motion:no-preference){
-  .logo-cass .trace{animation:beat 3s linear infinite}
-  .logo-chs .fill{opacity:0;animation:section 3s linear infinite}
-  .logo-chs .fill-green{animation-name:section-g}
-  .logo-chs .fill-orange{animation-name:section-o}
+/* The writing sits on the left, the certifications on the right, under the logos. */
+.intro-row{width:100%;max-width:1200px;display:flex;align-items:center;justify-content:space-between;gap:var(--space-8);padding-top:var(--space-4);border-top:1px solid var(--border-subtle);text-align:left}
+.intro-copy h1{margin:0;font:var(--type-display-2);letter-spacing:var(--tracking-display);color:var(--text-strong)}
+.intro-copy p{margin:var(--space-2) 0 0;max-width:600px;font:var(--type-body-lg);color:var(--text-body)}
+.certs{flex:none;display:flex;align-items:center;gap:var(--space-4)}
+.certs .overline{font:var(--type-overline);letter-spacing:var(--tracking-overline);text-transform:uppercase;color:var(--text-muted);max-width:7em;text-align:right}
+.certs img{display:block;width:auto;height:clamp(56px,10vh,92px)}
+
+/* Logo animations, the same as on the two websites. Cass Medical: the heartbeat runs along the ECG line (6.1 second loop).
+   Connected Healthcare Systems: the purple, green and orange sections take turns to light up (5 second loop, --logo-cycle). */
+/* Logo heartbeat (6.1 s loop). The artwork is never redrawn: the letters are the original image with the ECG section cut out
+   (x 384 to 942 of 1600, clear of the s and the M), the ECG section is the same image shown faint, and a second copy of it
+   is revealed left to right as the beat travels the line.
+   Rest 0.4 s, beat 1.6 s, fully green for 3 s (2.0 s to 5.0 s), fade back 1 s, short rest, then the loop restarts. */
+.logo-ani{position:relative;display:inline-block;line-height:0;vertical-align:top}
+.logo-ani img{display:block}
+.logo-ani .lg-faint,.logo-ani .lg-full{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.logo-ani .lg-base{clip-path:polygon(0 0,24% 0,24% 100%,58.875% 100%,58.875% 0,100% 0,100% 100%,0 100%)}
+.logo-ani .lg-faint{clip-path:inset(0 41.125% 0 24%);opacity:.28}
+.logo-ani .lg-full{clip-path:inset(0 76% 0 24%);opacity:0;animation:logo-reveal 6.1s linear infinite}
+.logo-ecg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.logo-ecg .spark{fill:none;stroke:#7dffb0;stroke-width:15;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:2 1000;stroke-dashoffset:30;opacity:0;animation:logo-spark 6.1s linear infinite;filter:drop-shadow(0 0 4px #5be08f) drop-shadow(0 0 9px rgba(0,170,78,.95)) drop-shadow(0 0 16px rgba(0,170,78,.6))}
+@keyframes logo-reveal{
+  0%{clip-path:inset(0 76% 0 24%);opacity:1}
+  6.557%{clip-path:inset(0 76% 0 24%)}
+  6.869%{clip-path:inset(0 75% 0 24%)}
+  8.243%{clip-path:inset(0 71.125% 0 24%)}
+  8.373%{clip-path:inset(0 70.625% 0 24%)}
+  10.011%{clip-path:inset(0 65.938% 0 24%)}
+  11.355%{clip-path:inset(0 60.75% 0 24%)}
+  11.559%{clip-path:inset(0 60% 0 24%)}
+  12.553%{clip-path:inset(0 58.938% 0 24%)}
+  19.401%{clip-path:inset(0 56.25% 0 24%)}
+  27.599%{clip-path:inset(0 53.75% 0 24%)}
+  29.83%{clip-path:inset(0 52% 0 24%)}
+  30.117%{clip-path:inset(0 51.25% 0 24%)}
+  32.787%{clip-path:inset(0 41.125% 0 24%)}
+  81.967%{clip-path:inset(0 41.125% 0 24%);opacity:1}
+  98.361%{clip-path:inset(0 41.125% 0 24%);opacity:0}
+  100%{clip-path:inset(0 41.125% 0 24%);opacity:0}
 }
-/* The waveform runs from 24.2% to 59.2% of the logo width; a short window sweeps along it and out the far end. */
-@keyframes beat{
-  0%{clip-path:inset(0 75.8% 0 24.2%)}
-  12.25%{clip-path:inset(0 63.8% 0 24.2%)}
-  35.8%{clip-path:inset(0 40.8% 0 47.2%)}
-  48%,100%{clip-path:inset(0 40.8% 0 59.2%)}
+@keyframes logo-spark{
+  0%,6.557%{stroke-dashoffset:30;opacity:0}
+  6.567%{stroke-dashoffset:30;opacity:1}
+  32.787%{stroke-dashoffset:-998;opacity:1}
+  33.887%{stroke-dashoffset:-998;opacity:0}
+  100%{stroke-dashoffset:-998;opacity:0}
 }
-@keyframes section{0%,50%{opacity:0}52%,63%{opacity:1}66.5%,100%{opacity:0}}
-@keyframes section-g{0%,66.7%{opacity:0}68.7%,79.7%{opacity:1}83.2%,100%{opacity:0}}
-@keyframes section-o{0%,83.3%{opacity:0}85.3%,96.3%{opacity:1}99.8%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  .logo-ani .lg-base{clip-path:none}
+  .logo-ani .lg-faint,.logo-ani .lg-full,.logo-ecg{display:none}
+}
+@keyframes logo-breathe{0%{opacity:.14}20%{opacity:1}42%{opacity:.14}100%{opacity:.14}}
+@media (prefers-reduced-motion:no-preference){.logo-fill{animation:logo-breathe var(--logo-cycle,5s) ease-in-out infinite backwards;animation-delay:calc(var(--logo-cycle,5s) * var(--k) * .3333)}}
 .intro h1{margin:0;font:var(--type-display-2);letter-spacing:var(--tracking-display);color:var(--text-strong)}
 .intro p{margin:0;max-width:640px;font:var(--type-body-lg);color:var(--text-body)}
 
@@ -94,6 +126,8 @@
 @media (max-width:820px){
   .page{height:auto;min-height:100vh}
   .intro{padding:var(--space-4) var(--space-5)}
+  .intro-row{flex-direction:column;align-items:center;text-align:center;gap:var(--space-4)}
+  .certs .overline{max-width:none;text-align:left}
   .split{flex-direction:column}
   .site{flex:none;height:75vh}
   .cover{padding:var(--space-5);padding-top:calc(var(--space-5) + 48px)}
@@ -110,21 +144,27 @@
 <body>
 <div class="page">
 <header class="intro">
-    <div class="lockup">
-      <span class="logo-cass">
-        <img src="../assets/img/welcome/cass-logo-colour.png" width="1600" height="525" alt="Cass Medical">
-        <img class="trace" src="../assets/img/welcome/cass-logo-colour.png" width="1600" height="525" alt="" aria-hidden="true">
-      </span>
-      <span class="bar" aria-hidden="true"></span>
-      <span class="logo-chs" role="img" aria-label="Connected Healthcare Systems">
-        <img src="../assets/img/welcome/chs-logo-static.png" width="400" height="190" alt="">
-        <img class="fill fill-purple" src="../assets/img/welcome/chs-logo-fill-purple.png" width="400" height="190" alt="">
-        <img class="fill fill-green" src="../assets/img/welcome/chs-logo-fill-green.png" width="400" height="190" alt="">
-        <img class="fill fill-orange" src="../assets/img/welcome/chs-logo-fill-orange.png" width="400" height="190" alt="">
-      </span>
+  <div class="lockup">
+    <span class="logo-ani logo-cass"><img class="lg-base" src="../assets/img/welcome/cass-logo-colour.png" alt="Cass Medical" width="1600" height="525"><img class="lg-faint" src="../assets/img/welcome/cass-logo-colour.png" alt="" aria-hidden="true"><img class="lg-full" src="../assets/img/welcome/cass-logo-colour.png" alt="" aria-hidden="true"><svg class="logo-ecg" viewBox="0 0 1600 525" aria-hidden="true" focusable="false"><path class="spark" pathLength="1000" d="M383 367 L400 358 L462 300 L470 299 L545 367 L628 368 L640 372 L657 431 L700 10 L740 515 L768 380 L780 367 L942 367"/></svg></span>
+    <span class="bar" aria-hidden="true"></span>
+    <span class="logo-chs" role="img" aria-label="Connected Healthcare Systems">
+      <img src="../assets/img/welcome/chs-logo-static.png" alt="" width="400" height="190">
+      <img class="logo-fill" style="--k:0" src="../assets/img/welcome/chs-logo-fill-purple.png" alt="" aria-hidden="true" width="400" height="190">
+      <img class="logo-fill" style="--k:1" src="../assets/img/welcome/chs-logo-fill-green.png" alt="" aria-hidden="true" width="400" height="190">
+      <img class="logo-fill" style="--k:2" src="../assets/img/welcome/chs-logo-fill-orange.png" alt="" aria-hidden="true" width="400" height="190">
+    </span>
+  </div>
+  <div class="intro-row">
+    <div class="intro-copy">
+      <h1>Two businesses in one</h1>
+      <p>One New Zealand company, covering everything from RIS/PACS and medical imaging to anaesthesia and patient monitoring.</p>
     </div>
-  <h1>Two businesses in one</h1>
-  <p>One New Zealand company, covering everything from RIS/PACS and medical imaging to anaesthesia and patient monitoring.</p>
+    <div class="certs">
+      <span class="overline">Certified to</span>
+      <img src="../assets/img/iso-9001-telarc.png" alt="Telarc registered, Quality ISO 9001" width="483" height="948">
+      <img src="../assets/img/iso-27001-telarc.svg" alt="Telarc registered, ISMS ISO 27001" width="283" height="609">
+    </div>
+  </div>
 </header>
 <main class="split">
   <a class="site" href="https://cmchsgit.github.io/Cass-Website/" rel="noopener" aria-label="Visit the Cass Medical website" data-speed="220">
