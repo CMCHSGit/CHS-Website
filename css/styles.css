@@ -559,12 +559,12 @@ html{scroll-behavior:smooth}
 .reel .chs-overline{color:var(--chs-purple);margin-bottom:20px}
 .reel-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--chs-black-20)}
 .reel-item{border-bottom:1px solid var(--chs-black-20)}
-.reel-row{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:2px;width:100%;padding:14px 0;cursor:pointer;opacity:.5;transition:opacity .4s}
+.reel-row{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:2px;width:100%;padding:14px 0;cursor:pointer}
 .reel-row:focus-visible{outline:3px solid var(--chs-green);outline-offset:2px}
-.reel-row:hover{opacity:.85}
+.reel-row:hover strong{opacity:.85}
 .reel-k{font:var(--type-overline);letter-spacing:var(--tracking-overline,.08em);text-transform:uppercase;font-size:12px;color:var(--chs-purple)}
-.reel-row strong{font:var(--type-h2);color:var(--chs-black)}
-.reel-item.is-active .reel-row{opacity:1}
+.reel-row strong{font:var(--type-h2);color:var(--chs-black);opacity:.55;transition:opacity .4s}
+.reel-item.is-active .reel-row strong{opacity:1}
 .reel-more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.2,.7,.2,1)}
 .reel-more>div{overflow:hidden;visibility:hidden;opacity:0;transition:opacity .4s .1s,visibility 0s .5s}
 .reel-item.is-active .reel-more{grid-template-rows:1fr}
