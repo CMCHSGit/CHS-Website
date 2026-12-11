@@ -1,5 +1,6 @@
 // Splits assets/logo/logo-full-colour.png into the layers used by the "breathing" header logo:
-//   logo-static.png       wordmark, white gaps and a thin outline round each colour section (always visible)
+//   logo-static.png       the wordmark and the white gaps (always visible, underneath)
+//   logo-outline.png      a thin outline round each colour section (always visible, on top)
 //   logo-fill-purple.png  the purple section, filled (the page animates its opacity)
 //   logo-fill-green.png   the green section
 //   logo-fill-orange.png  the orange section
@@ -66,14 +67,15 @@ const nearest = (r, g, b) => {
   for (const k in PALETTE) { const p = PALETTE[k], d = (r - p[0]) ** 2 + (g - p[1]) ** 2 + (b - p[2]) ** 2; if (d < bd) { bd = d; best = k; } }
   return best;
 };
-// Smallest alpha in a (2r+1) square, so "alpha minus this" is a thin band just inside each edge
+// Smallest alpha within a round window of radius r, so "alpha minus this" is a thin band of even width just inside each edge
 function erode(alpha, w, h, r) {
-  const tmp = new Uint8Array(w * h), out = new Uint8Array(w * h);
+  const offs = [];
+  for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) if (dx * dx + dy * dy <= r * r + 0.5) offs.push([dx, dy]);
+  const out = new Uint8Array(w * h);
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-    let m = 255; for (let i = -r; i <= r; i++) { const xx = x + i, v = xx < 0 || xx >= w ? 0 : alpha[y * w + xx]; if (v < m) m = v; } tmp[y * w + x] = m;
-  }
-  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
-    let m = 255; for (let i = -r; i <= r; i++) { const yy = y + i, v = yy < 0 || yy >= h ? 0 : tmp[yy * w + x]; if (v < m) m = v; } out[y * w + x] = m;
+    let m = 255;
+    for (const [dx, dy] of offs) { const xx = x + dx, yy = y + dy, v = xx < 0 || yy < 0 || xx >= w || yy >= h ? 0 : alpha[yy * w + xx]; if (v < m) { m = v; if (!m) break; } }
+    out[y * w + x] = m;
   }
   return out;
 }
@@ -96,19 +98,28 @@ for (let i = 0; i < w * h; i++) {
   }
 }
 
-// static layer = wordmark and gaps, plus an outline ring for each colour section
-const staticLayer = Buffer.from(layers.rest);
-const ringWidth = Math.max(2, Math.round(w / 120));
+// outline layer = a thin ring just inside the edge of each colour section. It goes on TOP of the fills so it stays visible when a section is lit.
+// Colour: LOGO_RING is a hex such as '#b5b5b5' (the default, light grey), or 'colour' for each section's own colour. LOGO_STRENGTH is 0 to 1 (lower is lighter). LOGO_OUT picks the output folder.
+const ringWidth = 2; // px in the 400px-wide source
+const RING_COLOUR = process.env.LOGO_RING || '#b5b5b5';
+const RING_STRENGTH = Number(process.env.LOGO_STRENGTH || 1);
+const fixed = /^#[0-9a-f]{6}$/i.test(RING_COLOUR) ? [1, 3, 5].map(n => parseInt(RING_COLOUR.slice(n, n + 2), 16)) : null;
+const outline = Buffer.alloc(w * h * 4);
 for (const k of COLOURS) {
   const er = erode(alphas[k], w, h, ringWidth), L = layers[k];
   for (let i = 0; i < w * h; i++) {
-    const ra = alphas[k][i] - er[i];
-    if (ra > 0 && ra >= staticLayer[i * 4 + 3]) { staticLayer[i * 4] = L[i * 4]; staticLayer[i * 4 + 1] = L[i * 4 + 1]; staticLayer[i * 4 + 2] = L[i * 4 + 2]; staticLayer[i * 4 + 3] = ra; }
+    const ra = Math.round((alphas[k][i] - er[i]) * RING_STRENGTH);
+    if (ra > 0 && ra >= outline[i * 4 + 3]) {
+      outline[i * 4] = fixed ? fixed[0] : L[i * 4]; outline[i * 4 + 1] = fixed ? fixed[1] : L[i * 4 + 1]; outline[i * 4 + 2] = fixed ? fixed[2] : L[i * 4 + 2]; outline[i * 4 + 3] = ra;
+    }
   }
 }
 
-fs.writeFileSync(path.join(DIR, 'logo-static.png'), encodePng(w, h, staticLayer));
-for (const k of COLOURS) fs.writeFileSync(path.join(DIR, `logo-fill-${k}.png`), encodePng(w, h, layers[k]));
+const OUT = process.env.LOGO_OUT ? path.resolve(process.env.LOGO_OUT) : DIR;
+fs.mkdirSync(OUT, { recursive: true });
+fs.writeFileSync(path.join(OUT, 'logo-static.png'), encodePng(w, h, layers.rest));
+fs.writeFileSync(path.join(OUT, 'logo-outline.png'), encodePng(w, h, outline));
+for (const k of COLOURS) fs.writeFileSync(path.join(OUT, `logo-fill-${k}.png`), encodePng(w, h, layers[k]));
 console.log(`source ${w}x${h}; ring ${ringWidth}px`);
 for (const k of COLOURS) console.log(k, 'covers x', box[k][0] + '-' + box[k][2], 'y', box[k][1] + '-' + box[k][3]);
-for (const f of ['logo-static', 'logo-fill-purple', 'logo-fill-green', 'logo-fill-orange']) console.log(f + '.png', fs.statSync(path.join(DIR, f + '.png')).size, 'bytes');
+for (const f of ['logo-static', 'logo-outline', 'logo-fill-purple', 'logo-fill-green', 'logo-fill-orange']) console.log(f + '.png', fs.statSync(path.join(OUT, f + '.png')).size, 'bytes');
