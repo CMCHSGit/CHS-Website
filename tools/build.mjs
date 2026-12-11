@@ -298,7 +298,8 @@ function layout({ file, title, description, section, current, body, image, schem
 <title>${esc(fullTitle)}</title>
 <meta name="description" content="${esc(description)}">
 ${meta}
-<link rel="icon" href="${r}favicon.ico" sizes="48x48">
+<meta name="chs-contact" content="${r}contact/">
+${schema && sticky ? `<meta name="chs-product" content="${esc(schema.name)}">\n` : ''}<link rel="icon" href="${r}favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" href="${r}assets/logo/logo-mark.png">
 <link rel="apple-touch-icon" href="${r}assets/logo/apple-touch-icon.png">
 <link rel="stylesheet" href="${r}css/styles.css?v=${ASSET_V.css}">
@@ -326,7 +327,7 @@ ${analyticsTag()}
 <main id="main">
 ${body.replaceAll('{{r}}', r)}
 </main>
-${section === 'solutions' && schema ? `<section class="notice-band"><div class="wrap"><p class="notice">Specifications and availability vary by model, region and software version. Talk to us for the configuration supplied in New Zealand and its regulatory status. Our clinical products are for healthcare professionals.</p></div></section>
+${section === 'solutions' && schema ? `<section class="notice-band"><div class="wrap"><p class="notice">Specifications and availability vary by model, region and software version. Talk to us for the configuration supplied in New Zealand and its regulatory status (see our <a href="${r}regulatory.html">regulatory information</a>). Our clinical products are for healthcare professionals.</p></div></section>
 ` : ''}<footer class="site-footer">
   <div class="stripe-rule t5" aria-hidden="true"><span></span><span></span><span></span></div>
   <div class="ft-in">
@@ -356,7 +357,7 @@ ${section === 'solutions' && schema ? `<section class="notice-band"><div class="
   </div>
   <div class="ft-base"><div>
     <span class="ft-iso" aria-label="Certifications">${ISO_STANDARDS.map((x) => `<a href="${r}index.html#certifications" title="${x.name}: ${x.what}">${isoMark(x, r)}</a>`).join('')}</span>
-    <span>© ${SITE}. New Zealand owned and operated. <a class="ft-link" href="${r}privacy.html">Privacy</a> <a class="ft-link" href="${r}terms.html">Terms and conditions</a></span>
+    <span>© ${SITE}. New Zealand owned and operated. <a class="ft-link" href="${r}privacy.html">Privacy</a> <a class="ft-link" href="${r}terms.html">Terms and conditions</a> <a class="ft-link" href="${r}regulatory.html">Regulatory</a> <a class="ft-link" href="${r}accessibility.html">Accessibility</a></span>
     <span class="social">${SOCIAL.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join('')}</span>
   </div></div>
 </footer>
@@ -1458,7 +1459,18 @@ write('contact.html', {
           <option>Something else</option>
         </select>
         <span class="hint" id="f-topic-hint">For an urgent fault, please call us on ${PHONE}.</span></div>
-      <div class="field"><label for="f-message">How can we help?</label><textarea id="f-message" name="message" rows="5"></textarea></div>
+      <fieldset class="device-fields" id="device-fields" hidden>
+        <legend>About the device</legend>
+        <p class="hint">The more we know, the faster the right engineer can help. Please do not include patient information.</p>
+        <div class="field"><label for="f-model">Product and model <span class="req" aria-hidden="true">*</span></label><input id="f-model" name="device_model" type="text" autocomplete="off"></div>
+        <div class="field"><label for="f-serial">Serial number</label><input id="f-serial" name="device_serial" type="text" autocomplete="off" aria-describedby="f-serial-hint"><span class="hint" id="f-serial-hint">Usually on the label on the back or underneath the device.</span></div>
+        <div class="field"><label for="f-site">Hospital or site <span class="req" aria-hidden="true">*</span></label><input id="f-site" name="device_site" type="text" autocomplete="off"></div>
+        <div class="field"><label for="f-dept">Department or ward</label><input id="f-dept" name="device_dept" type="text" autocomplete="off"></div>
+        <div class="field"><label for="f-state">Is the device in clinical use?</label>
+          <select id="f-state" name="device_state"><option value="">Choose one</option><option>Out of service</option><option>In use, with a fault</option><option>Working, and this is not urgent</option></select></div>
+      </fieldset>
+      <div id="enq-summary" class="enq-summary" hidden></div>
+      <div class="field"><label for="f-message" id="f-message-label">How can we help?</label><textarea id="f-message" name="message" rows="5"></textarea></div>
       <details class="attach">
         <summary>Add attachments</summary>
         <div class="field">
@@ -1901,6 +1913,8 @@ write('privacy.html', {
     <h2 style="font:var(--type-h2);margin:40px 0 12px">Enquiries</h2>
     <p>If you use the contact form we collect your name, organisation, email address, phone number, your message and any files you attach. We use them to reply to you, and to arrange quotes, demonstrations, education or service. The form sends them straight to our internal staff system, where our sales and management teams read them, and by email to our team.</p>
     <p>Please do not send patient information in a message or attachment. We do not need it to answer an enquiry.</p>
+    <h2 style="font:var(--type-h2);margin:40px 0 12px">Enquiry list</h2>
+    <p>If you use “Add to enquiry list” on a product page, the products you add are kept in your browser, on your device. They are sent to us only inside an enquiry that you submit, and you can clear the list at any time.</p>
     <h2 style="font:var(--type-h2);margin:40px 0 12px">Website statistics</h2>
     <p>${statsText}</p>
     <h2 style="font:var(--type-h2);margin:40px 0 12px">Videos</h2>
@@ -1911,7 +1925,7 @@ write('privacy.html', {
     <p>We keep enquiries for as long as we need them to deal with your request and for our business records.</p>
     <h2 style="font:var(--type-h2);margin:40px 0 12px">Your rights</h2>
     <p>You can ask to see the information we hold about you, or ask us to correct it. Call us on ${PHONE} or write to 6C Jack Conway Avenue, Manukau, Auckland 2104. If you are not happy with how we have handled your information, you can complain to the Office of the Privacy Commissioner at privacy.org.nz.</p>
-    <p style="color:var(--chs-black-80);font:var(--type-body-sm);margin-top:32px">Last updated 10-Dec-2026.</p>
+    <p style="color:var(--chs-black-80);font:var(--type-body-sm);margin-top:32px">Last updated 11-Dec-2026.</p>
   </div>
 </section>`
 });
@@ -1997,7 +2011,7 @@ write('support.html', {
 <section class="sec" style="padding:40px 0 64px" id="ready">
   <div class="wrap" style="max-width:820px">
     <h2 style="font:var(--type-h2);margin:0 0 12px">What to have ready</h2>
-    <p style="margin:0 0 12px">The more we know, the faster the right engineer can help:</p>
+    <p style="margin:0 0 12px">The service request form asks for these details. The more we know, the faster the right engineer can help:</p>
     <ul class="ticks">
       <li>The product name and model, and its serial number (usually on the device label).</li>
       <li>Your hospital and department, and a name and number we can reach you on.</li>
@@ -2005,6 +2019,17 @@ write('support.html', {
       <li>A photo of the label or screen, or a log file, if you have one. You can attach files to the enquiry form.</li>
     </ul>
     <p style="margin:16px 0 0"><strong>Please remove patient information first.</strong> Photos, screens and log files can show names, NHI numbers or dates of birth. Do not send patient information to us in a message or attachment.</p>
+  </div>
+</section>
+<section class="sec" style="padding:8px 0 56px" id="coverage">
+  <div class="wrap">
+    <h2 style="font:var(--type-h1);margin:0 0 12px">Where we support you</h2>
+    <p style="max-width:720px;margin:0 0 24px">We support hospitals and clinics throughout New Zealand, from our base in Auckland.</p>
+    <div class="mini-grid">
+      <div class="mini"><h3>Auckland</h3><p>Our office and warehouse are at 6C Jack Conway Avenue, Manukau. See the <a href="{{r}}contact.html">contact page</a> for directions.</p></div>
+      <div class="mini"><h3>North Island and South Island</h3><p>Our engineers work across both islands. Tell us your hospital and region when you call or send a request, and we will arrange the right engineer.</p></div>
+      <div class="mini"><h3>Any time, for urgent faults</h3><p>A 24/7 line to New Zealand-based biomedical engineers: call ${PHONE}.</p></div>
+    </div>
   </div>
 </section>
 <section class="band" style="padding:64px 0 72px" id="how-we-support">
@@ -2035,6 +2060,95 @@ write('support.html', {
 </div></section>`
 });
 
+/* ---------- Regulatory information ---------- */
+write('regulatory.html', {
+  title: 'Regulatory information',
+  description: 'How medical devices are regulated in New Zealand by Medsafe, and what Connected Healthcare Systems can provide for the equipment it supplies.',
+  keywords: 'medsafe wand regulatory regulation approval conformity declaration compliance sponsor',
+  current: 'about',
+  body: `<section class="band" style="padding:56px 0 48px">
+  <div class="wrap" style="max-width:820px">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{{r}}index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Regulatory information</span></nav>
+    <div class="chs-overline" style="margin-bottom:16px">Regulatory</div>
+    <h1 class="display-2">Regulatory information</h1>
+    <p class="lead">Medical devices supplied in New Zealand are regulated by Medsafe, part of the Ministry of Health. This page explains how that works and what we can give you for the equipment we supply.</p>
+  </div>
+</section>
+<section class="sec" style="padding:48px 0 24px">
+  <div class="wrap" style="max-width:820px">
+    <h2 style="font:var(--type-h1);margin:0 0 16px">How medical devices are regulated in New Zealand</h2>
+    <ul class="ticks">
+      <li>Medsafe does not approve medical devices before they are supplied. Instead, the <strong>sponsor</strong>, the New Zealand organisation legally responsible for a device, must notify each device on Medsafe’s WAND database (Web Assisted Notification of Devices) within the time the regulations set.</li>
+      <li>Notification on WAND is not an approval or endorsement of the device by the Ministry of Health.</li>
+      <li>The sponsor stays responsible for the device in New Zealand and must keep its WAND details up to date.</li>
+    </ul>
+    <p style="margin-top:16px">You can read more, and search the WAND database, on <a href="https://www.medsafe.govt.nz/regulatory/DevicesNew/3WAND.asp" target="_blank" rel="noopener">Medsafe’s website</a>.</p>
+  </div>
+</section>
+<section class="band" style="padding:56px 0">
+  <div class="wrap" style="max-width:820px">
+    <h2 style="font:var(--type-h1);margin:0 0 16px">What you can ask us for</h2>
+    <p style="margin:0 0 12px">For the model and configuration supplied in New Zealand, ask us for:</p>
+    <ul class="ticks">
+      <li>the WAND notification details;</li>
+      <li>the manufacturer’s declaration of conformity;</li>
+      <li>the approvals and standards the manufacturer holds for the model; and</li>
+      <li>the intended use, warnings and instructions for use that come with the device.</li>
+    </ul>
+    <p style="margin-top:16px">${btn('{{r}}contact.html?topic=Product%20enquiry', 'Ask about regulatory status')}</p>
+  </div>
+</section>
+<section class="sec" style="padding:56px 0 72px">
+  <div class="wrap" style="max-width:820px">
+    <h2 style="font:var(--type-h1);margin:0 0 16px">Configurations differ between countries</h2>
+    <p>The same product name can be supplied with different software, accessories and approvals in different countries. A manufacturer’s own website may describe a configuration that is not supplied in New Zealand, so please ask us to confirm the configuration for your site.</p>
+    <h2 style="font:var(--type-h1);margin:40px 0 16px">Reporting a problem with a device</h2>
+    <p>If a device has failed, or you believe it has caused or could cause harm, call us straight away on <a href="tel:0800424797">${PHONE}</a>. Please also follow your own organisation’s incident reporting process. For other service questions, see <a href="{{r}}support.html">service and support</a>.</p>
+  </div>
+</section>`
+});
+
+/* ---------- Accessibility statement ---------- */
+write('accessibility.html', {
+  title: 'Accessibility statement',
+  description: 'How we work to make the Connected Healthcare Systems website usable by everyone, known limitations, and how to tell us about a problem.',
+  keywords: 'accessibility wcag screen reader keyboard contrast captions disability',
+  current: 'about',
+  body: `<section class="band" style="padding:56px 0 48px">
+  <div class="wrap" style="max-width:820px">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{{r}}index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Accessibility statement</span></nav>
+    <div class="chs-overline" style="margin-bottom:16px">Accessibility</div>
+    <h1 class="display-2">Accessibility statement</h1>
+    <p class="lead">We want everyone to be able to use this website, including people who use a screen reader, a keyboard or other assistive technology.</p>
+  </div>
+</section>
+<section class="sec" style="padding:48px 0 24px">
+  <div class="wrap" style="max-width:820px">
+    <h2 style="font:var(--type-h1);margin:0 0 16px">What we aim for</h2>
+    <p>We aim to meet the <a href="https://www.digital.govt.nz/standards-and-guidance/nz-government-web-standards/web-accessibility-standard-1-2/about-the-web-accessibility-standard" target="_blank" rel="noopener">Web Content Accessibility Guidelines (WCAG) 2.2, level AA</a>, the level New Zealand government websites are expected to meet. Some pages may not yet reach that level.</p>
+    <h2 style="font:var(--type-h1);margin:40px 0 16px">What we have done</h2>
+    <ul class="ticks">
+      <li>Every page has a “Skip to main content” link, and the menus, forms and picture viewer can be used with a keyboard.</li>
+      <li>Form fields have labels, and when something needs fixing the message appears beside the field and is announced by screen readers.</li>
+      <li>Product pictures have descriptions, most pages have breadcrumbs, and the whole site can be searched.</li>
+      <li>Videos play without sound, and have Pause and Sound on buttons. If your device is set to reduce motion, videos do not start by themselves.</li>
+    </ul>
+    <h2 style="font:var(--type-h1);margin:40px 0 16px">Known limitations</h2>
+    <ul class="ticks">
+      <li>Product videos are made by the manufacturers and played from YouTube. Captions and transcripts depend on the video, and not all of them have them. If you need the content of a video in another form, ask us.</li>
+      <li>Some specification tables and diagrams are dense. If you cannot use one, we can give you the information another way.</li>
+    </ul>
+  </div>
+</section>
+<section class="band" style="padding:56px 0 72px">
+  <div class="wrap" style="max-width:820px">
+    <h2 style="font:var(--type-h1);margin:0 0 16px">Tell us about a problem</h2>
+    <p>If you cannot use part of this website, or you need information in another format, call us on <a href="tel:0800424797">${PHONE}</a> or <a href="{{r}}contact.html">send us a message</a>. Tell us the page and what went wrong. We aim to reply within one working day and to fix the problem or find another way to get you the information.</p>
+    <p style="color:var(--chs-black-80);font:var(--type-body-sm);margin-top:32px">Last reviewed 11-Dec-2026.</p>
+  </div>
+</section>`
+});
+
 /* ---------- Questions we are asked ---------- */
 const FAQ = [
   ['Which brands do you supply?', 'We are the New Zealand distributor for Mindray Medical, and the representative for Vocera, now part of Stryker. See <a href="{{r}}solutions.html">all the equipment we supply</a>.'],
@@ -2050,7 +2164,8 @@ const FAQ = [
   ['Do you offer service agreements?', 'Yes. We offer planned maintenance and calibration, with agreements of up to ten years.'],
   ['How quickly will you reply?', 'We reply to enquiries within one working day. For an urgent fault, please call ' + PHONE + '.'],
   ['Can I send you a photo or log file of a fault?', 'Yes. The enquiry form accepts up to five files (PDF, Word, Excel, text or image files, 5 MB each and 10 MB in total). Please remove patient information first, because screens and log files can show names, NHI numbers or dates of birth.'],
-  ['What is the regulatory status of a product?', 'Specifications and availability vary by model, region and software version. Talk to us for the configuration supplied in New Zealand and its regulatory status.'],
+  ['What is the regulatory status of a product?', 'Medical devices in New Zealand are notified to Medsafe by the sponsor, and specifications and availability vary by model, region and software version. Read <a href="{{r}}regulatory.html">our regulatory information</a>, then ask us for the status of the configuration supplied in New Zealand.'],
+  ['Can I ask about several products in one enquiry?', 'Yes. On a product page choose “Add to enquiry list”, add the others you are comparing, then open your list and send one enquiry that covers them all.'],
   ['Where are you based?', '6C Jack Conway Avenue, Manukau, Auckland 2104. All 36 of our people live and work in New Zealand. <a href="https://www.google.com/maps/search/?api=1&amp;query=6C+Jack+Conway+Avenue+Manukau+Auckland" target="_blank" rel="noopener">View on a map (opens in a new tab)</a>.']
 ];
 write('faq.html', {

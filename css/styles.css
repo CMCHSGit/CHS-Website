@@ -793,3 +793,26 @@ details.faq summary:hover{color:var(--chs-purple)}
 .field-err{margin:6px 0 0;font:var(--type-body-sm);color:#7a0a1d;font-weight:600}
 .field [aria-invalid="true"]{border-color:#b3122f;box-shadow:0 0 0 1px #b3122f}
 .feat-list li>a:only-child{display:inline-block;padding:3px 0;min-height:24px}
+
+/* Service request details, and the enquiry list */
+.device-fields{display:flex;flex-direction:column;gap:18px;margin:0;padding:18px 18px 20px;border:1px solid var(--border-hairline);border-radius:12px;background:#faf9fc}
+.device-fields[hidden]{display:none}
+.device-fields legend{font:var(--type-body-strong);color:var(--chs-purple);padding:0 6px}
+.device-fields .hint{margin:0}
+.enq-summary{padding:16px 18px;border:1px solid var(--border-hairline);border-radius:12px;background:#faf9fc}
+.enq-summary[hidden]{display:none}
+.enq-summary h2{font:var(--type-h3);margin:0 0 4px}
+.enq-summary .hint{margin:0 0 8px}
+.enq-summary ul,.enq-panel ul{list-style:none;margin:0;padding:0}
+.enq-summary li,.enq-panel li{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;border-top:1px solid var(--border-hairline)}
+.enq-summary li:first-child,.enq-panel li:first-child{border-top:0}
+.enq-rm,.enq-clear{font:var(--type-body-sm);font-weight:600;color:var(--chs-purple);background:none;border:0;min-height:44px;padding:0 6px;cursor:pointer;text-decoration:underline}
+.enq-pill{position:fixed;left:16px;bottom:16px;z-index:36;font:var(--type-body-strong);color:#fff;background:var(--chs-purple);border:0;border-radius:999px;min-height:44px;padding:0 20px;box-shadow:0 4px 16px rgb(0 0 0 / .25);cursor:pointer}
+.enq-pill[hidden],.enq-panel[hidden]{display:none}
+.enq-panel{position:fixed;left:16px;bottom:72px;z-index:36;width:min(360px,calc(100vw - 32px));max-height:min(60vh,480px);overflow:auto;padding:16px 18px;background:#fff;border:1px solid var(--border-hairline);border-radius:14px;box-shadow:0 8px 32px rgb(0 0 0 / .25)}
+.enq-panel h2{font:var(--type-h3);margin:0 0 8px}
+.enq-acts{display:flex;align-items:center;gap:12px;margin-top:12px}
+@media (max-width:900px){
+  body.has-sticky .enq-pill{bottom:76px}
+  body.has-sticky .enq-panel{bottom:132px}
+}

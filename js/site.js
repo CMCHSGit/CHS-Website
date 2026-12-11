@@ -864,12 +864,12 @@ try { (function () {
 
     var params = new URLSearchParams(window.location.search);
     var product = params.get('product');
-    if (product && message && !message.value) {
+    if (product && message && !message.value && params.get('topic') !== 'Service request') {
       message.value = 'I would like to know more about the ' + product + '.\n\n';
     }
     // Pre-select the enquiry type from the page the visitor came from; they can change it.
     var topic = form.elements['topic'];
-    if (product && topic && !topic.value) {
+    if (product && topic && !topic.value && !params.get('topic')) {
       topic.value = /education/i.test(product) ? 'Education booking' : /demonstration|demo\b/i.test(product) ? 'Demonstration' : 'Product enquiry';
     }
 
@@ -878,6 +878,18 @@ try { (function () {
     if (wantTopic && topic && !topic.value) {
       Array.prototype.forEach.call(topic.options, function (o) { if (o.value === wantTopic || o.text === wantTopic) topic.value = o.value || o.text; });
     }
+
+    // A service request asks for the details an engineer needs: product, serial number, hospital and department.
+    var deviceBox = document.getElementById('device-fields');
+    var messageLabel = document.getElementById('f-message-label');
+    var syncService = function () {
+      var isService = !!topic && topic.value === 'Service request';
+      if (deviceBox) deviceBox.hidden = !isService;
+      if (messageLabel) messageLabel.textContent = isService ? 'What happened? Include any message shown on the screen.' : 'How can we help?';
+    };
+    if (topic) topic.addEventListener('change', syncService);
+    if (product && params.get('topic') === 'Service request' && form.elements['device_model'] && !form.elements['device_model'].value) form.elements['device_model'].value = product;
+    syncService();
 
     // Field-level messages: shown beside the field, announced to screen readers, and cleared as soon as the field is corrected.
     var setError = function (field, text) {
@@ -900,7 +912,7 @@ try { (function () {
       field.setAttribute('aria-invalid', 'true');
       field.setAttribute('aria-describedby', (field.dataset.d0 + ' ' + id).trim());
     };
-    ['name', 'email', 'topic'].forEach(function (n) {
+    ['name', 'email', 'topic', 'device_model', 'device_site'].forEach(function (n) {
       var el = form.elements[n];
       if (el) ['input', 'change'].forEach(function (ev) { el.addEventListener(ev, function () { if (el.getAttribute('aria-invalid')) setError(el, ''); }); });
     });
@@ -957,6 +969,12 @@ try { (function () {
       if (!nameEl.value.trim()) { setError(nameEl, 'Please enter your name.'); firstBad = firstBad || nameEl; }
       if (!emailEl.value || !emailEl.validity.valid) { setError(emailEl, emailEl.value ? 'That email address does not look right. Please check it.' : 'Please enter your email address, so that we can reply.'); firstBad = firstBad || emailEl; }
       if (topic && !topic.value) { setError(topic, 'Please choose what your enquiry is about, so that it reaches the right person.'); firstBad = firstBad || topic; }
+      if (topic && topic.value === 'Service request') {
+        [['device_model', 'Please tell us which product and model it is.'], ['device_site', 'Please tell us which hospital or site the device is at.']].forEach(function (p) {
+          var el = form.elements[p[0]];
+          if (el && !el.value.trim()) { setError(el, p[1]); firstBad = firstBad || el; }
+        });
+      }
       if (firstBad) {
         show('Please check the highlighted fields.', true);
         firstBad.focus();
@@ -986,6 +1004,19 @@ try { (function () {
           var body = { page: window.location.pathname, website: form.elements['website'] ? form.elements['website'].value : '', took: Math.round((Date.now() - formOpenedAt) / 1000), files: files };
           if (window.CHS_JOURNEY) body.journey = window.CHS_JOURNEY(); // the pages viewed in this visit, if the tracker is on
           ['name', 'organisation', 'email', 'phone', 'topic', 'message', 'product'].forEach(function (n) { if (form.elements[n]) body[n] = form.elements[n].value; });
+          // The service details and the enquiry list go into the message, so the team sees them without any change to the form service.
+          var dv = function (n) { return form.elements[n] ? form.elements[n].value.trim() : ''; };
+          if (topic && topic.value === 'Service request') {
+            var det = [];
+            [['Product and model', 'device_model'], ['Serial number', 'device_serial'], ['Hospital or site', 'device_site'], ['Department or ward', 'device_dept'], ['In clinical use', 'device_state']].forEach(function (p) { if (dv(p[1])) det.push(p[0] + ': ' + dv(p[1])); });
+            if (det.length) body.message = 'Device details\n' + det.join('\n') + '\n\n' + (body.message || '');
+            if (dv('device_model')) body.product = dv('device_model');
+          }
+          var picked = window.CHS_ENQ_LIST ? window.CHS_ENQ_LIST() : [];
+          if (picked.length) {
+            body.message = (body.message ? body.message + '\n\n' : '') + 'Products in my enquiry list:\n- ' + picked.join('\n- ');
+            if (!body.product) body.product = picked.join('; ');
+          }
           if (!body.product && product) body.product = product;
           return fetch(endpoint, { method: 'POST', body: JSON.stringify(body), headers: { 'Content-Type': 'text/plain;charset=utf-8' } });
         })
@@ -1000,6 +1031,8 @@ try { (function () {
             return;
           }
           form.reset();
+          syncService();
+          if (window.CHS_ENQ_CLEAR) window.CHS_ENQ_CLEAR();
           chosen = [];
           drawFiles();
           if (window.CHS_STAT) window.CHS_STAT('form_sent');
@@ -1130,3 +1163,137 @@ try { (function () {
     }
   }, true);
 })();
+
+/* Enquiry list: a visitor comparing several products adds each one, then sends a single enquiry that covers them all.
+   The list lives only in this browser (localStorage) and is sent to us only inside an enquiry the visitor submits.
+   Without JavaScript the pages work as before, one enquiry per product. */
+try { (function () {
+  'use strict';
+  var KEY = 'chs_enquiry_list', MAX = 12;
+  var safeUrl = /^\/[A-Za-z0-9_\-\/.]*$/;
+  function load() {
+    try {
+      var v = JSON.parse(window.localStorage.getItem(KEY) || '[]');
+      if (!Array.isArray(v)) return [];
+      return v.filter(function (i) { return i && typeof i.n === 'string' && typeof i.u === 'string' && safeUrl.test(i.u); }).slice(0, MAX);
+    } catch (e) { return []; }
+  }
+  function save(list) { try { window.localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) {} }
+  function meta(name) { var m = document.querySelector('meta[name="' + name + '"]'); return m ? m.getAttribute('content') : ''; }
+  function make(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; }
+
+  var list = load();
+  var contactUrl = meta('chs-contact') || '/contact/';
+  var thisName = (meta('chs-product') || '').slice(0, 80);
+  var thisUrl = window.location.pathname;
+  var onContact = !!document.getElementById('enquiry');
+
+  window.CHS_ENQ_LIST = function () { return load().map(function (i) { return i.n; }); };
+  window.CHS_ENQ_CLEAR = function () { list = []; save(list); render(); };
+
+  var live = make('p', 'sr');
+  live.setAttribute('role', 'status');
+  document.body.appendChild(live);
+
+  var pill = make('button', 'enq-pill');
+  pill.type = 'button';
+  pill.setAttribute('aria-expanded', 'false');
+  pill.setAttribute('aria-controls', 'enq-panel');
+  pill.hidden = true;
+  var panel = make('div', 'enq-panel');
+  panel.id = 'enq-panel';
+  panel.setAttribute('role', 'region');
+  panel.setAttribute('aria-label', 'Your enquiry list');
+  panel.hidden = true;
+  if (!onContact) { document.body.appendChild(pill); document.body.appendChild(panel); }
+
+  var addBtn = null;
+  if (thisName && !onContact) {
+    var row = document.querySelector('main .btn-row');
+    if (row) {
+      addBtn = make('button', 'btn secondary enq-add');
+      addBtn.type = 'button';
+      row.appendChild(addBtn);
+      addBtn.addEventListener('click', function () {
+        var at = indexOf(thisUrl);
+        if (at >= 0) { list.splice(at, 1); announce(thisName + ' removed from your enquiry list.'); }
+        else if (list.length >= MAX) { announce('Your enquiry list is full. Please send an enquiry or remove a product.'); return; }
+        else { list.push({ n: thisName, u: thisUrl }); announce(thisName + ' added to your enquiry list.'); }
+        save(list); render();
+      });
+    }
+  }
+
+  function indexOf(url) { for (var i = 0; i < list.length; i++) if (list[i].u === url) return i; return -1; }
+  function announce(t) { live.textContent = ''; setTimeout(function () { live.textContent = t; }, 30); }
+  function remove(url) { var at = indexOf(url); if (at >= 0) { list.splice(at, 1); save(list); render(); } }
+
+  function itemRow(item, withLink) {
+    var li = make('li');
+    if (withLink) { var a = make('a', '', item.n); a.href = item.u; li.appendChild(a); } else li.appendChild(make('span', '', item.n));
+    var rm = make('button', 'enq-rm', 'Remove');
+    rm.type = 'button';
+    rm.setAttribute('aria-label', 'Remove ' + item.n + ' from your enquiry list');
+    rm.addEventListener('click', function () { remove(item.u); });
+    li.appendChild(rm);
+    return li;
+  }
+
+  function render() {
+    list = load();
+    pill.textContent = 'Enquiry list (' + list.length + ')';
+    pill.hidden = !list.length;
+    if (!list.length) { panel.hidden = true; pill.setAttribute('aria-expanded', 'false'); }
+    if (addBtn) {
+      var inList = indexOf(thisUrl) >= 0;
+      addBtn.textContent = inList ? 'Remove from enquiry list' : 'Add to enquiry list';
+      addBtn.setAttribute('aria-pressed', inList ? 'true' : 'false');
+    }
+    panel.textContent = '';
+    if (list.length) {
+      panel.appendChild(make('h2', '', 'Your enquiry list'));
+      var ul = make('ul');
+      list.forEach(function (i) { ul.appendChild(itemRow(i, true)); });
+      panel.appendChild(ul);
+      var go = make('a', 'btn', 'Send one enquiry');
+      go.href = contactUrl;
+      var clear = make('button', 'enq-clear', 'Clear list');
+      clear.type = 'button';
+      clear.addEventListener('click', function () { list = []; save(list); render(); announce('Enquiry list cleared.'); });
+      var acts = make('div', 'enq-acts');
+      acts.appendChild(go); acts.appendChild(clear);
+      panel.appendChild(acts);
+    }
+    var sum = document.getElementById('enq-summary');
+    if (sum) {
+      sum.textContent = '';
+      sum.hidden = !list.length;
+      if (list.length) {
+        sum.appendChild(make('h2', '', 'Your enquiry list'));
+        sum.appendChild(make('p', 'hint', 'These products will be included in your message.'));
+        var u2 = make('ul');
+        list.forEach(function (i) { u2.appendChild(itemRow(i, false)); });
+        sum.appendChild(u2);
+      }
+    }
+  }
+
+  pill.addEventListener('click', function () {
+    var open = panel.hidden;
+    panel.hidden = !open;
+    pill.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !panel.hidden) { panel.hidden = true; pill.setAttribute('aria-expanded', 'false'); pill.focus(); }
+  });
+  document.addEventListener('click', function (e) {
+    if (!panel.hidden && !panel.contains(e.target) && e.target !== pill) { panel.hidden = true; pill.setAttribute('aria-expanded', 'false'); }
+  });
+  window.addEventListener('storage', function (e) { if (e.key === KEY) render(); });
+
+  render();
+  if (onContact && list.length) {
+    var t = document.getElementById('f-topic');
+    if (t && !t.value) t.value = 'Product enquiry';
+  }
+})(); } catch (e) { /* the enquiry list is an extra: the pages work without it */ }
