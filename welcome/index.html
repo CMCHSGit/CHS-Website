@@ -19,8 +19,8 @@
 <link rel="stylesheet" href="../css/tokens/base.css">
 <style>
 .page{height:100vh;height:100dvh;min-height:640px;display:flex;flex-direction:column;background:var(--surface-page);font-family:var(--font-body)}
-.intro{--logo-h:clamp(48px,9vh,92px);flex:none;display:flex;flex-direction:column;align-items:center;gap:var(--space-4);padding:var(--space-4) var(--space-10) var(--space-5);background:var(--chs-white)}
-.lockup{display:flex;align-items:center;justify-content:center;gap:calc(var(--logo-h) * .45)}
+.intro{--seq:11s;--logo-h:clamp(40px,7vh,60px);flex:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-3) var(--space-8);padding:var(--space-3) var(--space-10);background:var(--chs-white)}
+.lockup{flex:none;display:flex;align-items:center;gap:calc(var(--logo-h) * .4)}
 .lockup .bar{width:3px;height:var(--logo-h);background:var(--chs-black-40)}
 .logo-cass,.logo-chs{flex:none}
 .logo-cass{height:var(--logo-h);aspect-ratio:1600/525}
@@ -28,16 +28,17 @@
 .logo-cass .lg-base,.logo-chs img{display:block;width:100%;height:100%}
 .logo-chs .logo-fill{position:absolute;inset:0}
 
-/* The writing sits on the left, the certifications on the right, under the logos. */
-.intro-row{width:100%;max-width:1200px;display:flex;align-items:center;justify-content:space-between;gap:var(--space-8);padding-top:var(--space-4);border-top:1px solid var(--border-subtle);text-align:left}
-.intro-copy h1{margin:0;font:var(--type-display-2);letter-spacing:var(--tracking-display);color:var(--text-strong)}
-.intro-copy p{margin:var(--space-2) 0 0;max-width:600px;font:var(--type-body-lg);color:var(--text-body)}
-.certs{flex:none;display:flex;align-items:center;gap:var(--space-4)}
-.certs .overline{font:var(--type-overline);letter-spacing:var(--tracking-overline);text-transform:uppercase;color:var(--text-muted);max-width:7em;text-align:right}
-.certs img{display:block;width:auto;height:clamp(56px,10vh,92px)}
+/* One thin row: logos on the left, the writing in the middle, the certifications on the right. */
+.intro-copy{flex:1 1 320px;min-width:0}
+.intro-copy h1{margin:0;font:var(--type-h2);letter-spacing:var(--tracking-display);color:var(--text-strong)}
+.intro-copy p{margin:var(--space-1) 0 0;max-width:640px;font:var(--type-body);color:var(--text-body)}
+.certs{flex:none;display:flex;align-items:center;gap:var(--space-3)}
+.certs .overline{font:var(--type-overline);letter-spacing:var(--tracking-overline);text-transform:uppercase;color:var(--text-muted);max-width:6em;text-align:right}
+.certs img{display:block;width:auto;height:clamp(44px,7vh,64px)}
 
-/* Logo animations, the same as on the two websites. Cass Medical: the heartbeat runs along the ECG line (6.1 second loop).
-   Connected Healthcare Systems: the purple, green and orange sections take turns to light up (5 second loop, --logo-cycle). */
+/* Logo animation, one 11 second loop, in sequence: the Cass Medical heartbeat runs along the ECG line (0.4 s to 2.0 s) and the logo stays fully green;
+   then the purple, green and orange sections of the Connected Healthcare Systems mark light up and switch off in turn (1.5 s each, 2.0 s to 6.5 s);
+   then both logos are fully coloured for 3 s (7.0 s to 10.0 s) and fade back over the last second. */
 /* Logo heartbeat (6.1 s loop). The artwork is never redrawn: the letters are the original image with the ECG section cut out
    (x 384 to 942 of 1600, clear of the s and the M), the ECG section is the same image shown faint, and a second copy of it
    is revealed left to right as the beat travels the line.
@@ -47,41 +48,42 @@
 .logo-ani .lg-faint,.logo-ani .lg-full{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
 .logo-ani .lg-base{clip-path:polygon(0 0,24% 0,24% 100%,58.875% 100%,58.875% 0,100% 0,100% 100%,0 100%)}
 .logo-ani .lg-faint{clip-path:inset(0 41.125% 0 24%);opacity:.28}
-.logo-ani .lg-full{clip-path:inset(0 76% 0 24%);opacity:0;animation:logo-reveal 6.1s linear infinite}
+.logo-ani .lg-full{clip-path:inset(0 76% 0 24%);opacity:0;animation:logo-reveal var(--seq) linear infinite}
 .logo-ecg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-.logo-ecg .spark{fill:none;stroke:#7dffb0;stroke-width:15;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:2 1000;stroke-dashoffset:30;opacity:0;animation:logo-spark 6.1s linear infinite;filter:drop-shadow(0 0 4px #5be08f) drop-shadow(0 0 9px rgba(0,170,78,.95)) drop-shadow(0 0 16px rgba(0,170,78,.6))}
+.logo-ecg .spark{fill:none;stroke:#7dffb0;stroke-width:15;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:2 1000;stroke-dashoffset:30;opacity:0;animation:logo-spark var(--seq) linear infinite;filter:drop-shadow(0 0 4px #5be08f) drop-shadow(0 0 9px rgba(0,170,78,.95)) drop-shadow(0 0 16px rgba(0,170,78,.6))}
 @keyframes logo-reveal{
   0%{clip-path:inset(0 76% 0 24%);opacity:1}
-  6.557%{clip-path:inset(0 76% 0 24%)}
-  6.869%{clip-path:inset(0 75% 0 24%)}
-  8.243%{clip-path:inset(0 71.125% 0 24%)}
-  8.373%{clip-path:inset(0 70.625% 0 24%)}
-  10.011%{clip-path:inset(0 65.938% 0 24%)}
-  11.355%{clip-path:inset(0 60.75% 0 24%)}
-  11.559%{clip-path:inset(0 60% 0 24%)}
-  12.553%{clip-path:inset(0 58.938% 0 24%)}
-  19.401%{clip-path:inset(0 56.25% 0 24%)}
-  27.599%{clip-path:inset(0 53.75% 0 24%)}
-  29.83%{clip-path:inset(0 52% 0 24%)}
-  30.117%{clip-path:inset(0 51.25% 0 24%)}
-  32.787%{clip-path:inset(0 41.125% 0 24%)}
-  81.967%{clip-path:inset(0 41.125% 0 24%);opacity:1}
-  98.361%{clip-path:inset(0 41.125% 0 24%);opacity:0}
+  3.636%{clip-path:inset(0 76% 0 24%)}
+  3.809%{clip-path:inset(0 75% 0 24%)}
+  4.571%{clip-path:inset(0 71.125% 0 24%)}
+  4.643%{clip-path:inset(0 70.625% 0 24%)}
+  5.552%{clip-path:inset(0 65.938% 0 24%)}
+  6.297%{clip-path:inset(0 60.75% 0 24%)}
+  6.41%{clip-path:inset(0 60% 0 24%)}
+  6.961%{clip-path:inset(0 58.938% 0 24%)}
+  10.759%{clip-path:inset(0 56.25% 0 24%)}
+  15.305%{clip-path:inset(0 53.75% 0 24%)}
+  16.542%{clip-path:inset(0 52% 0 24%)}
+  16.701%{clip-path:inset(0 51.25% 0 24%)}
+  18.182%{clip-path:inset(0 41.125% 0 24%)}
+  90.909%{clip-path:inset(0 41.125% 0 24%);opacity:1}
   100%{clip-path:inset(0 41.125% 0 24%);opacity:0}
 }
 @keyframes logo-spark{
-  0%,6.557%{stroke-dashoffset:30;opacity:0}
-  6.567%{stroke-dashoffset:30;opacity:1}
-  32.787%{stroke-dashoffset:-998;opacity:1}
-  33.887%{stroke-dashoffset:-998;opacity:0}
+  0%,3.636%{stroke-dashoffset:30;opacity:0}
+  3.646%{stroke-dashoffset:30;opacity:1}
+  18.182%{stroke-dashoffset:-998;opacity:1}
+  18.791%{stroke-dashoffset:-998;opacity:0}
   100%{stroke-dashoffset:-998;opacity:0}
 }
 @media (prefers-reduced-motion:reduce){
   .logo-ani .lg-base{clip-path:none}
   .logo-ani .lg-faint,.logo-ani .lg-full,.logo-ecg{display:none}
 }
-@keyframes logo-breathe{0%{opacity:.14}20%{opacity:1}42%{opacity:.14}100%{opacity:.14}}
-@media (prefers-reduced-motion:no-preference){.logo-fill{animation:logo-breathe var(--logo-cycle,5s) ease-in-out infinite backwards;animation-delay:calc(var(--logo-cycle,5s) * var(--k) * .3333)}}
+@keyframes logo-seq-0{0%,18.182%{opacity:.14}22.727%,26.364%{opacity:1}31.818%,59.091%{opacity:.14}63.636%,90.909%{opacity:1}100%{opacity:.14}}
+@keyframes logo-seq-1{0%,31.818%{opacity:.14}36.364%,40%{opacity:1}45.455%,59.091%{opacity:.14}63.636%,90.909%{opacity:1}100%{opacity:.14}}
+@keyframes logo-seq-2{0%,45.455%{opacity:.14}50%,53.636%{opacity:1}59.091%{opacity:.14}63.636%,90.909%{opacity:1}100%{opacity:.14}}
+@media (prefers-reduced-motion:no-preference){.logo-fill{animation-duration:var(--seq);animation-timing-function:linear;animation-iteration-count:infinite}.logo-fill-0{animation-name:logo-seq-0}.logo-fill-1{animation-name:logo-seq-1}.logo-fill-2{animation-name:logo-seq-2}}
 .intro h1{margin:0;font:var(--type-display-2);letter-spacing:var(--tracking-display);color:var(--text-strong)}
 .intro p{margin:0;max-width:640px;font:var(--type-body-lg);color:var(--text-body)}
 
@@ -126,7 +128,8 @@
 @media (max-width:820px){
   .page{height:auto;min-height:100vh}
   .intro{padding:var(--space-4) var(--space-5)}
-  .intro-row{flex-direction:column;align-items:center;text-align:center;gap:var(--space-4)}
+  .intro-copy{flex-basis:100%;text-align:center}
+  .lockup{margin:0 auto}
   .certs .overline{max-width:none;text-align:left}
   .split{flex-direction:column}
   .site{flex:none;height:75vh}
@@ -149,22 +152,20 @@
     <span class="bar" aria-hidden="true"></span>
     <span class="logo-chs" role="img" aria-label="Connected Healthcare Systems">
       <img src="../assets/img/welcome/chs-logo-static.png" alt="" width="400" height="190">
-      <img class="logo-fill" style="--k:0" src="../assets/img/welcome/chs-logo-fill-purple.png" alt="" aria-hidden="true" width="400" height="190">
-      <img class="logo-fill" style="--k:1" src="../assets/img/welcome/chs-logo-fill-green.png" alt="" aria-hidden="true" width="400" height="190">
-      <img class="logo-fill" style="--k:2" src="../assets/img/welcome/chs-logo-fill-orange.png" alt="" aria-hidden="true" width="400" height="190">
+      <img class="logo-fill logo-fill-0" src="../assets/img/welcome/chs-logo-fill-purple.png" alt="" aria-hidden="true" width="400" height="190">
+      <img class="logo-fill logo-fill-1" src="../assets/img/welcome/chs-logo-fill-green.png" alt="" aria-hidden="true" width="400" height="190">
+      <img class="logo-fill logo-fill-2" src="../assets/img/welcome/chs-logo-fill-orange.png" alt="" aria-hidden="true" width="400" height="190">
     </span>
   </div>
-  <div class="intro-row">
-    <div class="intro-copy">
+  <div class="intro-copy">
       <h1>Two businesses in one</h1>
       <p>One New Zealand company, covering everything from RIS/PACS and medical imaging to anaesthesia and patient monitoring.</p>
     </div>
-    <div class="certs">
+  <div class="certs">
       <span class="overline">Certified to</span>
       <img src="../assets/img/iso-9001-telarc.png" alt="Telarc registered, Quality ISO 9001" width="483" height="948">
       <img src="../assets/img/iso-27001-telarc.svg" alt="Telarc registered, ISMS ISO 27001" width="283" height="609">
     </div>
-  </div>
 </header>
 <main class="split">
   <a class="site" href="https://cmchsgit.github.io/Cass-Website/" rel="noopener" aria-label="Visit the Cass Medical website" data-speed="220">
