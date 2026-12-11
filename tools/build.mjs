@@ -9,6 +9,7 @@ import { CATEGORIES, VENTILATION, TV80, VOCERA, EDUCATION } from './catalog.mjs'
 import { TRAINING as TRAINING_VIDEOS } from './training-videos.mjs';
 import { VENT_MORE } from './catalog-additions.mjs'; // also adds the products from the 04-Dec-2026 product list to CATEGORIES, GROUPS and PRODUCTS
 import { applySpecEntries } from './spec-entries.mjs';
+import { REDIRECTS } from './redirects.mjs';
 
 /* Warranty periods, set by CHS: five years on the BeneHeart R700, D1 Pro, D30, D60 and C Series (C1A, C2); two years on everything else.
    Vocera is not covered by this rule, so it is left out. Each product's own Warranty line in the data is replaced so there is one figure per product. */
@@ -24,7 +25,11 @@ applySpecEntries([...PRODUCTS, ...CATEGORIES.flatMap((c) => c.products), VENTILA
 const SITE = 'Connected Healthcare Systems';
 const PHONE = '0800 424 797';
 // Public address of the site, with no trailing slash. Used for the canonical link, og:url, og:image and organisation data, which must be absolute.
-const SITE_URL = 'https://cmchsgit.github.io/CHS-Website'; // current staging address; change to the live address at launch
+// LAUNCH SWITCH: while this is the github.io address the site is staging. Set it to 'https://www.chsnz.co.nz' at go-live and rebuild:
+// the build then also writes the CNAME file GitHub Pages needs for the custom domain and redirect pages for the old chsnz.co.nz
+// (Wix) addresses listed in tools/redirects.mjs. See LAUNCH-SEO.md.
+const SITE_URL = 'https://cmchsgit.github.io/CHS-Website';
+const IS_LIVE = !/\.github\.io(\/|$)/.test(SITE_URL);
 // Address of the service that receives enquiries. Leave empty until it is connected: the form then asks people to call.
 const FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzo1b11aq8L6QXrNBrfqMHTQu8O4voLsqwGGMr-E9gewZvcw5ebrzIbK0aG_BRN3AqPFQ/exec';
 // Visitor statistics. provider: 'hub' | 'umami' | 'cloudflare' | 'ga4'.
@@ -163,11 +168,11 @@ const trimDesc = (d, max = 155) => {
 };
 const cleanHref = (h) => h.replace(/index\.html$/, '').replace(/\.html$/, '/');
 
-function layout({ file, title, description, section, current, body, image, schema, sticky, rootUrl, noindex, faq }) {
+function layout({ file, title, titleFull, description, section, current, body, image, schema, sticky, rootUrl, noindex, faq }) {
   const depth = file.split('/').length - 1;
   const r = rootUrl || '../'.repeat(depth);
   // Titles over 65 characters are cut off in search results: drop the subtitle after a colon, then shorten the site name.
-  let fullTitle = title === SITE ? SITE : `${title} | ${SITE}`;
+  let fullTitle = titleFull || (title === SITE ? SITE : `${title} | ${SITE}`);
   if (fullTitle.length > 65) fullTitle = `${title.replace(/:.*$/, '')} | ${SITE}`;
   if (fullTitle.length > 65) fullTitle = `${title.replace(/:.*$/, '')} | CHS`;
   description = trimDesc(description);
@@ -597,7 +602,8 @@ ${SLIDES.map((s, i) => `    <button class="car-dot" type="button" aria-label="Sh
 
 write('index.html', {
   title: SITE,
-  description: 'Connected Healthcare Systems is the New Zealand distributor of Mindray patient monitoring, anaesthesia, ventilation and resuscitation equipment, and Vocera clinical communication.',
+  titleFull: 'Connected Healthcare Systems NZ | Mindray and Vocera', // the brand first (people search "connected healthcare"), then the brands they look for
+  description: 'New Zealand distributor of Mindray patient monitors, anaesthesia machines, ventilators and defibrillators, and Vocera clinical communication. Call 0800 424 797.',
   current: 'home',
   body: `${carousel}
 ${reelSection()}
@@ -2300,6 +2306,35 @@ ${[...new Set(PAGES)].sort().map((f) => `  <url><loc>${urlOf(f)}</loc></url>`).j
 `);
 fs.writeFileSync(path.join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 console.log('wrote sitemap.xml and robots.txt');
+
+/* ---------- Launch files: only when SITE_URL is the final address ---------- */
+// CNAME tells GitHub Pages which custom domain to serve. Redirect pages keep the old Wix addresses working (GitHub Pages cannot send a 301).
+// Redirect pages carry a marker, so switching back to staging removes exactly the files this step wrote.
+const MARK = '<!-- chs-redirect -->';
+const isMarked = (d) => { try { return fs.readFileSync(path.join(d, 'index.html'), 'utf8').includes(MARK); } catch { return false; } };
+const cnameFile = path.join(ROOT, 'CNAME');
+if (IS_LIVE) fs.writeFileSync(cnameFile, new URL(SITE_URL).host + '\n');
+else if (fs.existsSync(cnameFile)) fs.unlinkSync(cnameFile);
+const pageSet = new Set(PAGES);
+let redirected = 0;
+for (const [oldPath, target] of Object.entries(REDIRECTS)) {
+  const dir = path.join(ROOT, oldPath);
+  if (!IS_LIVE) { if (isMarked(dir)) fs.rmSync(dir, { recursive: true }); continue; }
+  if (target && !pageSet.has(target + 'index.html')) throw new Error(`redirects.mjs: "${oldPath}" points at "${target}", which is not a page`);
+  if (fs.existsSync(dir) && !isMarked(dir)) throw new Error(`redirects.mjs: "${oldPath}" is already a real page or folder; remove it from the list`);
+  const to = `${SITE_URL}/${target}`;
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, 'index.html'), `<!DOCTYPE html>
+${MARK}
+<html lang="en-NZ"><head><meta charset="utf-8"><title>This page has moved | ${SITE}</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="${to}">
+<meta http-equiv="refresh" content="0; url=${to}">
+</head><body><p>This page has moved to <a href="${to}">${to}</a>.</p></body></html>
+`);
+  redirected++;
+}
+console.log(IS_LIVE ? `wrote CNAME and ${redirected} redirect pages` : 'staging address: no CNAME or redirect pages');
 
 // 404.html: GitHub Pages and most hosts show it for an address that does not exist. It can appear at any depth, so every link is absolute.
 fs.writeFileSync(path.join(ROOT, '404.html'), layout({

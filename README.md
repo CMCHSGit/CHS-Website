@@ -34,4 +34,4 @@ The site is plain files, so it can be served by GitHub Pages or any static host.
 
 ## Site address
 
-`SITE_URL` near the top of `tools/build.mjs` is set to the GitHub Pages staging address. Change it to the final address (no trailing slash) at launch and rebuild; it drives the canonical link, og:url and the social-sharing image on every page.
+`SITE_URL` near the top of `tools/build.mjs` is set to the GitHub Pages staging address. Change it to the final address (no trailing slash) at launch and rebuild; it drives the canonical link, og:url and the social-sharing image on every page. With a final (non-github.io) address the build also writes the `CNAME` file and redirect pages for the old chsnz.co.nz addresses (`tools/redirects.mjs`). The full launch steps, DNS records and Search Console set-up are in `LAUNCH-SEO.md`.
