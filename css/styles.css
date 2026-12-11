@@ -918,6 +918,17 @@ details.faq summary{transition:color var(--duration-fast) var(--ease-standard)}
 /* Key figures keep their width steady while counting up */
 .stats b,.stat-card .n{font-variant-numeric:tabular-nums}
 
+/* ---------- Cass Medical (sister company) ---------- */
+.cass-note{padding:40px 0;background:#fff;border-top:1px solid var(--border-hairline)}
+.cass-note .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.cass-note .chs-overline{margin-bottom:8px}
+.cass-note h2{font:var(--type-h2);margin:0 0 6px}
+.cass-note p{margin:0;max-width:640px}
+.cass-more .mini{display:flex;flex-direction:column;gap:12px}
+.cass-more .mini h3{margin:0}
+.cass-more .mini p{margin:0}
+.cass-more .mini .ext{margin-top:auto}
+
 @media (prefers-reduced-motion:reduce){
   .car-dot::after,.car-btn,.mega li a,details.faq summary::after,.field input,.field textarea,.field select,.search-form input,.cmp tbody tr{transition:none}
   .car-btn:hover,.mega li a:hover,.btn:hover{transform:none}
