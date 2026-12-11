@@ -372,6 +372,7 @@ ${section === 'solutions' && schema ? `<section class="notice-band"><div class="
       <a href="${r}search.html">Search</a>
       <a href="${r}about.html">About us</a>
       <a href="${r}contact.html">Contact us</a>
+      <a href="${CASS_URL}/">Cass Medical, our sister company</a>
     </div>
   </div>
   <div class="ft-base"><div>
@@ -420,6 +421,47 @@ const arrowLink = (href, text) => `<a class="ext" href="${href}">${String(text).
 // The brand shown on cards and tiles is the maker's logo (transparent PNG), not a text pill.
 const brandLogo = (brand = 'Mindray') => { const v = brand === 'Vocera'; return `<img class="brand-logo ${v ? 'brand-vocera' : 'brand-mindray'}" src="{{r}}assets/img/logo-${v ? 'vocera' : 'mindray'}.png" alt="${esc(brand)}">`; };
 const btn = (href, text, cls = '') => `<a class="btn ${cls}" href="${href}">${text}</a>`;
+
+/* ---------- Cass Medical, our sister company ---------- */
+const CASS_URL = 'https://www.cass.co.nz';
+const cassLink = (p = '') => `${CASS_URL}/${p}`;
+/* Where our product areas overlap with Cass's veterinary and medical ranges. Each note links straight to the matching Cass page.
+   [heading, text, path on cass.co.nz, link text] */
+const CASS_NOTES = {
+  monitoring: ['Looking for animal patient monitoring?', 'Our sister company, Cass Medical, supplies Mindray Animal patient monitors and pulse oximeters for veterinary practices.', 'veterinary-imaging/monitoring-and-life-support/', 'See veterinary patient monitoring'],
+  anaesthesia: ['Looking for veterinary anaesthesia?', 'Our sister company, Cass Medical, supplies the Mindray Animal Veta and Wato anaesthesia machines for veterinary practices.', 'veterinary-imaging/monitoring-and-life-support/', 'See veterinary anaesthesia machines'],
+  ventilation: ['Looking for a veterinary ventilator?', 'Our sister company, Cass Medical, supplies the Mindray Animal SV300 Vet, a compact ventilator with ICU-level modes.', 'veterinary-imaging/monitoring-and-life-support/sv300-vet/', 'See the SV300 Vet'],
+  infusion: ['Looking for veterinary infusion pumps?', 'Our sister company, Cass Medical, supplies the Mindray Animal AniFM syringe and infusion pumps, built for in-cage fluid therapy.', 'veterinary-imaging/monitoring-and-life-support/anifm-range/', 'See veterinary infusion pumps'],
+  defibrillators: ['Looking for a veterinary defibrillator?', 'Our sister company, Cass Medical, supplies the Mindray Animal uMED20 Vet, which combines defibrillation, pacing and monitoring.', 'veterinary-imaging/monitoring-and-life-support/umed20-vet/', 'See the uMED20 Vet'],
+  surgical: ['Looking for veterinary surgical lights?', 'Our sister company, Cass Medical, supplies the Mindray Animal VeLED surgical and examination lights, designed for compact veterinary clinics.', 'veterinary-imaging/mindray-veterinary-solutions/veled-range/', 'See the VeLED range'],
+  'minimally-invasive-surgery': ['Looking for veterinary endoscopy?', 'Our sister company, Cass Medical, supplies the Mindray Animal Vetina endoscope camera systems for veterinary practices.', 'veterinary-imaging/mindray-veterinary-solutions/', 'See veterinary endoscopy'],
+  radiology: ['Looking for veterinary X-ray?', 'Our sister company, Cass Medical, supplies veterinary X-ray imaging for practices across New Zealand.', 'veterinary-imaging/x-ray-imaging/', 'See veterinary X-ray imaging']
+};
+const cassNote = (key) => {
+  const n = CASS_NOTES[key];
+  if (!n) return '';
+  const [title, text, path, link] = n;
+  return `<section class="cass-note" aria-labelledby="cass-${key}"><div class="wrap">
+  <div><div class="chs-overline">For animals</div><h2 id="cass-${key}">${esc(title)}</h2><p>${esc(text)}</p></div>
+  <a class="btn secondary" href="${cassLink(path)}">${esc(link)}</a>
+</div></section>`;
+};
+/* "Looking for something else?" section for the home, solutions and about pages. */
+const cassSection = () => `<section class="band sec cass-more" id="cass" aria-labelledby="cass-more-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="chs-overline" style="margin-bottom:16px">Our sister company</div>
+        <h2 id="cass-more-h">Looking for something else?</h2>
+        <p class="lead" style="margin:0">Cass Medical, our sister company, may have the right product for you. They supply medical imaging for hospitals and clinics, and imaging, monitoring and anaesthesia equipment for veterinary practices.</p>
+      </div>
+    </div>
+    <div class="mini-grid">
+      <div class="mini"><h3>Veterinary solutions</h3><p>X-ray, ultrasound, dental imaging, monitoring, anaesthesia and endoscopy for veterinary practices.</p>${arrowLink(cassLink('veterinary/'), 'See veterinary solutions')}</div>
+      <div class="mini"><h3>Medical imaging</h3><p>Ultrasound, digital radiography and medical imaging IT from Agfa and Mindray.</p>${arrowLink(cassLink('medical/'), 'See medical imaging')}</div>
+    </div>
+  </div>
+</section>`;
 
 /* ---------- Product videos (YouTube, checked as embeddable) ---------- */
 // Each page that has a video gets a band after its first section. The player is only loaded
@@ -705,6 +747,7 @@ ${SHOW_NEWS ? `<section class="band sec"><div class="wrap split">
     <li><span class="when">News | 28-May-2026</span>New Manukau workshop and parts hub shortens turnaround for South Auckland</li>
   </ul>
 </div></section>` : ''}
+${cassSection()}
 <section class="sec">
   <div class="wrap">
     <div class="sec-head">
@@ -838,7 +881,8 @@ ${[
     <p style="margin:48px 0 0;font:var(--type-body-lg)">Looking for a particular product? <a href="{{r}}search.html">Search the site</a> or <a href="{{r}}search.html#a-to-z">browse every product from A to Z</a>.</p>
     <p style="margin:16px 0 0;font:var(--type-body-lg)">Want to see how the equipment works together? <a href="{{r}}patient-journey.html">Follow a patient’s journey</a> from the Emergency Department to recovery.</p>
   </div>
-</section>`
+</section>
+${cassSection()}`
 });
 
 /* ---------- Monitoring hub ---------- */
@@ -912,6 +956,7 @@ ${alarmsSection({ band: true })}
     ${btn('{{r}}patient-journey.html', 'Follow a patient’s journey', 'secondary')}
   </div>
 </section>
+${cassNote('monitoring')}
 <section class="cta-band"><div class="wrap">
   <div><h2>Want to see a monitor on your ward?</h2><p>We’ll bring a demo unit, run a session with your team and scope the integration.</p></div>
   <div class="btn-row">${btn('{{r}}contact.html?product=a%20monitor%20demonstration', 'Request a demo', 'light lg')}</div>
@@ -1446,6 +1491,7 @@ write('about.html', {
     </div>
   </div>
 </section>
+${cassSection()}
 <section class="cta-band"><div class="wrap">
   <div><h2>Contact us</h2><p>Call us for sales enquiries, demonstrations, education bookings and service requests.</p></div>
   <div class="btn-row">${btn('{{r}}contact.html', 'Contact us', 'light lg')}<a class="btn ghost lg" href="tel:0800424797">Call ${PHONE}</a></div>
@@ -1517,7 +1563,7 @@ write('contact.html', {
 });
 
 /* ---------- Generic product pages (everything outside patient monitoring) ---------- */
-function productPage(p, { file, crumbs, kicker, related = [], relatedDir = '', relatedTitle = '', all = [] }) {
+function productPage(p, { file, crumbs, kicker, related = [], relatedDir = '', relatedTitle = '', all = [], extra = '' }) {
   const brand = p.brand || 'Mindray';
   const imgBox = `prod-photo ${p.imageFit || ''}${p.image ? '' : ' noimg'}`;
   const crumbHtml = crumbs.map(([label, href], i) => i === crumbs.length - 1
@@ -1600,7 +1646,7 @@ ${related.map((o) => productCard(o, '{{r}}', relatedDir)).join('\n')}
   </div>
 </section>` : ''}
 ${all.length ? prevNext(all, all.findIndex((o) => o.slug === p.slug), (o) => `{{r}}${relatedDir}/${o.slug}.html`, `More in ${kicker}`) : ''}
-<section class="cta-band"><div class="wrap">
+${extra}<section class="cta-band"><div class="wrap">
   <div><h2>Talk to our team</h2><p>Tell us about your department and we will recommend the right equipment, and arrange a demonstration.</p></div>
   <div class="btn-row">${btn(enquiry, 'Send an enquiry', 'light lg')}<a class="btn ghost lg" href="tel:0800424797">Call ${PHONE}</a></div>
 </div></section>`
@@ -1644,7 +1690,7 @@ ${cat.products.map((p) => productCard(p, '{{r}}', cat.dir)).join('\n')}
     </div>
   </div>
 </section>
-${compare ? hubCompare(compare) : ''}<section class="cta-band"><div class="wrap">
+${compare ? hubCompare(compare) : ''}${cassNote(cat.id)}<section class="cta-band"><div class="wrap">
   <div><h2>Talk to our team</h2><p>Tell us about your department and we will recommend the right equipment, and arrange a demonstration.</p></div>
   <div class="btn-row">${btn('{{r}}contact.html', 'Send an enquiry', 'light lg')}<a class="btn ghost lg" href="tel:0800424797">Call ${PHONE}</a></div>
 </div></section>`
@@ -1712,6 +1758,7 @@ productPage({ ...VENTILATION, brand: 'Mindray' }, {
   file: 'ventilation.html',
   crumbs: [['Solutions', 'solutions.html'], ['Ventilation', '']],
   kicker: 'Ventilation',
+  extra: cassNote('ventilation'),
   related: [VENT_MORE[0], TV80, VENT_MORE[1], VENT_MORE[2]],
   relatedDir: 'ventilation',
   relatedTitle: 'Also in ventilation',
