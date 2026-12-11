@@ -20,8 +20,12 @@
 <style>
 .page{height:100vh;height:100dvh;min-height:640px;display:flex;flex-direction:column;background:var(--surface-page);font-family:var(--font-body)}
 .intro{flex:none;min-height:15vh;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-3) var(--space-10);padding:var(--space-4) var(--space-10);background:var(--chs-white)}
-.intro .overline{font:var(--type-overline);letter-spacing:var(--tracking-overline);text-transform:uppercase;color:var(--text-accent)}
-.intro h1{margin:var(--space-1) 0 0;font:var(--type-display-2);letter-spacing:var(--tracking-display);color:var(--text-strong)}
+.lockup{display:flex;align-items:center;gap:var(--space-5)}
+.lockup img{display:block;width:auto}
+.lockup .l-cass{height:64px}
+.lockup .l-chs{height:60px}
+.lockup .bar{width:2px;height:60px;background:var(--chs-black-40)}
+.intro h1{margin:var(--space-3) 0 0;font:var(--type-display-2);letter-spacing:var(--tracking-display);color:var(--text-strong)}
 .intro p{margin:0;max-width:520px;font:var(--type-body-lg);color:var(--text-body)}
 
 /* The two panes sit side by side. The one under the pointer grows so its preview is easier to see. */
@@ -82,7 +86,11 @@
 <div class="page">
 <header class="intro">
   <div>
-    <div class="overline">Cass Medical and Connected Healthcare Systems</div>
+    <div class="lockup">
+      <img class="l-cass" src="../assets/img/welcome/cass-logo-colour.png" width="195" height="64" alt="Cass Medical">
+      <span class="bar" aria-hidden="true"></span>
+      <img class="l-chs" src="../assets/logo/logo-full-colour.png" width="126" height="60" alt="Connected Healthcare Systems">
+    </div>
     <h1>Two businesses in one</h1>
   </div>
   <p>One New Zealand company, covering everything from RIS/PACS and medical imaging to anaesthesia and patient monitoring.</p>
