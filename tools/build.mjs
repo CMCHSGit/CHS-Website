@@ -251,6 +251,8 @@ function layout({ file, title, titleFull, description, section, current, body, i
     `<a class="btn nav-contact"${current === 'contact' ? ' aria-current="page"' : ''} href="${r}contact.html">Contact us</a>`
   ].join('\n      ');
   const shareImage = image || DEFAULT_SHARE_IMAGE;
+  const shareSize = imageSize(path.join(ROOT, shareImage));
+  const shareAlt = image ? '' : 'The Connected Healthcare Systems team';
   const pagePath = file === 'index.html' ? '' : file.replace(/index\.html$/, '');
   const meta = [
     `<meta name="theme-color" content="#554596">`,
@@ -264,6 +266,11 @@ function layout({ file, title, titleFull, description, section, current, body, i
       `<link rel="canonical" href="${SITE_URL}/${pagePath}">`,
       `<meta property="og:url" content="${SITE_URL}/${pagePath}">`,
       `<meta property="og:image" content="${SITE_URL}/${shareImage}">`,
+      ...(shareSize ? [`<meta property="og:image:width" content="${shareSize[0]}">`, `<meta property="og:image:height" content="${shareSize[1]}">`] : []),
+      `<meta property="og:image:alt" content="${esc(shareAlt || fullTitle)}">`,
+      `<meta name="twitter:title" content="${esc(fullTitle)}">`,
+      `<meta name="twitter:description" content="${esc(description)}">`,
+      `<meta name="twitter:image" content="${SITE_URL}/${shareImage}">`,
       `<meta name="twitter:card" content="summary_large_image">`
     ] : [])
   ].join('\n');
@@ -387,7 +394,9 @@ ${stickyBar}<script src="${r}js/site.js?v=${ASSET_V.js}" defer></script>
 `;
   // Clean URLs: internal links to page.html become page/ (index.html becomes the folder above)
   const absRoot = rootUrl ? rootUrl.replace(/[.*+?^${}()|[\]\\\/]/g, '\\$&') : '';
-  return withImageSizes(html, file).replace(new RegExp(`href="((?:\\.\\.\\/)*${absRoot ? '|' + absRoot : ''})([A-Za-z0-9_\\/-]+)\\.html([#?][^"]*)?"`, 'g'), (m, pre, p, tail) => {
+  // Opening quote marks at the start of a paragraph hang into the margin (see .hq in css/styles.css)
+  const hung = html.replace(/(<(?:p|li|dd|dt|h[1-6]|summary|blockquote|figcaption)(?:\s[^>]*)?>)([“‘])/g, '$1<span class="hq">$2</span>');
+  return withImageSizes(hung, file).replace(new RegExp(`href="((?:\\.\\.\\/)*${absRoot ? '|' + absRoot : ''})([A-Za-z0-9_\\/-]+)\\.html([#?][^"]*)?"`, 'g'), (m, pre, p, tail) => {
     tail = tail || '';
     if (p === 'index') return `href="${pre || './'}${tail}"`;
     return `href="${pre}${p}/${tail}"`;

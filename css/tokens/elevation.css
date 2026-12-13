@@ -1,10 +1,12 @@
 :root{
+  /* Shadows are a dark shade of the brand purple, not neutral black, so they sit in the same hue as the surface they fall on */
+  --shadow-rgb:42 32 84; /* @kind other */
   --shadow-none:none;
   --shadow-hairline:0 0 0 1px var(--border-subtle);
-  --shadow-card:0 1px 2px rgba(29,29,29,.06),0 4px 12px rgba(29,29,29,.07);
-  --shadow-card-hover:0 2px 4px rgba(29,29,29,.08),0 10px 24px rgba(29,29,29,.11);
-  --shadow-overlay:0 16px 48px rgba(29,29,29,.20);
-  --shadow-inset-press:inset 0 2px 4px rgba(29,29,29,.18);
+  --shadow-card:0 1px 2px rgb(var(--shadow-rgb) / .06),0 4px 12px rgb(var(--shadow-rgb) / .07);
+  --shadow-card-hover:0 2px 4px rgb(var(--shadow-rgb) / .08),0 10px 24px rgb(var(--shadow-rgb) / .11);
+  --shadow-overlay:0 16px 48px rgb(var(--shadow-rgb) / .20);
+  --shadow-inset-press:inset 0 2px 4px rgb(var(--shadow-rgb) / .18);
   --focus-ring:0 0 0 3px rgba(85,69,150,.32);
   /* Ghost graphic intensities from the guidelines: 5% on letterhead, 8% on cards, 6% white on dark */
   --ghost-opacity-print:.05; /* @kind other */

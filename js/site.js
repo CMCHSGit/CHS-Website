@@ -1028,7 +1028,7 @@ try { (function () {
         });
       }
       if (firstBad) {
-        show('Please check the highlighted fields.', true);
+        show('Your enquiry has not been sent yet. Please read the message under each field that needs fixing.', true);
         firstBad.focus();
         return;
       }

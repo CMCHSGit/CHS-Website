@@ -3,7 +3,6 @@
   --font-body:"Source Sans 3","Myriad Pro",system-ui,sans-serif;               /* all body copy */
   --font-mono:"IBM Plex Mono",ui-monospace,monospace;                          /* device readouts, codes */
 
-  --weight-light:300;
   --weight-regular:400;
   --weight-semibold:600;
   --weight-bold:700;
