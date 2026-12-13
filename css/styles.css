@@ -35,14 +35,14 @@ html.hdr-small .site-header{box-shadow:0 4px 16px rgba(29,29,29,.12)}
 .logo-stack img{display:block;width:100%;height:auto}
 /* The logo "breathes": the three colour sections switch on one after another (purple, green, orange) and each STAYS lit, so purple is still lit while green comes on,
    and all three are lit while orange finishes and until the loop restarts. Sections that are not lit yet rest at --logo-rest (55%) opacity, never white.
-   Timeline for the 18.3 s loop (--logo-cycle): purple 0.4 s rest then 1.6 s rise to full (2.0 s); green rests until 6.5 s, rises to full by 8.1 s; orange rests until 12.6 s, rises to full by 14.2 s;
-   all three held at full colour until 17.2 s, then fade back together over 1 s to 18.2 s, 0.1 s rest, restart. The thin grey outline and the wordmark never change.
-   Keyframe percentages are those times as a share of 18.3 s. Set --logo-loops to a number to stop after that many loops. */
+   Timeline for the 12.2 s loop (--logo-cycle): purple 0.2 s rest then 0.8 s rise to full (1.0 s); green rests until 3.25 s, full by 4.05 s; orange rests until 6.3 s, full by 7.1 s;
+   all three held at full colour until 10.1 s, then fade back together over 2 s to 12.1 s, 0.1 s rest, restart. The thin grey outline and the wordmark never change.
+   Keyframe percentages are those times as a share of 12.2 s. Set --logo-loops to a number to stop after that many loops. */
 .logo-stack .logo-fill,.logo-stack .logo-outline{position:absolute;inset:0;height:100%}
-@keyframes logo-breathe-0{0%,2.19%{opacity:var(--logo-rest,.55);animation-timing-function:ease-in-out}10.93%,93.99%{opacity:1;animation-timing-function:ease-in-out}99.45%,100%{opacity:var(--logo-rest,.55)}}
-@keyframes logo-breathe-1{0%,35.52%{opacity:var(--logo-rest,.55);animation-timing-function:ease-in-out}44.26%,93.99%{opacity:1;animation-timing-function:ease-in-out}99.45%,100%{opacity:var(--logo-rest,.55)}}
-@keyframes logo-breathe-2{0%,68.85%{opacity:var(--logo-rest,.55);animation-timing-function:ease-in-out}77.6%,93.99%{opacity:1;animation-timing-function:ease-in-out}99.45%,100%{opacity:var(--logo-rest,.55)}}
-@media (prefers-reduced-motion:no-preference){.logo-fill{animation-duration:var(--logo-cycle,18.3s);animation-timing-function:linear;animation-iteration-count:var(--logo-loops,infinite)}.logo-fill-0{animation-name:logo-breathe-0}.logo-fill-1{animation-name:logo-breathe-1}.logo-fill-2{animation-name:logo-breathe-2}}
+@keyframes logo-breathe-0{0%,1.64%{opacity:var(--logo-rest,.55);animation-timing-function:ease-in-out}8.2%,82.79%{opacity:1;animation-timing-function:ease-in-out}99.18%,100%{opacity:var(--logo-rest,.55)}}
+@keyframes logo-breathe-1{0%,26.64%{opacity:var(--logo-rest,.55);animation-timing-function:ease-in-out}33.2%,82.79%{opacity:1;animation-timing-function:ease-in-out}99.18%,100%{opacity:var(--logo-rest,.55)}}
+@keyframes logo-breathe-2{0%,51.64%{opacity:var(--logo-rest,.55);animation-timing-function:ease-in-out}58.2%,82.79%{opacity:1;animation-timing-function:ease-in-out}99.18%,100%{opacity:var(--logo-rest,.55)}}
+@media (prefers-reduced-motion:no-preference){.logo-fill{animation-duration:var(--logo-cycle,12.2s);animation-timing-function:linear;animation-iteration-count:var(--logo-loops,infinite)}.logo-fill-0{animation-name:logo-breathe-0}.logo-fill-1{animation-name:logo-breathe-1}.logo-fill-2{animation-name:logo-breathe-2}}
 html.hdr-small .logo-stack{width:116px}
 .hdr-nav{display:flex;gap:26px;margin-left:auto;align-items:stretch;align-self:stretch}
 .hdr-nav>.navlink,.nav-item{display:flex;align-items:center}
