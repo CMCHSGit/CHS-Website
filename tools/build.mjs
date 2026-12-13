@@ -383,7 +383,7 @@ ${section === 'solutions' && schema ? `<section class="notice-band"><div class="
     </div>
   </div>
   <div class="ft-base"><div>
-    <span class="ft-iso" aria-label="Certifications">${ISO_STANDARDS.map((x) => `<a href="${r}index.html#certifications" title="${x.name}: ${x.what}">${isoMark(x, r)}</a>`).join('')}</span>
+    <span class="ft-iso" aria-label="Certifications and supplier listing"><span class="ft-marks">${ISO_STANDARDS.map((x) => `<a href="${r}index.html#certifications" title="${x.name}: ${x.what}">${isoMark(x, r)}</a>`).join('')}</span><img class="ft-totika" src="${r}assets/img/totika-listed-supplier.png" alt="Tōtika listed supplier" width="480" height="192" loading="lazy"></span>
     <span>© ${SITE}. New Zealand owned and operated. <a class="ft-link" href="${r}privacy.html">Privacy</a> <a class="ft-link" href="${r}terms.html">Terms and conditions</a> <a class="ft-link" href="${r}regulatory.html">Regulatory</a> <a class="ft-link" href="${r}accessibility.html">Accessibility</a></span>
     <span class="social">${SOCIAL.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join('')}</span>
   </div></div>

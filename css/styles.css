@@ -734,11 +734,13 @@ html{scroll-padding-top:calc(var(--hdr-total) + 60px)}
 .iso-card svg.iso-mark{width:88px;height:88px;flex:none;color:var(--chs-purple)}
 .iso-card h3{font:var(--type-h2);margin:0 0 4px}
 .iso-card p{margin:0}
-.ft-iso{display:flex;gap:12px;align-items:center}
+.ft-iso{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.ft-marks{display:flex;gap:12px;align-items:center}
 .ft-iso a{display:block;line-height:0;border-radius:50%}
 .ft-iso svg.iso-mark{width:44px;height:44px;color:#fff}
 .iso-card .iso-img{width:auto;height:124px;flex:none;object-fit:contain}
 .ft-iso .iso-img{width:auto;height:64px;border-radius:2px}
+.ft-iso .ft-totika{width:auto;height:56px;border-radius:2px}
 
 /* Studio photos have white backgrounds: let them take on the colour of grey frames, and run full-bleed photos edge to edge. */
 .vid-poster:not(.cover){mix-blend-mode:multiply}
