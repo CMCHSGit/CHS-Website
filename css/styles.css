@@ -293,8 +293,8 @@ html.hdr-small .logo-stack{width:116px}
 /* ---------- Hero carousel (home) ---------- */
 .hero-car{position:relative;background:var(--chs-black);color:#fff;overflow:hidden}
 .hero-car .slides{position:relative;min-height:560px}
-.slide{position:absolute;inset:0;display:flex;align-items:center;opacity:0;visibility:hidden;transition:opacity 0s .6s,visibility 0s .6s}
-.slide.is-active{opacity:1;visibility:visible;z-index:1;transition:opacity .6s var(--ease-standard),visibility 0s}
+.slide{position:absolute;inset:0;display:flex;align-items:center;opacity:0;visibility:hidden;transition:opacity .6s var(--ease-standard),visibility .6s}
+.slide.is-active{opacity:1;visibility:visible}
 .no-js .slide:first-child{opacity:1;visibility:visible}
 .slide>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .slide .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(29,29,29,0.88) 0%,rgba(29,29,29,0.88) 20%,rgba(29,29,29,0.851) 30%,rgba(29,29,29,0.774) 40%,rgba(29,29,29,0.665) 50%,rgba(29,29,29,0.54) 60%,rgba(29,29,29,0.415) 70%,rgba(29,29,29,0.306) 80%,rgba(29,29,29,0.229) 90%,rgba(29,29,29,0.2) 100%)}
