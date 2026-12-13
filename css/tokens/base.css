@@ -5,7 +5,16 @@ h1{font:var(--type-h1)}h2{font:var(--type-h2)}h3{font:var(--type-h3)}h4{font:var
 p{margin:0 0 var(--space-4)}
 a{color:var(--text-link);text-decoration:none;transition:color var(--duration-fast) var(--ease-standard)}
 a:hover{color:var(--text-link-hover);text-decoration:underline}
-a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:none;box-shadow:var(--focus-ring);border-radius:var(--radius-sm)}
+/* The focus ring is a real outline (it stays visible in Windows high-contrast mode, where shadows are removed) and is never switched off without a replacement */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--chs-purple);outline-offset:2px;border-radius:var(--radius-sm)}
+/* On dark and purple surfaces the ring is white */
+.site-footer :focus-visible,.page-hero :focus-visible,.cta-band :focus-visible,.stats :focus-visible,.keystrip :focus-visible{outline-color:#fff}
+/* Selected text stands out on white, purple and black alike */
+::selection{background:var(--chs-green-60);color:var(--chs-black);text-shadow:none}
+/* Zeros in code and readouts are slashed so they cannot be read as the letter O */
+code,kbd,samp,pre{font-family:var(--font-mono);font-variant-numeric:slashed-zero}
+/* Opening quote marks hang outside the text edge (Safari; other browsers use the .hq span, see styles.css) */
+body{hanging-punctuation:first}
 img{max-width:100%;height:auto;display:block}
 .chs-overline{font:var(--type-overline);letter-spacing:var(--tracking-overline);text-transform:uppercase;color:var(--text-muted)}
 .chs-stripes{display:flex;height:6px;width:100%}

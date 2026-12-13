@@ -64,5 +64,5 @@
   --stripe-1:var(--chs-purple);
   --stripe-2:var(--chs-green);
   --stripe-3:var(--chs-orange);
-  --gradient-brand-overlay:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.8) 100%); /* @kind color */
+  --gradient-brand-overlay:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,0.034) 12.5%,rgba(0,0,0,0.125) 25%,rgba(0,0,0,0.253) 37.5%,rgba(0,0,0,0.4) 50%,rgba(0,0,0,0.547) 62.5%,rgba(0,0,0,0.675) 75%,rgba(0,0,0,0.766) 87.5%,rgba(0,0,0,0.8) 100%); /* @kind color */
 }
