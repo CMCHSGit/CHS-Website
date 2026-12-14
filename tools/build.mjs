@@ -2219,41 +2219,28 @@ write('regulatory.html', {
 
 /* ---------- Accessibility statement ---------- */
 write('accessibility.html', {
-  title: 'Accessibility statement',
-  description: 'How we work to make the Connected Healthcare Systems website usable by everyone, known limitations, and how to tell us about a problem.',
-  keywords: 'accessibility wcag screen reader keyboard contrast captions disability',
+  title: 'Accessibility',
+  description: 'We want everyone to be able to use the Connected Healthcare Systems website. If you have trouble, tell us.',
+  keywords: 'accessibility screen reader keyboard captions disability',
   current: 'about',
   body: `<section class="band" style="padding:56px 0 48px">
   <div class="wrap" style="max-width:820px">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="{{r}}index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Accessibility statement</span></nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{{r}}index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Accessibility</span></nav>
     <div class="chs-overline" style="margin-bottom:16px">Accessibility</div>
-    <h1 class="display-2">Accessibility statement</h1>
+    <h1 class="display-2">Accessibility</h1>
     <p class="lead">We want everyone to be able to use this website, including people who use a screen reader, a keyboard or other assistive technology.</p>
   </div>
 </section>
 <section class="sec" style="padding:48px 0 24px">
   <div class="wrap" style="max-width:820px">
-    <h2 style="font:var(--type-h1);margin:0 0 16px">What we aim for</h2>
-    <p>We aim to meet the <a href="https://www.digital.govt.nz/standards-and-guidance/nz-government-web-standards/web-accessibility-standard-1-2/about-the-web-accessibility-standard" target="_blank" rel="noopener">Web Content Accessibility Guidelines (WCAG) 2.2, level AA</a>, the level New Zealand government websites are expected to meet. Some pages may not yet reach that level.</p>
-    <h2 style="font:var(--type-h1);margin:40px 0 16px">What we have done</h2>
-    <ul class="ticks">
-      <li>Every page has a “Skip to main content” link, and the menus, forms and picture viewer can be used with a keyboard.</li>
-      <li>Form fields have labels, and when something needs fixing the message appears beside the field and is announced by screen readers.</li>
-      <li>Product pictures have descriptions, most pages have breadcrumbs, and the whole site can be searched.</li>
-      <li>Videos play without sound, and have Pause and Sound on buttons. If your device is set to reduce motion, videos do not start by themselves.</li>
-    </ul>
-    <h2 style="font:var(--type-h1);margin:40px 0 16px">Known limitations</h2>
-    <ul class="ticks">
-      <li>Product videos are made by the manufacturers and played from YouTube. Training videos on the education pages are played from Vimeo or YouTube. Captions and transcripts depend on the video, and not all of them have them. If you need the content of a video in another form, ask us.</li>
-      <li>Some specification tables and diagrams are dense. If you cannot use one, we can give you the information another way.</li>
-    </ul>
+    <h2 style="font:var(--type-h1);margin:0 0 16px">Videos</h2>
+    <p>Product videos are made by the manufacturers and played from YouTube. Training videos on the education pages are played from Vimeo or YouTube. Captions and transcripts depend on the video, and not all of them have them. If you need the content of a video in another form, ask us.</p>
   </div>
 </section>
 <section class="band" style="padding:56px 0 72px">
   <div class="wrap" style="max-width:820px">
     <h2 style="font:var(--type-h1);margin:0 0 16px">Tell us about a problem</h2>
-    <p>If you cannot use part of this website, or you need information in another format, call us on <a href="tel:0800424797">${PHONE}</a> or <a href="{{r}}contact.html">send us a message</a>. Tell us the page and what went wrong. We aim to reply within one working day and to fix the problem or find another way to get you the information.</p>
-    <p style="color:var(--chs-black-80);font:var(--type-body-sm);margin-top:32px">Last reviewed 11-Dec-2026.</p>
+    <p>If you cannot use part of this website, or you need information in another format, call us on <a href="tel:0800424797">${PHONE}</a> or <a href="{{r}}contact.html">send us a message</a>. Tell us the page and what went wrong.</p>
   </div>
 </section>`
 });
