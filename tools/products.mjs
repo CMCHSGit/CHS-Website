@@ -202,7 +202,6 @@ export const PRODUCTS = [
       'During CT exams, wireless communication with the N1 lets clinicians watch vital signs from outside the room and start an NIBP measurement if needed.',
       'Small and light at 295 g, and built to survive a 1.5 m drop.'
     ],
-    notes: 'Parameters and accessories can vary by region and configuration, so ask us what is supplied in New Zealand.',
     figures: [
       ['assets/img/monitors/v700-mrv-pod.jpg', 'Mindray BeneVision V700 patient monitor with an MRV Pod', 'With the V700 at the bedside.'],
       ['assets/img/monitors/vmax-n1-mrv.jpg', 'Mindray BeneVision VMAX with an N1 transport monitor and an MRV Pod', 'With the VMAX and the N1 transport monitor.']
