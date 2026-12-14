@@ -93,6 +93,8 @@ const withImageSizes = (html, outFile) => html.replace(/<img\b[^>]*>/g, (tag) =>
   return tag.replace(/^<img/, `<img width="${dim[0]}" height="${dim[1]}"${srcset}`);
 });
 
+const VARY_NOTE = 'Features and availability can vary by model, contact us for more information.';
+const noteText = (p) => esc([p.notes, /can vary by model/.test(p.notes || '') ? '' : VARY_NOTE].filter(Boolean).join(' '));
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 const NAV = [
@@ -353,7 +355,7 @@ ${analyticsTag()}
 <main id="main">
 ${body.replaceAll('{{r}}', r)}
 </main>
-${section === 'solutions' && schema ? `<section class="notice-band"><div class="wrap"><p class="notice">Specifications and availability vary by model, region and software version. Talk to us for the configuration supplied in New Zealand and its regulatory status (see our <a href="${r}regulatory.html">regulatory information</a>). Our clinical products are for healthcare professionals.</p></div></section>
+${section === 'solutions' && schema ? `<section class="notice-band"><div class="wrap"><p class="notice">Features and availability can vary by model, contact us for more information. For the regulatory status of the configuration supplied in New Zealand, see our <a href="${r}regulatory.html">regulatory information</a>. Our clinical products are for healthcare professionals.</p></div></section>
 ` : ''}<footer class="site-footer">
   <div class="stripe-rule t5" aria-hidden="true"><span></span><span></span><span></span></div>
   <div class="ft-in">
@@ -820,7 +822,7 @@ write('patient-journey.html', {
           <div class="prow"><b>Mindray A9</b><span>Automatic Controlled Anaesthesia: set a target end-tidal agent concentration and FiO₂, and the system adjusts fresh gas and vaporiser output.</span></div>
           <div class="prow"><b>BeneVision N1</b><span>Docks into the A9, then travels on with the patient afterwards.</span></div>
           <div class="prow"><b>Mindray HyBase</b><span>Operating tables from the Mindray surgical range.</span></div>
-          <div class="prow"><b>Mindray HyLED</b><span>HyLED C, HyLED X and HyLED 600 surgical lights.</span></div>
+          <div class="prow"><b>Mindray HyLED</b><span>HyLED C, HyLED X and HyLED Q surgical lights.</span></div>
           <div class="prow"><b>Mindray HyPort</b><span>P30 and P60 pendants that bring power and gas to the theatre.</span></div>
           <div class="prow"><b>Mindray digital operating room</b><span>Centralised information management for the theatre.</span></div>
         </div>
@@ -880,7 +882,7 @@ ${[
     solCard({ id: 'infusion', img: 'assets/img/products/benefusion-n.jpg', imgAlt: 'A stack of Mindray BeneFusion n Series infusion pumps and syringe pumps', title: 'Infusion', text: 'The BeneFusion n Series pumps, with a full-touch screen, flexible docking and a built-in drug library, and the BeneFusion MRI Station for the MRI room.', href: '{{r}}infusion.html', linkText: 'See infusion' }),
     solCard({ id: 'defibrillation', img: 'assets/img/products/defib-d1.jpg', imgAlt: 'Mindray BeneHeart D1 Pro AED showing animated guidance on its screen', title: 'Defibrillators and AEDs', text: 'BeneHeart C series and D1 Pro AEDs, and the BeneHeart D30, D60 and DX defibrillators.', href: '{{r}}defibrillators.html', linkText: 'See defibrillators and AEDs' }),
     solCard({ id: 'ecg', img: 'assets/img/solution-ecg.jpg', imgAlt: 'Mindray BeneHeart R700 electrocardiograph', title: 'Electrocardiography', text: 'BeneHeart R300 and R700 from the R Series electrocardiograph range.', href: '{{r}}electrocardiography.html', linkText: 'See electrocardiographs' }),
-    solCard({ id: 'surgical', img: 'assets/img/hybase-table.jpg', imgAlt: 'Mindray HyBase operating table', title: 'Surgical', text: 'HyBase operating tables (including the V5 and V3), HyLED C, HyLED X, HyLED Q and HyLED 600 surgical lights, and the Mindray digital operating room.', href: '{{r}}surgical.html', linkText: 'See surgical equipment' }),
+    solCard({ id: 'surgical', img: 'assets/img/hybase-table.jpg', imgAlt: 'Mindray HyBase operating table', title: 'Surgical', text: 'HyBase operating tables (including the V5 and V3), HyLED C, HyLED X and HyLED Q surgical lights, and the Mindray digital operating room.', href: '{{r}}surgical.html', linkText: 'See surgical equipment' }),
     solCard({ id: 'minimally-invasive-surgery', img: 'assets/img/products/hypixel-ux5.jpg', imgAlt: 'Mindray HyPixel UX5 endoscope camera system', title: 'Minimally invasive surgery', text: 'The HyPixel UX7, UX5, UX3 and UX1 endoscope camera systems, with 4K, fluorescence and 3D imaging, the HS-50F insufflator, and the UP700 and EP300 energy platforms.', href: '{{r}}minimally-invasive-surgery.html', linkText: 'See minimally invasive surgery' }),
     solCard({ id: 'pendants', img: 'assets/img/products/hyport-p30-60b.jpg', imgAlt: 'Mindray HyPort P30 and P60 surgical pendants', title: 'Pendants', text: 'HyPort P30/P60 surgical pendants for the operating theatre.', href: '{{r}}pendants.html', linkText: 'See pendants' }),
     solCard({ id: 'radiology', img: 'assets/img/products/digieye-350.jpg', imgAlt: 'The Mindray DigiEye 350 digital radiography system', title: 'Radiology', text: 'DigiEye 350 and DigiEye 330 digital radiography systems, and the MobiEye 700 mobile radiography system.', href: '{{r}}radiology.html', linkText: 'See radiology' }),
@@ -1119,7 +1121,7 @@ ${models.map((o) => productCard(o, '{{r}}')).join('\n')}
     <div>
       ${p.features.length ? `<h2 style="font:var(--type-h1);margin:0 0 16px">Key features</h2>
 ${featureList(p.features)}` : ''}
-      ${p.notes ? `<p style="font:var(--type-body-sm);margin-top:20px">${esc(p.notes)}</p>` : ''}
+      <p style="font:var(--type-body-sm);margin-top:20px">${noteText(p)}</p>
       ${p.figures ? `<div class="fig-row">
 ${p.figures.map(([src, alt, cap]) => `        <figure><img src="{{r}}${src}" alt="${esc(alt)}" loading="lazy" sizes="(max-width: 700px) 92vw, 480px"><figcaption>${cap}</figcaption></figure>`).join('\n')}
       </div>` : ''}
@@ -1142,7 +1144,7 @@ ${p.platform ? `<section class="band" style="padding:72px 0">
   <div class="wrap">
     <div class="chs-overline" style="margin-bottom:12px">Across the V Series</div>
     <h2 class="h-lg" style="font:var(--type-display-2)">See beyond your vision</h2>
-    <p class="lead">Every V Series monitor shares these capabilities. Features and availability can vary by model and region, so ask us for the configuration supplied in New Zealand.</p>
+    <p class="lead">Every V Series monitor shares these capabilities. Features and availability can vary by model, contact us for more information.</p>
     <div class="mini-grid">
 ${PLATFORM.map(([t, d]) => `      <div class="mini"><h3>${t}</h3><p>${d}</p></div>`).join('\n')}
     </div>
@@ -1396,7 +1398,7 @@ ${videoBand(VID.a9ve, 'video-volume-exchanger')}
         <tr><th scope="row">Warranty</th><td>2 years</td></tr>
       </tbody>
     </table>
-    <p style="margin-top:16px;font:var(--type-body-sm)">Configuration varies by order. Talk to CHS for the specification for the configuration supplied in New Zealand.</p>
+    <p style="margin-top:16px;font:var(--type-body-sm)">Features and availability can vary by model, contact us for more information.</p>
   </div>
 </section>
 ${moreDetail('Mindray A9', 'band')}
@@ -1615,7 +1617,7 @@ ${p.figures.map(([src, alt, cap]) => `    <figure><img src="{{r}}${src}" alt="${
     <div>
       <h2 style="font:var(--type-h1);margin:0 0 16px">Key features</h2>
 ${featureList(p.features)}
-      ${p.notes ? `<p style="font:var(--type-body-sm);margin-top:20px">${esc(p.notes)}</p>` : ''}
+      <p style="font:var(--type-body-sm);margin-top:20px">${noteText(p)}</p>
     </div>
     <aside>
       <div class="card" style="margin-bottom:24px"><div class="card-body">
@@ -2260,7 +2262,7 @@ const FAQ = [
   ['Do you offer service agreements?', 'Yes. We offer planned maintenance and calibration, with agreements of up to ten years.'],
   ['How quickly will you reply?', 'We reply to enquiries within one working day. For an urgent fault, please call ' + PHONE + '.'],
   ['Can I send you a photo or log file of a fault?', 'Yes. The enquiry form accepts up to five files (PDF, Word, Excel, text or image files, 5 MB each and 10 MB in total). Please remove patient information first, because screens and log files can show names, NHI numbers or dates of birth.'],
-  ['What is the regulatory status of a product?', 'Medical devices in New Zealand are notified to Medsafe by the sponsor, and specifications and availability vary by model, region and software version. Read <a href="{{r}}regulatory.html">our regulatory information</a>, then ask us for the status of the configuration supplied in New Zealand.'],
+  ['What is the regulatory status of a product?', 'Medical devices in New Zealand are notified to Medsafe by the sponsor. Features and availability can vary by model, contact us for more information. Read <a href="{{r}}regulatory.html">our regulatory information</a>, then ask us for the status of the configuration supplied in New Zealand.'],
   ['Can I ask about several products in one enquiry?', 'Yes. On a product page choose “Add to enquiry list”, add the others you are comparing, then open your list and send one enquiry that covers them all.'],
   ['Where are you based?', '6C Jack Conway Avenue, Manukau, Auckland 2104. All 36 of our people live and work in New Zealand. <a href="https://www.google.com/maps/search/?api=1&amp;query=6C+Jack+Conway+Avenue+Manukau+Auckland" target="_blank" rel="noopener">View on a map (opens in a new tab)</a>.']
 ];
