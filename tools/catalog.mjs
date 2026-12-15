@@ -313,7 +313,7 @@ export const CATEGORIES = [
     title: 'Surgical',
     brand: 'Mindray',
     description: 'Mindray HyBase operating tables and HyLED surgical lights from Connected Healthcare Systems.',
-    intro: 'Operating tables and surgical lights from Mindray’s surgical range. HyPort pendants are on their own page.',
+    intro: 'Operating tables, surgical lights and examination lights from Mindray’s surgical range. HyPort pendants are on their own page.',
     products: [
       {
         slug: 'hybase-v',

@@ -4,7 +4,7 @@
 // products.mjs stay as they were. Edit here, then run `node tools/build.mjs`.
 //
 // Things to confirm with CHS and Mindray before launch:
-// - HyLED Q Series: the list names Q6, Q2 and Q1. Mindray's Q Series page does not name the models, so none are named on the page.
+// - HyLED Q Series: split on 15-Dec-2026 into HyLED Q6/Q6M (surgical light) and HyLED Q2/Q1 (examination light), from the Health Partners Australia pages (distributor), wording rewritten. Check against Mindray's brochures.
 // - BeneHeart DX: the list marks it as an Axnar product, but the BeneHeart DX is on Mindray's own site, so it is shown as Mindray.
 // - DigiEye U Series: only a brochure PDF was supplied, so it is not on the site yet.
 // - Which variants of each product CHS supplies in New Zealand (the same question as the TV80).
@@ -176,27 +176,67 @@ defib.products.push({
 const surgical = CATEGORIES.find((c) => c.id === 'surgical');
 surgical.products.push(
   {
-    slug: 'hyled-q',
-    name: 'HyLED Q Series',
+    slug: 'hyled-q6',
+    name: 'HyLED Q6/Q6M',
     short: 'LED surgical light with an adjustable light field',
     tagline: 'Brightness follows your motion.',
     image: P + 'hyled-q.jpg',
     imageAlt: 'A Mindray HyLED Q Series twin-head LED surgical light on a ceiling mount',
-    summary: 'The Mindray HyLED Q Series is a range of LED surgical lights that give a bright, natural-colour, cool light for the surgical team. The light field can be adjusted to suit the incision, and the lights are designed to the latest irradiance limit in the IEC 60601-2-41 standard.',
+    summary: 'The Mindray HyLED Q6 is an LED surgical light that gives the surgical team a bright, natural-colour, cool light. The light field can be adjusted to suit the incision, and the light is designed to the latest irradiance limit in the IEC 60601-2-41 standard. The Q6M is the mobile version.',
     glance: [
-      ['Light field', 'Adjustable from 17 to 25 cm'],
-      ['Colour rendering', 'Up to 99 CRI'],
+      ['Central illuminance', 'Up to 160,000 lux'],
+      ['Light field', 'Adjustable from 17 to 25 cm (170 to 250 mm at 1 m)'],
+      ['Colour temperature', '4,350 K or 5,000 K'],
+      ['Colour rendering', 'CRI (Ra) 99 and R9 97'],
+      ['Depth of illumination', '1,400 mm at 20%, and 900 mm at 60%'],
+      ['Shadow dilution', '100% with a tube, and 60% with one lateral mask'],
+      ['Endo mode', 'Minimum intensity 8,000 lux'],
+      ['Power', '35 W for all light sources'],
       ['Brightness', 'Smooth illuminance pattern that follows the sensitivity of the human eye (Weber’s Law)'],
-      ['Irradiance', 'Designed to the IEC 60601-2-41 limit of 700 W/m²']
+      ['Irradiance', 'Designed to the IEC 60601-2-41 limit of 700 W/m²'],
+      ['LED life', 'Up to 80,000 hours'],
+      ['Mounting', 'Ceiling, wall or pendant, or the mobile Q6M']
     ],
     features: [
       'High illumination with a natural-colour, cool light for the surgical team.',
       'The light field can be adjusted from 17 cm to 25 cm to suit surgical incisions.',
-      'Smooth brightness: the lights follow the sensitivity of the human eye (Weber’s Law) when they are switched on.',
-      'True colours, with a colour rendering index of up to 99.',
-      'Cool and safe light, designed to meet the lower irradiance limit of 700 W/m² in the IEC 60601-2-41 standard.'
+      'Smooth brightness: the light follows the sensitivity of the human eye (Weber’s Law) when it is switched on.',
+      'True colours, with a colour rendering index of up to 99, for accurate tissue differentiation.',
+      'Cool and safe light, designed to meet the lower irradiance limit of 700 W/m² in the IEC 60601-2-41 standard.',
+      'Touch buttons switch the light on and off, adjust brightness and change the field size. An optional sterilisable handle adjusts the intensity and position.',
+      'Validated for cleaning with a range of disinfectants, and compatible with laminar airflow systems.',
+      'Long-lasting LEDs, up to 80,000 hours, and anti-attenuation THERMO technology that compensates for LED ageing to keep the illumination stable.',
+      'Mounts on the ceiling, on a wall or on a pendant. The HyLED Q6M is the mobile version, with four lockable wheels, a back-up battery and an optional handle for adjusting the illumination.'
     ],
-    notes: 'Contact us for the models and mounting options available in New Zealand.'
+    notes: 'Values are measured to IEC 60601-2-41. Central illuminance has a tolerance of -10% to 0. Contact us for the models and mounting options available in New Zealand.'
+  },
+  {
+    slug: 'hyled-q2-q1',
+    name: 'HyLED Q2/Q1',
+    short: 'LED examination light',
+    tagline: 'Reliable LED lighting for everyday clinical use.',
+    imageAlt: 'The Mindray HyLED Q2 examination light',
+    summary: 'The Mindray HyLED Q2 and Q1 are LED examination lights. They use the LED technology of Mindray’s surgical lights to give bright, steady, cool light for patient examinations and everyday procedures, in a compact head that is easy to position.',
+    glance: [
+      ['Central illuminance', 'Q2: 70,000 lux. Q1: 60,000 lux (at 1 m)'],
+      ['Light field', '170 mm at 1 m'],
+      ['Colour temperature', '4,350 K'],
+      ['Colour rendering', 'CRI (Ra) 99 and R9 97'],
+      ['Depth of illumination', '1,500 mm at 20%, and 1,100 mm at 60%'],
+      ['Power', '25 W for all light sources'],
+      ['LED life', 'Up to 80,000 hours'],
+      ['Mounting', 'Q2: ceiling, wall, pendant or mobile (Q2M). Q1: wall or mobile']
+    ],
+    features: [
+      'For patient examination rooms, ICUs and recovery areas, outpatient and treatment rooms, and operating room induction areas.',
+      'A light, compact head that is easy to position with little effort.',
+      'Touch buttons for on and off and for the illumination level. An optional central handle adjusts the intensity and position directly.',
+      'A seamless light head with a smooth surface, to limit dirt build-up and the risk of cross-contamination.',
+      'Validated for cleaning with a wide range of medical-grade disinfectants. An optional detachable handle can be sterilised.',
+      'Long-lasting LEDs, up to 80,000 hours, with low power consumption and low maintenance.',
+      'The HyLED Q2 mounts on the ceiling, on a wall or on a pendant, or comes as the mobile Q2M with four lockable wheels, a back-up battery and an optional handle. The HyLED Q1 is wall-mounted or mobile.'
+    ],
+    notes: 'Values are measured to IEC 60601-2-41. Central illuminance has a tolerance of 10% either way. Contact us for the models and mounting options available in New Zealand.'
   },
   {
     slug: 'hybase-v5-v3',
