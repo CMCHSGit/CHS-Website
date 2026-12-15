@@ -215,7 +215,8 @@ surgical.products.push(
     name: 'HyLED Q2/Q1',
     short: 'LED examination light',
     tagline: 'Reliable LED lighting for everyday clinical use.',
-    imageAlt: 'The Mindray HyLED Q2 examination light',
+    image: P + 'hyled-q2-q1.jpg',
+    imageAlt: 'The light head of a Mindray HyLED Q2 examination light, with its six LED lenses',
     summary: 'The Mindray HyLED Q2 and Q1 are LED examination lights. They use the LED technology of Mindray’s surgical lights to give bright, steady, cool light for patient examinations and everyday procedures, in a compact head that is easy to position.',
     glance: [
       ['Central illuminance', 'Q2: 70,000 lux. Q1: 60,000 lux (at 1 m)'],
@@ -235,6 +236,24 @@ surgical.products.push(
       'Validated for cleaning with a wide range of medical-grade disinfectants. An optional detachable handle can be sterilised.',
       'Long-lasting LEDs, up to 80,000 hours, with low power consumption and low maintenance.',
       'The HyLED Q2 mounts on the ceiling, on a wall or on a pendant, or comes as the mobile Q2M with four lockable wheels, a back-up battery and an optional handle. The HyLED Q1 is wall-mounted or mobile.'
+    ],
+    sections: [
+      {
+        id: 'configurations',
+        kicker: 'Configurations',
+        title: 'Fits the room you have',
+        intro: 'The HyLED Q2 and Q1 come in several mounting options, so the light suits the room it is used in.',
+        items: [
+          ['HyLED Q2', 'Ceiling-mounted, wall-mounted, pendant-mounted, or the mobile Q2M.'],
+          ['HyLED Q1', 'Wall-mounted, or a mobile version.'],
+          ['Mobile versions', 'Four lockable wheels, a long-lasting back-up battery and an optional handle for adjusting the illumination.']
+        ],
+        figures: [
+          [P + 'hyled-q2-ceiling.jpg', 'A Mindray HyLED Q2 examination light on a ceiling mount with a jointed arm', 'The HyLED Q2, ceiling-mounted.'],
+          [P + 'hyled-q1-head.jpg', 'The light head of a Mindray HyLED Q1 examination light with its handle', 'The HyLED Q1 light head, with the optional handle.'],
+          [P + 'hyled-q1-mobile.jpg', 'A Mindray HyLED Q1 mobile examination light on a four-castor base', 'The mobile version, on lockable wheels.']
+        ]
+      }
     ],
     notes: 'Values are measured to IEC 60601-2-41. Central illuminance has a tolerance of 10% either way. Contact us for the models and mounting options available in New Zealand.'
   },
