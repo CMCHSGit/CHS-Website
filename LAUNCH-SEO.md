@@ -59,6 +59,14 @@ Some old pages have no exact equivalent (N17, N22, VS-900, UMEC, Wato, HyPort R8
 6. Ask Mindray (global and Australasia) and Vocera to list or update the NZ distributor link to the new address.
 7. Turn on analytics (`ANALYTICS.md`).
 
+## 5. Security headers
+
+GitHub Pages already sends `Strict-Transport-Security`. It does not let this site set `Content-Security-Policy`, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy` or `Permissions-Policy`. Checked 17-Dec-2026 on `https://cmchsgit.github.io/CHS-Website/` (response from `Server: GitHub.com`).
+
+Every page includes `<meta name="referrer" content="strict-origin-when-cross-origin">`. Do not add a Content-Security-Policy meta tag. It would block the YouTube and Vimeo players, the font files and analytics.
+
+The headers above need a proxy in front of the custom domain. Cloudflare is already the option in section 3 for real 301 redirects. Set the headers there at go-live, after DNS moves off Wix. `www.chsnz.co.nz` is still the Wix site (`Server: cloudflare`, Wix request id). Do not switch `SITE_URL` until that DNS change is ready.
+
 ## Rollback
 
 Put the old DNS records back (this is why the TTL was lowered) and, if needed, set `SITE_URL` back to the github.io address and rebuild.

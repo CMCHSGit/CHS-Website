@@ -723,7 +723,6 @@ try { (function () {
   if (reel) {
     if (!hasIO || reduceMotion) {
       reel.hidden = true;
-      document.documentElement.classList.add('no-reel'); // show the plain cards instead
     } else {
       var track = reel.querySelector('.reel-track');
       var reelStage = reel.querySelector('.reel-stage');
@@ -785,12 +784,12 @@ try { (function () {
   }
 
   /* ---------- Home hero carousel ---------- */
+  /* Slides stay put until the visitor chooses one. Nothing moves on a timer, so there is no pause control. */
   var car = document.querySelector('.hero-car');
   if (car) {
     var slides = car.querySelectorAll('.slide');
     var dots = car.querySelectorAll('.car-dot');
-    var idx = 0, timer = null, paused = false;
-    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var idx = 0;
     var go = function (n) {
       idx = (n + slides.length) % slides.length;
       for (var i = 0; i < slides.length; i++) {
@@ -800,29 +799,9 @@ try { (function () {
         if (dots[i]) { if (on) dots[i].setAttribute('aria-current', 'true'); else dots[i].removeAttribute('aria-current'); }
       }
     };
-    var userPaused = false;
-    var start = function () { stop(); if (!reduce && !userPaused) timer = setInterval(function () { if (!paused) go(idx + 1); }, 7000); };
-    // A pause button, so the slides never move on without the visitor's say (WCAG 2.2.2).
-    var pauseBtn = document.getElementById('car-pause');
-    if (pauseBtn) {
-      if (reduce) pauseBtn.hidden = true;
-      pauseBtn.addEventListener('click', function () {
-        userPaused = !userPaused;
-        pauseBtn.setAttribute('aria-pressed', userPaused ? 'true' : 'false');
-        pauseBtn.setAttribute('aria-label', userPaused ? 'Play slides automatically' : 'Pause automatic slides');
-        pauseBtn.textContent = userPaused ? '▶' : '❚❚';
-        start();
-      });
-    }
-    var stop = function () { if (timer) { clearInterval(timer); timer = null; } };
-    for (var d = 0; d < dots.length; d++) (function (n) { dots[n].addEventListener('click', function () { go(n); start(); }); })(d);
-    document.getElementById('car-prev').addEventListener('click', function () { go(idx - 1); start(); });
-    document.getElementById('car-next').addEventListener('click', function () { go(idx + 1); start(); });
-    car.addEventListener('mouseenter', function () { paused = true; });
-    car.addEventListener('mouseleave', function () { paused = false; });
-    car.addEventListener('focusin', function () { paused = true; });
-    car.addEventListener('focusout', function () { paused = false; });
-    start();
+    for (var d = 0; d < dots.length; d++) (function (n) { dots[n].addEventListener('click', function () { go(n); }); })(d);
+    document.getElementById('car-prev').addEventListener('click', function () { go(idx - 1); });
+    document.getElementById('car-next').addEventListener('click', function () { go(idx + 1); });
   }
 
   /* ---------- Site search (the index is a small JSON file built with the pages) ---------- */
