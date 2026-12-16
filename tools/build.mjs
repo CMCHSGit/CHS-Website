@@ -154,11 +154,14 @@ ${items}
 // one after another before it can paint. Inline them into css/site.css (the file the pages load) and drop the comments.
 {
   const cssDir = path.join(ROOT, 'css');
-  const bundled = fs.readFileSync(path.join(cssDir, 'styles.css'), 'utf8')
-    .replace(/@import\s+url\(["']?([^"')]+)["']?\);?[ \t]*\r?\n?/g, (m, file) => fs.readFileSync(path.join(cssDir, file), 'utf8') + '\n')
+  // Source files are saved with Windows line endings on some machines. Normalise first, or blank lines survive and the
+  // bundled sheet no longer matches the one committed from a Unix checkout.
+  const readCss = (file) => fs.readFileSync(path.join(cssDir, file), 'utf8').replace(/\r\n/g, '\n');
+  const bundled = readCss('styles.css')
+    .replace(/@import\s+url\(["']?([^"')]+)["']?\);?[ \t]*\n?/g, (m, file) => readCss(file) + '\n')
     .replace(/\/\*[\s\S]*?\*\//g, '')
     .replace(/^[ \t]+/gm, '')
-    .replace(/\r?\n{2,}/g, '\n');
+    .replace(/\n{2,}/g, '\n');
   fs.writeFileSync(path.join(cssDir, 'site.css'), bundled);
 }
 const ASSET_V = { css: assetHash(path.join(ROOT, 'css/site.css')), js: assetHash(path.join(ROOT, 'js/site.js')) };
@@ -1958,7 +1961,7 @@ const trainingCard = (it, who) => {
 const trainingSection = (e) => !TRAINING_VIDEOS[e.slug] ? '' : `<section class="sec" id="videos" style="padding-bottom:24px">
   <div class="wrap">
     <h2 style="font:var(--type-h1);margin:0 0 8px">Training videos</h2>
-    <p class="tv-note">Short on-demand videos for your team. They load when you press play.</p>
+    <p class="tv-note">Short on-demand videos for your team. Press play to watch one large, then Full screen for the whole display.</p>
 ${TRAINING_VIDEOS[e.slug].map((g) => `    <div class="tv-group">
 ${g.heading ? `      <h3 class="tv-h">${esc(g.heading)}</h3>\n` : ''}      <ul class="tv-grid">
         ${g.items.map((it) => trainingCard(it, g.heading || e.title)).join('\n        ')}
