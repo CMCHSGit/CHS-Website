@@ -1352,7 +1352,9 @@ try { (function () {
 
 /* ---------- Training videos (education pages) ----------
    Each video is a poster and play button served from this site. Nothing is requested from Vimeo or YouTube until the
-   visitor presses play: then the player replaces the poster and starts. Without JavaScript the button is a normal link to the video. */
+   visitor presses play. The player then opens large, over the page, with its own Full screen button. Playing inside
+   the card left the picture a few hundred pixels wide, and the player sat inside the link, so the host's full-screen
+   control could not take the screen. Without JavaScript the button is a normal link to the video. */
 try { (function () {
   var cards = document.querySelectorAll('.tv-play');
   if (!cards.length) return;
@@ -1366,6 +1368,109 @@ try { (function () {
     l.rel = 'preconnect'; l.href = origin;
     document.head.appendChild(l);
   };
+
+  var box = document.createElement('div');
+  box.className = 'tv-lb';
+  box.hidden = true;
+  box.setAttribute('role', 'dialog');
+  box.setAttribute('aria-modal', 'true');
+  box.innerHTML =
+    '<div class="lb-top"><p class="lb-count tv-lb-title"></p>' +
+    '<div class="lb-tools">' +
+    '<button type="button" class="lb-btn lb-wide tv-full" aria-pressed="false">Full screen</button>' +
+    '<button type="button" class="lb-btn lb-wide tv-close">Close</button>' +
+    '</div></div>' +
+    '<div class="tv-stage"><div class="tv-frame"></div></div>';
+  document.body.appendChild(box);
+  var titleEl = box.querySelector('.tv-lb-title');
+  var stage = box.querySelector('.tv-stage');
+  var frame = box.querySelector('.tv-frame');
+  var fullBtn = box.querySelector('.tv-full');
+  var closeBtn = box.querySelector('.tv-close');
+  var opener = null;
+  var fsExitAt = 0;
+
+  var fsEl = function () { return document.fullscreenElement || document.webkitFullscreenElement || null; };
+  // Size the player to the largest 16:9 rectangle that fits on the visible screen, under the title bar.
+  var fit = function () {
+    var h = window.innerHeight || document.documentElement.clientHeight;
+    box.style.height = h + 'px';
+    if (fsEl() === frame) return;
+    var r = stage.getBoundingClientRect();
+    var w = Math.min(r.width, r.height * 16 / 9);
+    var vh = w * 9 / 16;
+    if (w < 2 || vh < 2) return;
+    frame.style.width = Math.floor(w) + 'px';
+    frame.style.height = Math.floor(vh) + 'px';
+  };
+  var syncFs = function () {
+    var on = fsEl() === frame;
+    fullBtn.textContent = on ? 'Exit full screen' : 'Full screen';
+    fullBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    if (on) {
+      frame.style.width = '100%';
+      frame.style.height = '100%';
+    } else {
+      fsExitAt = Date.now();
+      if (!box.hidden) fit();
+    }
+  };
+  document.addEventListener('fullscreenchange', syncFs);
+  document.addEventListener('webkitfullscreenchange', syncFs);
+
+  var close = function () {
+    var exit = document.exitFullscreen || document.webkitExitFullscreen;
+    if (fsEl() === frame && exit) { try { exit.call(document); } catch (err) { /* already left full screen */ } }
+    frame.innerHTML = '';
+    box.hidden = true;
+    if (!document.querySelector('.lb:not([hidden])')) document.documentElement.classList.remove('lb-open');
+    if (opener && opener.focus) opener.focus();
+    opener = null;
+  };
+  closeBtn.addEventListener('click', close);
+  box.addEventListener('click', function (e) {
+    if (e.target === box || e.target === stage) close();
+  });
+  fullBtn.addEventListener('click', function () {
+    var exit = document.exitFullscreen || document.webkitExitFullscreen;
+    if (fsEl() === frame && exit) { exit.call(document); return; }
+    var req = frame.requestFullscreen || frame.webkitRequestFullscreen;
+    if (!req) return;
+    try {
+      var ret = req.call(frame);
+      if (ret && ret.catch) ret.catch(function () { /* the large player stays; the video's own control can still try */ });
+    } catch (err) { /* same */ }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (box.hidden || e.key !== 'Escape') return;
+    // The first Escape leaves full screen. Closing as well would drop the person back to the small card.
+    if (fsEl() || Date.now() - fsExitAt < 500) return;
+    e.preventDefault();
+    close();
+  });
+  window.addEventListener('resize', function () { if (!box.hidden) fit(); });
+  window.addEventListener('orientationchange', function () { if (!box.hidden) setTimeout(fit, 250); });
+
+  var openPlayer = function (a) {
+    var host = a.getAttribute('data-host');
+    var id = a.getAttribute('data-id'), h = a.getAttribute('data-h');
+    var src = host === 'vimeo'
+      ? 'https://player.vimeo.com/video/' + id + '?' + (h ? 'h=' + h + '&' : '') + 'autoplay=1&dnt=1'
+      : 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&fs=1';
+    var f = document.createElement('iframe');
+    f.className = 'tv-player';
+    f.src = src;
+    f.title = a.getAttribute('data-title') || 'Training video';
+    f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen';
+    f.setAttribute('allowfullscreen', '');
+    f.setAttribute('webkitallowfullscreen', '');
+    f.setAttribute('mozallowfullscreen', '');
+    f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+    frame.innerHTML = '';
+    frame.appendChild(f);
+    return f;
+  };
+
   Array.prototype.forEach.call(cards, function (a) {
     var host = a.getAttribute('data-host');
     a.addEventListener('pointerenter', function () { warm(host); }, { once: true });
@@ -1373,22 +1478,14 @@ try { (function () {
     a.addEventListener('click', function (e) {
       if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return; // let "open in a new tab" work as usual
       e.preventDefault();
-      var id = a.getAttribute('data-id'), h = a.getAttribute('data-h');
-      var src = host === 'vimeo'
-        ? 'https://player.vimeo.com/video/' + id + '?' + (h ? 'h=' + h + '&' : '') + 'autoplay=1&dnt=1'
-        : 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
-      var f = document.createElement('iframe');
-      f.src = src;
-      f.title = a.getAttribute('data-title') || 'Training video';
-      f.allow = 'autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share';
-      f.setAttribute('allowfullscreen', '');
-      f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
-      a.classList.add('is-playing');
-      a.removeAttribute('href');
-      a.removeAttribute('aria-label');
-      a.setAttribute('role', 'group');
-      a.innerHTML = '';
-      a.appendChild(f);
+      var f = openPlayer(a);
+      var name = a.getAttribute('data-title') || 'Training video';
+      titleEl.textContent = name;
+      box.setAttribute('aria-label', name);
+      opener = a;
+      document.documentElement.classList.add('lb-open');
+      box.hidden = false;
+      fit();
       f.focus();
     });
   });
