@@ -27,7 +27,8 @@ const PHONE = '0800 424 797';
 // Public address of the site, with no trailing slash. Used for the canonical link, og:url, og:image and organisation data, which must be absolute.
 // LAUNCH SWITCH: while this is the github.io address the site is staging. Set it to 'https://www.chsnz.co.nz' at go-live and rebuild:
 // the build then also writes the CNAME file GitHub Pages needs for the custom domain and redirect pages for the old chsnz.co.nz
-// (Wix) addresses listed in tools/redirects.mjs. See LAUNCH-SEO.md.
+// (Wix) addresses listed in tools/redirects.mjs. See LAUNCH-SEO.md. GitHub Pages cannot set a
+// content-security policy or the other custom headers; do not switch this until DNS is ready.
 const SITE_URL = 'https://cmchsgit.github.io/CHS-Website';
 const IS_LIVE = !/\.github\.io(\/|$)/.test(SITE_URL);
 // Address of the service that receives enquiries. Leave empty until it is connected: the form then asks people to call.
@@ -171,7 +172,7 @@ const ISO_STANDARDS = [
   { n: '9001', name: 'ISO 9001', what: 'Quality management', img: 'assets/img/iso-9001-telarc.png', alt: 'Telarc registered, Quality ISO 9001', w: 483, h: 948 },
   { n: '27001', name: 'ISO 27001', what: 'Information security', img: 'assets/img/iso-27001-telarc.svg', alt: 'Telarc registered, ISMS ISO 27001', w: 283, h: 609 }
 ];
-const isoMark = (std, r) => std.img ? `<img class="iso-mark iso-img" src="${r}${std.img}" alt="${std.alt}" width="${std.w}" height="${std.h}" loading="lazy">` : `<svg class="iso-mark" viewBox="0 0 64 64" role="img" aria-label="${std.name}"><circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="32" cy="32" r="23" fill="none" stroke="currentColor" stroke-width="1" opacity=".5"/><text x="32" y="28" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" letter-spacing="1">ISO</text><text x="32" y="44" text-anchor="middle" font-size="${std.n.length > 4 ? 12 : 14}" font-weight="700" fill="currentColor">${std.n}</text></svg>`;
+const isoMark = (std, r) => std.img ? `<img class="iso-mark iso-img" src="${r}${std.img}" alt="${std.alt}" width="${std.w}" height="${std.h}" style="aspect-ratio:${std.w} / ${std.h}" loading="lazy">` : `<svg class="iso-mark" viewBox="0 0 64 64" role="img" aria-label="${std.name}"><circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="32" cy="32" r="23" fill="none" stroke="currentColor" stroke-width="1" opacity=".5"/><text x="32" y="28" text-anchor="middle" font-size="10" font-weight="700" fill="currentColor" letter-spacing="1">ISO</text><text x="32" y="44" text-anchor="middle" font-size="${std.n.length > 4 ? 12 : 14}" font-weight="700" fill="currentColor">${std.n}</text></svg>`;
 
 /* Descriptions are cut to about 155 characters (search results cut longer ones off), at the end of a sentence where there is one. */
 const trimDesc = (d, max = 155) => {
@@ -229,7 +230,7 @@ function layout({ file, title, titleFull, description, section, current, body, i
           <ul>
             ${MENU_MONITORS.map((p) => `<li><a href="${r}monitoring/${p.slug}.html">${esc(p.name)}</a></li>`).join('\n            ')}
           </ul>
-          <p class="mega-all"><a href="${r}monitoring.html">All monitors →</a></p>
+          <p class="mega-all"><a href="${r}monitoring.html">All monitors<span class="arr" aria-hidden="true">→</span></a></p>
         </div>
         <div class="mega-col mega-more">
           <p class="mega-h">See it working</p>
@@ -239,7 +240,7 @@ function layout({ file, title, titleFull, description, section, current, body, i
             <li><a href="${r}support.html">Service and support</a></li>
             <li><a href="${r}search.html">Search products</a></li>
           </ul>
-          <p class="mega-all"><a href="${r}solutions.html">All solutions →</a></p>
+          <p class="mega-all"><a href="${r}solutions.html">All solutions<span class="arr" aria-hidden="true">→</span></a></p>
         </div>
       </div>`;
   const nav = [
@@ -324,6 +325,7 @@ function layout({ file, title, titleFull, description, section, current, body, i
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>${esc(fullTitle)}</title>
 <meta name="description" content="${esc(description)}">
 ${meta}
@@ -345,6 +347,7 @@ ${analyticsTag()}
 <a class="skip" href="#main">Skip to main content</a>
 <div class="scroll-progress" aria-hidden="true"></div>
 <header class="site-header">
+  <div class="hdr-util"><div class="hdr-util-in"><a class="hdr-phone" href="tel:0800424797"><span class="hdr-phone-k">24/7 support</span><span class="hdr-phone-n">${PHONE}</span></a></div></div>
   <div class="hdr-in">
     <a class="logo-link" href="${r}index.html" aria-label="${SITE}, home"><span class="logo-stack"><img class="logo-base" src="${r}assets/logo/logo-static.png" alt="${SITE}" width="400" height="190"><img class="logo-fill logo-fill-0" src="${r}assets/logo/logo-fill-purple.png" alt="" aria-hidden="true" width="400" height="190"><img class="logo-fill logo-fill-1" src="${r}assets/logo/logo-fill-green.png" alt="" aria-hidden="true" width="400" height="190"><img class="logo-fill logo-fill-2" src="${r}assets/logo/logo-fill-orange.png" alt="" aria-hidden="true" width="400" height="190"><img class="logo-outline" src="${r}assets/logo/logo-outline.png" alt="" aria-hidden="true" width="400" height="190"></span></a>
     <a class="btn hdr-cta-m" href="${r}contact.html">Contact us</a>
@@ -538,7 +541,7 @@ const videoBand = (v, id = 'video') => `<section class="vid-band" id="${id}" ari
     <figure class="vid" data-yt="${v.id}"${v.start ? ` data-start="${v.start}"` : ''} data-title="${esc(v.title)}">
       <div class="vid-frame">
         <div class="vid-host"></div>
-        <img class="vid-poster${v.fit === 'cover' ? ' cover' : ''}" src="{{r}}${v.poster}" alt="" loading="lazy">
+        <img class="vid-poster${v.fit === 'cover' ? ' cover' : ''}" src="{{r}}${v.poster}" alt="" aria-hidden="true" loading="lazy">
         <button class="vid-load" type="button" aria-label="Play video: ${esc(v.title)}"><span class="vid-play" aria-hidden="true"></span><span class="vid-label">${esc(v.title)}</span></button>
       </div>
       <div class="vid-ctl" hidden>
@@ -573,22 +576,10 @@ ${REEL.map((s, i) => `            <li class="reel-item${i === 0 ? ' is-active' :
         </div>
         <figure class="reel-media">
           <div class="vid-frame"><div class="vid-host"></div><div class="reel-poster" aria-hidden="true">
-${REEL.map((s, i) => `<img class="${s.v.fit === 'cover' ? 'cover ' : ''}${s.v.fit === 'blend' ? 'blend ' : ''}${i === 0 ? 'is-on' : ''}" src="{{r}}${s.v.poster}" alt="" loading="lazy">`).join('')}</div></div>
+${REEL.map((s, i) => `<img class="${s.v.fit === 'cover' ? 'cover ' : ''}${s.v.fit === 'blend' ? 'blend ' : ''}${i === 0 ? 'is-on' : ''}" src="{{r}}${s.v.poster}" alt="" aria-hidden="true" loading="lazy">`).join('')}</div></div>
           <div class="reel-bar" aria-hidden="true"><span></span></div>
           <div class="reel-ctl"><button type="button" data-act="pause" aria-pressed="false">Pause</button><button type="button" data-act="sound" aria-pressed="false">Turn sound on</button></div>        </figure>
       </div>
-    </div>
-  </div>
-</section>
-<section class="reel-cards" aria-labelledby="reel-cards-h">
-  <div class="wrap">
-    <div class="chs-overline" style="margin-bottom:12px">The range</div>
-    <h2 id="reel-cards-h" style="font:var(--type-h1);margin:0 0 20px">Six areas, one team</h2>
-    <div class="card-grid">
-${REEL.map((s) => `      <article class="card">
-        <div class="card-img${s.v.fit === 'cover' ? ' cover' : ''}"><img src="{{r}}${s.v.poster}" alt="" loading="lazy" sizes="(max-width: 700px) 92vw, 360px"></div>
-        <div class="card-body"><div class="chs-overline">${esc(s.kicker)}</div><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p>${arrowLink('{{r}}' + s.href, 'View ' + esc(s.kicker.toLowerCase()))}</div>
-      </article>`).join('\n')}
     </div>
   </div>
 </section>`;
@@ -617,7 +608,7 @@ function productCard(p, r = '', dir = 'monitoring') {
 
 const tile = ({ href, img, alt, cls = '', badge, title, text }) => `<a class="tile" href="${href}">
   <div class="ph ${cls}${img ? '' : ' noimg'}">${img ? `<img src="{{r}}${img}" alt="${esc(alt)}" loading="lazy" sizes="(max-width: 700px) 92vw, 300px">` : `<span>${title}</span>`}</div>
-  <div class="tb">${badge ? brandLogo(badge) : ''}<h3>${title}</h3><p>${text}</p></div>
+  <div class="tb">${badge ? brandLogo(badge) : ''}<h3>${title}</h3><p>${text}</p><span class="arr" aria-hidden="true">→</span></div>
 </a>`;
 
 /* ---------- Monitor alarms to nurses' badges (shared section) ---------- */
@@ -663,7 +654,6 @@ ${SLIDES.map((s, i) => `    <div class="slide${i === 0 ? ' is-active' : ''}" rol
   </div>
   <div class="car-ctl"><div class="wrap">
 ${SLIDES.map((s, i) => `    <button class="car-dot" type="button" aria-label="Show slide ${i + 1}: ${esc(s.kicker)}"${i === 0 ? ' aria-current="true"' : ''}></button>`).join('\n')}
-    <button class="car-btn car-pause" type="button" id="car-pause" aria-pressed="false" aria-label="Pause automatic slides">❚❚</button>
     <button class="car-btn" type="button" id="car-prev" aria-label="Previous slide">‹</button>
     <button class="car-btn" type="button" id="car-next" aria-label="Next slide">›</button>
   </div></div>
@@ -675,7 +665,34 @@ write('index.html', {
   description: 'New Zealand distributor of Mindray patient monitors, anaesthesia machines, ventilators and defibrillators, and Vocera clinical communication. Call 0800 424 797.',
   current: 'home',
   body: `${carousel}
-${reelSection()}
+<section class="sec" id="certifications" aria-labelledby="iso-h">
+  <div class="wrap">
+    <div class="sec-head"><div>
+      <div class="chs-overline" style="margin-bottom:16px">Quality and security</div>
+      <h2 id="iso-h">Certified to ISO 9001 and ISO 27001</h2>
+      <p>The way we supply, install and support equipment is run to two international standards: one for quality management and one for information security.</p>
+    </div></div>
+    <div class="iso-grid">
+${ISO_STANDARDS.map((x) => `      <div class="iso-card">${isoMark(x, '{{r}}')}<div><h3>${x.name}</h3><p>${x.what}</p></div></div>`).join('\n')}
+    </div>
+  </div>
+</section>
+<section class="sec" id="nz-support">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="chs-overline" style="margin-bottom:16px">Service, support and education</div>
+        <h2>Support after installation</h2>
+        <p>Our engineers and clinical educators are based in New Zealand, so training, servicing and parts are handled locally.</p>
+      </div>
+    </div>
+    <div class="three-up">
+      <article class="card"><div class="card-body"><h3>Clinical education</h3><p>On-ward sessions, super-user programmes and on-demand modules for the equipment we supply.</p>${arrowLink('{{r}}education.html', 'Browse education')}</div></article>
+      <article class="card green"><div class="card-body"><h3>Technical support</h3><p>A 24/7 line to NZ-based biomedical engineers on ${PHONE}, with remote diagnostics and loan equipment while yours is being repaired.</p>${arrowLink('{{r}}contact.html', 'Log a service request')}</div></article>
+      <article class="card orange"><div class="card-body"><h3>Lifecycle and warranty</h3><p>Planned maintenance, calibration and end-of-life advice for your equipment.</p>${arrowLink('{{r}}contact.html', 'Ask about service plans')}</div></article>
+    </div>
+  </div>
+</section>
 ${SHOW_STATS ? `<section class="stats" aria-label="Key figures"><div class="wrap">
   <div><b>25+</b><span>years serving New Zealand hospitals</span></div>
   <div><b>4,000+</b><span>devices supported nationwide</span></div>
@@ -708,18 +725,7 @@ ${[
     </div>
   </div>
 </section>
-<section class="sec" id="certifications" aria-labelledby="iso-h">
-  <div class="wrap">
-    <div class="sec-head"><div>
-      <div class="chs-overline" style="margin-bottom:16px">Quality and security</div>
-      <h2 id="iso-h">Certified to ISO 9001 and ISO 27001</h2>
-      <p>The way we supply, install and support equipment is run to two international standards: one for quality management and one for information security.</p>
-    </div></div>
-    <div class="iso-grid">
-${ISO_STANDARDS.map((x) => `      <div class="iso-card">${isoMark(x, '{{r}}')}<div><h3>${x.name}</h3><p>${x.what}</p></div></div>`).join('\n')}
-    </div>
-  </div>
-</section>
+${reelSection()}
 ${alarmsSection({ band: true })}
 <section class="sec">
   <div class="wrap split">
@@ -730,22 +736,6 @@ ${alarmsSection({ band: true })}
       ${btn('{{r}}patient-journey.html', 'Follow the journey')}
     </div>
     <img class="fig" src="{{r}}assets/img/journey-theatre.jpg" alt="An anaesthetist at the anaesthesia station while the surgical team operates" loading="lazy">
-  </div>
-</section>
-<section class="sec">
-  <div class="wrap">
-    <div class="sec-head">
-      <div>
-        <div class="chs-overline" style="margin-bottom:16px">Service, support and education</div>
-        <h2>Support after installation</h2>
-        <p>Our engineers and clinical educators are based in New Zealand, so training, servicing and parts are handled locally.</p>
-      </div>
-    </div>
-    <div class="three-up">
-      <article class="card"><div class="card-body"><h3>Clinical education</h3><p>On-ward sessions, super-user programmes and on-demand modules for the equipment we supply.</p>${arrowLink('{{r}}education.html', 'Browse education →')}</div></article>
-      <article class="card green"><div class="card-body"><h3>Technical support</h3><p>A 24/7 line to NZ-based biomedical engineers, with remote diagnostics and loan equipment while yours is being repaired.</p>${arrowLink('{{r}}contact.html', 'Log a service request →')}</div></article>
-      <article class="card orange"><div class="card-body"><h3>Lifecycle and warranty</h3><p>Planned maintenance, calibration and end-of-life advice for your equipment.</p>${arrowLink('{{r}}contact.html', 'Ask about service plans →')}</div></article>
-    </div>
   </div>
 </section>
 ${SHOW_NEWS ? `<section class="band sec"><div class="wrap split">
@@ -906,7 +896,7 @@ write('monitoring.html', {
   description: 'The Mindray patient monitoring range from Connected Healthcare Systems: BeneVision V Series bedside monitors, the N1 transport monitor, TM80 telemetry, ePM, VS 9, VS-600 and PM-60.',
   section: 'solutions',
   body: `<section class="page-hero show-all">
-  <img src="{{r}}assets/img/solution-monitoring.jpg" alt="">
+  <img src="{{r}}assets/img/solution-monitoring.jpg" alt="" aria-hidden="true">
   <div class="shade"></div>
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="{{r}}index.html">Home</a><span aria-hidden="true">/</span><a href="{{r}}solutions.html">Solutions</a><span aria-hidden="true">/</span><span aria-current="page">Patient monitoring</span></nav>
@@ -1952,7 +1942,7 @@ const trainingCard = (it, who) => {
   const page = vimeo ? `https://vimeo.com/${it.id}${it.hash ? '/' + it.hash : ''}` : `https://www.youtube.com/watch?v=${it.id}`;
   return `<li class="tv-card">
           <a class="tv-play" href="${page}" target="_blank" rel="noopener" data-host="${it.host}" data-id="${it.id}"${it.hash ? ` data-h="${it.hash}"` : ''} data-title="${esc(full)}" aria-label="Play video: ${esc(full)}">
-            <img src="{{r}}assets/img/training/${vimeo ? 'v' : 'y'}-${it.id}.jpg" alt="" width="${vimeo ? 640 : 480}" height="360" loading="lazy" decoding="async"${vimeo ? '' : ' class="tv-crop"'}>
+            <img src="{{r}}assets/img/training/${vimeo ? 'v' : 'y'}-${it.id}.jpg" alt="" aria-hidden="true" width="${vimeo ? 640 : 480}" height="360" loading="lazy" decoding="async"${vimeo ? '' : ' class="tv-crop"'}>
             <span class="tv-btn" aria-hidden="true"></span>
           </a>
           <p class="tv-title">${esc(it.title)}</p>
