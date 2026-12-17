@@ -167,8 +167,14 @@ html.hdr-small .logo-stack{width:116px}
 .ext:hover{text-decoration:underline}
 
 /* ---------- Sections ---------- */
-.sec{padding:96px 0}
-.sec.sm{padding:0 0 96px}
+.sec{padding:var(--section-y) 0}
+.sec.sm{padding:0 0 var(--section-y)}
+@media (max-width:700px){
+  .sec{padding:var(--section-y-sm) 0}
+  .sec.sm{padding:0 0 var(--section-y-sm)}
+}
+/* Same-colour neighbours share one gap. Two full paddings read as a blank band. */
+.sec:not(.band)+.sec:not(.band),.band.sec+.band.sec{padding-top:0}
 .hero-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:56px;align-items:center}
 .hero-img{border-radius:10px;overflow:hidden;background:var(--chs-black-05);box-shadow:var(--shadow-card)}
 .hero-img img{width:100%;height:auto}
