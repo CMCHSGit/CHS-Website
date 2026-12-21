@@ -1,0 +1,24 @@
+# GitHub Pages (Jekyll) settings. The site is built by tools/build.mjs; this file only controls what is published.
+#
+# Notes for staff and build tooling stay in the repository but are not served on the website.
+# (If a .nojekyll file is ever added, Pages stops reading this file and these would be served again.)
+exclude:
+  - README.md
+  - ABOUT-US.md
+  - ANALYTICS.md
+  - CONTACT.md
+  - HOME-PAGE.md
+  - LAUNCH-SEO.md
+  - INTERNAL-TODO.md
+  - IT-handover
+  - tools
+  - worker
+  - .github
+  - .claude
+  - .demo
+  - .worktrees
+  - node_modules
+
+# Jekyll skips folders that start with a dot; security.txt must be served from /.well-known/.
+include:
+  - .well-known

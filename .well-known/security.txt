@@ -1,0 +1,4 @@
+Contact: https://cmchsgit.github.io/CHS-Website/contact/
+Expires: 2027-12-31T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://cmchsgit.github.io/CHS-Website/.well-known/security.txt

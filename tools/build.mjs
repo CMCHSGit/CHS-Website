@@ -49,6 +49,28 @@ const analyticsTag = () => {
   return '';
 };
 
+/* Content-Security-Policy, as a <meta> tag (GitHub Pages cannot send headers; at go-live the host should send it as a header too, with
+   frame-ancestors 'none', X-Content-Type-Options and Permissions-Policy: see LAUNCH-SEO.md). A meta tag cannot carry frame-ancestors.
+   Only what the pages really use is allowed: this site's own scripts (plus the one tiny inline script, by its hash), YouTube's player API
+   and its privacy-enhanced frames, Vimeo's player, and the enquiry service (Google Apps Script, which answers from script.googleusercontent.com). */
+const NOJS_SCRIPT = "document.documentElement.classList.remove('no-js')";
+const cspHash = (code) => "'sha256-" + createHash('sha256').update(code).digest('base64') + "'";
+const FORM_HOSTS = FORM_ENDPOINT ? 'https://script.google.com https://script.googleusercontent.com' : '';
+const ANALYTICS_HOSTS = { umami: 'https://cloud.umami.is https://api-gateway.umami.dev', cloudflare: 'https://static.cloudflareinsights.com https://cloudflareinsights.com', ga4: 'https://www.googletagmanager.com https://www.google-analytics.com https://region1.google-analytics.com' }[ANALYTICS.provider] || '';
+const CSP = [
+  "default-src 'self'",
+  `script-src 'self' ${cspHash(NOJS_SCRIPT)} https://www.youtube.com ${ANALYTICS_HOSTS}`.trim(),
+  "style-src 'self' 'unsafe-inline'", // the pages use style="" attributes
+  "img-src 'self' data: blob:",
+  "font-src 'self'",
+  "media-src 'self' blob:",
+  `connect-src 'self' ${FORM_HOSTS} ${ANALYTICS_HOSTS}`.replace(/\s+/g, ' ').trim(),
+  "frame-src https://www.youtube-nocookie.com https://www.youtube.com https://player.vimeo.com",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+].join('; ');
+
 // Marketing draft items that need confirming before they are published. Set to true to show them.
 const SHOW_STATS = false; // "25+ years", "4,000+ devices", "24/7", "100%" strip on the home page
 const SHOW_NEWS = false;  // the four dated news items on the home page
@@ -326,6 +348,7 @@ function layout({ file, title, titleFull, description, section, current, body, i
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="${CSP}">
 <title>${esc(fullTitle)}</title>
 <meta name="description" content="${esc(description)}">
 ${meta}
@@ -336,7 +359,7 @@ ${schema && sticky ? `<meta name="chs-product" content="${esc(schema.name)}">\n`
 <link rel="preload" href="${r}assets/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${r}assets/fonts/titillium-web-600-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${r}css/site.css?v=${ASSET_V.css}">
-<script>document.documentElement.classList.remove('no-js')</script>
+<script>${NOJS_SCRIPT}</script>
 ${orgData}
 ${crumbData}
 ${faqData}
@@ -2357,6 +2380,11 @@ ${[...new Set(PAGES)].sort().map((f) => `  <url><loc>${urlOf(f)}</loc></url>`).j
 `);
 fs.writeFileSync(path.join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 console.log('wrote sitemap.xml and robots.txt');
+
+// /.well-known/security.txt (RFC 9116): where to tell us about a security problem. The date is the end of next year, so it stays the same all year.
+fs.mkdirSync(path.join(ROOT, '.well-known'), { recursive: true });
+fs.writeFileSync(path.join(ROOT, '.well-known', 'security.txt'), `Contact: ${SITE_URL}/contact/\nExpires: ${new Date().getUTCFullYear() + 1}-12-31T00:00:00.000Z\nPreferred-Languages: en\nCanonical: ${SITE_URL}/.well-known/security.txt\n`);
+console.log('wrote .well-known/security.txt');
 
 /* ---------- Launch files: only when SITE_URL is the final address ---------- */
 // CNAME tells GitHub Pages which custom domain to serve. Redirect pages keep the old Wix addresses working (GitHub Pages cannot send a 301).
