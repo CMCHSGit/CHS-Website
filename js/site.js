@@ -509,23 +509,48 @@ try { (function () {
 
   /* ---------- In-page menus: highlight the section being read ---------- */
   var subLinks = document.querySelectorAll('.subnav a[href^="#"]');
-  if (subLinks.length && hasIO) {
-    var byId = {};
-    Array.prototype.forEach.call(subLinks, function (a) { byId[a.getAttribute('href').slice(1)] = a; });
-    var spy = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (!en.isIntersecting) return;
-        Array.prototype.forEach.call(subLinks, function (a) { a.classList.remove('is-current'); a.removeAttribute('aria-current'); });
-        var a = byId[en.target.id];
-        if (a) {
-          a.classList.add('is-current');
-          a.setAttribute('aria-current', 'true');
-          var bar = a.parentNode;
-          if (bar.scrollWidth > bar.clientWidth) bar.scrollLeft = a.offsetLeft - 24;
-        }
+  if (subLinks.length) {
+    var spyRaf = 0;
+    var spy = function () {
+      spyRaf = 0;
+      // the section being read is the lowest one that has reached the menu, or the top third of the screen
+      var line = Math.max((parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0) + 8, window.innerHeight * 0.3);
+      var current = null, best = -Infinity;
+      Array.prototype.forEach.call(subLinks, function (a) {
+        var el = document.getElementById(a.getAttribute('href').slice(1));
+        var top = el ? el.getBoundingClientRect().top : Infinity;
+        // headings side by side count as one row: the first wins, unless the address names another
+        if (top <= line && (top > best + 60 || (top > best - 60 && location.hash === a.hash))) { best = top; current = a; }
       });
-    }, { rootMargin: '-25% 0px -65% 0px' });
-    Object.keys(byId).forEach(function (id) { var el = document.getElementById(id); if (el) spy.observe(el); });
+      Array.prototype.forEach.call(subLinks, function (a) {
+        if (a === current || !a.classList.contains('is-current')) return;
+        a.classList.remove('is-current'); a.removeAttribute('aria-current');
+      });
+      if (!current || current.classList.contains('is-current')) return;
+      current.classList.add('is-current');
+      current.setAttribute('aria-current', 'true');
+      var bar = current.parentNode;
+      if (bar.scrollWidth > bar.clientWidth) bar.scrollLeft = current.offsetLeft - 24;
+    };
+    window.addEventListener('scroll', function () { if (!spyRaf) spyRaf = requestAnimationFrame(spy); }, { passive: true });
+    window.addEventListener('load', spy);
+  }
+
+  /* A sticky in-page menu can wrap to two or three rows on a phone, so jumps are offset by its real height */
+  var stuck = document.querySelector('.subnav');
+  if (stuck) {
+    var offsetJumps = function () {
+      var sticks = getComputedStyle(stuck).position === 'sticky';
+      document.documentElement.style.scrollPaddingTop = sticks ? 'calc(var(--hdr-total) + ' + stuck.offsetHeight + 'px)' : '';
+    };
+    offsetJumps();
+    window.addEventListener('resize', offsetJumps, { passive: true });
+    window.addEventListener('load', function () {
+      offsetJumps();
+      // the browser may already have jumped using the stylesheet's offset, leaving the heading under the menu
+      var target = location.hash && document.getElementById(location.hash.slice(1));
+      if (target && target.getBoundingClientRect().top < stuck.getBoundingClientRect().bottom - 2) target.scrollIntoView({ behavior: 'instant' });
+    });
   }
 
   /* ---------- Scroll progress bar ---------- */

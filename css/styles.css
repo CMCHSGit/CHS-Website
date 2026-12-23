@@ -431,7 +431,6 @@ html.hdr-small .logo-stack{width:116px}
 /* ---------- In-page links land with the heading in view ---------- */
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-[id]{scroll-margin-top:calc(var(--hdr-total) + 56px)}
 .prod-cols aside{display:flex;flex-direction:column}
 .prod-cols aside #downloads{order:-1;margin-bottom:24px}
 
