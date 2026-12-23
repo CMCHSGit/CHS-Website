@@ -561,7 +561,6 @@ position:sticky;top:var(--hdr-total);height:min(calc(100vh - var(--hdr-total)),7
 .card .ext:focus-visible,.card .stretch:focus-visible{box-shadow:none;outline:3px solid var(--chs-purple);outline-offset:-3px}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-[id]{scroll-margin-top:calc(var(--hdr-total) + 56px)}
 .prod-cols aside{display:flex;flex-direction:column}
 .prod-cols aside #downloads{order:-1;margin-bottom:24px}
 .tile .ph.noimg{display:flex;align-items:center;justify-content:center;text-align:center;background:#e2dfe3;font:var(--type-h3);opacity:.8}
