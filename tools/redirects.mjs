@@ -54,7 +54,7 @@ export const REDIRECTS = {
   'hyled-x': 'surgical/hyled-x/',
   'hybase-v': 'surgical/hybase-v/',
   'hyport-p30-p60': 'pendants/hyport-p30-p60/',
-  'hyport-r80': 'pendants/',
+  'hyport-r80': 'pendants/hyport-r80/',
   // Education
   'mindray-aed-education': 'education/mindray-aed/',
   'mindray-d1-defibrillator-education': 'education/',

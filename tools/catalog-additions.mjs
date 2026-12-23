@@ -6,7 +6,8 @@
 // Things to confirm with CHS and Mindray before launch:
 // - HyLED Q Series: split on 15-Dec-2026 into HyLED Q6/Q6M (surgical light) and HyLED Q2/Q1 (examination light), from the Health Partners Australia pages (distributor), wording rewritten. Check against Mindray's brochures.
 // - BeneHeart DX: the list marks it as an Axnar product, but the BeneHeart DX is on Mindray's own site, so it is shown as Mindray.
-// - DigiEye U Series: only a brochure PDF was supplied, so it is not on the site yet.
+// - DigiEye U Series: added 24-Dec-2026 from Mindray's brochure (P/N ENG-DigiEye U Series-210285X12P-20260303), with the images cut from it.
+// - HyPort R80: added 24-Dec-2026 from the old chsnz.co.nz/hyport-r80 page, which has no figures. Add them from Mindray's datasheet.
 // - Which variants of each product CHS supplies in New Zealand (the same question as the TV80).
 import { CATEGORIES, INFUSION } from './catalog.mjs';
 import { GROUPS, PRODUCTS } from './products.mjs';
@@ -390,6 +391,40 @@ mis.products.splice(hs, 0,
   }
 );
 
+// Listed from the highest specification down, then the insufflator. The energy platforms are a subcategory with their own heading.
+const MIS_ORDER = ['hypixel-ux7', 'hypixel-ux5', 'hypixel-ux3', 'hypixel-ux1', 'hs-50f', 'up700', 'ep300'];
+mis.products.sort((x, y) => MIS_ORDER.indexOf(x.slug) - MIS_ORDER.indexOf(y.slug));
+mis.subcategories = [{ id: 'energy', title: 'Energy products', intro: 'Mindray energy platforms for surgery: the high-end UP700 and the EP300.', slugs: ['up700', 'ep300'] }];
+mis.description = 'Mindray HyPixel endoscope camera systems, the HS-50F insufflator and the UP700 and EP300 energy platforms, from Connected Healthcare Systems.';
+
+/* ---------- Pendants: the R80 for intensive care ---------- */
+const pendants = CATEGORIES.find((c) => c.id === 'pendants');
+pendants.description = 'Mindray HyPort medical supply pendants for operating theatres and intensive care, from Connected Healthcare Systems.';
+pendants.intro = 'Mindray HyPort medical supply units: pendants that bring power, gas and equipment support to the operating theatre and the intensive care unit.';
+pendants.products.push({
+  slug: 'hyport-r80',
+  name: 'HyPort R80',
+  short: 'Medical supply unit for intensive care',
+  tagline: 'Ceiling-mounted bridge pendant for the intensive care bed space.',
+  image: P + 'hyport-r80.jpg',
+  imageAlt: 'The Mindray HyPort R80: a ceiling-mounted beam with a light, carrying a supply column with outlets and shelves at each end',
+  summary: 'The HyPort R80 is a Mindray medical supply unit for the ICU. A ceiling-mounted beam carries a supply column on each side of the bed space, to organise devices around the patient and keep the space beside the bed clear.',
+  glance: [
+    ['Setting', 'Intensive care'],
+    ['Design', 'Ceiling-mounted beam with two supply columns'],
+    ['Oxygen monitoring', 'Built-in oxygen concentration monitoring'],
+    ['Lighting', 'Designed for a comfortable, near-natural light environment']
+  ],
+  features: [
+    'A highly integrated bedside system that helps staff organise medical devices for different clinical needs.',
+    'Uses the bedside space efficiently, with easy-to-use designs for a smoother workflow.',
+    'Built-in oxygen concentration monitoring.',
+    'Cable management, for a tidier and safer ICU environment.',
+    'A lighting system that aims to give a comfortable, near-natural light ICU environment, to support patient recovery.'
+  ],
+  notes: NOTE
+});
+
 /* ---------- Radiology: a new area ---------- */
 export const RADIOLOGY = {
   id: 'radiology',
@@ -397,9 +432,60 @@ export const RADIOLOGY = {
   hubFile: 'radiology.html',
   title: 'Radiology',
   brand: 'Mindray',
-  description: 'Mindray digital radiography and mobile radiography systems: the DigiEye 350, DigiEye 330 and MobiEye 700, from Connected Healthcare Systems.',
+  description: 'Mindray digital and mobile radiography: the DigiEye U Series, DigiEye 350, DigiEye 330 and MobiEye 700, from Connected Healthcare Systems.',
   intro: 'Mindray X-ray systems, from room-based digital radiography to a mobile unit for the bedside, supplied and supported by our New Zealand team.',
   products: [
+    {
+      slug: 'digieye-u-series',
+      name: 'DigiEye U Series',
+      short: 'Ceiling-mounted digital radiography system',
+      tagline: 'Premium ceiling-mounted digital X-ray with auto positioning and built-in quality control.',
+      image: P + 'digieye-u.jpg',
+      imageAlt: 'The Mindray DigiEye U Series: a ceiling-mounted X-ray tube head on overhead rails, with a vertical stand and a table',
+      summary: 'The DigiEye U Series is Mindray’s premium ceiling-mounted digital radiography system. It combines free movement of the tube head with stitching across as well as along the body, guidance for staff and patient, and quality control from positioning to statistics.',
+      glance: [
+        ['Mounting', 'Ceiling-mounted'],
+        ['Detector', 'New generation Mindray flat panel detector with 100 µm pixels'],
+        ['Stitching', 'VaStitch: images can be stitched wider as well as longer'],
+        ['Exposure control', 'MatriX AEC, with a 12-field ion chamber'],
+        ['Positioning', 'Motorised tilting tube head and one-button auto positioning'],
+        ['Patient guidance', 'Collimator projection and voice guidance'],
+        ['Paediatric chest', 'ResShutter respiratory gating'],
+        ['Design award', 'iF Design Award 2025']
+      ],
+      features: [
+        'VaStitch extends stitching from a line to an area, for a larger view that supports examinations of scoliosis and of patients with a higher BMI.',
+        'ResShutter respiratory gating detects a child’s breathing and triggers the exposure at the intended moment, to improve paediatric chest images.',
+        'A smart positioning assistant gives real-time positioning guidance, with QC protocols you can adapt to your workflow. It can also be used for staff training.',
+        'Smart image quality assessment grades images against standards you set, flags low-quality items and suggests improvements.',
+        'QC statistics help the department manage and improve quality.',
+        'A 100 µm pixel flat panel detector, for finer tissue detail.',
+        'MatriX AEC, developed by Mindray, uses a 12-field ion chamber matrix for wider anatomy coverage and precise dose control.',
+        'A remote control panel for one-button auto positioning, and a control box with voice communication to the patient.',
+        'A glove-friendly touch control handle, and a breathing ambient light for a calmer examination.',
+        'Examinations on a wheelchair or stretcher, to reduce the need to transfer the patient.',
+        'Dedicated orthopaedic positioning kits.'
+      ],
+      sections: [
+        {
+          id: 'interaction',
+          kicker: 'Examination',
+          title: 'Positioning and control',
+          intro: 'The DigiEye U Series is designed around the people in the room: the radiographer at the tube head, stand and workstation, and the patient being positioned.',
+          items: [
+            ['Free positioning', 'The tube head moves in all directions, from standard positions to free positioning for specialised examinations.'],
+            ['Patient guidance', 'Projection and voice guidance show and tell the patient how to stand or lie.'],
+            ['Three interaction centres', 'Controls and information at the tube head, the vertical stand and the workstation.']
+          ],
+          figures: [
+        [P + 'digieye-u-positioning.jpg', 'A radiographer positioning a seated patient on the table under the ceiling-mounted tube head', 'Positioning a patient on the table.'],
+        [P + 'digieye-u-stand.jpg', 'A radiographer using the touchscreen on the vertical stand while a patient stands at the detector', 'The interaction centre on the vertical stand.'],
+        [P + 'digieye-u-vastitch.jpg', 'Diagram comparing traditional stitching, which only lengthens the image, with VaStitch, which also widens it', 'VaStitch compared with traditional stitching.']
+          ]
+        }
+      ],
+      notes: NOTE
+    },
     {
       slug: 'digieye-350',
       name: 'DigiEye 350',
@@ -469,7 +555,7 @@ export const RADIOLOGY = {
         'The same imaging software as the DigiEye 350: a 1000-position anatomical program library, paediatric protocols for newborns to six-year-olds, the Levels image algorithm and DICOM 3.0 connection.',
         'A workstation console with a user-friendly workflow, and an optional dedicated diagnostic monitor for easier diagnosis.'
       ],
-      notes: NOTE + ' The DigiEye 350 is the system with the fuller feature set.'
+      notes: NOTE + ' The DigiEye 350 has a fuller feature set than the DigiEye 330.'
     },
     {
       slug: 'mobieye-700',

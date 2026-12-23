@@ -13,6 +13,12 @@ import { REDIRECTS } from './redirects.mjs';
 
 // The site shows no warranty details, as CHS asked on 24-Dec-2026. Customers contact CHS for them.
 
+// CHS may not sell infusion pumps until 01-Jan-2027, so the Infusion area is left out of every build made before that date (New Zealand time).
+// .github/workflows/rebuild.yml rebuilds the site just after midnight on the day, which publishes it. BUILD_DATE=yyyy-mm-dd previews another date.
+const INFUSION_FROM = '2027-01-01';
+const BUILD_DATE = process.env.BUILD_DATE || new Intl.DateTimeFormat('en-CA', { timeZone: 'Pacific/Auckland' }).format(new Date());
+const SHOW_INFUSION = BUILD_DATE >= INFUSION_FROM;
+
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 // Figures typed into tools/spec-entries.txt (plain text, safe to edit on a phone) are merged into the product data here.
 applySpecEntries([...PRODUCTS, ...CATEGORIES.flatMap((c) => c.products), VENTILATION, TV80, ...VENT_MORE, ...VOCERA.products], path.join(ROOT, 'tools/spec-entries.txt'));
@@ -145,7 +151,7 @@ const AREAS = [
   ['pendants.html', 'Pendants'],
   ['radiology.html', 'Radiology'],
   ['vocera.html', 'Vocera']
-];
+].filter(([href]) => SHOW_INFUSION || href !== 'infusion.html');
 // Monitors listed in the Solutions menu (the V Series family, N1 and the other ranges' lead products).
 const MENU_MONITORS = ['benevision-v-series', 'benevision-v700', 'benevision-v500', 'benevision-v200', 'benevision-vmax', 'benevision-n1', 'tm80', 'bp10', 'epm', 'vs9']
   .map((slug) => PRODUCTS.find((p) => p.slug === slug)).filter(Boolean);
@@ -539,7 +545,7 @@ const VIDEOS = {
   'anaesthesia/mindray-a9.html': VID.a9,
   'anaesthesia/mindray-a7.html': VID.a7,
   'anaesthesia/mindray-a5.html': VID.a7,
-  'ventilation.html': VID.sv,
+  'ventilation/sv900-sv700.html': VID.sv,
   'defibrillators/beneheart-c-series.html': VID.cseries,
   'defibrillators/beneheart-d1-pro.html': VID.aed,
   'defibrillators/beneheart-d30.html': VID.d60,
@@ -574,7 +580,7 @@ const videoBand = (v, id = 'video') => `<section class="vid-band" id="${id}" ari
 const REEL = [
   { id: VID.monitoring.id, v: VID.monitoring, kicker: 'Patient monitoring', title: 'BeneVision monitors', text: 'Bedside, transport and central monitoring on one platform.', href: 'monitoring.html' },
   { id: VID.a9.id, v: VID.a9, kicker: 'Anaesthesia', title: 'Mindray A9', text: 'Automatic Controlled Anaesthesia with ICU-level ventilation.', href: 'anaesthesia/mindray-a9.html' },
-  { id: VID.sv.id, v: VID.sv, kicker: 'Ventilation', title: 'SV Series ventilators', text: 'High-end critical care ventilators: the SV900 and SV700.', href: 'ventilation.html' },
+  { id: VID.sv.id, v: VID.sv, kicker: 'Ventilation', title: 'SV Series ventilators', text: 'High-end critical care ventilators: the SV900 and SV700.', href: 'ventilation/sv900-sv700.html' },
   { id: VID.d60.id, v: VID.d60, kicker: 'Defibrillators', title: 'BeneHeart D30 and D60', text: 'Defibrillator monitors for hospital and emergency care.', href: 'defibrillators.html' },
   { id: VID.hybase.id, v: VID.hybase, kicker: 'Surgical', title: 'HyBase operating tables', text: 'Operating tables built around the surgical team.', href: 'surgical.html' },
   { id: VID.badge.id, v: VID.badge, kicker: 'Vocera', title: 'Vocera Smartbadge', text: 'Hands-free calls and alarm notifications for the care team.', href: 'vocera.html' }
@@ -738,8 +744,8 @@ ${[
     tile({ href: '{{r}}electrocardiography.html', img: 'assets/img/solution-ecg.jpg', alt: 'Mindray BeneHeart R700 electrocardiograph', badge: 'Mindray', title: 'Electrocardiography', text: 'BeneHeart R300 and R700 ECG systems' }),
     tile({ href: '{{r}}surgical.html', img: 'assets/img/hybase-table.jpg', alt: 'Mindray HyBase operating table', badge: 'Mindray', title: 'Surgical', text: 'HyBase operating tables and HyLED surgical lights, including the HyBase V5 and HyLED Q6, and HyLED Q2 and Q1 examination lights' }),
     tile({ href: '{{r}}minimally-invasive-surgery.html', img: 'assets/img/products/hypixel-ux5.jpg', alt: 'Mindray HyPixel UX5 endoscope camera system', badge: 'Mindray', title: 'Minimally invasive surgery', text: 'HyPixel UX7, UX5, UX3 and UX1 camera systems, insufflator and energy platforms' }),
-    tile({ href: '{{r}}pendants.html', img: 'assets/img/products/hyport-p30-60b.jpg', alt: 'Mindray HyPort P30 and P60 surgical pendants', badge: 'Mindray', title: 'Pendants', text: 'HyPort P30/P60 surgical pendants for the operating theatre' }),
-    tile({ href: '{{r}}radiology.html', img: 'assets/img/products/digieye-350.jpg', alt: 'The Mindray DigiEye 350 digital radiography system', badge: 'Mindray', title: 'Radiology', text: 'DigiEye digital radiography and MobiEye mobile radiography' })
+    tile({ href: '{{r}}pendants.html', img: 'assets/img/products/hyport-p30-60b.jpg', alt: 'Mindray HyPort P30 and P60 surgical pendants', badge: 'Mindray', title: 'Pendants', text: 'HyPort P30/P60 theatre pendants and the R80 for intensive care' }),
+    tile({ href: '{{r}}radiology.html', img: 'assets/img/products/digieye-350.jpg', alt: 'The Mindray DigiEye 350 digital radiography system', badge: 'Mindray', title: 'Radiology', text: 'DigiEye U Series, 350 and 330 digital radiography, and MobiEye mobile radiography' })
   ].join('\n')}
     </div>
   </div>
@@ -891,13 +897,13 @@ ${[
     solCard({ id: 'monitoring', img: 'assets/img/monitors/v-series-range.jpg', imgAlt: 'The Mindray BeneVision V Series range of patient monitors, including the portrait VMAX', title: 'Patient monitoring', text: 'High acuity: BeneVision V Series (VMAX, V700, V500 and V200, with the wireless MRV Pod) and the N1 transport monitor. Mid acuity: TM80 telemetry and ePM. Vital signs: VS 9, VS-600 and PM-60. Also the mWear wearable monitor, the BeneVision central monitoring system, eGateway integration and the Mobile Viewer and AlarmGUARD apps.', extra: '<p style="font:var(--type-body-sm)">The V Series is the bedside range. The VS 9 and VS-600 belong to the separate Vital Sign range.</p>', href: '{{r}}monitoring.html', linkText: 'See all monitors' }),
     solCard({ id: 'anaesthesia', img: 'assets/img/a9-anaesthesia.jpg', imgAlt: 'Mindray A9 anaesthesia system', title: 'Anaesthesia', text: 'A9, A7, A5 and A3 anaesthesia systems. The A9 adds Automatic Controlled Anaesthesia, which works towards a target end-tidal agent concentration and FiO₂.', href: '{{r}}anaesthesia.html', linkText: 'See anaesthesia systems' }),
     solCard({ id: 'ventilation', img: 'assets/img/solution-ventilation.jpg', imgAlt: 'The Mindray SV900 and SV700 ventilators', title: 'Ventilation', text: 'SV900 and SV700 ventilators with sequential support from invasive and non-invasive ventilation to high-flow oxygen, and tools for asynchrony analysis, weaning and respiratory muscle pressure monitoring. Also the compact SV300, the TV80 and TV50 transport ventilators, and the NB350 neonatal non-invasive ventilator.', href: '{{r}}ventilation.html', linkText: 'See ventilators' }),
-    solCard({ id: 'infusion', img: 'assets/img/products/benefusion-n.jpg', imgAlt: 'A stack of Mindray BeneFusion n Series infusion pumps and syringe pumps', title: 'Infusion', text: 'The BeneFusion n Series pumps, with a full-touch screen, flexible docking and a built-in drug library, and the BeneFusion MRI Station for the MRI room.', href: '{{r}}infusion.html', linkText: 'See infusion' }),
+    SHOW_INFUSION && solCard({ id: 'infusion', img: 'assets/img/products/benefusion-n.jpg', imgAlt: 'A stack of Mindray BeneFusion n Series infusion pumps and syringe pumps', title: 'Infusion', text: 'The BeneFusion n Series pumps, with a full-touch screen, flexible docking and a built-in drug library, and the BeneFusion MRI Station for the MRI room.', href: '{{r}}infusion.html', linkText: 'See infusion' }),
     solCard({ id: 'defibrillation', img: 'assets/img/products/defib-d1.jpg', imgAlt: 'Mindray BeneHeart D1 Pro AED showing animated guidance on its screen', title: 'Defibrillators and AEDs', text: 'BeneHeart C series and D1 Pro AEDs, and the BeneHeart D30, D60 and DX defibrillators.', href: '{{r}}defibrillators.html', linkText: 'See defibrillators and AEDs' }),
     solCard({ id: 'ecg', img: 'assets/img/solution-ecg.jpg', imgAlt: 'Mindray BeneHeart R700 electrocardiograph', title: 'Electrocardiography', text: 'BeneHeart R300 and R700 from the R Series electrocardiograph range.', href: '{{r}}electrocardiography.html', linkText: 'See electrocardiographs' }),
     solCard({ id: 'surgical', img: 'assets/img/hybase-table.jpg', imgAlt: 'Mindray HyBase operating table', title: 'Surgical', text: 'HyBase operating tables (including the V5 and V3), HyLED C, HyLED X and HyLED Q6 surgical lights, HyLED Q2/Q1 examination lights, and the Mindray digital operating room.', href: '{{r}}surgical.html', linkText: 'See surgical equipment' }),
     solCard({ id: 'minimally-invasive-surgery', img: 'assets/img/products/hypixel-ux5.jpg', imgAlt: 'Mindray HyPixel UX5 endoscope camera system', title: 'Minimally invasive surgery', text: 'The HyPixel UX7, UX5, UX3 and UX1 endoscope camera systems, with 4K, fluorescence and 3D imaging, the HS-50F insufflator, and the UP700 and EP300 energy platforms.', href: '{{r}}minimally-invasive-surgery.html', linkText: 'See minimally invasive surgery' }),
-    solCard({ id: 'pendants', img: 'assets/img/products/hyport-p30-60b.jpg', imgAlt: 'Mindray HyPort P30 and P60 surgical pendants', title: 'Pendants', text: 'HyPort P30/P60 surgical pendants for the operating theatre.', href: '{{r}}pendants.html', linkText: 'See pendants' }),
-    solCard({ id: 'radiology', img: 'assets/img/products/digieye-350.jpg', imgAlt: 'The Mindray DigiEye 350 digital radiography system', title: 'Radiology', text: 'DigiEye 350 and DigiEye 330 digital radiography systems, and the MobiEye 700 mobile radiography system.', href: '{{r}}radiology.html', linkText: 'See radiology' }),
+    solCard({ id: 'pendants', img: 'assets/img/products/hyport-p30-60b.jpg', imgAlt: 'Mindray HyPort P30 and P60 surgical pendants', title: 'Pendants', text: 'HyPort P30/P60 surgical pendants for the operating theatre, and the HyPort R80 for intensive care.', href: '{{r}}pendants.html', linkText: 'See pendants' }),
+    solCard({ id: 'radiology', img: 'assets/img/products/digieye-350.jpg', imgAlt: 'The Mindray DigiEye 350 digital radiography system', title: 'Radiology', text: 'DigiEye U Series, DigiEye 350 and DigiEye 330 digital radiography systems, and the MobiEye 700 mobile radiography system.', href: '{{r}}radiology.html', linkText: 'See radiology' }),
     solCard({ id: 'vocera', accent: 'green', badge: 'Vocera', badgeCls: 'green', img: 'assets/img/vocera-smart-badge.jpg', imgCls: 'dark cover', imgAlt: 'A clinician wearing a Vocera Smartbadge', title: 'Vocera', text: 'Hands-free clinical communication for hospitals and residential aged care: the Sync Badge and Smartbadge, alarm notifications, clinical communication software and system integration.', href: '{{r}}vocera.html', linkText: 'See Vocera' })
   ].join('\n')}
     </div>
@@ -1419,7 +1425,7 @@ ${moreDetail('Mindray A9', 'band')}
     <div class="tile-grid">
 ${[
     tile({ href: '{{r}}monitoring/benevision-n1.html', img: 'assets/img/monitors/n1.png', alt: 'BeneVision N1 patient monitor', badge: 'Mindray', title: 'BeneVision N1', text: 'Docks into the A9, so monitoring carries on into the case.' }),
-    tile({ href: '{{r}}ventilation.html', img: 'assets/img/solution-ventilation.jpg', alt: 'The Mindray SV900 and SV700 ventilators', badge: 'Mindray', title: 'SV900 ventilator', text: 'Critical care ventilation for the patient after theatre.' }),
+    tile({ href: '{{r}}ventilation/sv900-sv700.html', img: 'assets/img/solution-ventilation.jpg', alt: 'The Mindray SV900 and SV700 ventilators', badge: 'Mindray', title: 'SV900 ventilator', text: 'Critical care ventilation for the patient after theatre.' }),
     tile({ href: '{{r}}surgical/hybase-v.html', img: 'assets/img/hybase-table.jpg', alt: 'Mindray HyBase operating table', badge: 'Mindray', title: 'HyBase tables', text: 'Operating tables built for the same theatre workflow.' })
   ].join('\n')}
     </div>
@@ -1691,6 +1697,9 @@ ${rows.map(([k, vals]) => `        <tr><th scope="row">${esc(k)}</th>${vals.map(
 </section>`;
 
 function categoryHub(cat, extraCards = [], compare = null) {
+  const subs = cat.subcategories || [];
+  const grouped = new Set(subs.flatMap((s) => s.slugs));
+  const bySlug = (slug) => cat.products.find((p) => p.slug === slug);
   write(cat.hubFile, {
     title: cat.title,
     description: cat.description,
@@ -1708,15 +1717,29 @@ function categoryHub(cat, extraCards = [], compare = null) {
     <h2 class="sr">Products in this range</h2>
     <div class="card-grid">
 ${extraCards.join('\n')}
-${cat.products.map((p) => productCard(p, '{{r}}', cat.dir)).join('\n')}
+${cat.products.filter((p) => !grouped.has(p.slug)).map((p) => productCard(p, '{{r}}', cat.dir)).join('\n')}
     </div>
   </div>
 </section>
-${compare ? hubCompare(compare) : ''}${cassNote(cat.id)}<section class="cta-band"><div class="wrap">
+${subs.map((s) => `<section class="band" style="padding:64px 0 72px" id="${s.id}">
+  <div class="wrap">
+    <h2 style="font:var(--type-h1);margin:0 0 8px">${esc(s.title)}</h2>
+    <p style="max-width:680px;margin:0 0 24px">${esc(s.intro)}</p>
+    <div class="card-grid">
+${s.slugs.map((slug) => productCard(bySlug(slug), '{{r}}', cat.dir)).join('\n')}
+    </div>
+  </div>
+</section>
+`).join('')}${compare ? hubCompare(compare) : ''}${cassNote(cat.id)}<section class="cta-band"><div class="wrap">
   <div><h2>Talk to our team</h2><p>Tell us about your department and we will recommend the right equipment, and arrange a demonstration.</p></div>
   <div class="btn-row">${btn('{{r}}contact.html', 'Send an enquiry', 'light lg')}<a class="btn ghost lg" href="tel:0800424797">Call ${PHONE}</a></div>
 </div></section>`
   });
+}
+
+if (!SHOW_INFUSION) {
+  CATEGORIES.splice(CATEGORIES.findIndex((c) => c.id === 'infusion'), 1);
+  fs.rmSync(path.join(ROOT, 'infusion'), { recursive: true, force: true }); // pages from an earlier build; all of this folder is generated
 }
 
 for (const cat of CATEGORIES) {
@@ -1761,9 +1784,10 @@ for (const cat of CATEGORIES) {
   };
   categoryHub(cat, a9Card, COMPARE[cat.id] || null);
   for (const p of cat.products) {
+    const sub = (cat.subcategories || []).find((s) => s.slugs.includes(p.slug));
     productPage(p, {
       file: `${cat.dir}/${p.slug}.html`,
-      crumbs: [['Solutions', 'solutions.html'], [cat.title, cat.hubFile], [p.name, '']],
+      crumbs: [['Solutions', 'solutions.html'], [cat.title, cat.hubFile], ...(sub ? [[sub.title, `${cat.hubFile}#${sub.id}`]] : []), [p.name, '']],
       kicker: cat.title,
       related: cat.products.filter((o) => o.slug !== p.slug),
       relatedDir: cat.dir,
@@ -1773,34 +1797,43 @@ for (const cat of CATEGORIES) {
   }
 }
 
-/* ---------- Ventilation (one page for the SV Series) ---------- */
-productPage({ ...VENTILATION, brand: 'Mindray' }, {
-  file: 'ventilation.html',
-  crumbs: [['Solutions', 'solutions.html'], ['Ventilation', '']],
-  kicker: 'Ventilation',
-  extra: cassNote('ventilation'),
-  related: [VENT_MORE[0], TV80, VENT_MORE[1], VENT_MORE[2]],
-  relatedDir: 'ventilation',
-  relatedTitle: 'Also in ventilation',
+/* ---------- Ventilation: a landing page for every model, then one page each ---------- */
+const SV = { ...VENTILATION, href: 'ventilation/sv900-sv700.html', tagline: 'SV900 and SV700 critical care ventilators.' };
+const VENT_ALL = [SV, VENT_MORE[0], TV80, VENT_MORE[1], VENT_MORE[2]];
+categoryHub({
+  id: 'ventilation',
+  dir: 'ventilation',
+  hubFile: 'ventilation.html',
+  title: 'Ventilation',
+  brand: 'Mindray',
+  description: 'Mindray SV900, SV700 and SV300 ventilators, TV80 and TV50 transport ventilators and the NB350 neonatal ventilator, from Connected Healthcare Systems.',
+  intro: 'Mindray ventilators for critical care, for patients on the move and for newborns, supplied and supported by our New Zealand team.',
+  products: VENT_ALL
+}, [], {
+  title: 'Compare the ventilators',
+  intro: 'The Mindray ventilator range side by side. Ask us to confirm the configuration supplied in New Zealand.',
+  caption: 'Comparison of the Mindray SV900 and SV700, SV300, TV80, TV50 and NB350 ventilators',
+  cols: [['SV900 / SV700', '{{r}}ventilation/sv900-sv700.html'], ['SV300', '{{r}}ventilation/sv300.html'], ['TV80', '{{r}}ventilation/tv80.html'], ['TV50', '{{r}}ventilation/tv50.html'], ['NB350', '{{r}}ventilation/nb350.html']],
+  rows: [
+    ['Use', ['Critical care', 'ICU and intermediate care', 'Transport', 'Transport', 'Non-invasive ventilation of newborns']],
+    ['Patients', ['SV900: neonates through adults', 'Neonatal, paediatric and adult', 'Adult, paediatric and neonatal', '', 'Neonatal']],
+    ['Air supply', ['SV900: integrated backup turbine', 'Built-in turbine', 'Built-in turbine', 'Built-in turbine', '']],
+    ['Non-invasive and high flow', ['Invasive, non-invasive and HFNC', 'O₂ therapy', 'NIV, CPAP, nCPAP and oxygen therapy', 'Non-invasive ventilation', 'HFNC, NCPAP, NIPPV and SNIPPV']],
+    ['Weight', ['', 'Under 10 kg', 'About 6.5 kg, without trolley', '', '']]
+  ]
 });
-for (const p of VENT_MORE) {
-  productPage({ ...p, brand: 'Mindray' }, {
-    file: `ventilation/${p.slug}.html`,
-    crumbs: [['Solutions', 'solutions.html'], ['Ventilation', 'ventilation.html'], [p.name, '']],
-    kicker: 'Ventilation',
-    related: [{ ...VENTILATION, href: 'ventilation.html', tagline: 'SV900 and SV700 critical care ventilators.' }, ...[VENT_MORE[0], TV80, VENT_MORE[1], VENT_MORE[2]].filter((o) => o.slug !== p.slug)],
-    relatedDir: 'ventilation',
-    relatedTitle: 'Also in ventilation',
-  });
-}
-productPage({ ...TV80, brand: 'Mindray' }, {
-  file: 'ventilation/tv80.html',
-  crumbs: [['Solutions', 'solutions.html'], ['Ventilation', 'ventilation.html'], ['TV80', '']],
-  kicker: 'Ventilation · Transport',
-  related: [{ ...VENTILATION, href: 'ventilation.html', tagline: 'SV900 and SV700 critical care ventilators.' }, ...VENT_MORE],
+const ventPage = (p, file, label, kicker = 'Ventilation', extra = '') => productPage({ ...p, brand: 'Mindray' }, {
+  file,
+  crumbs: [['Solutions', 'solutions.html'], ['Ventilation', 'ventilation.html'], [label, '']],
+  kicker,
+  extra,
+  related: VENT_ALL.filter((o) => o.slug !== p.slug),
   relatedDir: 'ventilation',
-  relatedTitle: 'Also in ventilation',
+  relatedTitle: 'Also in ventilation'
 });
+ventPage(VENTILATION, 'ventilation/sv900-sv700.html', 'SV900 and SV700');
+for (const p of VENT_MORE) ventPage(p, `ventilation/${p.slug}.html`, p.name);
+ventPage(TV80, 'ventilation/tv80.html', 'TV80', 'Ventilation · Transport');
 
 /* ---------- Vocera ---------- */
 for (const p of VOCERA.products) {
@@ -2090,7 +2123,7 @@ ${termsH(10, 'Contact us')}
 const AZ = [
   ...VISIBLE.map((p) => ({ name: p.name, href: `monitoring/${p.slug}.html`, area: 'Patient monitoring' })),
   { name: 'Mindray A9', href: 'anaesthesia/mindray-a9.html', area: 'Anaesthesia' },
-  { name: VENTILATION.name, href: 'ventilation.html', area: 'Ventilation' },
+  { name: VENTILATION.name, href: 'ventilation/sv900-sv700.html', area: 'Ventilation' },
   { name: TV80.name, href: 'ventilation/tv80.html', area: 'Ventilation' },
   ...VENT_MORE.map((p) => ({ name: p.name, href: `ventilation/${p.slug}.html`, area: 'Ventilation' })),
   ...CATEGORIES.flatMap((c) => c.products.map((p) => ({ name: p.name, href: `${c.dir}/${p.slug}.html`, area: c.title }))),
@@ -2332,7 +2365,7 @@ const SYNONYMS = [
   [/minimally invasive|insufflat|laparosc|hypixel|\bux[0-9]\b|\bhd3\b|\bhs-50/i, 'laparoscopy laparoscopic endoscopy endoscope camera keyhole surgery insufflation'],
   [/monitor|oximet|\bvs[ -]?[0-9]|\bpm-60|mwear/i, 'spo2 oxygen saturation pulse nibp blood pressure vital signs', 'title'],
   [/vocera|badge/i, 'nurse call clinical communication smartphone handset hands-free alarm notification', 'title'],
-  [/infusion|benefusion/i, 'syringe pump infusion pump volumetric iv drug delivery'],
+  ...(SHOW_INFUSION ? [[/infusion|benefusion/i, 'syringe pump infusion pump volumetric iv drug delivery']] : []),
   [/electrocardio|ecg|r300|r700/i, 'ecg ekg electrocardiogram 12-lead 12 lead resting'],
   [/hyled|surgical light|operating light/i, 'theatre light theater light operating light surgical lamp'],
   [/ventilat/i, 'ventilator ventilation breathing icu respiratory neonatal'],
@@ -2350,7 +2383,7 @@ const TASK_SYNONYMS = [
   [/^anaesthesia\/(mindray-a[57]\/)?$/, 'jet ventilation'],
   [/^ventilation\//, 'intubation intubated airway life support'],
   [/^ventilation\/(tv80\/|nb350\/)$/, 'cpap'],
-  [/^ventilation\/(nb350\/)?$/, 'high flow hfnc'],
+  [/^ventilation\/((nb350|sv900-sv700)\/)?$/, 'high flow hfnc'],
   [/^ventilation\/nb350\//, 'premature prem baby infant neonate newborn nicu'],
   [/^defibrillators\//, 'heart attack'],
   [/^electrocardiography\//, 'heart attack heart trace tracing rhythm cardiac'],

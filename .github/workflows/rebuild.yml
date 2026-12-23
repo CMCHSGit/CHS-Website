@@ -12,6 +12,9 @@ on:
       - 'js/**'
       - 'assets/**'
   workflow_dispatch:
+  schedule:
+    # 00:05 on 01-Jan-2027 New Zealand time (11:05 UTC on 31 December): publishes the Infusion area, which tools/build.mjs holds back until then.
+    - cron: '5 11 31 12 *'
 
 permissions:
   contents: write

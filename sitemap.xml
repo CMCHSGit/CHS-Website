@@ -28,9 +28,6 @@
   <url><loc>https://cmchsgit.github.io/CHS-Website/electrocardiography/</loc></url>
   <url><loc>https://cmchsgit.github.io/CHS-Website/faq/</loc></url>
   <url><loc>https://cmchsgit.github.io/CHS-Website/</loc></url>
-  <url><loc>https://cmchsgit.github.io/CHS-Website/infusion/benefusion-mri-station/</loc></url>
-  <url><loc>https://cmchsgit.github.io/CHS-Website/infusion/benefusion-n-series/</loc></url>
-  <url><loc>https://cmchsgit.github.io/CHS-Website/infusion/</loc></url>
   <url><loc>https://cmchsgit.github.io/CHS-Website/minimally-invasive-surgery/ep300/</loc></url>
   <url><loc>https://cmchsgit.github.io/CHS-Website/minimally-invasive-surgery/hs-50f/</loc></url>
   <url><loc>https://cmchsgit.github.io/CHS-Website/minimally-invasive-surgery/hypixel-ux1/</loc></url>
@@ -61,10 +58,12 @@
   <url><loc>https://cmchsgit.github.io/CHS-Website/monitoring/vs9/</loc></url>
   <url><loc>https://cmchsgit.github.io/CHS-Website/patient-journey/</loc></url>
   <url><loc>https://cmchsgit.github.io/CHS-Website/pendants/hyport-p30-p60/</loc></url>
+  <url><loc>https://cmchsgit.github.io/CHS-Website/pendants/hyport-r80/</loc></url>
   <url><loc>https://cmchsgit.github.io/CHS-Website/pendants/</loc></url>
   <url><loc>https://cmchsgit.github.io/CHS-Website/privacy/</loc></url>
   <url><loc>https://cmchsgit.github.io/CHS-Website/radiology/digieye-330/</loc></url>
   <url><loc>https://cmchsgit.github.io/CHS-Website/radiology/digieye-350/</loc></url>
+  <url><loc>https://cmchsgit.github.io/CHS-Website/radiology/digieye-u-series/</loc></url>
   <url><loc>https://cmchsgit.github.io/CHS-Website/radiology/</loc></url>
   <url><loc>https://cmchsgit.github.io/CHS-Website/radiology/mobieye-700/</loc></url>
   <url><loc>https://cmchsgit.github.io/CHS-Website/regulatory/</loc></url>
@@ -83,6 +82,7 @@
   <url><loc>https://cmchsgit.github.io/CHS-Website/ventilation/</loc></url>
   <url><loc>https://cmchsgit.github.io/CHS-Website/ventilation/nb350/</loc></url>
   <url><loc>https://cmchsgit.github.io/CHS-Website/ventilation/sv300/</loc></url>
+  <url><loc>https://cmchsgit.github.io/CHS-Website/ventilation/sv900-sv700/</loc></url>
   <url><loc>https://cmchsgit.github.io/CHS-Website/ventilation/tv50/</loc></url>
   <url><loc>https://cmchsgit.github.io/CHS-Website/ventilation/tv80/</loc></url>
   <url><loc>https://cmchsgit.github.io/CHS-Website/vocera/</loc></url>
