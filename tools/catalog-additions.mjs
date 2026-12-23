@@ -233,7 +233,7 @@ surgical.products.push(
       'For patient examination rooms, ICUs and recovery areas, outpatient and treatment rooms, and operating room induction areas.',
       'A light, compact head that is easy to position with little effort.',
       'Touch buttons for on and off and for the illumination level. An optional central handle adjusts the intensity and position directly.',
-      'A seamless light head with a smooth surface, to limit dirt build-up and the risk of cross-contamination.',
+      'A one-piece light head with a smooth surface, to limit dirt build-up and the risk of cross-contamination.',
       'Validated for cleaning with a wide range of medical-grade disinfectants. An optional detachable handle can be sterilised.',
       'Long-lasting LEDs, up to 80,000 hours, with low power consumption and low maintenance.',
       'The HyLED Q2 mounts on the ceiling, on a wall or on a pendant, or comes as the mobile Q2M with four lockable wheels, an optional back-up battery and an optional handle. The HyLED Q1 is wall-mounted or mobile.'
@@ -634,7 +634,7 @@ PRODUCTS.push(
     summary: 'The BeneVision Central Monitoring System (CMS) is a scalable system that stores patient data from networked medical devices and records, and shows it on workstations, viewers and smartphones, for continuous clinical surveillance.',
     glance: [
       ['Server', 'Physical or virtual, from one department to a whole hospital'],
-      ['Capacity', 'One server supports up to 32 workstations, 128 monitoring devices and 2000 VS9 vital signs monitors'],
+      ['Capacity', 'One server supports up to 32 workstations, 128 monitoring devices and 2000 VS 9 vital signs monitors'],
       ['Data kept', '240 hours of full-disclosure waveforms and trends; 48-hour backfilling'],
       ['Viewing', 'Workstations, ViewStations, CMS Viewer on a PC, and the CMS Mobile app on iOS or Android'],
       ['Third-party devices', 'Through the BeneLink module'],
@@ -657,7 +657,7 @@ PRODUCTS.push(
       'A server that can be installed locally in one department or virtually on existing hospital servers, and scaled across the hospital.',
       'Safe, secure central storage, with encryption to protect against cybersecurity threats.',
       'High-availability server clustering for resilience, and a 48-hour backfilling mechanism so patient data is not lost.',
-      'One server supports up to 32 workstations, 128 monitoring devices and 2000 VS9 vital signs monitors, and keeps 240 hours of full-disclosure waveforms and trend data.',
+      'One server supports up to 32 workstations, 128 monitoring devices and 2000 VS 9 vital signs monitors, and keeps 240 hours of full-disclosure waveforms and trend data.',
       'Workstations let users view, edit and interact with networked monitors. The CMS Viewer gives remote access from a PC or laptop, and the CMS Mobile app shows real-time data on a smartphone.',
       'Clinical assistive applications help caregivers make quick, confident decisions.',
       'With the eGateway, two-way communication with ADT and third-party electronic patient record systems.'

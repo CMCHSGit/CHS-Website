@@ -23,7 +23,11 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 // Figures typed into tools/spec-entries.txt (plain text, safe to edit on a phone) are merged into the product data here.
 applySpecEntries([...PRODUCTS, ...CATEGORIES.flatMap((c) => c.products), VENTILATION, TV80, ...VENT_MORE, ...VOCERA.products], path.join(ROOT, 'tools/spec-entries.txt'));
 const SITE = 'Connected Healthcare Systems';
+// Registered company, as on the Companies Register. Used in the footer, privacy statement, terms and organisation data.
+const LEGAL_NAME = 'Connected Healthcare Systems Limited';
+const NZBN = '9429041339053';
 const PHONE = '0800 424 797';
+const VOCERA_MARKS = 'Vocera is part of Stryker. Vocera and its product names are trade marks of Vocera Communications, Inc. or Stryker Corporation.';
 // Public address of the site, with no trailing slash. Used for the canonical link, og:url, og:image and organisation data, which must be absolute.
 // LAUNCH SWITCH: while this is the github.io address the site is staging. Set it to 'https://www.chsnz.co.nz' at go-live and rebuild:
 // the build then also writes the CNAME file GitHub Pages needs for the custom domain and redirect pages for the old chsnz.co.nz
@@ -115,6 +119,22 @@ const withImageSizes = (html, outFile) => html.replace(/<img\b[^>]*>/g, (tag) =>
   }
   return tag.replace(/^<img/, `<img width="${dim[0]}" height="${dim[1]}"${srcset}`);
 });
+
+// assets/img/webp.json (made by tools/make-webp.mjs) records the original each WebP copy was made from. If a picture has been
+// replaced since, its hash no longer matches and the page uses the original until the copy is made again.
+const WEBP = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/img/webp.json'), 'utf8')); } catch { return {}; } })();
+const webpFresh = new Map();
+function webpFor(src, outFile) {
+  if (/^(https?:|data:|\/)/.test(src) || !/\.(jpe?g|png)$/i.test(src)) return src;
+  const file = path.posix.join(path.posix.dirname(outFile), src);
+  if (!WEBP[file]) return src;
+  if (!webpFresh.has(file)) webpFresh.set(file, fileSha(path.join(ROOT, file)) === WEBP[file]);
+  return webpFresh.get(file) ? src.replace(/\.(jpe?g|png)$/i, '.webp') : src;
+}
+const fileSha = (f) => { try { return createHash('sha1').update(fs.readFileSync(f)).digest('hex'); } catch { return ''; } };
+// Both files of a srcset must have copies, or neither is swapped. Only <img> tags change: sharing pictures stay JPG.
+const withWebp = (html, outFile) => html.replace(/<img\b[^>]*>/g, (tag) => tag.replace(/\s(src|srcset)="([^"]+)"/g,
+  (m, attr, value) => ` ${attr}="${value.split(', ').map((part) => { const [url, size] = part.split(' '); return [webpFor(url, outFile), size].filter(Boolean).join(' '); }).join(', ')}"`));
 
 const VARY_NOTE = 'Features and availability can vary by model, contact us for more information.';
 const noteText = (p) => esc([p.notes, /can vary by model/.test(p.notes || '') ? '' : VARY_NOTE].filter(Boolean).join(' '));
@@ -290,7 +310,8 @@ function layout({ file, title, titleFull, description, section, current, body, i
     `<meta property="og:locale" content="en_NZ">`,
     `<meta property="og:title" content="${esc(fullTitle)}">`,
     `<meta property="og:description" content="${esc(description)}">`,
-    ...(noindex ? [`<meta name="robots" content="noindex">`] : []),
+    // The staging site must never appear in search results. (A robots.txt inside a github.io project folder is ignored, so this tag does the work.)
+    ...(noindex || !IS_LIVE ? [`<meta name="robots" content="${IS_LIVE ? 'noindex' : 'noindex, nofollow'}">`] : []),
     ...(SITE_URL && !noindex ? [
       `<link rel="canonical" href="${SITE_URL}/${pagePath}">`,
       `<meta property="og:url" content="${SITE_URL}/${pagePath}">`,
@@ -308,6 +329,7 @@ function layout({ file, title, titleFull, description, section, current, body, i
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: SITE,
+    legalName: LEGAL_NAME,
     ...(SITE_URL ? { url: SITE_URL, logo: `${SITE_URL}/assets/logo/logo-full-colour.png` } : {}),
     telephone: '+64 800 424 797',
     address: { '@type': 'PostalAddress', streetAddress: '6C Jack Conway Avenue', addressLocality: 'Manukau', addressRegion: 'Auckland', postalCode: '2104', addressCountry: 'NZ' },
@@ -339,9 +361,9 @@ function layout({ file, title, titleFull, description, section, current, body, i
     url: `${SITE_URL}/${pagePath}`
   })}</script>` : '';
   // Phone-only bar that follows the reader down a product page, shown once the first screen has scrolled past.
-  const stickyBar = sticky ? `<div class="sticky-cta" id="sticky-cta" data-after="${sticky.after || 'main > section:first-child'}" hidden>
+  const stickyBar = sticky ? `<aside class="sticky-cta" id="sticky-cta" aria-label="Ask or call about this product" data-after="${sticky.after || 'main > section:first-child'}" hidden>
   <a class="btn" href="${sticky.href.replaceAll('{{r}}', r)}">${sticky.label}</a><a class="btn secondary" href="tel:0800424797">Call</a>
-</div>
+</aside>
 ` : '';
   const html = `<!doctype html>
 <html lang="en-NZ" class="no-js">
@@ -384,9 +406,9 @@ ${analyticsTag()}
 </header>
 <main id="main">
 ${body.replaceAll('{{r}}', r)}
-</main>
-${section === 'solutions' && schema ? `<section class="notice-band"><div class="wrap"><p class="notice">Features and availability can vary by model, contact us for more information. For the regulatory status of the configuration supplied in New Zealand, see our <a href="${r}regulatory.html">regulatory information</a>. Our clinical products are for healthcare professionals.</p></div></section>
-` : ''}<footer class="site-footer">
+${section === 'solutions' && schema ? `<section class="notice-band"><div class="wrap"><p class="notice">Features and availability can vary by model, contact us for more information. For the regulatory status of the configuration supplied in New Zealand, see our <a href="${r}regulatory.html">regulatory information</a>. Our clinical products are for healthcare professionals.${schema.brand === 'Vocera' ? ` ${VOCERA_MARKS}` : ''}</p></div></section>
+` : ''}</main>
+<footer class="site-footer">
   <div class="stripe-rule t5" aria-hidden="true"><span></span><span></span><span></span></div>
   <div class="ft-in">
     <div>
@@ -411,12 +433,12 @@ ${section === 'solutions' && schema ? `<section class="notice-band"><div class="
       <a href="${r}search.html">Search</a>
       <a href="${r}about.html">About us</a>
       <a href="${r}contact.html">Contact us</a>
-      <a href="${CASS_URL}/">Cass Medical, our sister company</a>
+      <a href="${CASS_URL}/">Cass Medical, our parent company</a>
     </div>
   </div>
   <div class="ft-base"><div>
     <span class="ft-iso" aria-label="Certifications and supplier listing"><span class="ft-marks">${ISO_STANDARDS.map((x) => `<a href="${r}index.html#certifications" title="${x.name}: ${x.what}">${isoMark(x, r)}</a>`).join('')}</span><img class="ft-totika" src="${r}assets/img/totika-listed-supplier.png" alt="Tōtika listed supplier" width="480" height="192" loading="lazy"></span>
-    <span>© ${SITE}. New Zealand owned and operated. <a class="ft-link" href="${r}privacy.html">Privacy</a> <a class="ft-link" href="${r}terms.html">Terms and conditions</a> <a class="ft-link" href="${r}regulatory.html">Regulatory</a> <a class="ft-link" href="${r}accessibility.html">Accessibility</a></span>
+    <span>© ${new Date().getFullYear()} ${LEGAL_NAME} (NZBN ${NZBN}). New Zealand owned and operated. <a class="ft-link" href="${r}privacy.html">Privacy</a> <a class="ft-link" href="${r}terms.html">Terms and conditions</a> <a class="ft-link" href="${r}regulatory.html">Regulatory</a> <a class="ft-link" href="${r}accessibility.html">Accessibility</a></span>
     <span class="social">${SOCIAL.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join('')}</span>
   </div></div>
 </footer>
@@ -428,7 +450,7 @@ ${stickyBar}<script src="${r}js/site.js?v=${ASSET_V.js}" defer></script>
   const absRoot = rootUrl ? rootUrl.replace(/[.*+?^${}()|[\]\\\/]/g, '\\$&') : '';
   // Opening quote marks at the start of a paragraph hang into the margin (see .hq in css/styles.css)
   const hung = html.replace(/(<(?:p|li|dd|dt|h[1-6]|summary|blockquote|figcaption)(?:\s[^>]*)?>)([“‘])/g, '$1<span class="hq">$2</span>');
-  return withImageSizes(hung, file).replace(new RegExp(`href="((?:\\.\\.\\/)*${absRoot ? '|' + absRoot : ''})([A-Za-z0-9_\\/-]+)\\.html([#?][^"]*)?"`, 'g'), (m, pre, p, tail) => {
+  return withWebp(withImageSizes(hung, file), file).replace(new RegExp(`href="((?:\\.\\.\\/)*${absRoot ? '|' + absRoot : ''})([A-Za-z0-9_\\/-]+)\\.html([#?][^"]*)?"`, 'g'), (m, pre, p, tail) => {
     tail = tail || '';
     if (p === 'index') return `href="${pre || './'}${tail}"`;
     return `href="${pre}${p}/${tail}"`;
@@ -463,20 +485,20 @@ const arrowLink = (href, text) => `<a class="ext" href="${href}">${String(text).
 const brandLogo = (brand = 'Mindray') => { const v = brand === 'Vocera'; return `<img class="brand-logo ${v ? 'brand-vocera' : 'brand-mindray'}" src="{{r}}assets/img/logo-${v ? 'vocera' : 'mindray'}.png" alt="${esc(brand)}">`; };
 const btn = (href, text, cls = '') => `<a class="btn ${cls}" href="${href}">${text}</a>`;
 
-/* ---------- Cass Medical, our sister company ---------- */
+/* ---------- Cass Medical, our parent company ---------- */
 const CASS_URL = 'https://www.cass.co.nz';
 const cassLink = (p = '') => `${CASS_URL}/${p}`;
 /* Where our product areas overlap with Cass's veterinary and medical ranges. Each note links straight to the matching Cass page.
    [heading, text, path on cass.co.nz, link text] */
 const CASS_NOTES = {
-  monitoring: ['Looking for animal patient monitoring?', 'Our sister company, Cass Medical, supplies Mindray Animal patient monitors and pulse oximeters for veterinary practices.', 'veterinary-imaging/monitoring-and-life-support/', 'See veterinary patient monitoring'],
-  anaesthesia: ['Looking for veterinary anaesthesia?', 'Our sister company, Cass Medical, supplies the Mindray Animal Veta and Wato anaesthesia machines for veterinary practices.', 'veterinary-imaging/monitoring-and-life-support/', 'See veterinary anaesthesia machines'],
-  ventilation: ['Looking for a veterinary ventilator?', 'Our sister company, Cass Medical, supplies the Mindray Animal SV300 Vet, a compact ventilator with ICU-level modes.', 'veterinary-imaging/monitoring-and-life-support/', 'See veterinary life support'],
-  infusion: ['Looking for veterinary infusion pumps?', 'Our sister company, Cass Medical, supplies the Mindray Animal AniFM syringe and infusion pumps, built for in-cage fluid therapy.', 'veterinary-imaging/monitoring-and-life-support/', 'See veterinary infusion pumps'],
-  defibrillators: ['Looking for a veterinary defibrillator?', 'Our sister company, Cass Medical, supplies the Mindray Animal uMED20 Vet, which combines defibrillation, pacing and monitoring.', 'veterinary-imaging/monitoring-and-life-support/', 'See veterinary life support'],
-  surgical: ['Looking for veterinary surgical lights?', 'Our sister company, Cass Medical, supplies the Mindray Animal VeLED surgical and examination lights, designed for compact veterinary clinics.', 'veterinary-imaging/mindray-veterinary-solutions/', 'See the VeLED range'],
-  'minimally-invasive-surgery': ['Looking for veterinary endoscopy?', 'Our sister company, Cass Medical, supplies the Mindray Animal Vetina endoscope camera systems for veterinary practices.', 'veterinary-imaging/mindray-veterinary-solutions/', 'See veterinary endoscopy'],
-  radiology: ['Looking for veterinary X-ray?', 'Our sister company, Cass Medical, supplies veterinary X-ray imaging for practices across New Zealand.', 'veterinary-imaging/x-ray-imaging/', 'See veterinary X-ray imaging']
+  monitoring: ['Looking for animal patient monitoring?', 'Our parent company, Cass Medical, supplies Mindray Animal patient monitors and pulse oximeters for veterinary practices.', 'veterinary-imaging/monitoring-and-life-support/', 'See veterinary patient monitoring'],
+  anaesthesia: ['Looking for veterinary anaesthesia?', 'Our parent company, Cass Medical, supplies the Mindray Animal Veta and Wato anaesthesia machines for veterinary practices.', 'veterinary-imaging/monitoring-and-life-support/', 'See veterinary anaesthesia machines'],
+  ventilation: ['Looking for a veterinary ventilator?', 'Our parent company, Cass Medical, supplies the Mindray Animal SV300 Vet, a compact ventilator with ICU-level modes.', 'veterinary-imaging/monitoring-and-life-support/', 'See veterinary life support'],
+  infusion: ['Looking for veterinary infusion pumps?', 'Our parent company, Cass Medical, supplies the Mindray Animal AniFM syringe and infusion pumps, built for in-cage fluid therapy.', 'veterinary-imaging/monitoring-and-life-support/', 'See veterinary infusion pumps'],
+  defibrillators: ['Looking for a veterinary defibrillator?', 'Our parent company, Cass Medical, supplies the Mindray Animal uMED20 Vet, which combines defibrillation, pacing and monitoring.', 'veterinary-imaging/monitoring-and-life-support/', 'See veterinary life support'],
+  surgical: ['Looking for veterinary surgical lights?', 'Our parent company, Cass Medical, supplies the Mindray Animal VeLED surgical and examination lights, designed for compact veterinary clinics.', 'veterinary-imaging/mindray-veterinary-solutions/', 'See the VeLED range'],
+  'minimally-invasive-surgery': ['Looking for veterinary endoscopy?', 'Our parent company, Cass Medical, supplies the Mindray Animal Vetina endoscope camera systems for veterinary practices.', 'veterinary-imaging/mindray-veterinary-solutions/', 'See veterinary endoscopy'],
+  radiology: ['Looking for veterinary X-ray?', 'Our parent company, Cass Medical, supplies veterinary X-ray imaging for practices across New Zealand.', 'veterinary-imaging/x-ray-imaging/', 'See veterinary X-ray imaging']
 };
 const cassNote = (key) => {
   const n = CASS_NOTES[key];
@@ -492,9 +514,9 @@ const cassSection = () => `<section class="band sec cass-more" id="cass" aria-la
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <div class="chs-overline" style="margin-bottom:16px">Our sister company</div>
+        <div class="chs-overline" style="margin-bottom:16px">Our parent company</div>
         <h2 id="cass-more-h">Looking for something else?</h2>
-        <p class="lead" style="margin:0">Cass Medical, our sister company, may have the right product for you. They supply medical imaging for hospitals and clinics, and imaging, monitoring and anaesthesia equipment for veterinary practices.</p>
+        <p class="lead" style="margin:0">Cass Medical, our parent company, may have the right product for you. They supply medical imaging for hospitals and clinics, and imaging, monitoring and anaesthesia equipment for veterinary practices.</p>
       </div>
     </div>
     <div class="mini-grid">
@@ -739,6 +761,7 @@ ${[
     tile({ href: '{{r}}monitoring.html', img: 'assets/img/monitors/v-series-range.jpg', alt: 'The Mindray BeneVision V Series range of patient monitors', badge: 'Mindray', title: 'Patient monitoring', text: 'BeneVision V Series, N1, ePM, VS 9, telemetry, central stations and apps' }),
     tile({ href: '{{r}}anaesthesia.html', img: 'assets/img/a9-anaesthesia.jpg', alt: 'Mindray A9 anaesthesia workstation', badge: 'Mindray', title: 'Anaesthesia', text: 'A9, A7, A5 and A3 anaesthesia systems' }),
     tile({ href: '{{r}}ventilation.html', img: 'assets/img/solution-ventilation.jpg', alt: 'The Mindray SV900 and SV700 ventilators', badge: 'Mindray', title: 'Ventilation', text: 'SV900, SV700 and SV300, TV80 and TV50 transport, NB350 neonatal' }),
+    ...(SHOW_INFUSION ? [tile({ href: '{{r}}infusion.html', img: 'assets/img/products/benefusion-n.jpg', alt: 'A stack of Mindray BeneFusion n Series infusion pumps and syringe pumps', badge: 'Mindray', title: 'Infusion', text: 'BeneFusion n Series pumps and the BeneFusion MRI Station' })] : []),
     tile({ href: '{{r}}defibrillators.html', img: 'assets/img/products/defib-d1.jpg', alt: 'Mindray BeneHeart D1 Pro AED showing animated guidance on its screen', badge: 'Mindray', title: 'Defibrillators and AEDs', text: 'C series and D1 Pro AEDs, D30, D60 and DX defibrillators' }),
     tile({ href: '{{r}}vocera.html', img: 'assets/img/products/vocera-badges.jpg', alt: 'The Vocera Smartbadge and Sync Badge', badge: 'Vocera', title: 'Voice communication', text: 'Sync Badge, Smartbadge and alarm notifications' }),
     tile({ href: '{{r}}electrocardiography.html', img: 'assets/img/solution-ecg.jpg', alt: 'Mindray BeneHeart R700 electrocardiograph', badge: 'Mindray', title: 'Electrocardiography', text: 'BeneHeart R300 and R700 ECG systems' }),
@@ -1059,7 +1082,7 @@ const detailHref = (what) => `{{r}}contact.html?product=${encodeURIComponent(wha
 /* The education programme that covers a product, so a visitor who has just read about it can find the training. */
 const TRAINING = [
   [/\bA9\b/, 'mindray-a9', 'Mindray A9 Anaesthesia System'],
-  [/\bVS[ -]?9\b/, 'mindray-vs9', 'Mindray VS9'],
+  [/\bVS[ -]?9\b/, 'mindray-vs9', 'Mindray VS 9'],
   [/\bD30\b|\bD60\b/, 'mindray-d30-d60', 'Mindray D30/D60 Defibrillator'],
   [/BeneHeart (C|D1)|\bAED\b/, 'mindray-aed', 'Mindray AED'],
   [/\bSV\d|\bTV\d|\bNB\d|ventilator/i, 'mindray-ventilator', 'Mindray Ventilator'],
@@ -1317,7 +1340,7 @@ write('anaesthesia/mindray-a9.html', {
     <div class="sec-head"><div>
       <div class="chs-overline" style="margin-bottom:16px">Ventilation</div>
       <h2>ICU-level ventilation</h2>
-      <p>The volume exchanger (VE) is an innovative breathing system for ICU-level ventilation. It is an alternative to a conventional bellows and delivers precise ventilation for patients from adults to neonates, with tidal volumes down to 5 mL.</p>
+      <p>The volume exchanger (VE) replaces a conventional bellows for ICU-level ventilation, with tidal volumes down to 5 mL for neonatal through to adult patients.</p>
     </div></div>
     <div class="three-up">
       <article class="card"><div class="card-body"><h3>Volume exchanger</h3><p>Tidal volumes down to 5 mL, for neonatal and paediatric cases.</p></div></article>
@@ -1486,13 +1509,13 @@ write('about.html', {
       <div class="chs-overline" style="margin-bottom:16px">Our people</div>
       <h2 class="h-lg">Our people are all in New Zealand</h2>
       <p class="lead" style="max-width:none">New Zealand is our only market. All 36 of our people live and work here, and every decision about how a customer is supported is made here. Our team has been supplying and supporting medical technology in New Zealand hospitals since 1994, and includes registered nurses, anaesthetic technicians, biomedical and IT engineers, clinical educators and project managers.</p>
-      <p class="lead" style="max-width:none;margin:0">Service, training, integration and project delivery are all carried out by our own staff, and every shareholder works in the business, so a question that needs a decision gets one the same day.</p>
+      <p class="lead" style="max-width:none;margin:0">Service, training, integration and project delivery are all carried out by our own staff.</p>
     </div>
     <div style="display:flex;flex-direction:column;gap:20px">
       <img class="photo" src="{{r}}assets/img/about-team.jpg" alt="The Connected Healthcare Systems team" loading="lazy">
       <div class="stat-card">
         <div><div class="n">36</div><div class="l">staff, all based in New Zealand</div></div>
-        <div><div class="n g"><span class="since">Since</span> 1994</div><div class="l">supplying New Zealand hospitals</div></div>
+        <div><div class="n g"><span class="since">Since</span> 1994</div><div class="l">our team supplying New Zealand hospitals</div></div>
       </div>
     </div>
   </div>
@@ -1510,7 +1533,7 @@ write('about.html', {
 <section class="sec">
   <div class="wrap">
     <div class="sec-head"><div><div class="chs-overline" style="margin-bottom:16px">Our values</div><h2>How we work</h2></div></div>
-    <div class="mini-grid">
+    <div class="mini-grid five">
       <div class="mini"><h3>Local and accountable</h3><p>Escalation runs from the engineer on site to the Managing Director in one step.</p></div>
       <div class="mini"><h3>Clinical credibility</h3><p>We employ clinicians, and our training is delivered by people who have used this technology on a live shift.</p></div>
       <div class="mini"><h3>Keep it working</h3><p>New Zealand parts stock, engineers across both islands, and service agreements of up to ten years.</p></div>
@@ -1538,8 +1561,9 @@ write('contact.html', {
       <h1 class="display-2" style="margin-bottom:24px">Contact us</h1>
       <p class="lead" style="max-width:460px;margin-bottom:32px">Call or send a message for sales enquiries, demonstrations, education bookings and service requests.</p>
       <dl class="contact-list">
-        <div><dt>Phone</dt><dd><a href="tel:0800424797">${PHONE}</a></dd></div>
+        <div><dt>Phone</dt><dd><a href="tel:0800424797">${PHONE}</a><br>24/7 for urgent technical faults</dd></div>
         <div><dt>Office</dt><dd>6C Jack Conway Avenue<br>Manukau, Auckland 2104<br><a href="https://www.google.com/maps/search/?api=1&amp;query=6C+Jack+Conway+Avenue+Manukau+Auckland+2104" target="_blank" rel="noopener" style="font:var(--type-body-strong);font-size:16px">View on a map<span class="sr"> (opens in a new tab)</span></a></dd></div>
+        <div><dt>Postal address</dt><dd>PO Box 97301, Manukau City<br>Auckland 2241</dd></div>
       </dl>
     </div>
     <form class="form-card" id="enquiry" method="post" enctype="multipart/form-data" data-endpoint="${FORM_ENDPOINT}" novalidate>
@@ -1903,7 +1927,7 @@ ${VOCERA.connect.steps.map(([t, d]) => `      <li><b>${esc(t)}</b><span>${esc(d)
     <div class="mini-grid" style="margin-top:32px">
 ${VOCERA.connect.groups.map(([t, items]) => `      <div class="mini"><h3>${esc(t)}</h3><ul class="vd-chips">${items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul></div>`).join('\n')}
     </div>
-    <p class="notice">Vocera lists more than 150 integrations. Availability of some integrations may be limited in your country, so ask us about your systems.</p>
+    <p class="notice">Vocera lists more than 150 integrations. Availability of some integrations may be limited in your country, so ask us about your systems. ${VOCERA_MARKS}</p>
   </div>
 </section>
 <section class="sec" id="included">
@@ -2002,7 +2026,7 @@ const trainingSection = (e) => !TRAINING_VIDEOS[e.slug] ? '' : `<section class="
     <h2 style="font:var(--type-h1);margin:0 0 8px">Training videos</h2>
     <p class="tv-note">Short on-demand videos for your team. Press play to watch one large, then Full screen for the whole display.</p>
 ${TRAINING_VIDEOS[e.slug].map((g) => `    <div class="tv-group">
-${g.heading ? `      <h3 class="tv-h">${esc(g.heading)}</h3>\n` : ''}      <ul class="tv-grid">
+${g.heading ? `      <h3 class="tv-h">${esc(g.heading)}</h3>\n` : ''}${g.note ? `      <p class="tv-note">${esc(g.note)}</p>\n` : ''}      <ul class="tv-grid">
         ${g.items.map((it) => trainingCard(it, g.heading || e.title)).join('\n        ')}
       </ul>
     </div>`).join('\n')}
@@ -2050,7 +2074,7 @@ ${e.covers.map(([name, href]) => `        <li><a href="{{r}}${href}">${esc(name)
 
 /* ---------- Privacy ---------- */
 const statsText = ANALYTICS.provider === 'hub'
-  ? 'We count visits to this site ourselves, on our own systems, with a small script that sends a count to our enquiries service. It records the pages viewed and for how long each was on screen, the site that sent you, whether you are on a phone, tablet or computer, and clicks on our phone number, email address and “Ask about” links. It does not record your name, your email address or your IP address. It keeps a random code in your browser so that we can tell a returning visitor from a new one; that code is not sent to us. If you send us an enquiry, we keep the list of pages you looked at during that visit with it, so that we know what you were interested in. We do not count visitors whose browser asks not to be tracked (Do Not Track). The counts are totals with no personal information, and they are stored in our internal staff system, which runs on Google’s cloud and may be outside New Zealand.'
+  ? 'We count visits to this site ourselves, on our own systems, with a small script that sends a count to our enquiries service. It records the pages viewed and for how long each was on screen, the site that sent you, whether you are on a phone, tablet or computer, and clicks on our phone number and “Ask about” links. We do not record your name, email address or IP address. The count is sent to a Google service (Google Apps Script), so Google’s servers receive your IP address as part of that request, as with any web request; it is not passed on to us. It keeps a random code in your browser so that we can tell a returning visitor from a new one; that code is not sent to us. If you send us an enquiry, we keep the list of pages you looked at during that visit with it, so that we know what you were interested in. We do not count visitors whose browser asks not to be tracked (Do Not Track). The counts are totals with no personal information, and they are stored in our internal staff system, which runs on Google’s cloud and may be outside New Zealand.'
   : ANALYTICS.provider === 'ga4'
   ? 'We use Google Analytics to count visits. It records pages viewed, the site that sent you, your country or city, and your device and browser. It uses cookies, and the data is stored by Google, which may be outside New Zealand.'
   : 'We count visits with a privacy-focused analytics service. It records pages viewed, the site that sent you, your country, and your device and browser. It does not use cookies to follow you around the web, and it does not identify you personally.';
@@ -2061,7 +2085,7 @@ write('privacy.html', {
   <div class="wrap" style="max-width:820px">
     <div class="chs-overline" style="margin-bottom:16px">Privacy</div>
     <h1 class="display-2">Privacy statement</h1>
-    <p class="lead">This explains what Connected Healthcare Systems does with information collected through this website. We follow the Privacy Act 2020.</p>
+    <p class="lead">This explains what ${LEGAL_NAME} (NZBN ${NZBN}) does with information collected through this website. We follow the Privacy Act 2020.</p>
     <h2 style="font:var(--type-h2);margin:40px 0 12px">Enquiries</h2>
     <p>If you use the contact form we collect your name, organisation, email address, phone number, your message and any files you attach. We use them to reply to you, and to arrange quotes, demonstrations, education or service. The form sends them straight to our internal staff system, where our sales and management teams read them, and by email to our team.</p>
     <p>Please do not send patient information in a message or attachment. We do not need it to answer an enquiry.</p>
@@ -2076,8 +2100,8 @@ write('privacy.html', {
     <p>The contact form sends your enquiry to our internal staff system, which runs on Google’s cloud (Google Firebase and Google Apps Script). Google’s mail service sends a copy to our team and an automatic reply to you to confirm we have your message. These services may process information outside New Zealand.</p>
     <h2 style="font:var(--type-h2);margin:40px 0 12px">Keeping it</h2>
     <p>We keep enquiries for as long as we need them to deal with your request and for our business records.</p>
-    <h2 style="font:var(--type-h2);margin:40px 0 12px">Your rights</h2>
-    <p>You can ask to see the information we hold about you, or ask us to correct it. Call us on ${PHONE} or write to 6C Jack Conway Avenue, Manukau, Auckland 2104. If you are not happy with how we have handled your information, you can complain to the Office of the Privacy Commissioner at privacy.org.nz.</p>
+    <h2 style="font:var(--type-h2);margin:40px 0 12px">Your rights and our Privacy Officer</h2>
+    <p>You can ask to see the information we hold about you, or ask us to correct it. Write to the Privacy Officer, ${LEGAL_NAME}, 6C Jack Conway Avenue, Manukau, Auckland 2104, or call ${PHONE} and ask for the Privacy Officer. If you are not happy with how we have handled your information, you can complain to the Office of the Privacy Commissioner at privacy.org.nz.</p>
     <p style="color:var(--chs-black-80);font:var(--type-body-sm);margin-top:32px">Last updated 24-Dec-2026.</p>
   </div>
 </section>`
@@ -2092,17 +2116,17 @@ write('terms.html', {
   <div class="wrap" style="max-width:820px">
     <div class="chs-overline" style="margin-bottom:16px">Terms</div>
     <h1 class="display-2">Website terms and conditions</h1>
-    <p class="lead">These terms apply to your use of this Connected Healthcare Systems website. Buying equipment or services from us is done under a written quotation or agreement, not these terms.</p>
+    <p class="lead">These terms apply to your use of this website, run by ${LEGAL_NAME} (NZBN ${NZBN}). Buying equipment or services from us is done under a written quotation or agreement, not these terms.</p>
 ${termsH(1, 'Accepting these terms')}
     <p>By using this website you agree to these terms. If you do not agree with them, please do not use the site.</p>
 ${termsH(2, 'Intellectual property')}
-    <p>The text, graphics, logos, images and layout on this site belong to Connected Healthcare Systems, or are used with the permission of their owners, and are protected by New Zealand and international copyright law. You may view the site and share its pages by link. Please ask us before you copy or reuse anything from it. Mindray, Vocera and other product and company names are trade marks of their owners.</p>
+    <p>The text, graphics, logos, images and layout on this site belong to Connected Healthcare Systems, or are used with the permission of their owners, and are protected by New Zealand and international copyright law. You may view the site and share its pages by link. Please ask us before you copy or reuse anything from it. Mindray and its product names, including BeneVision, BeneHeart, ${SHOW_INFUSION ? 'BeneFusion, ' : ''}HyLED, HyBase, HyPort, HyPixel, DigiEye and MobiEye, are trade marks of Shenzhen Mindray Bio-Medical Electronics Co., Ltd. Vocera and its product names, including Smartbadge, Sync Badge and Vocera Engage, are trade marks of Vocera Communications, Inc. or Stryker Corporation. Other product and company names are trade marks of their owners.</p>
 ${termsH(3, 'Using the site')}
     <p>Please use the site only for lawful purposes, and in a way that does not interfere with anyone else’s use of it. That means not harassing or upsetting others, not sending offensive or abusive content through the site, and not trying to disrupt or break into the site or its services. Please do not send patient information in a message or attachment.</p>
 ${termsH(4, 'Product information')}
     <p>The site gives general information about the equipment and services we supply. It comes from the manufacturers and from us, and we take care with it, but we cannot guarantee that it is complete, accurate or current. What we supply in New Zealand can differ from what is shown, and photos and videos are for illustration. Nothing on the site is an offer to sell or clinical advice. Contact us to confirm the details, the registration status and the configuration for your needs, and use equipment as the manufacturer’s instructions for use describe.</p>
 ${termsH(5, 'Limits on our responsibility')}
-    <p>As far as the law allows, Connected Healthcare Systems is not liable for any indirect or consequential loss, or any loss of profit or business, that comes from using this site or relying on what it says. Nothing in these terms limits any rights you have under New Zealand law.</p>
+    <p>As far as the law allows, ${LEGAL_NAME} is not liable for any indirect or consequential loss, or any loss of profit or business, that comes from using this site or relying on what it says. Nothing in these terms limits any rights you have under New Zealand law.</p>
 ${termsH(6, 'Links to other websites')}
     <p>The site links to other websites and shows videos from YouTube and Vimeo. We provide these for your convenience. We do not control those sites, we are not responsible for their content or whether they are available, and a link does not mean we endorse the site.</p>
 ${termsH(7, 'Privacy')}
@@ -2113,7 +2137,7 @@ ${termsH(9, 'Governing law')}
     <p>These terms are governed by the law of New Zealand, and any dispute about them is for the New Zealand courts.</p>
 ${termsH(10, 'Contact us')}
     <p>If you have a question about these terms, call us on ${PHONE}, write to 6C Jack Conway Avenue, Manukau, Auckland 2104, or use the <a href="{{r}}contact.html">contact form</a>.</p>
-    <p style="color:var(--chs-black-80);font:var(--type-body-sm);margin-top:32px">Last updated 04-Dec-2026.</p>
+    <p style="color:var(--chs-black-80);font:var(--type-body-sm);margin-top:32px">Last updated 24-Dec-2026.</p>
   </div>
 </section>`
 });
@@ -2196,6 +2220,18 @@ write('support.html', {
       <div class="mini"><h3>Training that follows the equipment</h3><p>Our clinical educators run on-ward sessions, super-user programmes and on-demand modules. <a href="{{r}}education.html">See the education programmes</a>.</p></div>
       <div class="mini"><h3>Direct escalation</h3><p>Escalation runs from the engineer on site to the Managing Director in one step.</p></div>
     </div>
+  </div>
+</section>
+<section class="sec" style="padding:64px 0 0" id="older-models">
+  <div class="wrap" style="max-width:820px">
+    <h2 style="font:var(--type-h1);margin:0 0 12px">Have an older model?</h2>
+    <p style="margin:0 0 16px">Ask us about service and parts for the equipment you already have. These are the current ranges.</p>
+    <ul class="feat-list">
+      <li>WATO 35 and WATO 65: see <a href="{{r}}anaesthesia.html">anaesthesia systems</a></li>
+      <li>uMEC: see <a href="{{r}}monitoring.html">patient monitors</a></li>
+      <li>BeneVision N17 and N22: see the <a href="{{r}}monitoring/benevision-v-series.html">BeneVision V Series</a></li>
+      <li>VS-900: see the <a href="{{r}}monitoring/vs9.html">VS 9</a></li>
+    </ul>
   </div>
 </section>
 <section class="sec" style="padding:64px 0">
@@ -2342,6 +2378,7 @@ write('search.html', {
       <input id="q" name="q" type="search" placeholder="For example: V700, ventilator, badge" autocomplete="off">
       <button class="btn lg" type="submit">Search</button>
     </form>
+    <noscript><p class="search-status">Search needs JavaScript. You can still find every product in the A to Z list below.</p></noscript>
     <p id="search-status" role="status" class="search-status"></p>
     <ul id="search-results" class="results"></ul>
   </div>

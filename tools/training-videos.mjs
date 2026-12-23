@@ -14,7 +14,7 @@ export const TRAINING = {
     ] }
   ],
   'patient-monitoring': [
-    { heading: 'BeneVision N Series', items: [
+    { heading: 'BeneVision N Series', note: 'For teams already using N Series monitors. Ask us about training for the V Series.', items: [
       v('411045438', 'Part 1: Device overview'),
       v('411058286', 'Part 2: Screen navigation'),
       v('411030327', 'Part 3: Quick keys'),
@@ -41,7 +41,7 @@ export const TRAINING = {
     ] }
   ],
   'mindray-ventilator': [
-    { heading: 'Mindray SV800', items: [
+    { heading: 'Mindray SV800', note: 'For teams already using the SV800. Ask us about training for the SV900 and SV700.', items: [
       y('W53qkaaBeaU', 'Overview'),
       y('W_4hp91vkdY', 'Setup and testing'),
       y('DnHiAuFL25Q', 'Display interface')
@@ -49,7 +49,7 @@ export const TRAINING = {
     ] }
   ],
   'mindray-ecg': [
-    { heading: 'BeneHeart R12', items: [
+    { heading: 'BeneHeart R12', note: 'For teams already using the R12. Ask us about training for the R300 and R700.', items: [
       v('492420271', 'Part 1: Device overview'),
       v('492421146', 'Part 2: Device setup'),
       v('497948103', 'Part 3: Acquiring ECGs')

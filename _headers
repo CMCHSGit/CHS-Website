@@ -1,0 +1,7 @@
+# Security headers for a host that reads this file (Cloudflare Pages, Netlify). GitHub Pages ignores it and cannot set headers:
+# to have these there, put a CDN such as Cloudflare in front of it and add the same four headers.
+/*
+  Content-Security-Policy: frame-ancestors 'self'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()

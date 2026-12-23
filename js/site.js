@@ -417,13 +417,18 @@ try { (function () {
       void vd.offsetWidth; // restart the CSS animations
       vd.classList.add('is-playing');
     };
-    vd.classList.add('vd-anim');
+    window.addEventListener('beforeprint', function () { vd.classList.remove('vd-anim', 'is-playing'); });
     if ('IntersectionObserver' in window) {
+      var near = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) { vd.classList.add('vd-anim'); near.disconnect(); }
+      }, { rootMargin: '0px 0px 200px 0px' });
+      near.observe(vd);
       var seen = new IntersectionObserver(function (entries) {
         if (entries[0].isIntersecting) { playVd(); seen.disconnect(); }
       }, { threshold: 0.4 });
       seen.observe(vd);
     } else {
+      vd.classList.add('vd-anim');
       playVd();
     }
     if (replay) { replay.hidden = false; replay.addEventListener('click', playVd); }
@@ -550,7 +555,7 @@ try { (function () {
         revealer.unobserve(el);
         el.classList.add('in');
         var done = function (ev) {
-          if (ev.target !== el || ev.propertyName !== 'opacity') return;
+          if (ev.target !== el || ev.propertyName !== 'transform') return;
           el.classList.remove('rv', 'in');
           el.style.removeProperty('--d');
           el.removeEventListener('transitionend', done);
@@ -595,8 +600,7 @@ try { (function () {
           if (p < 1) requestAnimationFrame(tick);
         };
         requestAnimationFrame(tick);
-      }, { threshold: 0.6 });
-      el.textContent = fmt(0);
+      }, { threshold: 0 });
       counter.observe(el);
       counters.push({ el: el, final: final });
     });
@@ -605,6 +609,12 @@ try { (function () {
       counters.forEach(function (c) { c.el.textContent = c.final; });
     });
   }
+
+  /* ---------- Printing shows the whole page ---------- */
+  window.addEventListener('beforeprint', function () {
+    Array.prototype.forEach.call(document.querySelectorAll('img[loading="lazy"]'), function (img) { img.loading = 'eager'; });
+    Array.prototype.forEach.call(document.querySelectorAll('details.faq'), function (d) { d.open = true; });
+  });
 
   /* ---------- Images fade in once loaded (lazy images that scroll-reveal does not already handle) ---------- */
   if (!reduceMotion) {
@@ -1444,7 +1454,7 @@ try { (function () {
     var host = a.getAttribute('data-host');
     var id = a.getAttribute('data-id'), h = a.getAttribute('data-h');
     var src = host === 'vimeo'
-      ? 'https://player.vimeo.com/video/' + id + '?' + (h ? 'h=' + h + '&' : '') + 'autoplay=1&dnt=1'
+      ? 'https://player.vimeo.com/video/' + id + '?' + (h ? 'h=' + h + '&' : '') + 'autoplay=1&dnt=1&title=0&byline=0&portrait=0'
       : 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&fs=1';
     var f = document.createElement('iframe');
     f.className = 'tv-player';

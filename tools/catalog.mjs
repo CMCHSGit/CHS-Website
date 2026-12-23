@@ -909,7 +909,7 @@ export const VENTILATION = {
   short: 'Inspire every decision',
   image: 'assets/img/solution-ventilation.jpg',
   imageAlt: 'The Mindray SV900 and SV700 ventilators',
-  summary: 'Mindray’s high-end ventilators, the SV900 and SV700, bring advanced technology and clinical expertise to comprehensive diagnosis and individualised treatment. The SV900 supports neonates through adults and moves between invasive, non-invasive and high-flow oxygen therapy from a single device.',
+  summary: 'The SV900 and SV700 are Mindray’s high-end ventilators, with invasive, non-invasive and high-flow oxygen therapy and lung mechanics tools. The SV900 supports neonates through adults and moves between invasive, non-invasive and high-flow oxygen therapy from a single device.',
   glance: [
     ['Touchscreen', 'Frameless HD capacitive touchscreen with a 360-degree view and gesture control'],
     ['Therapy', 'Sequential support from invasive and non-invasive ventilation to high-flow oxygen (HFNC)'],
@@ -941,11 +941,11 @@ export const VENTILATION = {
     'Autoclavable inspiratory and expiratory valves that come apart without tools, and a non-consuming oxygen sensor that needs no replacement or calibration.',
     'SV900: integrated NIF and PV-loop tools support weaning and lung-protective strategies without extra equipment, and spontaneous breathing trials (SBTs) can be started and tracked with customisable settings and a results history.',
     'SV900: an integrated turbine means no air source is needed. Dual e-cylinder holders and up to three hours of battery time support patient transport.',
-    'SV900: an 18.5-inch 1080p customisable capacitive touchscreen with an intuitive interface and minimal menus. Screen layouts and quick keys can be customised, and graphical alarms identify issues and guide corrective action.',
+    'SV900: an 18.5-inch 1080p customisable capacitive touchscreen. Screen layouts and quick keys can be customised, and graphical alarms identify issues and guide corrective action.',
     'SV900: connects to BeneVision N Series monitors through BeneLink, so ventilator data can be seen on workstations and mobile viewers. Ask us about V Series.',
     'Connects to a central monitoring system through wired or wireless interfaces, with multi-device interconnection at the bedside (humidifier, patient monitor), ward management (remote control, Silent ICU) and department management (a patient profile platform with ventilatory reports and patient grouping).',
     'Frameless HD capacitive touchscreen with a 360-degree view and gesture control, on a high performance hardware platform.',
-    'Configurable layout based on clinician preference, with a graphical guide that gives intuitive suggestions.',
+    'Configurable layout based on clinician preference, with a graphical guide that gives suggestions.',
     'SV900: the system check completes in under three minutes with no special tools.',
   ],
   notes: 'Functions and products are available in a country once the required registration is complete.'
@@ -1000,7 +1000,7 @@ export const VOCERA = {
     ['USB-C charging and 8-bay charging stations', true, true],
     ['802.11ac dual-band Wi-Fi', true, true],
     ['Supports shared devices', true, true],
-    ['Removable battery', '3.5 hours talk time, 45 hours standby', 'Up to 4 hours talk time (display active), up to 40 hours standby'],
+    ['Removable battery', '3 hours 50 minutes talk time (U-APSD enabled), 52 hours standby', 'Up to 4 hours talk time (display active), up to 40 hours standby'],
     ['Wearable accessories', true, true],
     ['System requirements', 'Ask us about compatibility with your Vocera system version', 'Vocera Voice Server 5.3.1 or later, Vocera Messaging Server 5.3.1 or later, Vocera Platform 6.1 or later']
   ],
@@ -1033,7 +1033,7 @@ export const VOCERA = {
         ['Display', '1.3-inch colour LCD, 240 × 240 pixels'],
         ['Size', '98 × 38 × 17.5 mm'],
         ['Weight', '75 g'],
-        ['Battery', 'Removable: 3.5 hours talk time, 45 hours standby'],
+        ['Battery', 'Removable: 3 hours 50 minutes talk time (U-APSD enabled), 52 hours standby'],
         ['Wi-Fi', '802.11ac dual-band'],
         ['Charging', 'USB-C, or 8-bay charging station'],
         ['Text messages', 'Received on the badge; sending is not applicable']
@@ -1119,7 +1119,7 @@ export const EDUCATION = [
   { slug: 'mindray-aed', title: 'Mindray AED', covers: [['BeneHeart D1 Pro', 'defibrillators/beneheart-d1-pro.html'], ['BeneHeart C Series (C1A and C2)', 'defibrillators/beneheart-c-series.html']], },
   { slug: 'mindray-ventilator', title: 'Mindray Ventilator', covers: [['SV900 and SV700', 'ventilation.html']] },
   { slug: 'mindray-ecg', title: 'Mindray ECG', covers: [['BeneHeart R300', 'electrocardiography/beneheart-r300.html'], ['BeneHeart R700', 'electrocardiography/beneheart-r700.html']] },
-  { slug: 'mindray-vs9', title: 'Mindray VS9', covers: [['VS 9', 'monitoring/vs9.html']] },
+  { slug: 'mindray-vs9', title: 'Mindray VS 9', covers: [['VS 9', 'monitoring/vs9.html']] },
   { slug: 'mindray-d30-d60', title: 'Mindray D30/D60 Defibrillator', covers: [['BeneHeart D30', 'defibrillators/beneheart-d30.html'], ['BeneHeart D60', 'defibrillators/beneheart-d60.html']] },
   { slug: 'vocera', title: 'Vocera', covers: [['Vocera', 'vocera.html'], ['Vocera Sync Badge B7000', 'vocera/sync-badge.html'], ['Vocera Smartbadge V5000', 'vocera/smart-badge.html']] }
 ];

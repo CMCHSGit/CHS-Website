@@ -35,3 +35,11 @@ The site is plain files, so it can be served by GitHub Pages or any static host.
 ## Site address
 
 `SITE_URL` near the top of `tools/build.mjs` is set to the GitHub Pages staging address. Change it to the final address (no trailing slash) at launch and rebuild; it drives the canonical link, og:url and the social-sharing image on every page. With a final (non-github.io) address the build also writes the `CNAME` file and redirect pages for the old chsnz.co.nz addresses (`tools/redirects.mjs`).
+
+## Pictures
+
+The site serves a WebP copy of each picture where one exists. After adding or replacing a picture, run `npm install --no-save sharp`, then `node tools/make-webp.mjs`, then rebuild. Until then the page shows the original.
+
+## Before and after go-live
+
+While `SITE_URL` is the staging address every page carries `noindex, nofollow`; the live address removes it. `_headers` lists the security headers the production host should send.
