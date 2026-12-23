@@ -7,7 +7,8 @@
 // - HyLED Q Series: split on 15-Dec-2026 into HyLED Q6/Q6M (surgical light) and HyLED Q2/Q1 (examination light), from the Health Partners Australia pages (distributor), wording rewritten. Check against Mindray's brochures.
 // - BeneHeart DX: the list marks it as an Axnar product, but the BeneHeart DX is on Mindray's own site, so it is shown as Mindray.
 // - DigiEye U Series: added 24-Dec-2026 from Mindray's brochure (P/N ENG-DigiEye U Series-210285X12P-20260303), with the images cut from it.
-// - HyPort R80: added 24-Dec-2026 from the old chsnz.co.nz/hyport-r80 page, which has no figures. Add them from Mindray's datasheet.
+// - HyPort R80: added 24-Dec-2026 (the user was told it was missing, after an earlier note that CHS did not sell it). Figures are from Mindray's
+//   datasheet P/N ENG-HyPort R80 Datasheet-210285X2P-20210322, and wording from the 2021 brochure. Lighting and oxygen monitoring are options.
 // - Which variants of each product CHS supplies in New Zealand (the same question as the TV80).
 import { CATEGORIES, INFUSION } from './catalog.mjs';
 import { GROUPS, PRODUCTS } from './products.mjs';
@@ -411,16 +412,28 @@ pendants.products.push({
   summary: 'The HyPort R80 is a Mindray medical supply unit for the ICU. A ceiling-mounted beam carries a supply column on each side of the bed space, to organise devices around the patient and keep the space beside the bed clear.',
   glance: [
     ['Setting', 'Intensive care'],
-    ['Design', 'Ceiling-mounted beam with two supply columns'],
-    ['Oxygen monitoring', 'Built-in oxygen concentration monitoring'],
-    ['Lighting', 'Designed for a comfortable, near-natural light environment']
+    ['Design', 'Ceiling-mounted beam with supply columns that slide and rotate'],
+    ['Beam length', '2,200, 2,500, 2,800 or 3,100 mm, with custom lengths on request'],
+    ['Beam thickness', '210 mm'],
+    ['Column load', 'Up to 120 kg, or 100 kg with a swivel arm'],
+    ['Column movement', '340° rotation and 410 mm of travel, with pneumatic brakes'],
+    ['Outlets', 'Up to 60 on a 1,000 mm column'],
+    ['Gases', 'Oxygen, nitrous oxide, compressed air, vacuum and AGSS (anaesthetic gas scavenging)'],
+    ['Data outlets', 'HDMI, BNC, VGA, DVI-D, S-Video and RJ11/RJ45'],
+    ['Examination light', 'Optional: up to 10,000 lux at 1 m, 4,000 K, in five levels'],
+    ['Oxygen monitoring', 'Optional'],
+    ['Standards', 'EN 60601-1, EN 60601-1-2 and EN ISO 11197']
   ],
   features: [
-    'A highly integrated bedside system that helps staff organise medical devices for different clinical needs.',
-    'Uses the bedside space efficiently, with easy-to-use designs for a smoother workflow.',
-    'Built-in oxygen concentration monitoring.',
-    'Cable management, for a tidier and safer ICU environment.',
-    'A lighting system that aims to give a comfortable, near-natural light ICU environment, to support patient recovery.'
+    'Columns slide along the beam and rotate, so equipment can be placed where the bed space needs it. Pneumatic brakes hold the column steady.',
+    'Six-sided columns, with power outlets above and gas outlets below, at least 200 mm apart.',
+    'Devices are grouped by zone, with infusion pumps and feeding pumps kept apart so they are easy to tell from each other.',
+    'Cable management for pump power cables, patient leads and bedside devices, to help prevent plugging errors.',
+    'Infection control: a screwless design and an antimicrobial coating on the beam.',
+    'Optional circadian lighting that follows the pattern of daylight from 5:00 to 20:30, with examination, reading and night navigation lights.',
+    'Optional oxygen concentration monitoring, 24 hours a day, with audible and visual alarms.',
+    'Optional folding shelf for a portable ventilator, and storage for a bag-valve-mask within easy reach.',
+    'Suits single-bed, two-bed and open-plan ICU layouts.'
   ],
   notes: NOTE
 });
