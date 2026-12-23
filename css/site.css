@@ -845,6 +845,8 @@ html:not(.no-js) .feat-list.is-capped:not(.open) .feat-more{display:none}
 .zm::after{content:"";position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23554596' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6'/%3E%3C/svg%3E") center/18px no-repeat;box-shadow:0 1px 4px rgba(29,29,29,.28);opacity:.92;pointer-events:none;transition:opacity .2s}
 .fig-row .zm::after{top:28px;right:28px}
 .prod-photo.zm::after{top:14px;right:14px}
+#photos .fig-row figure.zm{padding-top:56px}
+#photos .fig-row .zm::after{top:12px;right:12px}
 @media (hover:hover){.zm::after{opacity:0}.zm:hover::after,.zm:focus-within::after{opacity:.95}}
 .lb-open{overflow:hidden}
 .lb{position:fixed;top:0;left:0;right:0;bottom:0;width:100%;height:100%;z-index:200;background:rgba(18,18,22,.94);color:#fff;touch-action:none;overscroll-behavior:contain}

@@ -1675,6 +1675,12 @@ ${p.glance.map(([k, v]) => `          <div><dt>${esc(k)}</dt><dd>${esc(v)}</dd><
     </aside>
   </div>
 </section>
+${p.figures && !p.tools ? `<section style="padding:0 0 72px" id="photos"><div class="wrap">
+  <h2 style="font:var(--type-h1);margin:0">A closer look</h2>
+  <div class="fig-row">
+${p.figures.map(([src, alt, cap]) => `    <figure><img src="{{r}}${src}" alt="${esc(alt)}" loading="lazy"><figcaption>${cap}</figcaption></figure>`).join('\n')}
+  </div>
+</div></section>` : ''}
 ${(p.sections || []).map((sec) => `<section class="band" style="padding:72px 0" id="${sec.id}">
   <div class="wrap">
     <div class="chs-overline" style="margin-bottom:12px">${esc(sec.kicker)}</div>
