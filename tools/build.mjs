@@ -27,7 +27,7 @@ const PHONE = '0800 424 797';
 // Public address of the site, with no trailing slash. Used for the canonical link, og:url, og:image and organisation data, which must be absolute.
 // LAUNCH SWITCH: while this is the github.io address the site is staging. Set it to 'https://www.chsnz.co.nz' at go-live and rebuild:
 // the build then also writes the CNAME file GitHub Pages needs for the custom domain and redirect pages for the old chsnz.co.nz
-// (Wix) addresses listed in tools/redirects.mjs. See LAUNCH-SEO.md. GitHub Pages cannot set a
+// (Wix) addresses listed in tools/redirects.mjs. GitHub Pages cannot set a
 // content-security policy or the other custom headers; do not switch this until DNS is ready.
 const SITE_URL = 'https://cmchsgit.github.io/CHS-Website';
 const IS_LIVE = !/\.github\.io(\/|$)/.test(SITE_URL);
@@ -50,7 +50,7 @@ const analyticsTag = () => {
 };
 
 /* Content-Security-Policy, as a <meta> tag (GitHub Pages cannot send headers; at go-live the host should send it as a header too, with
-   frame-ancestors 'none', X-Content-Type-Options and Permissions-Policy: see LAUNCH-SEO.md). A meta tag cannot carry frame-ancestors.
+   frame-ancestors 'none', X-Content-Type-Options and Permissions-Policy). A meta tag cannot carry frame-ancestors.
    Only what the pages really use is allowed: this site's own scripts (plus the one tiny inline script, by its hash), YouTube's player API
    and its privacy-enhanced frames, Vimeo's player, and the enquiry service (Google Apps Script, which answers from script.googleusercontent.com). */
 const NOJS_SCRIPT = "document.documentElement.classList.remove('no-js')";
@@ -179,7 +179,8 @@ ${items}
   const cssDir = path.join(ROOT, 'css');
   // Source files are saved with Windows line endings on some machines. Normalise first, or blank lines survive and the
   // bundled sheet no longer matches the one committed from a Unix checkout.
-  const readCss = (file) => fs.readFileSync(path.join(cssDir, file), 'utf8').replace(/\r\n/g, '\n');
+  // The token files sit one folder deeper than site.css, so their ../../assets paths lose one level here.
+  const readCss = (file) => fs.readFileSync(path.join(cssDir, file), 'utf8').replace(/\r\n/g, '\n').replaceAll('../../assets/', '../assets/');
   const bundled = readCss('styles.css')
     .replace(/@import\s+url\(["']?([^"')]+)["']?\);?[ \t]*\n?/g, (m, file) => readCss(file) + '\n')
     .replace(/\/\*[\s\S]*?\*\//g, '')
@@ -470,10 +471,10 @@ const cassLink = (p = '') => `${CASS_URL}/${p}`;
 const CASS_NOTES = {
   monitoring: ['Looking for animal patient monitoring?', 'Our sister company, Cass Medical, supplies Mindray Animal patient monitors and pulse oximeters for veterinary practices.', 'veterinary-imaging/monitoring-and-life-support/', 'See veterinary patient monitoring'],
   anaesthesia: ['Looking for veterinary anaesthesia?', 'Our sister company, Cass Medical, supplies the Mindray Animal Veta and Wato anaesthesia machines for veterinary practices.', 'veterinary-imaging/monitoring-and-life-support/', 'See veterinary anaesthesia machines'],
-  ventilation: ['Looking for a veterinary ventilator?', 'Our sister company, Cass Medical, supplies the Mindray Animal SV300 Vet, a compact ventilator with ICU-level modes.', 'veterinary-imaging/monitoring-and-life-support/sv300-vet/', 'See the SV300 Vet'],
-  infusion: ['Looking for veterinary infusion pumps?', 'Our sister company, Cass Medical, supplies the Mindray Animal AniFM syringe and infusion pumps, built for in-cage fluid therapy.', 'veterinary-imaging/monitoring-and-life-support/anifm-range/', 'See veterinary infusion pumps'],
-  defibrillators: ['Looking for a veterinary defibrillator?', 'Our sister company, Cass Medical, supplies the Mindray Animal uMED20 Vet, which combines defibrillation, pacing and monitoring.', 'veterinary-imaging/monitoring-and-life-support/umed20-vet/', 'See the uMED20 Vet'],
-  surgical: ['Looking for veterinary surgical lights?', 'Our sister company, Cass Medical, supplies the Mindray Animal VeLED surgical and examination lights, designed for compact veterinary clinics.', 'veterinary-imaging/mindray-veterinary-solutions/veled-range/', 'See the VeLED range'],
+  ventilation: ['Looking for a veterinary ventilator?', 'Our sister company, Cass Medical, supplies the Mindray Animal SV300 Vet, a compact ventilator with ICU-level modes.', 'veterinary-imaging/monitoring-and-life-support/', 'See veterinary life support'],
+  infusion: ['Looking for veterinary infusion pumps?', 'Our sister company, Cass Medical, supplies the Mindray Animal AniFM syringe and infusion pumps, built for in-cage fluid therapy.', 'veterinary-imaging/monitoring-and-life-support/', 'See veterinary infusion pumps'],
+  defibrillators: ['Looking for a veterinary defibrillator?', 'Our sister company, Cass Medical, supplies the Mindray Animal uMED20 Vet, which combines defibrillation, pacing and monitoring.', 'veterinary-imaging/monitoring-and-life-support/', 'See veterinary life support'],
+  surgical: ['Looking for veterinary surgical lights?', 'Our sister company, Cass Medical, supplies the Mindray Animal VeLED surgical and examination lights, designed for compact veterinary clinics.', 'veterinary-imaging/mindray-veterinary-solutions/', 'See the VeLED range'],
   'minimally-invasive-surgery': ['Looking for veterinary endoscopy?', 'Our sister company, Cass Medical, supplies the Mindray Animal Vetina endoscope camera systems for veterinary practices.', 'veterinary-imaging/mindray-veterinary-solutions/', 'See veterinary endoscopy'],
   radiology: ['Looking for veterinary X-ray?', 'Our sister company, Cass Medical, supplies veterinary X-ray imaging for practices across New Zealand.', 'veterinary-imaging/x-ray-imaging/', 'See veterinary X-ray imaging']
 };
@@ -505,7 +506,7 @@ const cassSection = () => `<section class="band sec cass-more" id="cass" aria-la
 
 /* ---------- Product videos (YouTube, checked as embeddable) ---------- */
 // Each page that has a video gets a band after its first section. The player is only loaded
-// from youtube-nocookie.com when the band nears the screen, and plays muted while it is in view.
+// from YouTube when the visitor presses play. It then plays muted, with a button for sound, while it is in view.
 const VID = {
   vseries: { id: 'kPeVdtK1qmw', title: 'BeneVision V Series: see beyond your vision', by: 'Mindray International', poster: 'assets/img/monitors/v-series-range.jpg' },
   monitoring: { id: '46lWdi8tESA', title: 'The BeneVision monitoring solution', by: 'Mindray International', poster: 'assets/img/solution-monitoring.jpg', fit: 'cover' },
@@ -599,9 +600,10 @@ ${REEL.map((s, i) => `            <li class="reel-item${i === 0 ? ' is-active' :
         </div>
         <figure class="reel-media">
           <div class="vid-frame"><div class="vid-host"></div><div class="reel-poster" aria-hidden="true">
-${REEL.map((s, i) => `<img class="${s.v.fit === 'cover' ? 'cover ' : ''}${s.v.fit === 'blend' ? 'blend ' : ''}${i === 0 ? 'is-on' : ''}" src="{{r}}${s.v.poster}" alt="" aria-hidden="true" loading="lazy">`).join('')}</div></div>
+${REEL.map((s, i) => `<img class="${s.v.fit === 'cover' ? 'cover ' : ''}${s.v.fit === 'blend' ? 'blend ' : ''}${i === 0 ? 'is-on' : ''}" src="{{r}}${s.v.poster}" alt="" aria-hidden="true" loading="lazy">`).join('')}</div>
+            <button class="vid-load" type="button" aria-label="Play the product videos"><span class="vid-play" aria-hidden="true"></span></button></div>
           <div class="reel-bar" aria-hidden="true"><span></span></div>
-          <div class="reel-ctl"><button type="button" data-act="pause" aria-pressed="false">Pause</button><button type="button" data-act="sound" aria-pressed="false">Turn sound on</button></div>        </figure>
+          <div class="reel-ctl" hidden><button type="button" data-act="pause" aria-pressed="false">Pause</button><button type="button" data-act="sound" aria-pressed="false">Turn sound on</button></div>        </figure>
       </div>
     </div>
   </div>
@@ -1739,29 +1741,29 @@ for (const cat of CATEGORIES) {
   const COMPARE = {
     anaesthesia: {
       title: 'Compare the anaesthesia systems',
-      intro: 'The A9, A7, A5 and A3 side by side. Where a figure is not shown, ask us and we will confirm it for the configuration supplied in New Zealand.',
+      intro: 'The A9, A7, A5 and A3 side by side. Ask us to confirm the configuration supplied in New Zealand.',
       caption: 'Comparison of the Mindray A9, A7, A5 and A3 anaesthesia systems',
       cols: [['A9', '{{r}}anaesthesia/mindray-a9.html'], ['A7', '{{r}}anaesthesia/mindray-a7.html'], ['A5', '{{r}}anaesthesia/mindray-a5.html'], ['A3', '{{r}}anaesthesia/mindray-a3.html']],
       rows: [
         ['Screen', ['18.5-inch capacitive touchscreen, rotates 360°', '18.5-inch capacitive, 1920 × 1080, turns 60° each way and tilts from −15° to +45°', '15.6-inch capacitive, 1920 × 1080', '12.1-inch capacitive HD touchscreen']],
         ['Flow control', ['Electronic flowmeter with mechanical knobs', 'Electronic flow control (digital mixer)', 'Mechanical flowmeter with digital display', 'Electronic flow measurement, virtual flowmeter on screen']],
-        ['Vaporisers', ['Electronic, classic position', 'Mechanical V60 and V80 (desflurane)', 'Mechanical V60 and V80', '']],
+        ['Vaporisers', ['Electronic, classic position', 'Mechanical V60 and V80 (desflurane)', 'Mechanical V60 and V80', 'Mindray V60 and V80']],
         ['Tubeless anaesthesia', ['Integrated high flow nasal cannula', 'HFNC (2–100 L/min) and jet ventilation', 'HFNC up to 100 L/min and jet ventilation (HFJV)', 'HFNC (oxygen) up to 60 L/min']],
-        ['Gas monitoring', ['', 'CO₂, AG, BIS and NMT modules', 'CO₂, AG, BIS and NMT modules', 'Plug-and-play multi-gas module with automatic detection of five anaesthetic agents']],
+        ['Gas monitoring', ['AG (with CO₂), BIS and NMT modules', 'CO₂, AG, BIS and NMT modules', 'CO₂, AG, BIS and NMT modules', 'Plug-and-play multi-gas module with automatic detection of five anaesthetic agents']],
         ['Warranty', ['2 years', '2 years', '2 years', '2 years']]
       ]
     },
     defibrillators: {
       title: 'Compare the defibrillators and AEDs',
-      intro: 'The BeneHeart range side by side. Where a figure is not shown, ask us and we will confirm it for the configuration supplied in New Zealand.',
+      intro: 'The BeneHeart range side by side. Ask us to confirm the configuration supplied in New Zealand.',
       caption: 'Comparison of the BeneHeart C Series, D1 Pro, D30, D60 and DX',
       cols: [['C Series', '{{r}}defibrillators/beneheart-c-series.html'], ['D1 Pro', '{{r}}defibrillators/beneheart-d1-pro.html'], ['D30', '{{r}}defibrillators/beneheart-d30.html'], ['D60', '{{r}}defibrillators/beneheart-d60.html'], ['DX', '{{r}}defibrillators/beneheart-dx.html']],
       rows: [
         ['Type', ['AED for public access', 'AED with a manual mode, for BLS and ALS teams', 'Defibrillator/monitor', 'High-end defibrillator/monitor', 'Modular defibrillator and monitor for emergency and pre-hospital care']],
-        ['Time to shock', ['First shock in under 8 seconds, once the pads are on', '', 'Under 5 seconds from power on', 'Under 5 seconds from power on', '']],
+        ['Time to shock', ['First shock in under 8 seconds, once the pads are on', 'Under 8 seconds to analyse and charge, from the end of the “Stop CPR” prompt', 'Under 5 seconds from power on', 'Under 5 seconds from power on', 'Powers on in under 2 seconds, and charges to 200 J in under 3 seconds']],
         ['Screen', ['7-inch (C2 only)', '7-inch, 800 × 480', '8-inch, 1024 × 768, auto-brightness', '9-inch, 1200 × 1020, auto-brightness', '9-inch touchscreen with gesture control']],
-        ['Patients', ['Adult and paediatric, with a switch', 'Adult and paediatric, switched with one button', '', '', '']],
-        ['Durability', ['1.5 m drop tested, IP55', '1.5 m drop tested, IP55', '0.75 m drop tested, IP55', 'IP55; 1.5 m drop without carry case, 3 m with it', '']],
+        ['Patients', ['Adult and paediatric, with a switch', 'Adult and paediatric, switched with one button', 'Adult and paediatric; monitoring also for neonates', 'Adult and paediatric; monitoring also for neonates', 'Adult and paediatric; monitoring also for neonates']],
+        ['Durability', ['1.5 m drop tested, IP55', '1.5 m drop tested, IP55', '0.75 m drop tested, IP55', 'IP55; 1.5 m drop without carry case, 3 m with it', '1.5 m drop tested, IP55']],
         ['Warranty', ['5 years', '5 years', '5 years', '5 years', '2 years']]
       ]
     }
@@ -2044,7 +2046,7 @@ write('privacy.html', {
     <h2 style="font:var(--type-h2);margin:40px 0 12px">Website statistics</h2>
     <p>${statsText}</p>
     <h2 style="font:var(--type-h2);margin:40px 0 12px">Videos</h2>
-    <p>Some pages show product videos from YouTube. A video is loaded from YouTube’s privacy-enhanced domain (youtube-nocookie.com) only when you scroll to it, and it plays without sound. Once it loads, YouTube receives your IP address and browser details as it would for any embedded video. If you do not want that, block embedded content from youtube-nocookie.com in your browser. Visitors who ask their device to reduce motion get a play button and nothing loads until they press it.</p>
+    <p>Some pages show product videos from YouTube. Nothing is requested from YouTube until you press play on a video. The picture and play button you see before that are served from this site. When you press play, the video player loads from youtube.com, youtube-nocookie.com and other Google addresses. YouTube then receives your IP address and browser details, and may set cookies in your browser. On the home page, once you press play the video changes as you scroll. If you do not want that, do not press play.</p>
     <p>The training videos on our education pages are hosted by Vimeo, and a few by YouTube. Nothing is requested from either until you press play on a video. The picture and play button you see before that are served from this site. When you press play, the video loads from player.vimeo.com (with Vimeo’s do-not-track setting switched on) or from youtube-nocookie.com, and that service receives your IP address and browser details as it would for any embedded video. If you do not want that, do not press play, or block embedded content from those two addresses in your browser.</p>
     <h2 style="font:var(--type-h2);margin:40px 0 12px">Who handles your information</h2>
     <p>The contact form sends your enquiry to our internal staff system, which runs on Google’s cloud (Google Firebase and Google Apps Script). Google’s mail service sends a copy to our team and an automatic reply to you to confirm we have your message. These services may process information outside New Zealand.</p>
@@ -2052,7 +2054,7 @@ write('privacy.html', {
     <p>We keep enquiries for as long as we need them to deal with your request and for our business records.</p>
     <h2 style="font:var(--type-h2);margin:40px 0 12px">Your rights</h2>
     <p>You can ask to see the information we hold about you, or ask us to correct it. Call us on ${PHONE} or write to 6C Jack Conway Avenue, Manukau, Auckland 2104. If you are not happy with how we have handled your information, you can complain to the Office of the Privacy Commissioner at privacy.org.nz.</p>
-    <p style="color:var(--chs-black-80);font:var(--type-body-sm);margin-top:32px">Last updated 11-Dec-2026.</p>
+    <p style="color:var(--chs-black-80);font:var(--type-body-sm);margin-top:32px">Last updated 24-Dec-2026.</p>
   </div>
 </section>`
 });

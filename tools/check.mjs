@@ -5,7 +5,7 @@ const root = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace
 let pages = 0, bad = 0;
 function walk(d) {
   for (const f of fs.readdirSync(d)) {
-    if (['node_modules', 'tools', '.claude', '.git', 'assets', 'css', 'js'].includes(f)) continue;
+    if (['node_modules', 'tools', '.claude', '.git', '.worktrees', 'assets', 'css', 'js'].includes(f)) continue;
     const p = path.join(d, f);
     if (fs.statSync(p).isDirectory()) { walk(p); continue; }
     if (!p.endsWith('.html')) continue;

@@ -620,8 +620,8 @@ try { (function () {
 
   /* ---------- YouTube players: product video bands and the home reel ---------- */
   var ytQueue = [], ytState = 0; // 0 not requested, 1 loading, 2 ready
-  /* The YouTube player is a third-party script that sets cookies, so it starts only after a person has used the page
-     (moved the pointer, touched, scrolled or pressed a key). Page-load tests and bots never trigger it. */
+  /* The YouTube player is a third-party script that sets cookies, so it loads only after a visitor presses play. The privacy statement
+     says so: keep the two in step. */
   var userActive = false, userWaiting = [];
   var inputTypes = ['pointerdown', 'pointermove', 'wheel', 'touchstart', 'keydown'];
   var wake = function () {
@@ -712,8 +712,6 @@ try { (function () {
         if (!player) create(); else apply();
         if (ready) player.playVideo();
       });
-      if (!reduceMotion) wantPlay = true;
-      new IntersectionObserver(function (en) { if (en[0].isIntersecting) create(); }, { rootMargin: '400px 0px' }).observe(box);
       new IntersectionObserver(function (en) { visible = en[0].isIntersecting; apply(); }, { threshold: 0.5 }).observe(box);
     });
   }
@@ -770,14 +768,24 @@ try { (function () {
         if (rp) return;
         withYT(function () {
           rp = makePlayer(reel.querySelector('.vid-host'), idOf(Math.max(0, current)), 'Product video', function (e) {
-            if (e.data === 1) frameEl.classList.add('is-playing');
+            if (e.data === 1) {
+              frameEl.classList.add('is-playing');
+              if (!frameEl.classList.contains('is-started')) {
+                var hadFocus = document.activeElement === rPlay;
+                frameEl.classList.add('is-started');
+                rCtl.hidden = false;
+                if (hadFocus) rCtl.querySelector('button').focus();
+              }
+            }
             if (e.data === 0) { rp.seekTo(startOf(Math.max(0, current))); rp.playVideo(); } // loop
           }, startOf(Math.max(0, current)));
           rp.addEventListener('onReady', function () { rReady = true; rApply(); });
         });
       };
       wireControls(reel, function () { return rp; }, function (p) { rManual = p; });
-      new IntersectionObserver(function (en) { if (en[0].isIntersecting) rCreate(); }, { rootMargin: '600px 0px' }).observe(reel);
+      var rPlay = reel.querySelector('.vid-load');
+      var rCtl = reel.querySelector('.reel-ctl');
+      rPlay.addEventListener('click', function () { inView = true; rCreate(); });
       new IntersectionObserver(function (en) { inView = en[0].isIntersecting; rApply(); }, { threshold: 0.35 }).observe(reelStage);
       rSync();
     }

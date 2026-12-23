@@ -20,7 +20,7 @@ Pages are generated from the files in `tools/`, so edit the source and rebuild:
 - `tools/partials/`: the animated Patient journey scenes.
 - `css/styles.css` and `css/tokens/`: styling, using the CHS design tokens.
 
-`ABOUT-US.md` explains the About us page and lists every company fact the site states, where each appears, and whether it has been signed off. Check it before writing copy about the company.
+Working notes (company facts and sign-off, launch steps, contact form, statistics) are kept by the web team and are not in this repository, because it is public.
 
 ```
 node tools/build.mjs
@@ -34,4 +34,4 @@ The site is plain files, so it can be served by GitHub Pages or any static host.
 
 ## Site address
 
-`SITE_URL` near the top of `tools/build.mjs` is set to the GitHub Pages staging address. Change it to the final address (no trailing slash) at launch and rebuild; it drives the canonical link, og:url and the social-sharing image on every page. With a final (non-github.io) address the build also writes the `CNAME` file and redirect pages for the old chsnz.co.nz addresses (`tools/redirects.mjs`). The full launch steps, DNS records and Search Console set-up are in `LAUNCH-SEO.md`.
+`SITE_URL` near the top of `tools/build.mjs` is set to the GitHub Pages staging address. Change it to the final address (no trailing slash) at launch and rebuild; it drives the canonical link, og:url and the social-sharing image on every page. With a final (non-github.io) address the build also writes the `CNAME` file and redirect pages for the old chsnz.co.nz addresses (`tools/redirects.mjs`).

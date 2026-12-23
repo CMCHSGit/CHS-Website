@@ -13,7 +13,7 @@ import { GROUPS, PRODUCTS } from './products.mjs';
 
 const P = 'assets/img/products/';
 const M = 'assets/img/monitors/';
-const NOTE = 'Functions and products are available in a country once the required registration is complete. Contact us to confirm what is available in New Zealand.';
+const NOTE = 'Functions and products are available in a country once the required registration is complete.';
 
 /* ---------- Ventilation: the SV300, TV50 and NB350 each get a page under Ventilation ---------- */
 export const VENT_MORE = [
@@ -208,7 +208,7 @@ surgical.products.push(
       'Long-lasting LEDs, up to 80,000 hours, and anti-attenuation THERMO technology that compensates for LED ageing to keep the illumination stable.',
       'Mounts on the ceiling, on a wall or on a pendant. The HyLED Q6M is the mobile version, with four lockable wheels, a back-up battery and an optional handle for adjusting the illumination.'
     ],
-    notes: 'Values are measured to IEC 60601-2-41. Central illuminance has a tolerance of -10% to 0. Contact us for the models and mounting options available in New Zealand.'
+    notes: 'Values are measured to IEC 60601-2-41. Central illuminance has a tolerance of -10% to 0.'
   },
   {
     slug: 'hyled-q2-q1',
@@ -255,7 +255,7 @@ surgical.products.push(
         ]
       }
     ],
-    notes: 'Values are measured to IEC 60601-2-41. Central illuminance has a tolerance of 10% either way. Contact us for the models and mounting options available in New Zealand.'
+    notes: 'Values are measured to IEC 60601-2-41. Central illuminance has a tolerance of 10% either way.'
   },
   {
     slug: 'hybase-v5-v3',
@@ -277,8 +277,7 @@ surgical.products.push(
       'HyBase V3: designed for increasingly complex surgical settings, it takes little effort and time to position the patient safely and comfortably, at an economical price.',
       'An optional wireless Bluetooth remote control with clear icons controls functions from away from the sterile area.',
       'A Flex/Reflex function, and a smart backlit keypad that makes the table easy to operate.'
-    ],
-    notes: 'Contact us for the models and accessories available in New Zealand.'
+    ]
   }
 );
 
@@ -311,8 +310,7 @@ mis.products.splice(hs, 0,
       'Brings 4K, fluorescence and 3D technologies together to improve imaging performance and the operating experience in complex procedures.',
       'Supports real-time navigation and accurate display of the structure inside the cavity.',
       'Different configurations suit different departments, as one imaging platform for the operating room.'
-    ],
-    notes: 'Contact us for the configurations, the brochure and the full specification.'
+    ]
   },
   {
     slug: 'hypixel-ux3',
@@ -337,8 +335,7 @@ mis.products.splice(hs, 0,
       'AutoFocus, automatic scene recognition and the intelligent image algorithm work together to give a high-quality image.',
       'Fluorescence imaging helps make hidden lesions and stained boundaries visible, for more accurate surgical navigation.',
       'Part of the UX Series, a platform designed to keep developing over time.'
-    ],
-    notes: 'Contact us for the configurations, the brochure and the full specification.'
+    ]
   },
   {
     slug: 'hypixel-ux1',
@@ -359,8 +356,7 @@ mis.products.splice(hs, 0,
       'AutoFocus: the optical design, mechanical structure and the image chip’s computing power give precise, quick focusing, so there is less manual adjustment.',
       'Automatic scene recognition with smart exposure: the system identifies the scene, such as a small-diameter scope or a laparoscope, and matches the exposure without switching modes by hand.',
       'Automatic dimming adjusts the light source in real time to suit the exposure the image needs.'
-    ],
-    notes: 'Contact us for the configurations, the brochure and the full specification.'
+    ]
   },
   {
     slug: 'ep300',
@@ -390,8 +386,7 @@ mis.products.splice(hs, 0,
       'Precise energy control: energy is regulated in real time to the characteristics of the tissue, for smooth cutting of different tissues with an HF instrument.',
       'Energy compensation: the algorithm compensates for transmission loss and is not affected by ageing of the instrument, so the output stays at the value that was set.',
       'Compatible with a range of monopolar and bipolar plugs, including banana and coaxial types.'
-    ],
-    notes: 'Contact us for the brochure and the full specification.'
+    ]
   }
 );
 

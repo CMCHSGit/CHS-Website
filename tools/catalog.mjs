@@ -350,7 +350,7 @@ export const CATEGORIES = [
           'Bluetooth hand control, so nothing trails across the operating room.',
           'A triple-layer decompression pad that redistributes the patient’s weight.'
         ],
-        notes: 'Specifications on this page are for the HyBase V9, from Mindray’s brochure and datasheet. The E-drive function, carbon fibre tabletop and HyExtent V orthopaedic traction frame are optional. Contact us to discuss the V9 or V8 in your theatre and to receive the full specification.',
+        notes: 'Specifications on this page are for the HyBase V9, from Mindray’s brochure and datasheet. The E-drive function, carbon fibre tabletop and HyExtent V orthopaedic traction frame are optional.',
         sections: [
           {
             id: 'disciplines',
@@ -527,7 +527,7 @@ export const CATEGORIES = [
           'Records, streams and shares every image, with up to four 4K recording channels, live streaming and encrypted conferencing for teaching.',
           'The HyPixel UX5 endoscope camera system can be integrated into the Mindray digital operating room.'
         ],
-        notes: 'Device control is for Mindray equipment and is subject to regional regulatory clearance. Contact us to discuss your theatre and to receive the full specification.',
+        notes: 'Device control is for Mindray equipment and is subject to regional regulatory clearance.',
         sections: [
           {
             id: 'configurations',
@@ -724,8 +724,7 @@ export const CATEGORIES = [
           'Automatic switchover between Veress needle mode and trocar mode.',
           'Up to five insufflation modes, to suit different procedures.',
           'Works with Mindray’s HD3 camera system, which Mindray lists with its HS50 insufflator, the HB200L LED light source and a full HD monitor.'
-        ],
-        notes: 'Contact us for the brochure and the full specification.'
+        ]
       },
       {
         slug: 'up700',
@@ -753,8 +752,7 @@ export const CATEGORIES = [
           'A thin, narrow instrument design for greater manoeuvrability in tight spaces, with rounded edges and corners to avoid scratching blood vessels.',
           'An anti-adhesion design to reduce adhesion and wiping during surgery. Mindray notes the coating is not available in every country, so ask us what is supplied in New Zealand.',
           'Mindray’s EP300 electrosurgical platform is the related product in the range.'
-        ],
-        notes: 'Contact us for the brochure and the full specification.'
+        ]
       }
     ]
   }
@@ -843,7 +841,7 @@ export const TV80 = {
       ]
     }
   ],
-  notes: 'Functions and products are available in a country once the required registration is complete. Contact us to confirm what is available in New Zealand, including which TV80 variant we supply.'
+  notes: 'Functions and products are available in a country once the required registration is complete. This includes the variants of the TV80.'
 };
 
 // BeneFusion MRI Station: a new Infusion area. Mindray calls it "MRI-compatible infusion" with a 20 mT limit and gives no formal "MR Conditional"
@@ -951,7 +949,7 @@ export const VENTILATION = {
     'Configurable layout based on clinician preference, with a graphical guide that gives intuitive suggestions.',
     'SV900: the system check completes in under three minutes with no special tools.',
   ],
-  notes: 'Functions and products are available in a country once the required registration is complete. Contact us to confirm what is available in New Zealand.'
+  notes: 'Functions and products are available in a country once the required registration is complete.'
 };
 
 export const VOCERA = {
