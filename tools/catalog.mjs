@@ -144,13 +144,12 @@ export const CATEGORIES = [
           ['First shock', 'Under 8 seconds, not including the time to apply the pads'],
           ['Power on', '2 seconds'],
           ['ECG analysis', '5 seconds'],
-          ['Warranty', '5 years'],
           ['Battery and pads', 'Life of up to five years'],
           ['Durability', '1.5 m drop tested, IP55']
         ],
         features: [
           'Under 8 seconds to first shock: powers on in 2 seconds, analyses the ECG in 5 seconds, with no extra charging time. This does not include the time to apply the pads.',
-          '5-year device warranty. Battery and pads last up to five years.',
+          'Battery and pads last up to five years.',
           'ResQNavi technology gives rescue instructions tailored to the ability of the user.',
           '360 J BTE (biphasic truncated exponential) waveform with automatic compensation for patient impedance.',
           'Drop tested from 1.5 m, and rated IP55 for water and dust.',

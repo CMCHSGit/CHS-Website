@@ -540,7 +540,6 @@ PRODUCTS.push(
   {
     slug: 'benevision-cms',
     group: 'connected',
-    noWarranty: true,
     name: 'BeneVision CMS',
     short: 'Central monitoring system',
     tagline: 'Central station that shows every networked monitor in one place.',
@@ -582,7 +581,6 @@ PRODUCTS.push(
   {
     slug: 'egateway',
     group: 'connected',
-    noWarranty: true,
     name: 'eGateway',
     short: 'Integration with the electronic health record',
     tagline: 'Connects Mindray monitors to the patient record and hospital systems over HL7.',
@@ -610,7 +608,6 @@ PRODUCTS.push(
   {
     slug: 'mobile-viewer',
     group: 'connected',
-    noWarranty: true,
     name: 'Mobile Viewer',
     short: 'Patient data on a smartphone',
     tagline: 'Phone app for viewing monitor, pump and ventilator data.',
@@ -632,7 +629,6 @@ PRODUCTS.push(
   {
     slug: 'alarmguard',
     group: 'connected',
-    noWarranty: true,
     name: 'AlarmGUARD',
     short: 'Alarm management app',
     tagline: 'Android app that receives and forwards patient alarms.',

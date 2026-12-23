@@ -11,13 +11,7 @@ import { VENT_MORE } from './catalog-additions.mjs'; // also adds the products f
 import { applySpecEntries } from './spec-entries.mjs';
 import { REDIRECTS } from './redirects.mjs';
 
-/* Warranty periods, set by CHS: five years on the BeneHeart R700, D1 Pro, D30, D60 and C Series (C1A, C2); two years on everything else.
-   Vocera is not covered by this rule, so it is left out. Each product's own Warranty line in the data is replaced so there is one figure per product. */
-const FIVE_YEAR = ['BeneHeart R700', 'BeneHeart D1 Pro', 'BeneHeart D30', 'BeneHeart D60', 'BeneHeart C Series'];
-// Software and apps (noWarranty) have no hardware warranty line.
-for (const p of [...PRODUCTS, ...CATEGORIES.flatMap((c) => c.products), VENTILATION, TV80, ...VENT_MORE].filter((x) => !x.noWarranty)) {
-  p.glance = [...(p.glance || []).filter(([k]) => k !== 'Warranty'), ['Warranty', FIVE_YEAR.includes(p.name) ? '5 years' : '2 years']];
-}
+// The site shows no warranty details, as CHS asked on 24-Dec-2026. Customers contact CHS for them.
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 // Figures typed into tools/spec-entries.txt (plain text, safe to edit on a phone) are merged into the product data here.
@@ -714,7 +708,7 @@ ${ISO_STANDARDS.map((x) => `      <div class="iso-card">${isoMark(x, '{{r}}')}<d
     <div class="three-up">
       <article class="card"><div class="card-body"><h3>Clinical education</h3><p>On-ward sessions, super-user programmes and on-demand modules for the equipment we supply.</p>${arrowLink('{{r}}education.html', 'Browse education')}</div></article>
       <article class="card green"><div class="card-body"><h3>Technical support</h3><p>A 24/7 line to NZ-based biomedical engineers on ${PHONE}, with remote diagnostics and loan equipment while yours is being repaired.</p>${arrowLink('{{r}}contact.html', 'Log a service request')}</div></article>
-      <article class="card orange"><div class="card-body"><h3>Lifecycle and warranty</h3><p>Planned maintenance, calibration and end-of-life advice for your equipment.</p>${arrowLink('{{r}}contact.html', 'Ask about service plans')}</div></article>
+      <article class="card orange"><div class="card-body"><h3>Lifecycle support</h3><p>Planned maintenance, calibration and end-of-life advice for your equipment.</p>${arrowLink('{{r}}contact.html', 'Ask about service plans')}</div></article>
     </div>
   </div>
 </section>
@@ -1413,7 +1407,6 @@ ${videoBand(VID.a9ve, 'video-volume-exchanger')}
         <tr><th scope="row">Oxygen therapy</th><td>Integrated high flow nasal cannula</td></tr>
         <tr><th scope="row">Flow control</th><td>Electronic flowmeter with mechanical knobs</td></tr>
         <tr><th scope="row">System check</th><td>Automatic, 3.5 minutes, schedulable</td></tr>
-        <tr><th scope="row">Warranty</th><td>2 years</td></tr>
       </tbody>
     </table>
     <p style="margin-top:16px;font:var(--type-body-sm)">Features and availability can vary by model, contact us for more information.</p>
@@ -1749,8 +1742,7 @@ for (const cat of CATEGORIES) {
         ['Flow control', ['Electronic flowmeter with mechanical knobs', 'Electronic flow control (digital mixer)', 'Mechanical flowmeter with digital display', 'Electronic flow measurement, virtual flowmeter on screen']],
         ['Vaporisers', ['Electronic, classic position', 'Mechanical V60 and V80 (desflurane)', 'Mechanical V60 and V80', 'Mindray V60 and V80']],
         ['Tubeless anaesthesia', ['Integrated high flow nasal cannula', 'HFNC (2–100 L/min) and jet ventilation', 'HFNC up to 100 L/min and jet ventilation (HFJV)', 'HFNC (oxygen) up to 60 L/min']],
-        ['Gas monitoring', ['AG (with CO₂), BIS and NMT modules', 'CO₂, AG, BIS and NMT modules', 'CO₂, AG, BIS and NMT modules', 'Plug-and-play multi-gas module with automatic detection of five anaesthetic agents']],
-        ['Warranty', ['2 years', '2 years', '2 years', '2 years']]
+        ['Gas monitoring', ['AG (with CO₂), BIS and NMT modules', 'CO₂, AG, BIS and NMT modules', 'CO₂, AG, BIS and NMT modules', 'Plug-and-play multi-gas module with automatic detection of five anaesthetic agents']]
       ]
     },
     defibrillators: {
@@ -1763,8 +1755,7 @@ for (const cat of CATEGORIES) {
         ['Time to shock', ['First shock in under 8 seconds, once the pads are on', 'Under 8 seconds to analyse and charge, from the end of the “Stop CPR” prompt', 'Under 5 seconds from power on', 'Under 5 seconds from power on', 'Powers on in under 2 seconds, and charges to 200 J in under 3 seconds']],
         ['Screen', ['7-inch (C2 only)', '7-inch, 800 × 480', '8-inch, 1024 × 768, auto-brightness', '9-inch, 1200 × 1020, auto-brightness', '9-inch touchscreen with gesture control']],
         ['Patients', ['Adult and paediatric, with a switch', 'Adult and paediatric, switched with one button', 'Adult and paediatric; monitoring also for neonates', 'Adult and paediatric; monitoring also for neonates', 'Adult and paediatric; monitoring also for neonates']],
-        ['Durability', ['1.5 m drop tested, IP55', '1.5 m drop tested, IP55', '0.75 m drop tested, IP55', 'IP55; 1.5 m drop without carry case, 3 m with it', '1.5 m drop tested, IP55']],
-        ['Warranty', ['5 years', '5 years', '5 years', '5 years', '2 years']]
+        ['Durability', ['1.5 m drop tested, IP55', '1.5 m drop tested, IP55', '0.75 m drop tested, IP55', 'IP55; 1.5 m drop without carry case, 3 m with it', '1.5 m drop tested, IP55']]
       ]
     }
   };
@@ -2110,7 +2101,7 @@ const azLetters = [...new Set(AZ.map((p) => p.name[0].toUpperCase()))];
 write('support.html', {
   title: 'Service and support',
   description: 'How to get help with Mindray and Vocera equipment in New Zealand: engineers across both islands, parts, loan equipment, planned maintenance and service agreements.',
-  keywords: 'service repair fault breakdown warranty maintenance loan equipment parts calibration engineer biomedical',
+  keywords: 'service repair fault breakdown maintenance loan equipment parts calibration engineer biomedical',
   current: 'support',
   body: `<section class="band" style="padding:56px 0 72px">
   <div class="wrap">
@@ -2174,12 +2165,9 @@ write('support.html', {
     </div>
   </div>
 </section>
-<section class="sec" style="padding:64px 0" id="warranty">
+<section class="sec" style="padding:64px 0">
   <div class="wrap" style="max-width:820px">
-    <h2 style="font:var(--type-h1);margin:0 0 16px">Warranty</h2>
-    <p>Hardware is covered for <strong>five years</strong> on the BeneHeart R700, D1 Pro, D30, D60 and C Series, and for <strong>two years</strong> on the other Mindray hardware shown on this website. The period is also listed on each product page. Software and apps, and Vocera products, are covered separately: ask us for the terms that apply to your purchase.</p>
-    <p>Our <a href="{{r}}terms.html">terms and conditions</a> set out the rest.</p>
-    <h2 style="font:var(--type-h1);margin:40px 0 16px">Quality and security</h2>
+    <h2 style="font:var(--type-h1);margin:0 0 16px">Quality and security</h2>
     <p>We are certified to ISO 9001 (quality) and ISO 27001 (information security), so how we work is audited. See <a href="{{r}}about.html">About us</a> for more on how we run support.</p>
   </div>
 </section>
@@ -2276,7 +2264,6 @@ const FAQ = [
   ['What network does Vocera need?', 'Vocera runs over your Wi-Fi network, subject to a network readiness check. Ask us about the check before you plan a rollout.'],
   ['We have BeneVision N Series monitors. Can we move to the V Series?', 'Ask us about upgrade paths from the N17 to the V Series. We will look at what you have today and what you want to keep. See the <a href="{{r}}monitoring/benevision-v-series.html">V Series</a>.'],
   ['How do I book education?', 'Choose “Education booking” when you <a href="{{r}}contact.html?topic=Education%20booking">contact us</a>, or call. Tell us which staff and shifts to cover and we will plan sessions around your roster. Programmes include on-ward sessions, super-user programmes and on-demand modules, delivered by our New Zealand clinical educators. See the <a href="{{r}}education.html">programmes</a>.'],
-  ['What warranty applies?', 'Five years on the BeneHeart R700, D1 Pro, D30, D60 and C Series, and two years on the other Mindray hardware shown on this website. Software and Vocera products are covered separately, so ask us for the terms. See <a href="{{r}}support.html#warranty">service and support</a>.'],
   ['Do you offer service agreements?', 'Yes. We offer planned maintenance and calibration, with agreements of up to ten years.'],
   ['How quickly will you reply?', 'We reply to enquiries within one working day. For an urgent fault, please call ' + PHONE + '.'],
   ['Can I send you a photo or log file of a fault?', 'Yes. The enquiry form accepts up to five files (PDF, Word, Excel, text or image files, 5 MB each and 10 MB in total). Please remove patient information first, because screens and log files can show names, NHI numbers or dates of birth.'],
@@ -2286,7 +2273,7 @@ const FAQ = [
 ];
 write('faq.html', {
   title: 'Questions we are asked',
-  description: 'Answers to common questions about Mindray and Vocera equipment in New Zealand: demonstrations, brochures, integration, warranty, service agreements and education.',
+  description: 'Answers to common questions about Mindray and Vocera equipment in New Zealand: demonstrations, brochures, integration, service agreements and education.',
   keywords: 'faq frequently asked questions help how do I',
   faq: FAQ,
   body: `<section class="band" style="padding:56px 0 64px">
@@ -2352,7 +2339,7 @@ const SYNONYMS = [
   [/defibrillat|\baeds?\b|beneheart (c|d)/i, 'defib defibrillator aed shock cardiac arrest resuscitation'],
   [/pendant|hyport/i, 'ceiling pendant medical supply unit gas outlets'],
   [/telemetry|tm80/i, 'wireless wearable ambulatory'],
-  [/^(support|service|faq)/i, 'warranty maintenance repair fault loan equipment service agreement spare parts', 'title'],
+  [/^(support|service|faq)/i, 'maintenance repair fault loan equipment service agreement spare parts', 'title'],
   [/^education/i, 'training course learning super-user on-site education booking', 'title']
 ];
 const BODY_SYNONYMS = [[/ultrasound/i, 'ultrasound']];
