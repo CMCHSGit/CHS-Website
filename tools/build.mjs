@@ -1159,7 +1159,7 @@ ${p.figures.map(([src, alt, cap]) => `        <figure><img src="{{r}}${src}" alt
 ${p.platform ? `<section class="band" style="padding:72px 0">
   <div class="wrap">
     <div class="chs-overline" style="margin-bottom:12px">Across the V Series</div>
-    <h2 class="h-lg" style="font:var(--type-display-2)">See beyond your vision</h2>
+    <h2 class="h-lg" style="font:var(--type-display-2)">What every V Series monitor has</h2>
     <p class="lead">Every V Series monitor shares these capabilities. Features and availability can vary by model, contact us for more information.</p>
     <div class="mini-grid">
 ${PLATFORM.map(([t, d]) => `      <div class="mini"><h3>${t}</h3><p>${d}</p></div>`).join('\n')}
@@ -1224,7 +1224,7 @@ ${STORAGE.map(([t, d]) => `      <div class="mini"><h3>${t}</h3><p>${d}</p></div
   <div class="wrap split" style="align-items:start">
     <div>
       <div class="chs-overline" style="margin-bottom:12px">Integration</div>
-      <h2 class="h-lg">Seamless integration, secure IT adaptation</h2>
+      <h2 class="h-lg">Connecting to hospital systems</h2>
       <p class="lead" style="max-width:none;margin:0">The monitoring network with the BeneVision central station adapts to your existing hospital systems.</p>
     </div>
     <ul class="feat-list">
@@ -2354,9 +2354,29 @@ const SYNONYMS = [
   [/^education/i, 'training course learning super-user on-site education booking', 'title']
 ];
 const BODY_SYNONYMS = [[/ultrasound/i, 'ultrasound']];
+// Everyday words for what a device does, for visitors who don't know model names. Matched on the page's address, so a word only
+// lands on the pages listed. Add a word only where the page's own content supports it.
+const TASK_SYNONYMS = [
+  [/^anaesthesia\//, 'intubation intubate airway sleep gas vaporiser high flow hfnc'],
+  [/^anaesthesia\/(mindray-a[57]\/)?$/, 'jet ventilation'],
+  [/^ventilation\//, 'intubation intubated airway life support'],
+  [/^ventilation\/(tv80\/|nb350\/)$/, 'cpap'],
+  [/^ventilation\/(nb350\/)?$/, 'high flow hfnc'],
+  [/^ventilation\/nb350\//, 'premature prem baby infant neonate newborn nicu'],
+  [/^defibrillators\//, 'heart attack'],
+  [/^electrocardiography\//, 'heart attack heart trace tracing rhythm cardiac'],
+  [/^monitoring\/(benevision-(v|n1|mri)|epm|mwear|tm80|$)/, 'heart rate rhythm heart monitor cardiac'],
+  [/^monitoring\/benevision-(v-series|vmax|v700|v500|v200)\//, 'sepsis brain neuro'],
+  [/^infusion\//, 'drip iv fluids medication'],
+  [/^minimally-invasive-surgery\/(ep300|up700)\//, 'cautery diathermy cutting coagulation electrosurgery'],
+  [/^minimally-invasive-surgery\/hs-50f\//, 'smoke co2 gas inflation'],
+  [/^surgical\/mindray-dor\//, 'recording video streaming integration'],
+  [/^about\//, 'veterinary vet animal']
+];
 const searchKeywords = (e) => {
   const hay = `${e.t} ${e.d} ${e.k || ''}`;
   const extra = SYNONYMS.filter(([re, , only]) => re.test(only ? e.t : hay)).map(([, w]) => w);
+  extra.push(...TASK_SYNONYMS.filter(([re]) => re.test(e.u)).map(([, w]) => w));
   try {
     const text = fs.readFileSync(path.join(ROOT, e.u === '' ? 'index.html' : path.join(e.u, 'index.html')), 'utf8').replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<[^>]+>/g, ' ');
     for (const [re, w] of BODY_SYNONYMS) if (re.test(text)) extra.push(w);

@@ -582,7 +582,7 @@ export const CATEGORIES = [
           {
             id: 'teaching',
             kicker: 'Recording and teaching',
-            title: 'Record, annotate, conference and archive as one object',
+            title: 'Recording and conferencing',
             intro: 'Because the imaging chain and the device chain are the same platform, a case is recorded, annotated, indexed against the patient record and filed as one object, not stitched together afterwards from separate systems.',
             items: [
               ['Recording', 'Up to four simultaneous channels, each at 4K with audio, plus stills capture, to the server and to removable USB storage.'],
@@ -812,7 +812,7 @@ export const TV80 = {
     {
       id: 'transport',
       kicker: 'Intra-hospital transport',
-      title: 'From bedside to destination, without starting again',
+      title: 'Moving a ventilated patient',
       intro: 'The TV80 is designed around the three stages of a transfer, so the patient keeps the same ventilation and monitoring from the ward to the scanner, theatre or ICU.',
       items: [
         ['Prepare in one step', 'The ventilator and the N1 monitor module plug in together. The settings of the bedside ventilator come across automatically, so nothing is set by hand.'],
@@ -828,7 +828,7 @@ export const TV80 = {
     {
       id: 'environment',
       kicker: 'Built for the field',
-      title: 'Adapting to the most demanding environment',
+      title: 'Operating conditions',
       intro: 'The TV80 is built to keep working in severe cold, heat, heavy rain and rough terrain, and is rated to the transport standards listed below.',
       items: [
         ['-20 to 50 °C', 'Working temperature range.'],
@@ -924,7 +924,7 @@ export const VENTILATION = {
   tools: [
     ['Asynchrony analysis', 'Waveform analysis identifies different patient-ventilator asynchrony patterns, with real-time, continuous monitoring to guide intervention.'],
     ['Weaning tools', 'On the SV900, a ventilation strategy assessment tool uses multi-source parameters to assess weaning potential, and a spontaneous breathing trial (SBT) tool helps decide whether the patient is ready to wean.'],
-    ['Sequential support', 'Seamless support from invasive and non-invasive ventilation to HFNC, with HFNCSight showing the ROX trend to assist clinical decisions.'],
+    ['Sequential support', 'Support from invasive and non-invasive ventilation to HFNC, with HFNCSight showing the ROX trend to assist clinical decisions.'],
     ['Pmus monitoring', 'Real-time, continuous respiratory muscle pressure (Pmus) monitoring that quantifies spontaneous breathing effort, without external sensors or clinical intervention.']
   ],
   figures: [
@@ -1100,7 +1100,7 @@ export const VOCERA = {
       sections: [{
         id: 'using',
         kicker: 'Using the Smartbadge',
-        title: 'A touchscreen you can learn in minutes',
+        title: 'Using the touchscreen',
         intro: 'The screen has three layers, and you move between them by swiping. The screens loop, so you can swipe down or up.',
         items: [
           ['Home', 'Lists chat messages, unexpired alerts and calls. Tap the chevron to show only calls or only messages.'],

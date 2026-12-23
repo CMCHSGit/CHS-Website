@@ -62,7 +62,7 @@ export const PRODUCTS = [
       '360° visible alarm lights, so a critical alarm can be seen from any angle.',
       'Modular iView brings information from systems such as PACS, LIS and EMR onto the screen at the point of care.',
       'HDMI output for a secondary display, and compatible with the V Series wireless extended display.',
-      'Works with the wireless MRV Pod, and with the N1 transport monitor for seamless transport.',
+      'Works with the wireless MRV Pod, and with the N1 transport monitor for patient transport.',
       '3/5/6/12-lead ECG with automatic lead recognition, and the full range of V Series parameter modules.'
     ],
     figures: [
