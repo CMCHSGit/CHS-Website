@@ -235,7 +235,7 @@ surgical.products.push(
       'A seamless light head with a smooth surface, to limit dirt build-up and the risk of cross-contamination.',
       'Validated for cleaning with a wide range of medical-grade disinfectants. An optional detachable handle can be sterilised.',
       'Long-lasting LEDs, up to 80,000 hours, with low power consumption and low maintenance.',
-      'The HyLED Q2 mounts on the ceiling, on a wall or on a pendant, or comes as the mobile Q2M with four lockable wheels, a back-up battery and an optional handle. The HyLED Q1 is wall-mounted or mobile.'
+      'The HyLED Q2 mounts on the ceiling, on a wall or on a pendant, or comes as the mobile Q2M with four lockable wheels, an optional back-up battery and an optional handle. The HyLED Q1 is wall-mounted or mobile.'
     ],
     sections: [
       {
@@ -246,12 +246,12 @@ surgical.products.push(
         items: [
           ['HyLED Q2', 'Ceiling-mounted, wall-mounted, pendant-mounted, or the mobile Q2M.'],
           ['HyLED Q1', 'Wall-mounted, or a mobile version.'],
-          ['Mobile versions', 'Four lockable wheels, a long-lasting back-up battery and an optional handle for adjusting the illumination.']
+          ['Mobile versions', 'Both roll on wheels that lock. The Q2M can also have a back-up battery.']
         ],
         figures: [
           [P + 'hyled-q2-ceiling.jpg', 'A Mindray HyLED Q2 examination light on a ceiling mount with a jointed arm', 'The HyLED Q2, ceiling-mounted.'],
           [P + 'hyled-q1-head.jpg', 'The light head of a Mindray HyLED Q1 examination light with its handle', 'The HyLED Q1 light head, with the optional handle.'],
-          [P + 'hyled-q1-mobile.jpg', 'A Mindray HyLED Q1 mobile examination light on a four-castor base', 'The mobile version, on lockable wheels.']
+          [P + 'hyled-q1-mobile.jpg', 'A Mindray HyLED Q1 mobile examination light on a four-castor base', 'The mobile HyLED Q1, on lockable wheels.']
         ]
       }
     ],
