@@ -60,7 +60,7 @@ export const PRODUCTS = [
       'The screen rotates between portrait and landscape. In portrait it shows up to 16 waveforms, in landscape up to 13.',
       'Pinch to zoom on waveforms, drag to rearrange the waveform and numeric areas, and move the quick keys with one finger.',
       '360° visible alarm lights, so a critical alarm can be seen from any angle.',
-      'Modular iView brings information from systems such as PACS, LIS and EMR onto the screen at the point of care, for a one-stop view of the patient.',
+      'Modular iView brings information from systems such as PACS, LIS and EMR onto the screen at the point of care.',
       'HDMI output for a secondary display, and compatible with the V Series wireless extended display.',
       'Works with the wireless MRV Pod, and with the N1 transport monitor for seamless transport.',
       '3/5/6/12-lead ECG with automatic lead recognition, and the full range of V Series parameter modules.'
@@ -157,13 +157,13 @@ export const PRODUCTS = [
       ['Display', '15-inch full-HD capacitive touchscreen, 1920 × 1080'],
       ['Waveforms', 'Up to 8'],
       ['Size', '340 × 290 × 170 mm (main unit)'],
-      ['Weight', '5.0 kg (with battery, without recorder)'],
+      ['Weight', '5.0 kg (without battery or recorder)'],
       ['Battery', '4 hours, 5600 mAh lithium-ion, 3 hours to 90% charge'],
       ['Connections', 'Gigabit network, 2 × USB 2.0, 2 × USB 3.0, HDMI for a secondary display, BNC, MRV Pod connector, SMR or N1 dock connector']
     ],
     features: [
       '15-inch full-HD capacitive touchscreen (1920 × 1080) with a 178° viewing angle and up to 8 waveforms.',
-      'Compact at 5.0 kg, for tight bedspaces.',
+      'Compact at 5.0 kg without the battery, for tight bedspaces.',
       'The same touch interface and configuration profiles as the rest of the V Series.',
       '360° visible alarm lights.',
       'HDMI output for a secondary display, and compatible with the V Series wireless extended display.',
@@ -214,7 +214,7 @@ export const PRODUCTS = [
     group: 'high',
     name: 'BeneVision MRI',
     short: 'MRI-compatible patient monitor',
-    tagline: 'Seamless monitoring, every scan assured.',
+    tagline: 'Wireless patient monitor for 1.5T and 3.0T MRI rooms.',
     image: 'assets/img/monitors/benevision-mri.jpg',
     imageAlt: 'The Mindray BeneVision MRI patient monitor: a 15.6-inch touchscreen on a mobile trolley with a push handle, MR symbol and accessory basket',
     figures: [
@@ -336,7 +336,7 @@ export const PRODUCTS = [
     short: 'Smartphone-style touchscreen monitors, 10M, 12M and 15M',
     image: 'assets/img/monitors/epm.jpg',
     imageAlt: 'Mindray ePM 12 patient monitor',
-    summary: 'The evolution of simplicity: touchscreen patient monitors with a smartphone-style interface that reaches 90% of common monitoring functions in two gestures. Available as the ePM 10M, 12M and 15M.',
+    summary: 'Touchscreen patient monitors with a smartphone-style interface that reaches 90% of common monitoring functions in two gestures. Available as the ePM 10M, 12M and 15M.',
     glance: [
       ['Models', 'ePM 10M, ePM 12M and ePM 15M'],
       ['Display', '10-inch, 12-inch and 15-inch multi-gesture capacitive touchscreens'],
@@ -359,7 +359,7 @@ export const PRODUCTS = [
       'HD display with a wide viewing angle of 170° or more, and a flat interface that is the same across the platform.',
       'Optional 5 GHz wireless and an optional JADAK 2D barcode scanner.',
     ],
-    notes: 'The compact ePM 10 and ePM 12 are covered by the specification sheets below. Ask us about the ePM 10M, 12M and 15M specification.'
+    notes: 'Parameters and SpO₂ options differ between countries. Ask us for the ePM configuration supplied in New Zealand.'
   },
   {
     slug: 'vs9',
@@ -381,33 +381,33 @@ export const PRODUCTS = [
       'Integrated early warning scoring, an orthostatic blood pressure tool and pain scale charts.',
       '8-hour battery with an on-screen power indicator.',
       'Optional TrueResp, which records respiration rate from the SpO₂ finger sensor.',
-      'SpO₂ options: Masimo SET or Nellcor.',
+      'SpO₂ options: Mindray, Masimo SET or Nellcor.',
       'Optional thermometry: Genius 3 tympanic, Exergen TemporalScanner, HeTaiDa contactless forehead, or SmarTemp oral/axilla.',
       'Central Monitoring System (CMS) remote viewing and mobile alerts.',
       'Vendor-neutral EPR connectivity and a barcode scanner.',
-      'The trolley can be built in under 40 seconds.',
+      'The pre-fabricated trolley can be assembled in under a minute.',
       '30 manual parameters can be entered, with 10 workflow profiles.',
       'M-IoT Device Manager for diagnostics, and a large internal memory for trends.',
-      '“Vivid 10” touchscreen, validated for UK cleaning agents including Clinell.',
+      '10-inch touchscreen. Validated by Mindray for cleaning with up to 49 cleaning agents.',
     ]
   },
   {
     slug: 'vs600',
     group: 'vitals',
     name: 'VS-600',
-    short: 'Lightweight vital signs, 22-hour battery',
+    short: 'Lightweight spot-check vital signs monitor',
     image: 'assets/img/monitors/vs600.jpg',
     imageAlt: 'Mindray VS-600 vital signs monitor with a SmarTemp thermometer',
-    summary: 'A lightweight vital signs monitor with a high-definition display and a battery rated for more than 22 hours of continuous monitoring.',
+    summary: 'A lightweight vital signs monitor with a large numeric display, for spot checks in low-acuity areas. The high-capacity battery runs for up to 22 hours.',
     glance: [
-      ['Weight', 'Less than 1.7 kg'],
-      ['Battery', 'Li-ion, more than 22 hours of continuous monitoring'],
+      ['Weight', '1.7 kg or less with NIBP and battery'],
+      ['Battery', 'Li-ion: up to 22 hours (high-capacity battery) or 11 hours (standard battery)'],
       ['SpO₂ options', 'Mindray, Masimo or Nellcor']
     ],
     features: [
-      'High-definition display.',
-      'Weighs less than 1.7 kg.',
-      'Lithium-ion battery gives more than 22 hours of continuous monitoring.',
+      'Large, bright numeric display that is easy to read.',
+      'Weighs 1.7 kg or less with NIBP and battery.',
+      'Lithium-ion battery: up to 22 hours with the high-capacity battery, or 11 hours with the standard one.',
       'Temperature measurement with a fast oral reading.',
       'PI (Perfusion Index) shows how reliable the SpO₂ reading is.',
       'Three SpO₂ options: Mindray, Masimo and Nellcor. Contact us for details.'
@@ -423,7 +423,7 @@ export const PRODUCTS = [
     summary: 'A compact handheld pulse oximeter for spot-check or continuous monitoring of adult, paediatric and neonatal patients.',
     glance: [
       ['Patients', 'Adult, paediatric and neonatal'],
-      ['Display', '4-inch colour LCD'],
+      ['Display', '2.4-inch colour LCD'],
       ['Continuous mode', '96 hours of trend data for one patient'],
       ['Spot-check mode', '4,000 data sets across up to 99 patient IDs'],
       ['Power', 'Lithium-ion or AA alkaline batteries']
@@ -431,7 +431,7 @@ export const PRODUCTS = [
     features: [
       'SpO₂ and pulse rate in spot-check or continuous mode.',
       'Suitable for adult, paediatric and neonatal patients.',
-      'Lightweight and compact, with a 4-inch colour LCD and variable screen brightness.',
+      'Lightweight and compact, with a 2.4-inch colour LCD and variable screen brightness.',
       'Adjustable visual and audible alarms, with an option to show alarm limits on screen.',
       'Continuous mode stores 96 hours of trend data for a single patient.',
       'Spot-check mode stores 4,000 sets of data for a maximum of 99 patient IDs.',

@@ -170,6 +170,7 @@ h1,h2,h3,h4{margin:0;color:var(--text-strong)}
 h1{font:var(--type-h1)}h2{font:var(--type-h2)}h3{font:var(--type-h3)}h4{font:var(--type-h4)}
 p{margin:0 0 var(--space-4)}
 a{color:var(--text-link);text-decoration:none;transition:color var(--duration-fast) var(--ease-standard)}
+main p>a:not([class]),.notice>a:not([class]),main dd>a:not([class]){text-decoration:underline;text-underline-offset:.15em}
 a:hover{color:var(--text-link-hover);text-decoration:underline}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--chs-purple);outline-offset:2px;border-radius:var(--radius-sm)}
 .site-footer :focus-visible,.page-hero :focus-visible,.cta-band :focus-visible,.stats :focus-visible,.keystrip :focus-visible{outline-color:#fff}

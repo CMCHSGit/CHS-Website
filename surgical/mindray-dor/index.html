@@ -30,7 +30,7 @@
 <link rel="apple-touch-icon" href="../../assets/logo/apple-touch-icon.png">
 <link rel="preload" href="../../assets/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/titillium-web-600-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../css/site.css?v=b49607df">
+<link rel="stylesheet" href="../../css/site.css?v=cd688d70">
 <script>document.documentElement.classList.remove('no-js')</script>
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://cmchsgit.github.io/CHS-Website/"},{"@type":"ListItem","position":2,"name":"Solutions","item":"https://cmchsgit.github.io/CHS-Website/solutions/"},{"@type":"ListItem","position":3,"name":"Surgical","item":"https://cmchsgit.github.io/CHS-Website/surgical/"},{"@type":"ListItem","position":4,"name":"Digital operating room (DOR)","item":"https://cmchsgit.github.io/CHS-Website/surgical/mindray-dor/"}]}</script>
@@ -146,8 +146,8 @@
         <li>One interface: the wall terminal and the tablet have the same authority over routing, recording, conferencing, scene recall and device control.</li>
         <li>Controls the Mindray surgical lights, operating tables, endoscopy camera systems and light sources, energy platforms, insufflators, irrigation and suction, and fluid management from the same screen (subject to regional regulatory clearance).</li>
         <li>One-touch scene recall: a surgeon’s routing layout, light settings, camera profile and device parameters are saved once and recalled at the start of a case.</li>
-        <li>Built into the wall, not on a trolley: a 24-inch touch terminal and one or two 65-inch displays flush behind one continuous glass surface.</li>
-        <li>AV over IP on a 10-gigabit Ethernet fabric, so the network is the matrix. Adding a source means adding an endpoint and a port, not replacing a switcher.</li>
+        <li>A 24-inch touch terminal and one or two 65-inch displays flush behind one continuous glass surface.</li>
+        <li>AV over IP on a 10-gigabit Ethernet fabric, with no central matrix switcher. To add a source, add an endpoint and a network port.</li>
         <li>Open to any source with an HDMI 2.0 or 12G-SDI output, including endoscopy towers, ultrasound, C-arms and microscopes from any supplier.</li>
         <li>Records, streams and shares every image, with up to four 4K recording channels, live streaming and encrypted conferencing for teaching.</li>
         <li>The HyPixel UX5 endoscope camera system can be integrated into the Mindray digital operating room.</li>
@@ -202,12 +202,12 @@
 <section class="band" style="padding:72px 0" id="control">
   <div class="wrap">
     <div class="chs-overline" style="margin-bottom:12px">Control</div>
-    <h2 class="h-lg" style="font:var(--type-display-2)">The whole theatre, in one hand</h2>
+    <h2 class="h-lg" style="font:var(--type-display-2)">Control the theatre from one screen</h2>
     <p class="lead">Every controllable device in the room appears on one screen, in an interface that mirrors the physical control panel it replaces, so nobody has to learn a second version of a device they already know.</p>
     <div class="mini-grid">
-      <div class="mini"><h3>In-wall control terminal</h3><p>A dedicated 24-inch touch control terminal is the operational heart of the theatre: a purpose-built control PC with its own standby, emergency stop and USB ports for media export.</p></div>
+      <div class="mini"><h3>In-wall control terminal</h3><p>A dedicated 24-inch touch control terminal runs on a purpose-built control PC with its own standby, emergency stop and USB ports for media export.</p></div>
       <div class="mini"><h3>Large and medical displays</h3><p>One or two 65-inch displays sit flush to the wall, and either can be specified as touch for PACS review and image annotation. Add 31-inch 4K and 4K-3D, or 27-inch 4K, medical displays on booms or lights where the surgeon needs them.</p></div>
-      <div class="mini"><h3>Wireless tablet</h3><p>DOR runs from a standard Windows tablet on the hospital wireless network with the same authority as the wall terminal, from wherever the clinician is standing. It is precise, immediate and moves with the person who needs it, and it can carry other clinical software the hospital already runs.</p></div>
+      <div class="mini"><h3>Wireless tablet</h3><p>DOR runs from a standard Windows tablet on the hospital wireless network with the same authority as the wall terminal, from wherever the clinician is standing. It can also run other clinical software the hospital already runs.</p></div>
       <div class="mini"><h3>Scene presets</h3><p>A surgeon’s routing layout, light settings, camera profile and device parameters are saved once and recalled with one touch, so the room is ready before the first person scrubs.</p></div>
       <div class="mini"><h3>No walking around the room</h3><p>Surgical light, operating table, energy platform, insufflator, endoscope camera and light source, and room audio can all be adjusted from the sterile field without anyone leaving position.</p></div>
       <div class="mini"><h3>How it connects</h3><p>Devices reach DOR through a wireless control layer: a main control box on the room network, sub-boxes at the equipment, and Bluetooth LE or RS485 to the device itself. There are no new cable trays.</p></div>
@@ -222,15 +222,15 @@
 <section class="band" style="padding:72px 0" id="network">
   <div class="wrap">
     <div class="chs-overline" style="margin-bottom:12px">AV over IP</div>
-    <h2 class="h-lg" style="font:var(--type-display-2)">The network is the matrix</h2>
+    <h2 class="h-lg" style="font:var(--type-display-2)">Video over the network</h2>
     <p class="lead">Most operating-room integration runs on a matrix switcher: a fixed box in a rack with a fixed number of inputs and outputs. DOR converts every source to IP where it enters the system and carries it on a 10-gigabit Ethernet fabric (standards-based SDVoE over off-the-shelf switching).</p>
     <div class="mini-grid">
       <div class="mini"><h3>Grows a port at a time</h3><p>Up to 11 concurrent inputs and 11 concurrent outputs per room today, with headroom in the fabric. To add a device, plug the encoder into the nearest network port.</p></div>
       <div class="mini"><h3>Reach another theatre</h3><p>Any source in any operating room can go to any screen in any operating room, over the fibre the hospital already owns.</p></div>
-      <div class="mini"><h3>No drop-outs on switching</h3><p>The decoder holds the display timing constant, so the source behind the picture changes and the display never lets go.</p></div>
-      <div class="mini"><h3>Latency you cannot see</h3><p>Uncompressed transport at sub-millisecond latency, with end-to-end perceived delay of 32 ms or less, against a human visual persistence threshold of 100 to 300 ms.</p></div>
+      <div class="mini"><h3>No drop-outs on switching</h3><p>The decoder holds the display timing constant, so the picture does not drop out when the source changes.</p></div>
+      <div class="mini"><h3>Low latency</h3><p>Uncompressed transport at sub-millisecond latency, with end-to-end perceived delay of 32 ms or less, against a human visual persistence threshold of 100 to 300 ms.</p></div>
       <div class="mini"><h3>Built into the signal path</h3><p>Multiview, picture-in-picture and scaling are built into the endpoint, and recording, streaming and conferencing need no extra hardware or consumed outputs.</p></div>
-      <div class="mini"><h3>A failure that stays small</h3><p>One encoder carries one source. If it fails, the theatre keeps running, because no single component takes the whole room with it.</p></div>
+      <div class="mini"><h3>No single point of failure in the encoders</h3><p>One encoder carries one source. If one fails, only that source is lost.</p></div>
       <div class="mini"><h3>Format-agnostic encoders</h3><p>Each encoder accepts HDMI 2.0 and 12G-SDI and produces two streams at once: uncompressed SDVoE for the theatre displays, and a compressed stream for preview, recording and streaming. It is powered by 12 V DC or PoE.</p></div>
       <div class="mini"><h3>Simple cabling</h3><p>One network drop per endpoint, copper or fibre, instead of one dedicated run per source and per display back to a rack.</p></div>
     </div>
@@ -276,7 +276,7 @@
   <div class="card-body">
     <div><img width="480" height="122" class="brand-logo brand-mindray" src="../../assets/img/logo-mindray.png" alt="Mindray"></div>
     <h3>HyBase V9/V8</h3>
-    <p>Operating tables for complex surgery: 20 electric movements, a load capacity of up to 570 kg and a modular tabletop for different surgical disciplines.</p>
+    <p>Operating tables for complex surgery: a load capacity of up to 570 kg (V9) or 460 kg (V8), and a modular tabletop for different surgical disciplines.</p>
     <a class="ext" href="../../surgical/hybase-v/">View HyBase V9/V8<span class="arr" aria-hidden="true">→</span></a>
   </div>
 </article>
@@ -303,7 +303,7 @@
   <div class="card-body">
     <div><img width="480" height="122" class="brand-logo brand-mindray" src="../../assets/img/logo-mindray.png" alt="Mindray"></div>
     <h3>HyLED Q6/Q6M</h3>
-    <p>Brightness follows your motion.</p>
+    <p>Ceiling, wall, pendant or mobile surgical light, up to 160,000 lux.</p>
     <a class="ext" href="../../surgical/hyled-q6/">View HyLED Q6/Q6M<span class="arr" aria-hidden="true">→</span></a>
   </div>
 </article>
@@ -321,7 +321,7 @@
   <div class="card-body">
     <div><img width="480" height="122" class="brand-logo brand-mindray" src="../../assets/img/logo-mindray.png" alt="Mindray"></div>
     <h3>HyBase V5 Pro, V5 and V3</h3>
-    <p>Versatility for all disciplines.</p>
+    <p>Operating tables for general surgery, with a V5 Pro height as low as 495 mm.</p>
     <a class="ext" href="../../surgical/hybase-v5-v3/">View HyBase V5 Pro, V5 and V3<span class="arr" aria-hidden="true">→</span></a>
   </div>
 </article>
@@ -398,6 +398,6 @@
 <div class="sticky-cta" id="sticky-cta" data-after="main > section:first-child" hidden>
   <a class="btn" href="../../contact/?product=Digital%20operating%20room%20(DOR)">Ask about the Digital operating room (DOR)</a><a class="btn secondary" href="tel:0800424797">Call</a>
 </div>
-<script src="../../js/site.js?v=adbe6078" defer></script>
+<script src="../../js/site.js?v=305058ec" defer></script>
 </body>
 </html>

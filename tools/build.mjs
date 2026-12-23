@@ -593,7 +593,7 @@ const reelSection = () => `<section class="reel" id="reel" aria-label="Product v
           <ol class="reel-list">
 ${REEL.map((s, i) => `            <li class="reel-item${i === 0 ? ' is-active' : ''}" data-yt="${s.id}"${s.v.start ? ` data-start="${s.v.start}"` : ''}>
               <button class="reel-row" type="button"><span class="reel-k">${esc(s.kicker)}</span><strong>${esc(s.title)}</strong></button>
-              <div class="reel-more"><div><p>${esc(s.text)}</p>${arrowLink('{{r}}' + s.href, 'View ' + esc(s.kicker.toLowerCase()) + ' →')}</div></div>
+              <div class="reel-more"><div><p>${esc(s.text)}</p>${arrowLink('{{r}}' + s.href, 'View ' + esc(/^(Vocera)$/.test(s.kicker) ? s.kicker : s.kicker.toLowerCase()) + ' →')}</div></div>
             </li>`).join('\n')}
           </ol>
         </div>
@@ -797,13 +797,13 @@ ${cassSection()}
 const scenes = fs.readFileSync(path.join(ROOT, 'tools/partials/journey-scenes.html'), 'utf8').replaceAll('href="assets/', 'href="{{r}}assets/');
 write('patient-journey.html', {
   title: 'Patient journey',
-  description: 'Follow one patient from the Emergency Department through theatre to the post-anaesthetic ward and see which Mindray and Vocera equipment does the work at each step.',
+  description: 'Follow one patient from the Emergency Department through theatre to the post-anaesthetic ward and see which Mindray and Vocera equipment is used at each step.',
   section: 'solutions',
   body: `<section class="band journey-intro">
   <div class="wrap">
     <div class="chs-overline" style="margin-bottom:16px">Patient journey</div>
     <h1 class="display-2">Follow a patient through the hospital</h1>
-    <p class="lead" style="margin:0">Scroll to move from the Emergency Department, through theatre, to recovery. At each step you will see which Mindray and Vocera equipment is doing the work.</p>
+    <p class="lead" style="margin:0">Scroll to move from the Emergency Department, through theatre, to recovery. At each step you will see which Mindray and Vocera equipment is used.</p>
   </div>
 </section>
 <section id="journey" class="band" aria-label="Patient journey">
@@ -948,7 +948,7 @@ write('monitoring.html', {
 </section>
 <section class="band" id="range" style="padding:72px 0 80px">
   <div class="wrap">
-    <div class="sec-head"><div><h2>The range</h2><p>${VISIBLE.length} monitors in three ranges.</p></div></div>
+    <div class="sec-head"><div><h2>The range</h2><p>Bedside, transport, telemetry and vital signs monitors, with the central stations and apps that connect them.</p></div></div>
 ${GROUPS.map((g) => `    <h3 style="font:var(--type-h1);margin:${g.id === 'high' ? '0' : '56px'} 0 8px">${g.title}</h3>
     <p style="max-width:640px;margin:0 0 24px">${g.blurb}</p>
 ${g.id === 'high' ? `    <div class="card" style="margin-bottom:24px;border-top-color:var(--chs-purple)"><div class="card-body" style="flex-direction:row;flex-wrap:wrap;gap:28px;align-items:center">
@@ -1043,7 +1043,7 @@ ${rows.map(([k, v]) => `            <tr><th scope="row">${esc(k)}</th><td>${esc(
           </tbody>
         </table>`;
 };
-const compareTable = (list) => `<div class="cmp-wrap"><table class="cmp">
+const compareTable = (list) => `<div class="cmp-wrap" tabindex="0" role="region" aria-label="Comparison table"><table class="cmp">
       <caption class="sr">Comparison of the BeneVision V Series monitors and the N1 transport monitor</caption>
       <thead><tr><th scope="col">Feature</th>${list.map((o) => `<th scope="col"><a href="{{r}}monitoring/${o.slug}.html" style="color:#fff;text-decoration:underline">${esc(o.name.replace('BeneVision ', ''))}</a></th>`).join('')}</tr></thead>
       <tbody>
@@ -1059,7 +1059,7 @@ const TRAINING = [
   [/\bA9\b/, 'mindray-a9', 'Mindray A9 Anaesthesia System'],
   [/\bVS[ -]?9\b/, 'mindray-vs9', 'Mindray VS9'],
   [/\bD30\b|\bD60\b/, 'mindray-d30-d60', 'Mindray D30/D60 Defibrillator'],
-  [/BeneHeart (C|D1|DX)|\bAED\b/, 'mindray-aed', 'Mindray AED'],
+  [/BeneHeart (C|D1)|\bAED\b/, 'mindray-aed', 'Mindray AED'],
   [/\bSV\d|\bTV\d|\bNB\d|ventilator/i, 'mindray-ventilator', 'Mindray Ventilator'],
   [/\bR300\b|\bR700\b|ECG/, 'mindray-ecg', 'Mindray ECG'],
   [/Vocera|Badge/i, 'vocera', 'Vocera'],
@@ -1101,7 +1101,7 @@ for (const p of PRODUCTS) {
   write(`monitoring/${p.slug}.html`, {
     sticky: { href: enquiryHref, label: 'Ask about the ' + p.name.replace('BeneVision ', '') },
     schema: { name: p.name, description: p.summary, brand: 'Mindray', image: p.image },
-    title: p.slug === 'benevision-mrv-pod' ? `${p.name}: wireless pod for the V Series` : p.group === 'connected' ? (p.slug === 'mwear' ? 'mWear wearable patient monitor' : p.name) : `${p.name} patient monitor`,
+    title: p.slug === 'benevision-mrv-pod' ? `${p.name}: wireless pod for the V Series` : p.group === 'connected' ? (p.slug === 'mwear' ? 'mWear wearable patient monitor' : p.name) : ['pm60', 'bp10', 'vs600', 'vs9'].includes(p.slug) ? ({ pm60: 'PM-60 pulse oximeter', bp10: 'BP10 blood pressure module', vs600: 'VS-600 vital signs monitor', vs9: 'VS 9 vital signs monitor' })[p.slug] : `${p.name} patient monitor`,
     description: `${p.name}: ${p.summary}`,
     image: p.image,
     section: 'solutions',
@@ -1183,7 +1183,7 @@ ${PARAMS.map(([t, d]) => `      <div class="mini"><h3>${t}</h3><p>${d}</p></div>
   <div class="wrap split" style="align-items:start">
     <div>
       <div class="chs-overline" style="margin-bottom:12px">iAlarm</div>
-      <h2 class="h-lg">Act ahead of the curve</h2>
+      <h2 class="h-lg">Earlier warning with iAlarm</h2>
       <p class="lead" style="max-width:none">Guided by expert consensus, clinical guidelines and quality control standards, the iAlarm system uses distinctive alerts to highlight potential patient deterioration, so clinicians can act early.</p>
       <ul class="feat-list">
         <li>System-specific insights into abnormal conditions.</li>
@@ -1246,7 +1246,7 @@ ${[...models, PRODUCTS.find((o) => o.slug === 'benevision-n1')].map((o) => produ
 ${moreDetail(p.name, p.platform ? '' : 'band')}
 ${related.length && p.slug !== 'benevision-mrv-pod' ? `<section class="${p.platform ? 'band' : ''}" style="padding:64px 0 80px">
   <div class="wrap">
-    <h2 style="font:var(--type-h1);margin:0 0 24px">Also in the ${group.title.toLowerCase()}</h2>
+    <h2 style="font:var(--type-h1);margin:0 0 24px">Also in ${group.id === 'connected' ? '' : 'the '}${group.title.toLowerCase()}</h2>
     <div class="card-grid">
 ${related.map((o) => productCard(o, '{{r}}')).join('\n')}
     </div>
@@ -1380,7 +1380,7 @@ ${videoBand(VID.a9ve, 'video-volume-exchanger')}
     <div class="mini-grid">
       <div class="mini"><h3>Optimizer</h3><p>Guides the case toward low-flow anaesthesia without constant manual adjustment.</p></div>
       <div class="mini"><h3>Flow Pause</h3><p>Halts fresh gas flow during interruptions so agent is not vented needlessly.</p></div>
-      <div class="mini"><h3>e-AGSS</h3><p>Electronic scavenging that matches suction to what the circuit actually needs.</p></div>
+      <div class="mini"><h3>e-AGSS</h3><p>Monitors the scavenging flow rate, indicates abnormalities, and switches off in standby to save energy.</p></div>
       <div class="mini"><h3>Agent Usage</h3><p>Per-case consumption reporting, so the department can see where agent goes.</p></div>
     </div>
   </div>
@@ -1483,7 +1483,7 @@ write('about.html', {
   <div class="wrap split">
     <div>
       <div class="chs-overline" style="margin-bottom:16px">Our people</div>
-      <h2 class="h-lg">Based and decided in New Zealand</h2>
+      <h2 class="h-lg">Our people are all in New Zealand</h2>
       <p class="lead" style="max-width:none">New Zealand is our only market. All 36 of our people live and work here, and every decision about how a customer is supported is made here. Our team has been supplying and supporting medical technology in New Zealand hospitals since 1994, and includes registered nurses, anaesthetic technicians, biomedical and IT engineers, clinical educators and project managers.</p>
       <p class="lead" style="max-width:none;margin:0">Service, training, integration and project delivery are all carried out by our own staff, and every shareholder works in the business, so a question that needs a decision gets one the same day.</p>
     </div>
@@ -1513,7 +1513,7 @@ write('about.html', {
       <div class="mini"><h3>Local and accountable</h3><p>Escalation runs from the engineer on site to the Managing Director in one step.</p></div>
       <div class="mini"><h3>Clinical credibility</h3><p>We employ clinicians, and our training is delivered by people who have used this technology on a live shift.</p></div>
       <div class="mini"><h3>Keep it working</h3><p>New Zealand parts stock, engineers across both islands, and service agreements of up to ten years.</p></div>
-      <div class="mini"><h3>In for the long run</h3><p>Equipment designed to be upgraded and to last, and relationships measured in decades.</p></div>
+      <div class="mini"><h3>Long-term support</h3><p>We choose equipment that can be upgraded, and we support it for its working life.</p></div>
       <div class="mini"><h3>Do it properly</h3><p>Certified to ISO 9001 and ISO 27001, with ethical procurement and sustainability built into how we work.</p></div>
     </div>
   </div>
@@ -1685,7 +1685,7 @@ const hubCompare = ({ title, intro, caption, cols, rows }) => `<section class="b
   <div class="wrap">
     <h2 style="font:var(--type-h1);margin:0 0 8px">${esc(title)}</h2>
     <p style="max-width:680px;margin:0 0 24px">${esc(intro)}</p>
-    <div class="cmp-wrap"><table class="cmp">
+    <div class="cmp-wrap" tabindex="0" role="region" aria-label="Comparison table"><table class="cmp">
       <caption class="sr">${esc(caption)}</caption>
       <thead><tr><th scope="col">Feature</th>${cols.map(([n, h]) => `<th scope="col"><a href="${h}" style="color:#fff;text-decoration:underline">${esc(n)}</a></th>`).join('')}</tr></thead>
       <tbody>
@@ -1743,11 +1743,11 @@ for (const cat of CATEGORIES) {
       caption: 'Comparison of the Mindray A9, A7, A5 and A3 anaesthesia systems',
       cols: [['A9', '{{r}}anaesthesia/mindray-a9.html'], ['A7', '{{r}}anaesthesia/mindray-a7.html'], ['A5', '{{r}}anaesthesia/mindray-a5.html'], ['A3', '{{r}}anaesthesia/mindray-a3.html']],
       rows: [
-        ['Screen', ['18.5-inch capacitive touchscreen, rotates 360°', '18.5-inch capacitive, 1920 × 1080, rotates 360° and tilts 60°', '15.6-inch capacitive, 1920 × 1080', '12.1-inch capacitive HD touchscreen']],
-        ['Flow control', ['Electronic flowmeter with mechanical knobs', 'Electronic flow control (digital mixer)', 'Mechanical flowmeter with digital display', '']],
-        ['Vaporisers', ['Electronic, classic position', 'Mechanical V60 and V80 (desflurane)', '', '']],
-        ['Tubeless anaesthesia', ['Integrated high flow nasal cannula', 'HFNC (2–100 L/min) and jet ventilation', 'HFNC up to 100 L/min and jet ventilation (HFJV)', '']],
-        ['Gas monitoring', ['', 'CO₂, AG, BIS and NMT modules', '', 'Plug-and-play multi-gas module with automatic detection of five anaesthetic agents']],
+        ['Screen', ['18.5-inch capacitive touchscreen, rotates 360°', '18.5-inch capacitive, 1920 × 1080, turns 60° each way and tilts from −15° to +45°', '15.6-inch capacitive, 1920 × 1080', '12.1-inch capacitive HD touchscreen']],
+        ['Flow control', ['Electronic flowmeter with mechanical knobs', 'Electronic flow control (digital mixer)', 'Mechanical flowmeter with digital display', 'Electronic flow measurement, virtual flowmeter on screen']],
+        ['Vaporisers', ['Electronic, classic position', 'Mechanical V60 and V80 (desflurane)', 'Mechanical V60 and V80', '']],
+        ['Tubeless anaesthesia', ['Integrated high flow nasal cannula', 'HFNC (2–100 L/min) and jet ventilation', 'HFNC up to 100 L/min and jet ventilation (HFJV)', 'HFNC (oxygen) up to 60 L/min']],
+        ['Gas monitoring', ['', 'CO₂, AG, BIS and NMT modules', 'CO₂, AG, BIS and NMT modules', 'Plug-and-play multi-gas module with automatic detection of five anaesthetic agents']],
         ['Warranty', ['2 years', '2 years', '2 years', '2 years']]
       ]
     },
@@ -1758,10 +1758,10 @@ for (const cat of CATEGORIES) {
       cols: [['C Series', '{{r}}defibrillators/beneheart-c-series.html'], ['D1 Pro', '{{r}}defibrillators/beneheart-d1-pro.html'], ['D30', '{{r}}defibrillators/beneheart-d30.html'], ['D60', '{{r}}defibrillators/beneheart-d60.html'], ['DX', '{{r}}defibrillators/beneheart-dx.html']],
       rows: [
         ['Type', ['AED for public access', 'AED with a manual mode, for BLS and ALS teams', 'Defibrillator/monitor', 'High-end defibrillator/monitor', 'Modular defibrillator and monitor for emergency and pre-hospital care']],
-        ['Time to shock', ['First shock in under 8 seconds', '', 'Under 5 seconds from power on', '', '']],
-        ['Screen', ['', '', '8-inch, 1024 × 768, auto-brightness', '', '9-inch touchscreen with gesture control']],
-        ['Patients', ['', 'Adult and paediatric, switched with one button', '', '', '']],
-        ['Durability', ['1.5 m drop tested, IP55', '', '', 'IP55; 1.5 m drop without carry case, 3 m with it', '']],
+        ['Time to shock', ['First shock in under 8 seconds, once the pads are on', '', 'Under 5 seconds from power on', 'Under 5 seconds from power on', '']],
+        ['Screen', ['7-inch (C2 only)', '7-inch, 800 × 480', '8-inch, 1024 × 768, auto-brightness', '9-inch, 1200 × 1020, auto-brightness', '9-inch touchscreen with gesture control']],
+        ['Patients', ['Adult and paediatric, with a switch', 'Adult and paediatric, switched with one button', '', '', '']],
+        ['Durability', ['1.5 m drop tested, IP55', '1.5 m drop tested, IP55', '0.75 m drop tested, IP55', 'IP55; 1.5 m drop without carry case, 3 m with it', '']],
         ['Warranty', ['5 years', '5 years', '5 years', '5 years', '2 years']]
       ]
     }
@@ -1775,7 +1775,7 @@ for (const cat of CATEGORIES) {
       related: cat.products.filter((o) => o.slug !== p.slug),
       relatedDir: cat.dir,
       all: cat.products,
-      relatedTitle: `Also in ${cat.title.toLowerCase()}`
+      relatedTitle: `Also in ${cat.title.toLowerCase().replace('aeds', 'AEDs')}`
     });
   }
 }
@@ -1866,10 +1866,10 @@ write('vocera.html', {
       <p>${esc(VOCERA.connect.intro)}</p>
     </div></div>
     <figure class="vd" id="vd">
-      <div class="vd-scroll"><div class="vd-stage">
+      <div class="vd-scroll" tabindex="0" role="region" aria-label="Diagram of how Vocera connects hospital systems"><div class="vd-stage">
 ${vocSystemsSvg}
       </div></div>
-      <figcaption class="vd-bar"><span>Disparate systems on the way in, context-aware events and critical collaboration on the way out.</span><button type="button" class="btn secondary vd-replay" hidden>Replay animation</button></figcaption>
+      <figcaption class="vd-bar"><span>Clinical systems send events in on the left. Vocera sends the right message to the right person on the right.</span><button type="button" class="btn secondary vd-replay" hidden>Replay animation</button></figcaption>
     </figure>
     <ol class="flow3" style="margin-top:32px">
 ${VOCERA.connect.steps.map(([t, d]) => `      <li><b>${esc(t)}</b><span>${esc(d)}</span></li>`).join('\n')}
@@ -1924,7 +1924,7 @@ ${alarmsSection({ engage: true })}
 ${VOCERA.products.map((p) => productCard({ ...p, brand: 'Vocera' }, '{{r}}', 'vocera')).join('\n')}
     </div>
     <h3 style="font:var(--type-h1);margin:56px 0 16px">Compare the badges</h3>
-    <div class="cmp-wrap"><table class="cmp">
+    <div class="cmp-wrap" tabindex="0" role="region" aria-label="Comparison table"><table class="cmp">
       <caption class="sr">${esc(syncBadge.name)} compared with ${esc(smartBadge.name)}</caption>
       <thead><tr><th scope="col">Feature</th><th scope="col">Sync Badge B7000</th><th scope="col">Smartbadge V5000</th></tr></thead>
       <tbody>
@@ -1939,7 +1939,7 @@ ${VOCERA.compare.map(([k, a, b]) => `        <tr><th scope="row">${esc(k)}</th><
     <div class="split" style="margin-bottom:48px">
       <div>
         <div class="chs-overline" style="margin-bottom:16px">Everyday use</div>
-        <h2 class="h-lg">Hands-free, from the first day</h2>
+        <h2 class="h-lg">Using a Vocera badge</h2>
         <p class="lead" style="max-width:none;margin:0">${esc(VOCERA.use.intro)}</p>
       </div>
       <figure style="margin:0"><img class="fig" src="{{r}}assets/img/vocera-speech-zone.jpg" alt="Front and side drawings of a person wearing a badge on a lanyard, with a cone showing the speech zone in front of the badge" loading="lazy"><figcaption style="font:var(--type-caption);margin-top:8px">Wear the badge so that your mouth sits inside the speech zone.</figcaption></figure>
@@ -2168,7 +2168,7 @@ write('support.html', {
       <div class="mini"><h3>Planned maintenance</h3><p>Scheduled maintenance and calibration, so equipment stays in working order and records are kept.</p></div>
       <div class="mini"><h3>Service agreements</h3><p>Agreements of up to ten years, so the cost of keeping a system running is known in advance.</p></div>
       <div class="mini"><h3>Training that follows the equipment</h3><p>Our clinical educators run on-ward sessions, super-user programmes and on-demand modules. <a href="{{r}}education.html">See the education programmes</a>.</p></div>
-      <div class="mini"><h3>One step to the top</h3><p>Escalation runs from the engineer on site to the Managing Director in one step.</p></div>
+      <div class="mini"><h3>Direct escalation</h3><p>Escalation runs from the engineer on site to the Managing Director in one step.</p></div>
     </div>
   </div>
 </section>
@@ -2347,7 +2347,7 @@ const SYNONYMS = [
   [/electrocardio|ecg|r300|r700/i, 'ecg ekg electrocardiogram 12-lead 12 lead resting'],
   [/hyled|surgical light|operating light/i, 'theatre light theater light operating light surgical lamp'],
   [/ventilat/i, 'ventilator ventilation breathing icu respiratory neonatal'],
-  [/defibrillat|aed|beneheart/i, 'defib defibrillator aed shock cardiac arrest resuscitation'],
+  [/defibrillat|\baeds?\b|beneheart (c|d)/i, 'defib defibrillator aed shock cardiac arrest resuscitation'],
   [/pendant|hyport/i, 'ceiling pendant medical supply unit gas outlets'],
   [/telemetry|tm80/i, 'wireless wearable ambulatory'],
   [/^(support|service|faq)/i, 'warranty maintenance repair fault loan equipment service agreement spare parts', 'title'],

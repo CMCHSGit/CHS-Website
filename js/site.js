@@ -824,6 +824,8 @@ try { (function () {
         var score = 0;
         for (var i = 0; i < terms.length; i++) {
           var t = terms[i], s = 0;
+          // Short words must start a word, so "AED" does not match "paediatric".
+          if (t.length < 4 && !new RegExp('(^|[^a-z0-9])' + t.replace(/[^a-z0-9]/g, '\\$&')).test(title + ' ' + desc + ' ' + kw)) { score = 0; break; }
           if (title.indexOf(t) > -1) s += title.indexOf(t) === 0 ? 5 : 3;
           if (kw.indexOf(t) > -1) s += 2;
           if (desc.indexOf(t) > -1) s += 1;

@@ -23,7 +23,7 @@ export const CATEGORIES = [
         imageAlt: 'Mindray A7 anaesthesia workstation with an 18.5-inch touchscreen',
         summary: 'The new Mindray A7 brings the A9/A8-style interface to a compact workstation: an 18.5-inch rotating touchscreen, electronic flow control, a classic breathing system and integrated tools for tubeless anaesthesia.',
         glance: [
-          ['Screen', '18.5-inch capacitive, 1920 × 1080, rotates 360° and tilts 60°'],
+          ['Screen', '18.5-inch capacitive, 1920 × 1080, turns 60° each way and tilts from −15° to +45°'],
           ['Fresh gas', 'Electronic flow control (digital mixer)'],
           ['Vaporisers', 'Mechanical V60 and V80 (desflurane)'],
           ['Ventilation modes', 'VC, PC, PS, SIMV, PCV-VG, SIMV-VG and CPAP/PS, with APRV and AMV'],
@@ -35,7 +35,7 @@ export const CATEGORIES = [
           'AnaeSight for combined intravenous and inhalation anaesthesia: an integrated ecosystem of anaesthesia system, infusion pumps and patient monitor, with control of the infusion pumps from the anaesthesia system.',
           'Low-flow assistant tools: Optimizer, per-case agent consumption, Flow Pause and agent prediction.',
           'Lung-protective tools: recruitment manoeuvre, Vt/IBW, inspiratory and expiratory hold, driving pressure and mechanical power.',
-          '18.5-inch capacitive touchscreen (1920 × 1080 HD) that rotates 360° and tilts 60° for a better angle of view, in the A9/A8 interface style.',
+          '18.5-inch capacitive touchscreen (1920 × 1080 HD) that turns 60° each way and tilts from −15° to +45°, with the same interface style as the A9.',
           'Ventilation modes: VC, PC, PS, SIMV, PCV-VG, SIMV-VG and CPAP/PS, with APRV and AMV as advanced modes.',
           'Plug-in-and-play CO₂, AG, BIS and NMT modules that can be shared between the patient monitor and the anaesthesia system, reducing purchase cost.',
           'Advanced parameters including MVleak and ΔVt, plus mini-trends and a compliance/PEEP trend (30 minutes), with customisable waveform style.',
@@ -55,7 +55,7 @@ export const CATEGORIES = [
               ['Conventional ventilation and an open airway', 'With an open airway the leak is large, so ventilation can be inadequate, airway pressure and the capnography curve are unreliable, and ventilation and surgery cannot go on at the same time.'],
               ['A better surgical field', 'A thin jet catheter gives the surgeon a clearer view than a tracheal tube, while oxygenation carries on.'],
               ['High-frequency and normal-frequency channels', 'Two independent channels deliver a high-frequency and a normal-frequency jet at the same time, which improves effective ventilation and addresses the CO₂ retention seen with single-channel jet ventilation.'],
-              ['Monitored, not blind', 'Airway pressure and CO₂ are monitored during jet ventilation, with BIS and NMT available on the same platform.'],
+              ['Airway pressure and CO₂ monitoring', 'Airway pressure and CO₂ are monitored during jet ventilation, with BIS and NMT available on the same platform.'],
               ['One system instead of two', 'Jet ventilation is built into the anaesthesia system, so there is no separate jet ventilator, fewer cables and a clearer room, and the team can switch between conventional and jet ventilation without interrupting the operation.'],
               ['Accessories', 'Accessories include an adaptor for rigid bronchoscopy, tubes and a jet needle.']
             ]
@@ -78,7 +78,7 @@ export const CATEGORIES = [
           ['Patients', 'Intubated and non-intubated anaesthesia']
         ],
         features: [
-          '15.6-inch capacitive touchscreen (1920 × 1080 HD) that rotates 360° and tilts 60°, with a mechanical flowmeter and digital display.',
+          '15.6-inch capacitive touchscreen (1920 × 1080 HD) that turns 60° each way and tilts from −15° to +45°, with a mechanical flowmeter and digital display.',
           'High flow nasal cannula (HFNC) extends safe apnoeic oxygenation, especially for patients with poor oxygen saturation, such as bariatric, paediatric, critically ill or difficult-airway patients.',
           'HFNC: direct setting of total flow and O₂ concentration, with maximum flow up to 100 L/min.',
           'HFNC is built in, with no additional gas or power source required, saving space and minimising clutter.',
@@ -135,22 +135,22 @@ export const CATEGORIES = [
         slug: 'beneheart-c-series',
         name: 'BeneHeart C Series',
         short: 'C1A and C2 AEDs',
-        tagline: 'AEDs that reach the first shock in under 8 seconds, with guidance in English and Te Reo Māori.',
+        tagline: 'Semi-automatic and fully automatic AEDs, with guidance in English and te reo Māori.',
         image: P + 'defib-c2.jpg',
         imageFit: 'contain',
         imageAlt: 'Mindray BeneHeart C2 and C1A AEDs with their lids open',
         summary: 'Mindray AEDs for public access, with rescue instructions tailored to the user. CHS is the exclusive distributor of Mindray AEDs in New Zealand, with stock held in our Auckland warehouse.',
         glance: [
-          ['First shock', 'Under 8 seconds'],
+          ['First shock', 'Under 8 seconds, not including the time to apply the pads'],
           ['Power on', '2 seconds'],
           ['ECG analysis', '5 seconds'],
           ['Warranty', '5 years'],
-          ['Battery and pads', 'Five-year life cycle'],
+          ['Battery and pads', 'Life of up to five years'],
           ['Durability', '1.5 m drop tested, IP55']
         ],
         features: [
-          'Under 8 seconds to first shock: powers on in 2 seconds, analyses the ECG in 5 seconds, with no extra charging time.',
-          '5-year device warranty. Battery and pad life is a five-year life cycle.',
+          'Under 8 seconds to first shock: powers on in 2 seconds, analyses the ECG in 5 seconds, with no extra charging time. This does not include the time to apply the pads.',
+          '5-year device warranty. Battery and pads last up to five years.',
           'ResQNavi technology gives rescue instructions tailored to the ability of the user.',
           '360 J BTE (biphasic truncated exponential) waveform with automatic compensation for patient impedance.',
           'Drop tested from 1.5 m, and rated IP55 for water and dust.',
@@ -158,9 +158,9 @@ export const CATEGORIES = [
           'Available as a semi-automatic or fully automatic AED. Open the lid to power on.',
           'Audible CPR guidance that complies with AHA/ERC guidelines.',
           'Adult/child switch, with a CPR ratio of 30:2 for adults and 15:2 for children, and pre-connected adult/child electrodes.',
-          'Language switch between English and Te Reo Māori.',
+          'Language switch between English and te reo Māori.',
           'Optional Wi-Fi or 4G connectivity, with AED Alert 2.0 remote management.',
-          'Optional 7-inch colour TFT screen with animated guidance.',
+          '7-inch colour screen with animated guidance (C2 only).',
           'Follows AHA/ERC guidelines: 200 J first shock, 300 J second shock, 360 J third shock.',
         ],
         notes: 'Re-seller enquiries are welcome.'
@@ -169,7 +169,7 @@ export const CATEGORIES = [
         slug: 'beneheart-d1-pro',
         name: 'BeneHeart D1 Pro',
         short: 'Compact AED with manual mode for BLS and ALS teams',
-        tagline: 'A lightweight, compact and durable AED for Immediate Life Support teams, with energy escalation to 360 J.',
+        tagline: 'A lightweight, compact and durable AED with a manual mode, for BLS and ALS teams, with energy escalation to 360 J.',
         image: P + 'defib-d1.jpg',
         imageAlt: 'Mindray BeneHeart D1 Pro AED showing animated guidance on its screen',
         summary: 'A lightweight, compact and durable AED with a manual mode, designed for BLS and ALS teams, with voice prompts and animated guidance.',
@@ -236,7 +236,7 @@ export const CATEGORIES = [
           ['Defib cable', 'More than 400,000 bending tests']
         ],
         features: [
-          'Meets all standards for helicopter and other transport.',
+          'Built for helicopter and other patient transport. Ask us for the standards it is tested to.',
           'Operates in temperatures from −20 °C up to +55 °C.',
           'IP55 water and dust proof, with more durability when using common cleaners and disinfectants (up to 49 kinds).',
           'Touch screen protected by the latest version of Corning tough glass, thinner but stronger.',
@@ -261,10 +261,10 @@ export const CATEGORIES = [
         slug: 'beneheart-r300',
         name: 'BeneHeart R300',
         short: 'Resting ECG, light and mobile',
-        tagline: 'Your faithful consultant for resting ECG diagnosis: 1.28 kg and at least 10 hours of paperless recording.',
+        tagline: 'Portable resting ECG: 1.28 kg, with at least 10 hours of paperless recording.',
         image: P + 'ecg-r300b.jpg',
         imageAlt: 'Mindray BeneHeart R300 electrocardiograph with its 5-inch colour screen and printout',
-        summary: 'Your faithful consultant for resting ECG diagnosis: light, compact and easy to move to wherever it is needed.',
+        summary: 'A light, compact electrocardiograph for resting ECGs, easy to move to the patient.',
         glance: [
           ['Screen', '5-inch colour'],
           ['Weight', '1.28 kg with battery'],
@@ -285,7 +285,7 @@ export const CATEGORIES = [
         slug: 'beneheart-r700',
         name: 'BeneHeart R700',
         short: '12.1-inch touchscreen, 12-lead',
-        tagline: 'Intelligent guidance for reliable results, for busy staff across departments and skill levels.',
+        tagline: '12-lead ECG with a 12.1-inch touchscreen and on-screen electrode guidance.',
         image: P + 'ecg-r700b.jpg',
         imageAlt: 'Mindray BeneHeart R700 electrocardiograph with its 12.1-inch touchscreen',
         summary: 'Designed for busy healthcare staff across departments and skill levels, from emergency departments to wards. 12-lead exams with a user-friendly interface in a compact, familiar design.',
@@ -319,13 +319,13 @@ export const CATEGORIES = [
         slug: 'hybase-v',
         name: 'HyBase V9/V8',
         short: 'Operating tables with a modular tabletop',
-        tagline: 'Operating tables for complex surgery: 20 electric movements, a load capacity of up to 570 kg and a modular tabletop for different surgical disciplines.',
+        tagline: 'Operating tables for complex surgery: a load capacity of up to 570 kg (V9) or 460 kg (V8), and a modular tabletop for different surgical disciplines.',
         image: 'assets/img/hybase-table.jpg',
         imageAlt: 'Mindray HyBase V9 operating table in a seated position, with the leg plates lowered and apart',
-        summary: 'The HyBase V Series operating tables adapt to the surgery in front of them. The V9 has 20 electric movements, takes up to 570 kg, and leaves the C-arm free to rotate through 360 degrees around a carbon fibre tabletop and an ultra-thin base. Its tabletop is modular, so a hospital adds a module for a new surgical discipline instead of buying a new table.',
+        summary: 'The HyBase V9 and V8 are operating tables for complex surgery. The V9 has 20 electric movements and takes up to 570 kg; the V8 has 18 and takes up to 460 kg. The V9 leaves the C-arm free to rotate through 360 degrees around a carbon fibre tabletop and an ultra-thin base. Its tabletop is modular, so a hospital adds a module for a new surgical discipline instead of buying a new table.',
         glance: [
           ['Electric movements', '20 on the V9, including a powered body elevator and individually adjustable electric leg plates'],
-          ['Load capacity', 'Up to 570 kg, with every position permitted up to an overall load of 275 kg'],
+          ['Load capacity', 'V9: up to 570 kg, with every position permitted up to an overall load of 275 kg. V8: up to 460 kg'],
           ['Table height', '595 mm lowest (neurosurgery) to 1,095 mm highest (orthopaedics), without padding'],
           ['Longitudinal slide', '480 mm in total: 320 mm toward the head end and 160 mm toward the foot end'],
           ['Imaging access', '1,190 mm head-end and 920 mm leg-end imaging area, with 360° C-arm rotation'],
@@ -341,7 +341,7 @@ export const CATEGORIES = [
           ['Patient pad', 'Triple-layer decompression pad, for patients with a BMI of 17 to 35']
         ],
         features: [
-          'An extreme load capacity of up to 570 kg, with all positions permitted up to an overall load of 275 kg.',
+          'V9 load capacity of up to 570 kg, with all positions permitted up to an overall load of 275 kg.',
           '20 electric movements on the V9, including a powered body elevator, electric leg plates that adjust individually, and the optional E-drive function.',
           'A longitudinal shift of up to 480 mm gives free access for the C-arm, and the ultra-thin base lets the C-arm descend to its lowest position and rotate over 360° without touching the base or frame.',
           'A 595 mm lowest table position for neurosurgery and a 1,095 mm highest position for orthopaedics.',
@@ -409,7 +409,7 @@ export const CATEGORIES = [
             id: 'safety',
             kicker: 'Safety',
             title: 'Protection for the patient in every position',
-            intro: 'More movement means more to go wrong. The V9 watches the table’s own positions and supports the patient’s weight.',
+            intro: 'The V9 monitors its own position to avoid collisions, and spreads the patient’s weight.',
             items: [
               ['Intelligent collision protection (ICPS)', 'A collision-protection algorithm, built on the module recognition system, monitors each movement to prevent the table colliding with the floor or with itself.'],
               ['Module recognition', 'The lower back plate and the small leg plate recognise the modules fitted to them.'],
@@ -521,8 +521,8 @@ export const CATEGORIES = [
           'One interface: the wall terminal and the tablet have the same authority over routing, recording, conferencing, scene recall and device control.',
           'Controls the Mindray surgical lights, operating tables, endoscopy camera systems and light sources, energy platforms, insufflators, irrigation and suction, and fluid management from the same screen (subject to regional regulatory clearance).',
           'One-touch scene recall: a surgeon’s routing layout, light settings, camera profile and device parameters are saved once and recalled at the start of a case.',
-          'Built into the wall, not on a trolley: a 24-inch touch terminal and one or two 65-inch displays flush behind one continuous glass surface.',
-          'AV over IP on a 10-gigabit Ethernet fabric, so the network is the matrix. Adding a source means adding an endpoint and a port, not replacing a switcher.',
+          'A 24-inch touch terminal and one or two 65-inch displays flush behind one continuous glass surface.',
+          'AV over IP on a 10-gigabit Ethernet fabric, with no central matrix switcher. To add a source, add an endpoint and a network port.',
           'Open to any source with an HDMI 2.0 or 12G-SDI output, including endoscopy towers, ultrasound, C-arms and microscopes from any supplier.',
           'Records, streams and shares every image, with up to four 4K recording channels, live streaming and encrypted conferencing for teaching.',
           'The HyPixel UX5 endoscope camera system can be integrated into the Mindray digital operating room.'
@@ -547,12 +547,12 @@ export const CATEGORIES = [
           {
             id: 'control',
             kicker: 'Control',
-            title: 'The whole theatre, in one hand',
+            title: 'Control the theatre from one screen',
             intro: 'Every controllable device in the room appears on one screen, in an interface that mirrors the physical control panel it replaces, so nobody has to learn a second version of a device they already know.',
             items: [
-              ['In-wall control terminal', 'A dedicated 24-inch touch control terminal is the operational heart of the theatre: a purpose-built control PC with its own standby, emergency stop and USB ports for media export.'],
+              ['In-wall control terminal', 'A dedicated 24-inch touch control terminal runs on a purpose-built control PC with its own standby, emergency stop and USB ports for media export.'],
               ['Large and medical displays', 'One or two 65-inch displays sit flush to the wall, and either can be specified as touch for PACS review and image annotation. Add 31-inch 4K and 4K-3D, or 27-inch 4K, medical displays on booms or lights where the surgeon needs them.'],
-              ['Wireless tablet', 'DOR runs from a standard Windows tablet on the hospital wireless network with the same authority as the wall terminal, from wherever the clinician is standing. It is precise, immediate and moves with the person who needs it, and it can carry other clinical software the hospital already runs.'],
+              ['Wireless tablet', 'DOR runs from a standard Windows tablet on the hospital wireless network with the same authority as the wall terminal, from wherever the clinician is standing. It can also run other clinical software the hospital already runs.'],
               ['Scene presets', 'A surgeon’s routing layout, light settings, camera profile and device parameters are saved once and recalled with one touch, so the room is ready before the first person scrubs.'],
               ['No walking around the room', 'Surgical light, operating table, energy platform, insufflator, endoscope camera and light source, and room audio can all be adjusted from the sterile field without anyone leaving position.'],
               ['How it connects', 'Devices reach DOR through a wireless control layer: a main control box on the room network, sub-boxes at the equipment, and Bluetooth LE or RS485 to the device itself. There are no new cable trays.']
@@ -566,15 +566,15 @@ export const CATEGORIES = [
           {
             id: 'network',
             kicker: 'AV over IP',
-            title: 'The network is the matrix',
+            title: 'Video over the network',
             intro: 'Most operating-room integration runs on a matrix switcher: a fixed box in a rack with a fixed number of inputs and outputs. DOR converts every source to IP where it enters the system and carries it on a 10-gigabit Ethernet fabric (standards-based SDVoE over off-the-shelf switching).',
             items: [
               ['Grows a port at a time', 'Up to 11 concurrent inputs and 11 concurrent outputs per room today, with headroom in the fabric. To add a device, plug the encoder into the nearest network port.'],
               ['Reach another theatre', 'Any source in any operating room can go to any screen in any operating room, over the fibre the hospital already owns.'],
-              ['No drop-outs on switching', 'The decoder holds the display timing constant, so the source behind the picture changes and the display never lets go.'],
-              ['Latency you cannot see', 'Uncompressed transport at sub-millisecond latency, with end-to-end perceived delay of 32 ms or less, against a human visual persistence threshold of 100 to 300 ms.'],
+              ['No drop-outs on switching', 'The decoder holds the display timing constant, so the picture does not drop out when the source changes.'],
+              ['Low latency', 'Uncompressed transport at sub-millisecond latency, with end-to-end perceived delay of 32 ms or less, against a human visual persistence threshold of 100 to 300 ms.'],
               ['Built into the signal path', 'Multiview, picture-in-picture and scaling are built into the endpoint, and recording, streaming and conferencing need no extra hardware or consumed outputs.'],
-              ['A failure that stays small', 'One encoder carries one source. If it fails, the theatre keeps running, because no single component takes the whole room with it.'],
+              ['No single point of failure in the encoders', 'One encoder carries one source. If one fails, only that source is lost.'],
               ['Format-agnostic encoders', 'Each encoder accepts HDMI 2.0 and 12G-SDI and produces two streams at once: uncompressed SDVoE for the theatre displays, and a compressed stream for preview, recording and streaming. It is powered by 12 V DC or PoE.'],
               ['Simple cabling', 'One network drop per endpoint, copper or fibre, instead of one dedicated run per source and per display back to a rack.']
             ]
@@ -614,10 +614,10 @@ export const CATEGORIES = [
         slug: 'hyport-p30-p60',
         name: 'HyPort P30/P60',
         short: 'Surgical pendants',
-        tagline: 'Customised design with future-proof flexibility for the operating theatre.',
+        tagline: 'Mechanical (P30) and motorised (P60) theatre pendants.',
         image: P + 'hyport-p30-60b.jpg',
         imageAlt: 'Mindray HyPort P30 mechanical pendant and P60 motorised pendant',
-        summary: 'Medical supply units for the operating theatre: customised design with future-proof flexibility. The P30 is a mechanical pendant and the P60 is motorised. Both have a compact head-distribution design for anaesthesia, which leaves a large operating space for the surgical team.',
+        summary: 'Medical supply units for the operating theatre. The P30 is a mechanical pendant and the P60 is motorised. Both have a compact head-distribution design for anaesthesia, which leaves a large operating space for the surgical team.',
         glance: [
           ['Models', 'P30 mechanical pendant, P60 motorised pendant'],
           ['Anaesthesia pendant', 'Compact design with head distribution only'],
@@ -653,7 +653,7 @@ export const CATEGORIES = [
         slug: 'hypixel-ux5',
         name: 'HyPixel UX5',
         short: 'Endoscope camera system with 4K fluorescence or 3D',
-        tagline: 'Vision beyond imagination: an all-in-one imaging platform for the operating room, with 4K fluorescence and 3D.',
+        tagline: 'Endoscope camera system with 4K fluorescence or 4K 3D, run from one trolley.',
         image: P + 'hypixel-ux5.jpg',
         imageAlt: 'Mindray HyPixel UX5 endoscope camera system on its master control trolley',
         summary: 'Mindray’s UX Series endoscope camera system integrates 4K fluorescence and 3D technologies, with configurations for different departments. The UX5 comes as a 4K and NIR (near-infrared) system or a 4K and 3D system, and the whole set runs from one trolley.',
@@ -767,7 +767,7 @@ export const TV80 = {
   slug: 'tv80',
   name: 'TV80 transport ventilator',
   short: 'ICU-level transport ventilation',
-  tagline: 'Unlimited Adaptability, Uninterrupted Care',
+  tagline: 'Transport ventilator with a plug-in N1 monitor and an oxygen cylinder.',
   image: P + 'tv80.jpg',
   imageAlt: 'The Mindray TV80 transport ventilator with an N1 monitor module being plugged in, beside the TV80 on its trolley with an oxygen cylinder, infusion pump and IV pole',
   summary: 'The Mindray TV80 combines a transport ventilator, a plug-in N1 patient monitor and a high-pressure oxygen cylinder in one unit. It gives ICU-level ventilation for adult, paediatric and neonatal patients while they move between departments or to the ambulance, so the patient stays on the same ventilation support from bedside to destination.',
@@ -861,7 +861,7 @@ export const INFUSION = {
       slug: 'benefusion-mri-station',
       name: 'BeneFusion MRI Station',
       short: 'MRI-compatible infusion station',
-      tagline: 'Secure the care, free the flow',
+      tagline: 'Shielded trolley for up to four infusion pumps in the MRI room.',
       image: P + 'mri-station.jpg',
       imageAlt: 'The Mindray BeneFusion MRI Station: a trolley with an integrated IV pole, four pumps behind a clear door and a storage table',
       figures: [
@@ -955,7 +955,7 @@ export const VENTILATION = {
 };
 
 export const VOCERA = {
-  tagline: 'Communicate and collaborate in real time: directly, intuitively and effectively.',
+  tagline: 'Hands-free calls, secure messages and alarm notifications for hospital and aged-care teams.',
   intro: 'The Vocera platform is a secure, scalable communication system. Clinicians and staff, inside and outside the hospital, can call, send secure text messages and get the information they need using a Vocera device or a smartphone. It scales from a single department to a whole network.',
   capabilities: [
     ['Clinical communication software', 'Voice calls to internal and external devices and secure texting. See who is calling, and how urgent it is, at a glance, and turn a text into a voice call without losing the thread.'],
@@ -978,10 +978,10 @@ export const VOCERA = {
       ['Devices the messages reach', ['Vocera badges', 'Smartphones and tablets (Apple and Android)', 'Pagers', 'Data phones and tablets', 'Ascom, Cisco and Spectralink handsets']]
     ],
     people: [
-      ['Physicians', 'Collaborate whether inside or outside the hospital.'],
+      ['Doctors', 'Collaborate whether inside or outside the hospital.'],
       ['Nurses', 'Reach the right person without needing names or numbers.'],
       ['Patients', 'Support the team that cares for them.'],
-      ['Hospitalists', 'Receive timely, relevant patient information.'],
+      ['Ward doctors', 'Receive timely, relevant patient information.'],
       ['Housekeeping teams', 'Receive the requests that concern them.']
     ],
     functions: ['Staff assignment and on-call scheduling', 'Master directory with care team sync', 'Analytics and reporting', 'Secure communication', 'Communication and clinical workflows', 'Clinical system integrations'],
@@ -1056,7 +1056,7 @@ export const VOCERA = {
       sections: [{
         id: 'using',
         kicker: 'Using the Sync Badge',
-        title: 'Everything a nurse needs, within reach',
+        title: 'Buttons and controls',
         intro: 'The Sync Badge keeps the controls simple, and the colour screen is designed to be read at a glance.',
         items: [
           ['Call button', 'Summons the Vocera Genie. Say “Call” and a name, group, role or room, or “Dial extension” and a number. Say “Urgently call” when it cannot wait.'],
