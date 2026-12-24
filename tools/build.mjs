@@ -2471,6 +2471,13 @@ fs.writeFileSync(path.join(ROOT, '.well-known', 'security.txt'), `Contact: ${SIT
 console.log('wrote .well-known/security.txt');
 
 /* ---------- Launch files: only when SITE_URL is the final address ---------- */
+// welcome/ is written by hand, so the build adds its staging noindex and takes it off again at go-live.
+const welcomeFile = path.join(ROOT, 'welcome', 'index.html');
+const welcomeHtml = fs.readFileSync(welcomeFile, 'utf8');
+const welcomeBare = welcomeHtml.replace(/<meta name="robots"[^>]*>\r?\n/g, '');
+const welcomeOut = IS_LIVE ? welcomeBare : welcomeBare.replace(/<meta name="viewport"[^>]*>(\r?\n)/, (tag, nl) => tag + '<meta name="robots" content="noindex, nofollow">' + nl);
+if (welcomeOut !== welcomeHtml) fs.writeFileSync(welcomeFile, welcomeOut);
+
 // CNAME tells GitHub Pages which custom domain to serve. Redirect pages keep the old Wix addresses working (GitHub Pages cannot send a 301).
 // Redirect pages carry a marker, so switching back to staging removes exactly the files this step wrote.
 const MARK = '<!-- chs-redirect -->';
