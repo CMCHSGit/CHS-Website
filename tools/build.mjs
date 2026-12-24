@@ -1562,8 +1562,7 @@ write('contact.html', {
       <p class="lead" style="max-width:460px;margin-bottom:32px">Call or send a message for sales enquiries, demonstrations, education bookings and service requests.</p>
       <dl class="contact-list">
         <div><dt>Phone</dt><dd><a href="tel:0800424797">${PHONE}</a><br>24/7 for urgent technical faults</dd></div>
-        <div><dt>Office</dt><dd>6C Jack Conway Avenue<br>Manukau, Auckland 2104<br><a href="https://www.google.com/maps/search/?api=1&amp;query=6C+Jack+Conway+Avenue+Manukau+Auckland+2104" target="_blank" rel="noopener" style="font:var(--type-body-strong);font-size:16px">View on a map<span class="sr"> (opens in a new tab)</span></a></dd></div>
-        <div><dt>Postal address</dt><dd>PO Box 97301, Manukau City<br>Auckland 2241</dd></div>
+        <div><dt>Office and postal address</dt><dd>6C Jack Conway Avenue<br>Manukau, Auckland 2104<br><a href="https://www.google.com/maps/search/?api=1&amp;query=6C+Jack+Conway+Avenue+Manukau+Auckland+2104" target="_blank" rel="noopener" style="font:var(--type-body-strong);font-size:16px">View on a map<span class="sr"> (opens in a new tab)</span></a></dd></div>
       </dl>
     </div>
     <form class="form-card" id="enquiry" method="post" enctype="multipart/form-data" data-endpoint="${FORM_ENDPOINT}" novalidate>
