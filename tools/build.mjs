@@ -1901,7 +1901,7 @@ write('vocera.html', {
 </section>
 <div class="subnav"><div class="wrap" role="navigation" aria-label="On this page">
   <a href="#platform">Platform</a><a href="#connect">Integrations</a><a href="#included">What’s included</a><a href="#teams">Care teams</a><a href="#alarms">Alarms</a><a href="#badges">Devices</a><a href="#everyday">Everyday use</a>
-  ${btn('{{r}}contact.html?product=Vocera%20demonstration', 'Book a Vocera demo', 'sm')}
+  ${btn('{{r}}contact.html?product=Vocera%20demonstration', '<span>Book <span class="wide">a Vocera </span>demo</span>', 'sm')}
 </div></div>
 <section class="sec" id="platform">
   <div class="wrap split">

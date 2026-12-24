@@ -541,7 +541,7 @@ try { (function () {
   if (stuck) {
     var offsetJumps = function () {
       var sticks = getComputedStyle(stuck).position === 'sticky';
-      document.documentElement.style.scrollPaddingTop = sticks ? 'calc(var(--hdr-total) + ' + stuck.offsetHeight + 'px)' : '';
+      document.documentElement.style.scrollPaddingTop = sticks ? 'calc(var(--hdr-jump) + ' + stuck.offsetHeight + 'px)' : '';
     };
     offsetJumps();
     window.addEventListener('resize', offsetJumps, { passive: true });
